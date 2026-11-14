@@ -22,10 +22,10 @@
 > | 파일 | 주소 | 쓰는 때 |
 > |---|---|---|
 > | MY SHOP 완성본 — F01~F07 (강사 예시) | https://www.figma.com/design/fDn5JsUtbQLFk7JE6WxAQm | 단원마다 "완성 모습" 시연, 채점 비교. F01~F07 따라 하기·기본·도전 과제 + 실무 보강(Lucide 벡터 아이콘, `primitives` 두 층 토큰, 주석) 포함 |
-> | 시작 파일 — F04용 (F03까지 완성) | https://www.figma.com/design/yHfqwdX5gwzld0dZ2ads1I | F03을 못 끝낸 학생이 복제해서 F04 시작 |
-> | 시작 파일 — F05용 (F04까지 완성) | https://www.figma.com/design/dpMnI7iSJ89L2SVo4JB79D | F04를 못 끝낸 학생 → F05 |
-> | 시작 파일 — F06용 (F05까지 완성) | https://www.figma.com/design/j0d2LCtGV8uOCOFLXrrYx5 | F05를 못 끝낸 학생 → F06 |
-> | 시작 파일 — F07용 (F06까지 완성) | https://www.figma.com/design/6OU0lH2bGQIYMXg3HZOkPu | F06을 못 끝낸 학생 → F07 |
+> | F04 수업 시작용 — F01~F03 완성 | https://www.figma.com/design/yHfqwdX5gwzld0dZ2ads1I | F03을 못 끝낸 학생이 복제해서 F04 시작 |
+> | F05 수업 시작용 — F01~F04 완성 | https://www.figma.com/design/dpMnI7iSJ89L2SVo4JB79D | F04를 못 끝낸 학생 → F05 |
+> | F06 수업 시작용 — F01~F05 완성 | https://www.figma.com/design/j0d2LCtGV8uOCOFLXrrYx5 | F05를 못 끝낸 학생 → F06 |
+> | F07 수업 시작용 — F01~F06 완성 | https://www.figma.com/design/6OU0lH2bGQIYMXg3HZOkPu | F06을 못 끝낸 학생 → F07 |
 > - 단원 README의 "완성 모습" 그림(`examples/images/`)은 완성본에서 내보낸 것입니다. 링크는 README에 넣지 않았고 "강사가 알려 줘요"라고만 적었습니다. 학생에게 링크를 줄지는 강사가 정하세요.
 > - 플러그인 API로 설정할 수 없던 4가지는 2026-11-14 Figma 화면에서 직접 마무리했습니다(완성본만): ① `toast-added` 오버레이 Bottom center·Close when clicking outside·Background 끔 ② `qty-value` 에 변수 `qty` 연결 ③ `Screens` 의 list-mobile·tablet·desktop·detail-mobile Ready for dev ④ Present 확인(카드 담기→알림, 밖 클릭 닫힘, 카드→상세, 상세 담기→알림→보기→장바구니, 수량 +/− 와 1 아래로 안 내려감). Present 맨 위 메뉴 막대가 프레임 맨 위(뒤로 가기·`장바구니 0`)를 가려서 그 두 곳은 화면에서 누르지 못했고, 연결이 걸려 있는 것만 API로 확인했습니다.
 > - **파일 위치**: 완성본·시작 파일 5개는 모두 `261023_uiux디자인과정` 팀의 **Drafts**(강사 개인 초안)에 있습니다. Education 플랜 기능은 그대로 됩니다. Drafts는 강사만 보이는 개인 공간이라, 학생이 열게 하려면 ① 파일마다 **Share → can view** 링크를 주거나(권장 — 학생은 보기만 하고 복제해서 씀) ② 팀 안에 **폴더**(Figma가 2026-08부터 "프로젝트"를 "폴더"로 이름을 바꿈)를 만들어 옮기는 방법이 있습니다. 폴더는 왼쪽 **All folders → + Folder** 에서 만들고 **Who has access** 로 접근할 사람을 정하며, 권한은 can view / can edit 두 가지입니다. Professional·Education처럼 팀 하나짜리 플랜에는 팀 역할이 없어서 팀에 들어온 것만으로는 폴더를 볼 수 없습니다(공식 도움말 "File and project permissions", "Updates to Figma's file management"). 아직 공유하거나 옮기지 않았습니다.
