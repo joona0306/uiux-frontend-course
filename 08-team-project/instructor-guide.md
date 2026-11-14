@@ -27,7 +27,8 @@
 > | 시작 파일 — F06용 (F05까지 완성) | https://www.figma.com/design/j0d2LCtGV8uOCOFLXrrYx5 | F05를 못 끝낸 학생 → F06 |
 > | 시작 파일 — F07용 (F06까지 완성) | https://www.figma.com/design/6OU0lH2bGQIYMXg3HZOkPu | F06을 못 끝낸 학생 → F07 |
 > - 단원 README의 "완성 모습" 그림(`examples/images/`)은 완성본에서 내보낸 것입니다. 링크는 README에 넣지 않았고 "강사가 알려 줘요"라고만 적었습니다. 학생에게 링크를 줄지는 강사가 정하세요.
-> - 플러그인(Figma MCP)으로 만들어서 **API로 설정할 수 없는 4가지가 빠져 있습니다.** 수업 전에 완성본에서 손으로 마무리하세요(완성본 `Prototype` 페이지의 강사 메모에도 있음): ① `toast-added` 오버레이 위치 "아래 가운데"·Close when clicking outside 켜기·배경 끄기 ② `qty-value` 글자에 변수 `qty` 연결(API는 숫자 변수를 글자에 못 붙임) ③ `Screens` 의 list-mobile·tablet·desktop·detail-mobile 에 Mark as ready for dev ④ Present로 흐름 확인.
+> - 플러그인 API로 설정할 수 없던 4가지는 2026-11-14 Figma 화면에서 직접 마무리했습니다(완성본만): ① `toast-added` 오버레이 Bottom center·Close when clicking outside·Background 끔 ② `qty-value` 에 변수 `qty` 연결 ③ `Screens` 의 list-mobile·tablet·desktop·detail-mobile Ready for dev ④ Present 확인(카드 담기→알림, 밖 클릭 닫힘, 카드→상세, 상세 담기→알림→보기→장바구니, 수량 +/− 와 1 아래로 안 내려감). Present 맨 위 메뉴 막대가 프레임 맨 위(뒤로 가기·`장바구니 0`)를 가려서 그 두 곳은 화면에서 누르지 못했고, 연결이 걸려 있는 것만 API로 확인했습니다.
+> - **파일 위치**: 완성본·시작 파일 5개는 모두 `261023_uiux디자인과정` 팀의 **Drafts**(강사 개인 초안)에 있습니다. Education 플랜 기능은 그대로 됩니다. 학생이 열게 하려면 ① 파일마다 링크 공유(Share) 또는 ② 메뉴 **Move file…** 로 팀 프로젝트로 옮기기(팀원 모두에게 보임) 중 하나를 고르세요. 아직 옮기거나 공유하지 않았습니다.
 > - 위 표에는 실제 Figma 주소가 있습니다. 강의 저장소를 학생에게 그대로 공유하면 학생 README의 "링크는 강사가 알려 줘요"와 맞지 않게 되니, 공유본에서는 이 표를 빼거나 주소를 지우세요.
 > - F06 Grid: 완성본을 플러그인으로 만들 때 Grid 행이 비율(Flex)로 잡혀 카드가 겹쳐 보였습니다(Hug로 고침). 학생이 화면에서 직접 만들 때도 같은 기본값인지는 확인하지 못했습니다. F06 README에는 "겹치면 행 높이를 Hug로"만 적었습니다.
 > - 학생이 시작 파일을 **복제(Duplicate)할 수 있는 권한**인지는 확인하지 못했습니다. README에는 "Duplicate to your drafts → Move to project → 이름을 `my-shop-design` 으로" 순서로 적었고, 메뉴 이름도 실제 화면에서 확인하지 못했습니다. 첫 사용 전에 학생 계정 하나로 시험해 보세요. 안 되면 강사가 복제해서 학생에게 편집 권한으로 공유하면 됩니다.

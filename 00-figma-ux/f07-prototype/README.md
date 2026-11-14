@@ -88,14 +88,14 @@
 
 ### 🎨 Figma 4. Open overlay 연결
 1. `proto-detail` 의 `장바구니 담기` 버튼 → 연결을 `toast-added` 로 끌어 놓고, 액션을 **Open overlay** 로 바꿉니다.
-2. 오버레이 설정에서 위치(position)를 **아래쪽 가운데**로 고릅니다. (공식 도움말 기준 기본 위치 7가지 + 직접 지정(Manual)이 있어요. 위치 이름은 화면 버전에 따라 다를 수 있어요.)
-3. **Close when clicking outside** 를 켭니다 — 알림 밖을 누르면 닫혀요.
-4. **Add background behind overlay** 를 켜면 뒤 화면이 살짝 어두워져요. 알림에는 끄는 게 자연스러워요. 오늘은 **꺼 둡니다**.
+2. 연결을 만들면 열리는 **Interaction** 창(닫혔으면 Prototype 탭 **Interactions** 의 `Click → toast-added` 줄을 누르기)에서 **Position** 을 **Bottom center**(아래 가운데)로 고릅니다. (Centered·Top left·Top center·Top right·Bottom left·Bottom center·Bottom right 7가지 + Manual)
+3. 같은 창의 **Close when clicking outside** 를 체크합니다 — 알림 밖을 누르면 닫혀요.
+4. **Background** 를 체크하면 뒤 화면이 살짝 어두워져요. 알림에는 끄는 게 자연스러워요. 오늘은 **꺼 둡니다**.
 5. `toast-added` 안의 `보기` 버튼 → `proto-cart` 로 **Navigate to**.
 6. 목록에서도 바로 담을 수 있게 해요(F02 HMW "상세에 가지 않고 담기"). `proto-list` 첫 카드 **안의** `담기` 버튼을 선택합니다. 카드 인스턴스 안쪽이라 한 번에 안 잡히면 더블클릭으로 들어가거나 Layers 패널에서 고르세요. 같은 방법으로 `toast-added` 에 **Open overlay**(설정은 2~4번과 같게). (인스턴스 안 레이어에 연결을 거는 화면은 버전에 따라 다를 수 있어요.)
 7. Present에서 확인: 카드의 `담기` 를 누르면 **알림**이 뜨고, 카드의 다른 곳(사진·이름)을 누르면 **상세**로 가야 해요. 카드 전체(Navigate to)와 그 안의 버튼(Open overlay)이 겹쳐 있을 때 **안쪽 버튼의 연결이 먼저** 동작하는지 눈으로 확인하는 단계예요. `담기` 를 눌렀는데 상세로 가 버리면, 연결을 카드가 아니라 버튼에 걸었는지 다시 확인하세요.
 
-> 💡 오버레이 설정은 **Prototype** 탭에서만 고칠 수 있어요. 캔버스의 오버레이 프레임 옆 파란 아이콘이나 연결선을 눌러도 설정이 열려요(공식 도움말).
+> 💡 오버레이 설정은 `toast-added` 프레임이 아니라 **그 알림을 여는 연결(Interaction)** 을 눌러야 보여요. 버튼을 선택 → Prototype 탭 **Interactions** 의 줄을 누르면 Interaction 창이 열려요. (2026-11 화면에서 확인한 이름이에요.)
 
 ### 🔍 결과 확인
 Present에서 카드 → 상세 → `장바구니 담기` 를 누르면 아래쪽에 검은 알림이 뜨고, 알림 밖을 누르면 닫히고, `보기` 를 누르면 장바구니로 가면 성공!
@@ -244,7 +244,7 @@ Smart animate는 **이름(과 레이어 구조)이 같은 레이어**를 짝지�
 | 카드를 눌러도 안 넘어감 | 카드 **안의 이미지**에만 연결함(누른 곳이 다름) | 카드 자체(바깥 프레임)를 선택해 연결 |
 | 스크롤이 안 됨 | 프레임 H가 Hug라 내용보다 크지 않음 / Overflow 미설정 | H Fixed 812 + **Overflow: Vertical** |
 | 헤더를 **Fixed**(스크롤해도 고정)로 바꿀 수 없음 | 공식 도움말: Auto Layout 프레임 안의 레이어는 고정 위치를 줄 수 없음 (Ignore auto layout을 준 레이어 제외) | 오늘은 헤더도 함께 스크롤되게 두기 |
-| 알림이 뜬 뒤 닫히지 않음 | **Close when clicking outside** 꺼짐 | 오버레이 설정에서 켜기 |
+| 알림이 뜬 뒤 닫히지 않음 | **Close when clicking outside** 꺼짐 | 버튼의 Interaction 창에서 체크 |
 | Smart animate가 뚝뚝 끊김 | 두 화면의 레이어 이름·구조가 다름 | 짝이 될 레이어 이름 맞추기 |
 | 짝꿍이 링크를 못 엶 | 공유 권한 | Share prototype 창의 권한 확인, 강사에게 |
 
