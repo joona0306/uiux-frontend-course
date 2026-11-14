@@ -82,7 +82,10 @@
 ## 강사·작성자용 문서
 - [CURRICULUM.md](CURRICULUM.md) — 35일 계획표
 - [docs/작성가이드.md](docs/작성가이드.md) — 자료 형식, 타이핑 학습 규칙, 검토 기준
-- [docs/shared/](docs/shared/) — 여러 회차가 같이 쓰는 데이터·스타일 기준 파일
+- [docs/shared/](docs/shared/) — 여러 회차가 같이 쓰는 데이터·스타일·그림(`images/`) 기준 파일
+- [docs/작성자-공통지시.md](docs/작성자-공통지시.md) — 자료를 고치거나 늘릴 때의 공통 지시
+- [08-team-project/instructor-guide.md](08-team-project/instructor-guide.md) — 강사용 진행 가이드 (Figma Education 사전 준비 포함, 늦어도 Day 24까지 확인)
+- [08-team-project/topic-examples.md](08-team-project/topic-examples.md) — 팀 프로젝트 주제 예시
 
 ## 기준 버전 (2026-11-14 확인)
 React 19.3 · Vite 8.3 · React Router 8.5 · Tailwind CSS 4.3 · Next.js 16.4

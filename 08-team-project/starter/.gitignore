@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Next.js 16.4 의 npm run dev 가 만드는 AI 도구용 안내 파일 (팀원마다 생겨 충돌하지 않게 올리지 않음)
+/AGENTS.md

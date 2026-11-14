@@ -11,6 +11,13 @@
 > - 인증 유효 기간: 부트캠프·온라인 과정 학생 **6개월**, 교사 2년. 기간이 지나면 Education 팀에서 **보기 전용**이 됩니다. 과정이 끝나기 전에 만료되지 않는지 확인하세요.
 > - 확인 방법: 훈련생 전원이 Education 플랜 팀 안의 Design 파일에서 `Shift + D` 로 Dev Mode가 켜지는지 봅니다(Day 25 준비하기 C-4).
 
+> 🔗 **Figma ↔ GitHub 연결 (Day 26~)**
+> - 학생 실습: Dev resource(Figma 컴포넌트 → GitHub 코드 링크, Day 26 끝), PR·이슈에 Figma 시안 링크(Day 27 Step 11 아래, 팀 템플릿), 공통 컴포넌트 머지 후 Dev resource 붙이기(Day 29 규칙, Day 30 체크리스트).
+> - 강사 예시 파일: 261023_uiux디자인과정 팀의 **"Day 26 예시 — Button (Figma ↔ GitHub 연결)"** (https://www.figma.com/design/HC9gt9bCakVlR1owFUqMMm). Day 25 토큰(코드 표기 `var(--color-primary)` 등 포함), Day 26 Button 8개 변형·`label` 속성, GitHub 정답 코드 링크 주석이 들어 있습니다. Dev Mode로 열어 "토큰 이름이 CSS 이름으로 보인다"를 시연할 때 씁니다.
+> - **Code Connect는 넣지 않았습니다.** Full 또는 Dev 좌석과 팀 라이브러리 게시가 필요하고, Education(=Professional 등급)은 팀당 **활성 라이브러리 1개**라 여러 팀이 동시에 쓰기 어렵습니다. 연결 방식은 둘인데, CLI 방식(개인 접근 토큰 + 명령줄)만 Inspect에 코드 조각이 보이고, UI 방식(GitHub 연결)은 파일·컴포넌트 이름만 보입니다(help.figma.com 23920389749655). 수업 중 사고 위험이 커서 Day 26에 "현업에서는" 소개만 있습니다.
+> - **수업 전 강사 확인 권장**: 예시 파일에서 Button **컴포넌트 세트**에 Dev resource를 붙였을 때 인스턴스에서도 보이는지 한 번 확인하세요(공식 문서는 "메인 컴포넌트"만 언급). Day 26 README에는 안 보일 때 변형에 붙이는 대안을 적어 두었습니다.
+> - **Tokens Studio(외부 플러그인, 선택 시연)**: 무료 버전으로 토큰을 GitHub 저장소에 JSON 파일 1개로 동기화할 수 있습니다(여러 파일·브랜치는 유료, docs.tokens.studio). 학생이 GitHub 개인 접근 토큰을 다뤄야 하고, 올라간 JSON을 `@theme` 로 바꾸는 일은 따로 해야 해서 학생 실습에는 넣지 않았습니다. 시연한다면 강사 계정·연습 저장소로 하세요.
+
 | 할 일 | 메모 |
 |---|---|
 | 팀 편성 (4~5명) | 아래 "팀 편성 기준" 참고. Day 27 조와 같게 하면 저장소 협업 연습이 이어진다 |

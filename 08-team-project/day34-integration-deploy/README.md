@@ -135,7 +135,7 @@ npm run lint
 스타터에서 온 `README.md` 의 빈칸을 모두 채웁니다. README는 **저장소의 표지**예요. 포트폴리오로 링크를 보낼 때 가장 먼저 보이는 곳입니다.
 
 - [ ] 프로젝트 이름, 한 줄 소개
-- [ ] 배포 주소, Figma 링크, Projects 보드 링크
+- [ ] 배포 주소, Figma 링크, Projects 보드 링크 (Figma 파일은 Education 팀 안에 있어서 팀 밖 사람은 못 열 수 있어요. 디자인 리드가 Figma **Share** 창의 **Who has access** 설정을 확인하고, 열 수 없게 둘 거라면 대표 화면 캡처로 대신해요)
 - [ ] 대표 화면 캡처 1~2장 (`docs/images/` 에 넣고 `![메인 화면](docs/images/main.png)`)
 - [ ] 팀원 표 (이름, GitHub, 역할, 맡은 페이지)
 - [ ] 디자인 토큰 표 (팀 값으로)

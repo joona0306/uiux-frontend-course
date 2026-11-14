@@ -36,7 +36,7 @@ body:
     id: figma
     attributes:
       label: Figma 시안 링크
-      description: 해당 프레임을 선택하고 Copy link 로 복사한 주소를 붙여 넣으세요.
+      description: Figma에서 해당 프레임을 선택한 채로 오른쪽 위 Share → Copy link 로 복사한 주소를 붙여 넣으세요.
       placeholder: https://www.figma.com/design/...
   - type: textarea
     id: done

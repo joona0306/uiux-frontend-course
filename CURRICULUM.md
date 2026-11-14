@@ -78,18 +78,19 @@ React 진입 전 필수 문법 체크: 화살표 함수, 구조 분해, 전개 �
 | Day | 주제 | 실습 |
 |---|---|---|
 | 25 | 수치 읽기(Education 플랜이라 Dev Mode 사용 — 무료 플랜이면 오른쪽 사이드바), Figma 변수(색·글꼴·간격) → CSS 변수 / Tailwind 테마, Auto Layout ↔ Flex 대응 | 디자인 토큰 파일 만들기 |
-| 26 | Figma 컴포넌트·Variants ↔ React 컴포넌트·props 대응, 반응형 프레임 → 반응형 코드 | 시안 1화면을 컴포넌트 단위로 구현 |
+| 26 | Figma 컴포넌트·Variants ↔ React 컴포넌트·props 대응, 반응형 프레임 → 반응형 코드, Dev resource로 Figma 컴포넌트에 GitHub 코드 링크 붙이기 | 시안 1화면을 컴포넌트 단위로 구현 |
 
 ### 7단계 · GitHub 협업 (Day 27)
 - 브랜치 만들기·이동, Pull Request, 코드 리뷰, 머지, 충돌 해결
 - 이슈·프로젝트 보드로 업무 나누기, 브랜치 이름·커밋 메시지 규칙
+- PR·이슈에 Figma 시안 링크 붙이기 (팀 프로젝트 템플릿에 칸이 있음)
 - 실습: 조별로 한 저장소에서 각자 페이지 하나씩 PR → 일부러 충돌 내고 해결
 
 ### 8단계 · 협업 프로젝트 (Day 28–35, 4~5명 팀)
 | Day | 할 일 |
 |---|---|
 | 28 | 주제 선정, 기능 목록, 역할 분담, 이슈 등록 |
-| 29 | Figma 시안 + 디자인 토큰 + 공통 컴포넌트 정의 |
+| 29 | Figma 시안 + 디자인 토큰 + 공통 컴포넌트 정의, 이슈에 시안 링크·컴포넌트 머지 후 Dev resource 규칙 |
 | 30–33 | 기능별 브랜치 → PR → 리뷰 → 머지 반복 (매일 아침 10분 스탠드업) |
 | 34 | 통합, 버그 수정, Vercel 배포 |
 | 35 | 발표 + 회고 |
@@ -101,6 +102,8 @@ React 진입 전 필수 문법 체크: 화살표 함수, 구조 분해, 전개 �
 ```
 uiux-frontend-course/
 ├─ README.md                  ← 전체 목차
+├─ CURRICULUM.md              ← 이 계획표
+├─ docs/                      ← 작성가이드, 작성자 공통지시, shared/(공통 데이터·CSS·그림 24장)
 ├─ 01-javascript/
 │  ├─ day01-variables/
 │  │  ├─ README.md            ← 강의 자료 (Markdown)
@@ -114,7 +117,7 @@ uiux-frontend-course/
 ├─ 05-nextjs/
 ├─ 06-figma-to-code/
 ├─ 07-github-collab/
-└─ 08-team-project/           ← 프로젝트 가이드, 템플릿, 평가표
+└─ 08-team-project/           ← 프로젝트 가이드, 강사용 가이드, day28~35, templates/(평가표·양식), starter/(Next 스타터)
 ```
 
 ## 4. 회차 README.md 공통 틀

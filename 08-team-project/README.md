@@ -96,5 +96,5 @@
 | `page.js`/`layout.js`, `Link`, 동적 주소 `[id]`, `Image` | Day 21–22 |
 | `'use client'` (클릭·입력이 있는 컴포넌트) | Day 23 |
 | Tailwind, Vercel 배포 | Day 19, 24 |
-| Figma 변수 → `@theme static` 토큰, Variants → props, Dev Mode로 값 읽기 | Day 25–26 |
-| 브랜치, PR, 리뷰, 충돌 해결, Issues, Projects | Day 27 |
+| Figma 변수 → `@theme static` 토큰, Variants → props, Dev Mode로 값 읽기, Dev resource로 컴포넌트에 코드 링크 | Day 25–26 |
+| 브랜치, PR, 리뷰, 충돌 해결, Issues, Projects, PR·이슈에 Figma 시안 링크 | Day 27 |

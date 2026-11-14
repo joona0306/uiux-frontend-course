@@ -26,6 +26,8 @@
 | 반응형 (Responsive) | 화면 너비에 따라 배치가 바뀌는 것 |
 | 브레이크포인트 (Breakpoint) | 배치가 바뀌는 너비 기준. Tailwind 기본 `sm` 640px, `md` 768px, `lg` 1024px |
 | CSS Grid (그리드) | 화면을 **열(column)과 행(row)의 칸**으로 나눠 아이템을 채우는 배치. Figma 프레임의 Layout grid(Columns)처럼 칸을 먼저 정하고 그 안에 놓는다 |
+| Dev resource (데브 리소스) | Dev Mode에서 레이어·컴포넌트에 붙여 두는 **외부 링크**(GitHub 코드, 문서 등). Education·Professional 이상 플랜 기능 |
+| Code Connect (코드 커넥트) | Figma 컴포넌트를 실제 코드와 연결해, Dev Mode에서 그 프로젝트의 사용 코드가 보이게 하는 Figma 기능. 오늘은 소개만 |
 | 모바일 먼저 (Mobile-first) | 접두사 없는 클래스 = 모든 화면(모바일부터), `md:` 같은 접두사 = 그 너비 **이상**에서만 |
 
 ---
@@ -145,8 +147,8 @@ Figma에서 버튼을 화면마다 따로 그리면, 색 하나 바꿀 때 전�
 
 | 모양 | 값 |
 |---|---|
-| primary | Fill `color/primary`, 글자 `color/on-primary` |
-| secondary | Fill `color/surface`, Stroke 1 `color/primary`, 글자 `color/primary` |
+| primary | Fill `color/primary`, Stroke 1 `color/primary` **불투명도 0%**(투명 — 높이 맞추기용), 글자 `color/on-primary` |
+| secondary | Fill `color/surface`, Stroke 1 `color/primary` (불투명도 100%), 글자 `color/primary` |
 | md | Padding 위아래 `space/sm`·좌우 `space/md`, 글자 스타일 **Label** |
 | sm | Padding 위아래 `space/xs`·좌우 `space/sm`, 글자 스타일 **Caption** |
 | disabled = true | 레이어 Opacity(불투명도) **40%** |
@@ -154,7 +156,8 @@ Figma에서 버튼을 화면마다 따로 그리면, 색 하나 바꿀 때 전�
 
 ### 🎨 Figma 1. 첫 번째 버튼을 컴포넌트로
 1. `Day 26` 페이지 빈 곳에 텍스트 `버튼` 을 쓰고 `Shift + A` 로 감쌉니다.
-2. 위 표대로 primary · md 모양을 만듭니다(Fill, 글자색, Padding, 글자 스타일 Label, 모서리).
+2. 위 표대로 primary · md 모양을 만듭니다(Fill, Stroke, 글자색, Padding, 글자 스타일 Label, 모서리).
+   > 💡 왜 안 보이는 Stroke를 넣을까요? Figma auto layout은 기본 설정에서 **안쪽(Inside) Stroke 두께도 크기에 넣어 계산해요**(Figma 공식 도움말 "Strokes in layout"). secondary에만 Stroke 1을 주면 secondary가 위아래·좌우로 2px씩 커져요. 그래서 primary에도 같은 두께의 **투명한** Stroke를 줘서 크기를 맞춰요. 코드의 `border-transparent` 와 똑같은 생각이에요(Step 3).
 3. 감싼 프레임을 선택하고 컴포넌트로 만듭니다: 오른쪽 사이드바의 **Create component**, 또는 단축키 `Ctrl + Alt + K` (Mac은 `Option + Command + K`).
 4. 레이어 이름을 `Button/primary/md/false` 로 바꿉니다. (슬래시 `/` 로 나눈 각 칸이 나중에 속성 값이 돼요.)
 
@@ -277,7 +280,7 @@ function Button({ variant = 'primary', children }) {              // ← variant
 | `variant = 'primary'` | 기본값. `<Button>` 처럼 `variant` 를 안 쓰면 primary — Figma에서 인스턴스를 처음 놓았을 때의 값 |
 | `` className={`…`} `` | 백틱 문자열(Day 03 템플릿 리터럴)로 클래스를 이어 붙여요 |
 | `variantClasses[variant]` | 대괄호로 객체의 값 꺼내기. `variant` 가 `'secondary'` 면 `'border-primary bg-surface text-primary'` |
-| `border` + `border-transparent` | 모든 버튼이 1px 테두리를 갖고 primary만 투명하게. Figma Stroke는 크기에 영향이 없지만 CSS `border` 는 크기를 키워서, 이렇게 해야 두 버튼 높이가 같아요 |
+| `border` + `border-transparent` | 모든 버튼이 1px 테두리를 갖고 primary만 투명하게. CSS `border` 는 버튼 크기를 키워요(Figma auto layout의 안쪽 Stroke도 기본 설정에서 똑같이 크기에 들어가요). 그래서 primary도 투명한 1px 테두리를 줘야 두 버튼 높이가 같아요 — Figma에서 primary에 불투명도 0% Stroke를 준 것과 같은 짝이에요 |
 
 ### 💡 왜 객체로 클래스를 고를까?
 `` `bg-${variant}` `` 처럼 글자를 **이어 붙여 클래스 이름을 만들면 안 돼요.** Tailwind 공식 문서에 따르면 Tailwind는 파일을 **글자 그대로** 읽어서 클래스를 찾기 때문에, 이어 붙여서 만든 이름은 못 찾고 CSS도 안 만들어요. 그래서 **클래스 이름을 통째로 적어 둔 객체**에서 골라 쓰는 거예요. 이 방식은 Figma의 Variant 표와 모양도 비슷해서 읽기 쉬워요.
@@ -649,7 +652,7 @@ import { useState } from 'react';
 Day 20·24의 포트폴리오 데이터(`projects.js`)로 프로젝트 카드 화면을 만듭니다.
 
 **① Figma에서 먼저**
-- `Button` 컴포넌트 세트의 `variant` 에 값 **`ghost`** 를 추가: 배경·테두리 없음, 글자 `color/primary`. (기존 primary 변형 하나를 `Ctrl + D` 로 복제해 고치고, 오른쪽 사이드바에서 그 변형의 `variant` 값을 `ghost` 로 바꾸면 돼요.)
+- `Button` 컴포넌트 세트의 `variant` 에 값 **`ghost`** 를 추가: 배경 없음, 테두리는 **두께 1은 그대로 두고 불투명도 0%**(primary처럼 — 그래야 다른 버튼과 크기가 같아요), 글자 `color/primary`. (기존 primary 변형 하나를 `Ctrl + D` 로 복제해 고치고, 오른쪽 사이드바에서 그 변형의 `variant` 값을 `ghost` 로 바꾸면 돼요.)
 - 버튼을 가로로 꽉 채우는 모양은 Variant로 만들지 않아요. 아래 `ProjectCard` 안에 놓은 **Button 인스턴스**를 선택해 Width를 **Fill container** 로 바꿉니다. (인스턴스마다 크기를 바꾸는 건 Variant가 아니라 **인스턴스의 크기 설정**이에요. 코드에서는 이걸 `fullWidth` prop으로 옮겨요.)
 - 새 컴포넌트 세트 **`Tag`**: Variant 속성 `tone` = `primary`(Fill `color/primary-subtle`, 글자 `color/primary`) / `neutral`(Fill `color/background`, 글자 `color/text-muted`). Caption, Padding 4·8, `radius/full`.
 - 컴포넌트 **`ProjectCard`**: 이미지 → 태그 줄(Horizontal + Wrap, Gap `space/xs`) → 제목(Title) → 요약(Body, muted) → 버튼 줄(Horizontal) 안에 `Button` 인스턴스(variant ghost, `label` `자세히 보기`, 인스턴스 Width **Fill container**).
@@ -691,6 +694,8 @@ Day 20·24의 포트폴리오 데이터(`projects.js`)로 프로젝트 카드 �
 | 넓은 화면에서도 카드가 1열 | `sm:grid-cols-2` 의 접두사 오타, 또는 `grid` 를 빠뜨림 | `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3` |
 | Figma: **Combine as variants** 가 안 보임 | 컴포넌트가 아닌 프레임을 선택함 | 각각 **Create component** 를 먼저 |
 | Figma: 속성 값이 이상하게 묶임 | 레이어 이름의 슬래시 개수가 서로 다름 | 모두 `Button/○/○/○` 로 맞추기 |
+| Figma: Inspect 패널에 **Add a dev resource link** 가 안 보임 | Dev Mode가 아니라 디자인 모드임, 또는 파일이 Education 팀이 아닌 곳에 있음 | `Shift + D` 로 Dev Mode 켜기. 그래도 없으면 강사에게 |
+| Dev resource 링크를 눌렀더니 GitHub `404` 화면 | 주소를 잘못 복사함, 또는 저장소가 Private인데 그 브라우저에서 GitHub에 로그인이 안 됐거나 권한이 없는 사람이 엶 | GitHub에서 파일을 다시 열어 주소 복사. 저장소 **Settings** 에서 공개 여부 확인(오늘은 Public) |
 
 ## 오늘의 체크리스트
 - [ ] Figma Variant 속성과 값 이름을 React prop 이름과 값으로 그대로 옮길 수 있다
@@ -698,6 +703,7 @@ Day 20·24의 포트폴리오 데이터(`projects.js`)로 프로젝트 카드 �
 - [ ] 클래스 이름을 이어 붙이지 않고 객체에서 고르는 이유를 말할 수 있다
 - [ ] `disabled` 를 모양과 동작 두 곳에 모두 적용할 수 있다
 - [ ] 모바일 먼저 + `sm:`/`md:`/`lg:` 로 Figma 프레임 두 개를 코드 하나로 옮길 수 있다
+- [ ] Figma 컴포넌트에 Dev resource로 GitHub 코드 링크를 붙일 수 있다 (오늘 작업 커밋하기 끝)
 
 ---
 
@@ -712,7 +718,7 @@ git add .
 git commit -m "feat: Button·Card 컴포넌트와 반응형 상품 목록 구현"
 ```
 
-2. GitHub에서 **New repository** 로 `figma-day26` 저장소를 만듭니다. 이때 **Add a README file 은 끄고** 만드세요(빈 저장소여야 충돌 없이 올라가요).
+2. GitHub에서 **New repository** 로 `figma-day26` 저장소를 **Public**(공개)으로 만듭니다. 이때 **Add a README file 은 끄고** 만드세요(빈 저장소여야 충돌 없이 올라가요). Public이어야 아래 Figma 링크를 누가 눌러도 코드가 열려요.
 3. 만든 저장소 주소를 복사해 연결하고 올립니다. `<내아이디>` 는 내 GitHub 아이디로 바꿔요.
 
 ```bash
@@ -723,6 +729,19 @@ git push -u origin main
 
 - `git branch -M main` 은 기본 가지 이름을 `main` 으로 맞추는 줄이에요. 이미 `main` 이면 쳐도 아무 일도 안 일어나요.
 - 이후 이 프로젝트를 더 고쳤다면 `git add .` → `git commit -m "feat: …"` → `git push` 만 하면 돼요. 메시지 앞에는 `feat:`(기능), `fix:`(버그 수정), `style:`(모양), `docs:`(문서) 중 하나를 붙여요.
+
+### 🔗 Figma ↔ GitHub 연결하기 — Dev resource
+코드가 GitHub에 올라갔으니, 이제 Figma 컴포넌트에 **"이 버튼의 코드는 여기 있어요"** 라는 링크를 붙여 둘 수 있어요. 개발자가 시안에서 버튼을 클릭하면 바로 코드로 갈 수 있게요. Figma는 이것을 **Dev resource**(개발 자료 링크)라고 불러요. (Education·Professional 이상 플랜 기능)
+
+1. GitHub의 `figma-day26` 저장소에서 `src` → `components` → `Button.jsx` 를 열고, 브라우저 주소창의 주소를 **복사**합니다.
+2. Figma에서 `figma-to-code` 파일의 `Day 26` 페이지를 열고 `Shift + D` 로 **Dev Mode**를 켭니다.
+3. 캔버스에서 `Button` 컴포넌트 세트(보라색 점선 상자)를 클릭합니다.
+4. 오른쪽 **Inspect** 패널에서 **Layer options** → **Add a dev resource link** 를 누르고, 나타난 입력 칸에 주소를 붙여 넣고 `Enter`. (버튼 위치와 이름은 Figma 화면 버전에 따라 조금 다를 수 있어요.)
+5. 확인: 붙인 링크를 클릭하면 GitHub의 `Button.jsx` 가 열려요. 그다음 캔버스의 `Button` **인스턴스**(Card 안의 버튼 등)를 클릭해 같은 링크가 보이는지 확인하세요. Figma 공식 도움말에 따르면 **메인 컴포넌트**에 붙인 링크는 그 인스턴스들이 이어받아요. 인스턴스에서 링크가 안 보이면, 세트 안의 변형(예: `primary / md / false`)을 하나 클릭해 같은 방법으로 붙이고 그 변형의 인스턴스에서 다시 확인하세요.
+
+> 💡 링크를 지우려면 Inspect 패널에서 링크 옆 **Additional options** → **Delete link**.
+
+> 💡 **현업에서는 Code Connect** 라는 기능도 써요. Figma 컴포넌트를 실제 코드와 연결해 두면, Dev Mode에서 버튼을 클릭했을 때 Inspect 패널에 `<Button variant="primary">` 처럼 **이 프로젝트에서 실제로 쓰는 코드**가 보여요. 팀 라이브러리 게시가 필요하고, 실제 코드 조각까지 보이게 하려면 명령줄 도구(CLI) 설정도 필요해서 수업에서는 하지 않고, 같은 생각을 Dev resource로 경험해 봤어요.
 
 ## 다음 시간 예고
 이제 혼자서 Figma 시안을 컴포넌트 단위 코드로 옮길 수 있어요. 그런데 팀 프로젝트에서는 **여러 사람이 같은 저장소**에서 이 컴포넌트들을 나눠 만들어요.
