@@ -311,7 +311,7 @@ W10·W11에서 배운 flex를 떠올리며 읽어 보세요. 왼쪽이 Figma 화
 ## 자주 나는 오류
 | 증상 | 원인 | 해결 |
 |---|---|---|
-| 새 파일에서 Dev Mode(`Shift + D`)를 누르니 업그레이드 안내가 나옴 | 파일이 Education 팀이 아니라 **Drafts**(개인 초안) 등 다른 곳에 있음 | 파일 이름 옆 메뉴로 Education 팀 프로젝트로 옮기거나, Education 팀 안에서 새로 만들기. 그래도 안 되면 강사에게 |
+| 새 파일에서 Dev Mode(`Shift + D`)를 누르니 업그레이드 안내가 나옴 | 파일이 Education 팀(`261023_uiux디자인과정`)이 아니라 **다른 팀**(가입할 때 생긴 개인 Starter 팀)의 Drafts에 있음 | 파일 이름 옆 **⌄** 메뉴 → **Move file…** → Education 팀의 Drafts(또는 폴더)로 옮기거나, Education 팀 안에서 새로 만들기. 그래도 안 되면 강사에게 |
 | W 드롭다운에 **Fill container** 가 없음 | 부모 프레임에 Auto Layout이 없음 | 부모를 선택해 `Shift + A` |
 | 레이어를 카드 안으로 넣었는데 맨 아래가 아닌 엉뚱한 자리로 감 | Auto Layout은 Layers 순서대로 쌓음 | Layers 패널에서 끌어서 순서 바꾸기 |
 | `Shift + A` 를 눌렀더니 카드가 아니라 글자 하나만 감싸짐 | 글자를 선택한 상태였음 | 감쌀 레이어들을 **모두** 선택한 뒤 누르기. 잘못 감쌌으면 `Ctrl + Z` |

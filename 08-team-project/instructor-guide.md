@@ -28,10 +28,10 @@
 > | 시작 파일 — F07용 (F06까지 완성) | https://www.figma.com/design/6OU0lH2bGQIYMXg3HZOkPu | F06을 못 끝낸 학생 → F07 |
 > - 단원 README의 "완성 모습" 그림(`examples/images/`)은 완성본에서 내보낸 것입니다. 링크는 README에 넣지 않았고 "강사가 알려 줘요"라고만 적었습니다. 학생에게 링크를 줄지는 강사가 정하세요.
 > - 플러그인 API로 설정할 수 없던 4가지는 2026-11-14 Figma 화면에서 직접 마무리했습니다(완성본만): ① `toast-added` 오버레이 Bottom center·Close when clicking outside·Background 끔 ② `qty-value` 에 변수 `qty` 연결 ③ `Screens` 의 list-mobile·tablet·desktop·detail-mobile Ready for dev ④ Present 확인(카드 담기→알림, 밖 클릭 닫힘, 카드→상세, 상세 담기→알림→보기→장바구니, 수량 +/− 와 1 아래로 안 내려감). Present 맨 위 메뉴 막대가 프레임 맨 위(뒤로 가기·`장바구니 0`)를 가려서 그 두 곳은 화면에서 누르지 못했고, 연결이 걸려 있는 것만 API로 확인했습니다.
-> - **파일 위치**: 완성본·시작 파일 5개는 모두 `261023_uiux디자인과정` 팀의 **Drafts**(강사 개인 초안)에 있습니다. Education 플랜 기능은 그대로 됩니다. 학생이 열게 하려면 ① 파일마다 링크 공유(Share) 또는 ② 메뉴 **Move file…** 로 팀 프로젝트로 옮기기(팀원 모두에게 보임) 중 하나를 고르세요. 아직 옮기거나 공유하지 않았습니다.
+> - **파일 위치**: 완성본·시작 파일 5개는 모두 `261023_uiux디자인과정` 팀의 **Drafts**(강사 개인 초안)에 있습니다. Education 플랜 기능은 그대로 됩니다. Drafts는 강사만 보이는 개인 공간이라, 학생이 열게 하려면 ① 파일마다 **Share → can view** 링크를 주거나(권장 — 학생은 보기만 하고 복제해서 씀) ② 팀 안에 **폴더**(Figma가 2026-08부터 "프로젝트"를 "폴더"로 이름을 바꿈)를 만들어 옮기는 방법이 있습니다. 폴더는 왼쪽 **All folders → + Folder** 에서 만들고 **Who has access** 로 접근할 사람을 정하며, 권한은 can view / can edit 두 가지입니다. Professional·Education처럼 팀 하나짜리 플랜에는 팀 역할이 없어서 팀에 들어온 것만으로는 폴더를 볼 수 없습니다(공식 도움말 "File and project permissions", "Updates to Figma's file management"). 아직 공유하거나 옮기지 않았습니다.
 > - 위 표에는 실제 Figma 주소가 있습니다. 강의 저장소를 학생에게 그대로 공유하면 학생 README의 "링크는 강사가 알려 줘요"와 맞지 않게 되니, 공유본에서는 이 표를 빼거나 주소를 지우세요.
 > - F06 Grid: 완성본을 플러그인으로 만들 때 Grid 행이 비율(Flex)로 잡혀 카드가 겹쳐 보였습니다(Hug로 고침). 학생이 화면에서 직접 만들 때도 같은 기본값인지는 확인하지 못했습니다. F06 README에는 "겹치면 행 높이를 Hug로"만 적었습니다.
-> - 학생이 시작 파일을 **복제(Duplicate)할 수 있는 권한**인지는 확인하지 못했습니다. README에는 "Duplicate to your drafts → Move to project → 이름을 `my-shop-design` 으로" 순서로 적었고, 메뉴 이름도 실제 화면에서 확인하지 못했습니다. 첫 사용 전에 학생 계정 하나로 시험해 보세요. 안 되면 강사가 복제해서 학생에게 편집 권한으로 공유하면 됩니다.
+> - 학생이 시작 파일을 **복제(Duplicate)할 수 있는 권한**인지는 확인하지 못했습니다. README에는 "Duplicate → (다른 팀에 생겼으면 Move file… 로 Education 팀 Drafts로) → Rename `my-shop-design`" 순서로 적었습니다. 메뉴 이름(Duplicate·Move file…·Rename)은 강사(파일 주인) 화면에서 확인했고, 보기 권한 학생 화면은 확인하지 못했습니다. 첫 사용 전에 학생 계정 하나로 시험해 보세요. 안 되면 강사가 복제해서 학생에게 편집 권한으로 공유하면 됩니다.
 > - Figma 버전 기록(Version history)에서 특정 버전을 복제하는 방법도 있지만(공식 도움말 "View a file's version history"), 플러그인 API로 이름 붙은 버전을 저장할 수 없어서 단원별 시작 파일을 따로 만들었습니다.
 
 | 할 일 | 언제까지 | 메모 |
