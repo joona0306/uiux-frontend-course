@@ -8,7 +8,7 @@
 }
 
 /* ===== Step 2. 글꼴을 Tailwind와 연결하기 ===== */
-/* layout.js 에서 만든 글꼴 변수(--font-noto-sans-kr)를 Tailwind 의 기본 글꼴(font-sans)로 */
+/* layout.tsx 에서 만든 글꼴 변수(--font-noto-sans-kr)를 Tailwind 의 기본 글꼴(font-sans)로 */
 @theme inline {
   --font-sans: var(--font-noto-sans-kr);
 }

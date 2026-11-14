@@ -2,8 +2,12 @@
 
 > 📅 과정 74일차 · [109일 목차](../../README.md)
 
+> 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
 > 배포가 끝이 아니에요. 사람들이 **실제로 어떻게 쓰는지** 보고 고치는 것까지가 일이에요.
 > F07에서 사용성 테스트로 "사람이 어디서 멈추는지" 봤다면, 오늘은 **Google 애널리틱스 4(GA4)** 로 "몇 명이, 무엇을, 몇 번 눌렀는지" 숫자로 봐요. 그리고 숫자와 관찰을 합쳐 **개선안**을 써요.
+
+> 🔤 TypeScript 표기가 낯설면 [실무 TS 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요.
 
 > ✍️ **오늘의 약속**: 코드는 복사하지 말고 **직접 쳐 보세요.** 오타가 나고 그걸 고치는 과정이 공부입니다.
 > 막히면 `examples/` 폴더의 완성본과 **한 줄씩** 비교해 보세요. (파일 안의 `===== Step 번호. 제목 =====` 주석이 이 문서의 Step과 같아요.)
@@ -27,6 +31,7 @@
 | 실시간 보고서 (Realtime) | **지난 30분** 동안 들어온 활동을 보여 주는 보고서 |
 | DebugView (디버그 뷰) | 디버그 모드를 켠 **내 기기**의 이벤트를 하나씩 보여 주는 화면 |
 | 환경 변수 (Environment variable) | 코드 밖에 두는 설정 값. `.env.local` 파일이나 Vercel 설정에 적어요 |
+| `declare global` | "브라우저에 원래 있는 `window` 같은 전역 이름에 **칸을 더 붙여 달라**"고 TypeScript에 알리는 선언. 타입 선언 파일(`.d.ts`)에 써요 |
 | `NEXT_PUBLIC_` | 이 글자로 시작하는 환경 변수만 **브라우저 코드**에서 쓸 수 있어요(Next.js 규칙) |
 | 쿠키 (Cookie) | 사이트가 브라우저에 남기는 작은 기록. GA4는 같은 방문자를 알아보려고 써요 |
 | 개인정보 (PII) | 이름·이메일·전화번호처럼 **한 사람을 알아볼 수 있는 정보**. GA4로 보내면 안 돼요 |
@@ -86,7 +91,7 @@ Figma로 치면 **팀 → 프로젝트 → 파일**처럼 큰 상자 안에 작�
 ## 2. Next.js에 GA4 연결하기
 
 ### 개념 이해
-Next.js 공식 문서(Third Party Libraries 가이드)는 GA4를 **`@next/third-parties`** 패키지의 `GoogleAnalytics` 컴포넌트로 넣는 방법을 안내해요. 루트 레이아웃(`app/layout.js`)에 한 번 넣으면 **모든 페이지**에서 동작하고, 페이지를 옮겨 다닐 때의 페이지 조회(`page_view`)도 GA4가 알아서 세요(향상된 측정이 켜져 있을 때).
+Next.js 공식 문서(Third Party Libraries 가이드)는 GA4를 **`@next/third-parties`** 패키지의 `GoogleAnalytics` 컴포넌트로 넣는 방법을 안내해요. 루트 레이아웃(`app/layout.tsx`)에 한 번 넣으면 **모든 페이지**에서 동작하고, 페이지를 옮겨 다닐 때의 페이지 조회(`page_view`)도 GA4가 알아서 세요(향상된 측정이 켜져 있을 때).
 
 측정 ID는 코드에 바로 적지 않고 **환경 변수**에 둬요.
 | 이유 | 설명 |
@@ -107,8 +112,8 @@ npm install @next/third-parties@latest
 ```
 NEXT_PUBLIC_GA_ID=G-ABC123XYZ9
 ```
-② `app/layout.js`의 `export const metadata = { … };` **아래**에 추가해요.
-```jsx
+② `app/layout.tsx`의 `export const metadata: Metadata = { … };` **아래**에 추가해요.
+```tsx
 // ===== Step 2. 측정 ID를 환경 변수에서 읽기 =====
 // .env.local(내 컴퓨터)이나 Vercel 설정에 NEXT_PUBLIC_GA_ID 가 있을 때만 값이 들어와요.
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
@@ -119,22 +124,30 @@ const gaId = process.env.NEXT_PUBLIC_GA_ID;
 |---|---|
 | `.env.local` | Next.js가 시작할 때 읽는 **내 컴퓨터 전용** 설정 파일. 스타터 `.gitignore`의 `.env*` 줄 때문에 GitHub에 **올라가지 않아요** |
 | `NEXT_PUBLIC_GA_ID=G-…` | `이름=값`. 띄어쓰기·따옴표 없이 |
-| `process.env.NEXT_PUBLIC_GA_ID` | 그 값을 꺼내요. 없으면 `undefined` |
+| `process.env.NEXT_PUBLIC_GA_ID` | 그 값을 꺼내요. 없으면 `undefined`. 그래서 TS는 이 값의 타입을 **`string \| undefined`**(글자거나 없음)로 알아요 (Day 16) |
 | `NEXT_PUBLIC_` | Next.js는 이 글자로 시작하는 값만 **빌드할 때** 브라우저 코드에 넣어 줘요. 그래서 값을 바꾸면 **다시 빌드(배포)** 해야 해요 |
 
 ### ✍️ 따라 치기 — Step 3. GoogleAnalytics 컴포넌트 넣기
-① `app/layout.js` 맨 위 import들 **아래**에:
-```jsx
+① `app/layout.tsx` 맨 위 import들 **아래**에:
+```tsx
 import { GoogleAnalytics } from '@next/third-parties/google';
 ```
 ② `</body>` **바로 아래**, `</html>` **위**에 추가해요. (Next.js 문서 예시와 같은 자리예요)
-```jsx
+```tsx
       </body>
       {/* ===== Step 3. GoogleAnalytics 컴포넌트 넣기 ===== */}
       {/* 측정 ID가 있을 때만 GA 스크립트를 불러와요 (없으면 아무것도 안 그려요) */}
       {gaId && <GoogleAnalytics gaId={gaId} />}
     </html>
 ```
+
+### 한 줄씩 뜯어보기
+| 코드 | 뜻 |
+|---|---|
+| `gaId && <GoogleAnalytics gaId={gaId} />` | `gaId`가 있을 때만(`&&`) 그려요. 그리고 `&&` 오른쪽에서는 TS가 `gaId`를 **글자(`string`)로 좁혀서** 알아요 (narrowing) |
+
+### 🤔 방금 친 줄이 무슨 일을 하는지 한 문장으로
+`const gaId = process.env.NEXT_PUBLIC_GA_ID;` 와 `{gaId && <GoogleAnalytics gaId={gaId} />}` 두 줄이 하는 일을, TS의 눈으로 "`gaId`는 ○○일 수 있어서 ○○"라는 한 문장으로 적어 보세요.
 
 ### 🤔 예상해 보기
 `npm run dev`를 다시 켜면 터미널 맨 위쪽에 무엇이 새로 보일까요? (힌트: 방금 만든 파일)
@@ -143,6 +156,17 @@ import { GoogleAnalytics } from '@next/third-parties/google';
 1. `npm run dev` → 터미널에 `- Environments: .env.local` 줄이 보여요. Next.js가 파일을 읽었다는 뜻이에요.
 2. 브라우저에서 `F12` → **Network** 탭 → 새로 고침 → 필터 칸에 `gtag` → `gtag/js?id=G-…` 요청이 보이면 GA 스크립트가 불러와진 거예요.
 3. Elements 탭에서 `Ctrl + F` → `googletagmanager` 검색해도 `<script src="https://www.googletagmanager.com/gtag/js?id=G-…">`가 보여요.
+
+### 💥 일부러 틀려 보기 — 타입 오류: `gaId &&`를 빼면?
+`{gaId && <GoogleAnalytics gaId={gaId} />}`를 `<GoogleAnalytics gaId={gaId} />`로 바꾸고 저장한 뒤 `npm run build`를 해 보세요.
+```
+app/layout.tsx(54,24): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+Failed to type check.
+```
+- 읽는 법: **파일(줄,칸) → 오류 번호 → 설명**. `GoogleAnalytics`의 `gaId` 자리에는 글자(`string`)만 올 수 있는데, 우리 `gaId`는 "글자거나 없음(`undefined`)"이라는 뜻이에요.
+- 측정 ID가 **정말 없을 때**(`.env.local`이 없는 팀원 컴퓨터)를 TS가 미리 알려 준 거예요. `gaId &&`로 "있을 때만" 그리면 오류가 사라져요. `gaId!`(없을 리 없어!)로 우기면 오류는 사라지지만, 정말 없을 때 **실행 중에** 문제가 생겨요([읽기 사전](../../docs/shared/ts-reading.md) 3절).
+
+확인했으면 `gaId &&`를 다시 넣으세요.
 
 ### 💥 일부러 틀려 보기 — 측정 ID가 없으면?
 `.env.local`의 이름을 잠깐 `.env.local.off`로 바꾸고 개발 서버를 **다시 켜요**(환경 변수는 켤 때 읽어요). 다음 Step 4를 마친 뒤 "방문 전 확인하기"를 누르면 콘솔에 노란 경고가 나와요.
@@ -168,14 +192,14 @@ sendGAEvent('event', '이벤트_이름', { 매개변수_이름: 값 });
 - 우리 규칙: **영어 소문자 + 밑줄**, `동사_대상` 모양 (`open_visit_guide`, `copy_link`, `change_slide`). 프로젝트 2 `ga4-plan.md`와 같아요.
 
 ### ✍️ 따라 치기 — Step 4. 버튼 클릭을 이벤트로 보내기
-`components/VisitGuideButton.js`를 고쳐요.
+`components/VisitGuideButton.tsx`를 고쳐요.
 
 ① `import Modal ...` **위**에:
-```jsx
+```tsx
 import { sendGAEvent } from '@next/third-parties/google';
 ```
 ② `function closeModal() {` **위**에 새 함수를 추가해요.
-```jsx
+```tsx
   // ===== Step 4. 버튼 클릭을 이벤트로 보내기 =====
   function openModal() {
     setIsOpen(true);
@@ -184,7 +208,7 @@ import { sendGAEvent } from '@next/third-parties/google';
   }
 ```
 ③ 버튼의 `onClick={() => setIsOpen(true)}`를 아래로 바꿔요.
-```jsx
+```tsx
         onClick={openModal}
 ```
 
@@ -206,6 +230,56 @@ window.dataLayer
 
 ### 🔧 바꿔보기
 매개변수에 `page_path: window.location.pathname`을 하나 더 넣어 보세요: `{ place_name: placeName, page_path: window.location.pathname }`. `dataLayer`에 `page_path: '/items/1'`이 함께 보여요. (`window`는 클릭 함수 안이라 괜찮아요 — R03)
+
+### ✍️ 따라 치기 — Step 4b. `window.gtag` 직접 부르기와 전역 타입 선언
+튜토리얼과 AI는 `sendGAEvent` 대신 **`window.gtag('event', …)`** 를 직접 부르는 코드를 자주 줘요(GA4 공식 안내의 기본 모양이에요). TypeScript에서는 `window`에 `gtag`가 있다고 **알려 줘야** 제대로 검사해요. 프로젝트 맨 위에 `types` 폴더를 만들고 `types/gtag.d.ts`를 새로 칩니다.
+```ts
+// ===== Step 4b. window.gtag 전역 타입 선언 =====
+// export {} 가 있어야 이 파일이 "모듈"이 되고, 모듈 안에서만 declare global 을 쓸 수 있어요.
+export {};
+```
+이어서 칩니다.
+```ts
+declare global {
+  interface Window {
+    // gtag 는 GoogleAnalytics 컴포넌트가 브라우저에서 만들어 줘요. 아직 없을 수도 있어서 ? (선택)
+    gtag?: (
+      command: 'event',
+      eventName: string,
+      params?: Record<string, string | number | boolean>,
+    ) => void;
+  }
+}
+```
+
+| 코드 | 뜻 |
+|---|---|
+| `declare global { … }` | 이 파일 안이지만 **전역(브라우저 전체)** 에 선언해요 |
+| `interface Window { … }` | 브라우저의 `window` 타입에 같은 이름으로 칸을 **덧붙여요**. `interface`는 이렇게 이어 붙일 수 있어요(Day 26) |
+| `gtag?: (…) => void` | `gtag`는 있을 수도 없을 수도(`?`) 있는 **함수**. 첫 인자는 `'event'`만, 둘째는 글자, 셋째는 선택(`?`)인 값 묶음 |
+| `Record<string, string \| number \| boolean>` | 열쇠는 글자, 값은 글자·숫자·참거짓인 객체 ([읽기 사전](../../docs/shared/ts-reading.md) 2절) |
+
+**써 보기(확인용)** — `VisitGuideButton.tsx`의 `sendGAEvent(...)` 줄을 아래로 **잠깐** 바꿔 보세요. (`?.`는 `gtag`가 아직 없으면 건너뛰어요)
+```ts
+    window.gtag?.('event', 'open_visit_guide', { place_name: placeName });
+```
+`npm run build`는 통과하고, 콘솔 `window.dataLayer`에는 `sendGAEvent`와 같은 항목이 생겨요.
+
+### 💥 일부러 틀려 보기 — 선언이 하는 일 확인하기
+위 줄에서 `?.`를 빼서 `window.gtag('event', …)`로 바꾸고 `npm run build`를 하면:
+```
+components/VisitGuideButton.tsx(20,5): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+Failed to type check.
+```
+- 선언에서 `gtag?`라고 했으니, TS가 "없을 수도 있는 함수를 바로 부르면 안 돼요"라고 막아요. `?.`가 답이에요.
+- 이번엔 `'event'`를 `'evnt'`로 틀리게 써 보세요.
+```
+components/VisitGuideButton.tsx(20,19): error TS2345: Argument of type '"evnt"' is not assignable to parameter of type '"event"'.
+```
+- 선언 덕분에 **인자 모양**까지 검사해 줘요. 선언이 없으면 TS가 `window.gtag`를 모양 없는 값(`any`)으로 보고 아무것도 검사하지 못해요. (`@next/third-parties`가 `window`에 "아무 이름이나 OK" 칸을 넣어 두어서, 선언이 없어도 **오류 없이** 빌드돼요. 그래서 더 위험해요.)
+- 한계: `window.gtagg`처럼 **이름** 오타는 위 이유로 못 잡아요. 선언은 "이름이 맞을 때" 모양을 지켜 줘요.
+
+확인했으면 `sendGAEvent(...)` 줄로 **되돌려요.** `types/gtag.d.ts`는 그대로 둬요(AI가 준 `window.gtag` 코드를 붙여 넣을 때 쓰는 선언이에요).
 
 ---
 
@@ -234,14 +308,14 @@ sendGAEvent('event', 'search', { keyword: searchText });            // C
 A는 **안 돼요**(이메일 = 개인정보). B는 괜찮아요. C는 **조심**해야 해요. 사람이 검색창에 자기 이름이나 전화번호를 칠 수도 있어서, 입력창에 쓴 글은 보내지 않는 게 안전해요(프로젝트 2 `ga4-plan.md` 규칙과 같아요).
 
 ### ✍️ 따라 치기 — Step 5. 개인정보 처리방침 링크
-① `app/privacy/page.js`를 새로 만들어요. 길어서 `examples/app/privacy/page.js`를 열어 놓고 **읽으며 쳐요.** 핵심 문장은 이 4가지예요.
+① `app/privacy/page.tsx`를 새로 만들어요. 길어서 `examples/app/privacy/page.tsx`를 열어 놓고 **읽으며 쳐요.** 핵심 문장은 이 4가지예요.
 - GA4로 방문 통계를 모은다
 - 무엇을 모으는지(본 페이지, 누른 버튼, 대략적 지역, 기기·브라우저)
 - GA4가 **쿠키**를 쓴다, 브라우저에서 지우거나 막을 수 있다
 - 개인정보는 보내지 않는다 + Google의 데이터 사용 안내 링크(`https://policies.google.com/technologies/partner-sites`)
 
-② `app/layout.js`에 `import Link from 'next/link';`를 추가하고, `</main>` **아래**에 푸터를 넣어요.
-```jsx
+② `app/layout.tsx`에 `import Link from 'next/link';`를 추가하고, `</main>` **아래**에 푸터를 넣어요.
+```tsx
         {/* ===== Step 5. 개인정보 처리방침 링크 ===== */}
         <footer className="border-t border-border bg-surface">
           <div className="mx-auto flex max-w-5xl justify-between px-md py-md text-caption text-text-muted">
@@ -314,7 +388,7 @@ A는 **안 돼요**(이메일 = 개인정보). B는 괜찮아요. C는 **조심*
 ## 실습 과제
 
 ### 기본 과제 — "링크 복사" 성공 이벤트
-`exercises/components/ShareButton.js`의 TODO 1~3을 보고, 내 `pro-ready/components/ShareButton.js`(R03에서 고친 것)에 **직접** 넣으세요.
+`exercises/components/ShareButton.tsx`의 TODO 1~3을 보고, 내 `pro-ready/components/ShareButton.tsx`(R03에서 고친 것)에 **직접** 넣으세요.
 
 할 일 요약:
 1. `sendGAEvent` 불러오기
@@ -326,7 +400,7 @@ A는 **안 돼요**(이메일 = 개인정보). B는 괜찮아요. C는 **조심*
 ### 도전 과제 — 슬라이드 이벤트 설계하고 심기
 `exercises/challenge.md`를 읽고, **설계표를 먼저** 쓴 다음 `change_slide` 이벤트를 심어 보세요. 그리고 `exercises/ga4-insight.md`의 개선안을 완성하세요.
 
-정답은 `solutions/` 폴더(그대로 `npm install` → `npm run dev`로 실행되는 프로젝트)의 `components/ShareButton.js`, `components/ImageSlider.js`, `docs/ga4-plan.md`, `docs/ga4-insight-example.md`에 있어요. (`.env.local`은 들어 있지 않아요. 내 측정 ID로 직접 만들어요)
+정답은 `solutions/` 폴더(그대로 `npm install` → `npm run dev`로 실행되는 프로젝트)의 `components/ShareButton.tsx`, `components/ImageSlider.tsx`, `docs/ga4-plan.md`, `docs/ga4-insight-example.md`에 있어요. (`.env.local`은 들어 있지 않아요. 내 측정 ID로 직접 만들어요)
 
 ---
 
@@ -340,6 +414,7 @@ A는 **안 돼요**(이메일 = 개인정보). B는 괜찮아요. C는 **조심*
 | 변수 이름이 `GA_ID`라서 브라우저에서 `undefined` | `NEXT_PUBLIC_`이 없으면 브라우저 코드에 안 들어가요 | `NEXT_PUBLIC_GA_ID` |
 | 실시간 보고서에 아무것도 없음 | 광고 차단 확장이 막음, 다른 속성을 보고 있음, 30분이 지남 | 시크릿 창으로 다시, 측정 ID가 맞는 속성인지 확인, 바로 다시 눌러 보기 |
 | 일반 보고서에 오늘 이벤트가 없음 | 처리에 24–48시간 걸릴 수 있음 | 오늘은 실시간 보고서로, 일반 보고서는 며칠 뒤 |
+| `error TS2322: Type 'string \| undefined' is not assignable to type 'string'.` (`GoogleAnalytics gaId=…`) | `process.env…`는 없을 수도 있어서 `string \| undefined` | `gaId && <GoogleAnalytics gaId={gaId} />` |
 | 같은 클릭에 이벤트가 2번 | `sendGAEvent`를 두 곳(예: 버튼 `onClick`과 다른 함수)에서 부름 | 한 함수 안에서 한 번만 |
 
 ## 오늘의 체크리스트
@@ -347,6 +422,7 @@ A는 **안 돼요**(이메일 = 개인정보). B는 괜찮아요. C는 **조심*
 - [ ] 팀원을 **액세스 관리**에서 편집자·뷰어로 추가하는 법을 안다
 - [ ] 측정 ID를 `.env.local`과 Vercel 환경 변수에 넣고, 바꾸면 다시 배포해야 하는 이유를 안다
 - [ ] `sendGAEvent('event', '이름', { … })`로 이벤트를 보내고 `window.dataLayer`로 확인할 수 있다
+- [ ] `declare global { interface Window { … } }`가 무슨 일을 하는지 말할 수 있다
 - [ ] 실시간 보고서(지난 30분)에서 이벤트 이름을 찾고 캡처했다
 - [ ] 개인정보를 이벤트·매개변수·URL에 넣지 않는다
 - [ ] 개인정보 처리방침 페이지와 링크가 있다

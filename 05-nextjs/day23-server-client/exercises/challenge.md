@@ -10,15 +10,13 @@
 4. 좋아요만 켠 상태에서 하트를 끄면 그 상품이 목록에서 바로 사라진다.
 
 ## 왜 어려울까?
-지금은 하트 상태(`liked`)가 **각 `LikeButton` 안에만** 있어요. 목록을 거르는 `ProductBrowser`는 어떤 상품이 좋아요인지 알 수 없죠.
+"좋아요만 보기"를 하려면 `ProductBrowser`가 **어떤 상품에 하트가 눌렸는지** 알아야 해요. 예전에는 하트 상태(`liked`)가 각 `LikeButton` 안에만 있어서 알 수 없었어요. 하지만 오늘 Step 8~9에서 찜 목록을 **`WishProvider`(Context)** 에 올려 두었죠. 이제 어디서든 `useWish()` 로 꺼내 볼 수 있어요.
 
 ## 힌트
-- Day 15에서 배운 **state 끌어올리기**: 좋아요 상태를 `ProductBrowser`로 옮기세요.
-  예) `const [likedIds, setLikedIds] = useState([]);` — 좋아요한 상품의 `id` 목록
-- 하트를 누르면: 이미 들어 있으면 `filter`로 빼고, 없으면 `[...likedIds, id]`로 더해요.
-- `ProductCard` → `LikeButton`에 `liked`(참/거짓)와 `onToggle`(함수)을 props로 내려 주세요.
-  `LikeButton`은 더 이상 자기 `useState`가 필요 없어요.
-- "좋아요만" 켜짐/꺼짐도 state 하나(`onlyLiked`)로 기억해요.
-- 함수를 props로 넘기는 건 **클라이언트 컴포넌트끼리**라서 괜찮아요. (서버 컴포넌트 → 클라이언트 컴포넌트로는 함수를 넘길 수 없어요.)
+- `ProductBrowser.tsx` 에 `import { useWish } from '@/context/WishContext';` 를 추가하고, 컴포넌트 안에서 `const { wishIds } = useWish();` 로 찜한 상품의 `id` 목록(`number[]`)을 꺼내요.
+- "좋아요만" 켜짐/꺼짐은 이 화면에서만 쓰는 값이라 `useState` 하나(`onlyLiked`, 처음 값 `false` → `boolean` 으로 추론)로 기억해요.
+- 거르는 조건에 `wishIds.includes(product.id)` 를 `&&` 로 더해요. (`onlyLiked` 가 꺼져 있으면 모두 통과해야 해요: `!onlyLiked || ...`)
+- 버튼은 카테고리 버튼들과 같은 `filter-btn` 클래스를 쓰고, 켜졌을 때 `is-active` 를 더해요.
+- Context 없이 풀려면(Day 15 방법) 좋아요 상태를 `ProductBrowser` 로 **끌어올려** `liked`·`onToggle` props 를 내려야 해요. Context 덕분에 그 수고가 없어졌어요.
 
-정답 예시는 `solutions/components/` 의 세 파일에 있어요. 먼저 스스로 해 본 다음 비교하세요.
+정답 예시는 `solutions/components/ProductBrowser.tsx` 에 있어요. 먼저 스스로 해 본 다음 비교하세요.

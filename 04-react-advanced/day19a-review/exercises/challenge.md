@@ -15,4 +15,4 @@
 - 목록이 0개일 수도 있으니(지금 데이터는 카테고리마다 2개라 늘 1개 있지만) `{sameCategory.length > 0 && (...)}` 로 감싸 두면 안전해요.
 - 여러 덩어리를 돌려줘야 하면 `<> ... </>` 로 감싸요. (Day 16)
 
-정답 예시는 `solutions/src/` 의 `App.jsx`, `pages/ProductDetailPage.jsx` 에 있어요.
+정답 예시는 `solutions/src/` 의 `App.tsx`, `pages/ProductDetailPage.tsx` 에 있어요.

@@ -1,7 +1,7 @@
 # Day 18 도전 과제 — 카드형 / 목록형 보기 전환
 
 쇼핑앱에서 자주 보는 "보기 방식 바꾸기" 버튼을 만들어요. 이번엔 TODO가 없어요. 직접 설계해 보세요.
-고칠 파일: `src/pages/ProductListPage.jsx`, `src/pages/ProductListPage.module.css`
+고칠 파일: `src/pages/ProductListPage.tsx`, `src/pages/ProductListPage.module.css`
 
 ## 요구사항
 1. 상품 개수(`8개 상품`) 줄 오른쪽(또는 아래)에 버튼 하나를 만드세요. 글자는 지금 보기 방식에 따라 바뀌어요.
@@ -23,4 +23,4 @@
 ## 다 했다면 더 해 보기 (선택)
 - 지금 보기 방식인 버튼을 강조하고 싶다면? 버튼을 `카드형` / `목록형` 두 개로 나누고, 선택된 쪽에만 `isActive` 를 붙여 보세요. (카테고리 버튼과 같은 방법)
 
-정답은 `solutions/src/pages/ProductListPage.jsx` 와 같은 폴더의 `.module.css` 에 있어요. 먼저 스스로 끝까지 해 본 다음 비교하세요.
+정답은 `solutions/src/pages/ProductListPage.tsx` 와 같은 폴더의 `.module.css` 에 있어요. 먼저 스스로 끝까지 해 본 다음 비교하세요.

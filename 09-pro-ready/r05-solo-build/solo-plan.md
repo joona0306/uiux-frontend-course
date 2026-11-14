@@ -22,7 +22,7 @@
 ## 2. 화면 나누기 — Figma 레이어 ↔ 코드 (1일차 오후)
 | Figma 레이어·컴포넌트 | Variant·속성 | 코드 파일 | props | 'use client'? |
 |---|---|---|---|---|
-| 예: ProductCard | liked: true/false | `components/ProductCard.js` | `product`, `liked`, `onToggleLike` | 아니요 (부모가 state) |
+| 예: ProductCard | liked: true/false | `components/ProductCard.tsx` | `product`, `liked`, `onToggleLike` | 아니요 (부모가 state) |
 |  |  |  |  |  |
 |  |  |  |  |  |
 

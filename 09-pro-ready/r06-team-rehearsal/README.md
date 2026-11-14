@@ -2,8 +2,12 @@
 
 > 📅 과정 78–79일차 · [109일 목차](../../README.md)
 
+> 🤖 **AI 사용**: 🟢 써도 돼요. AI가 쓴 부분은 PR "AI 도움" 칸에 적고, 리뷰에서 "이 줄은 왜?"에 답할 수 있어야 해요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
 > 공연 전에 무대에서 한 번 맞춰 보는 리허설처럼, 프로젝트 전에 **3명이 한 저장소에서 협업 한 바퀴**를 미리 돌아 보는 이틀이에요.
 > 이슈 → 브랜치 → PR → 리뷰 → 머지 → Vercel 배포, 그리고 Notion 회의록까지. 프로젝트 1·2에서 매일 쓰는 흐름을 여기서 손에 익힙니다.
+
+> 🔤 팀 스타터는 **TypeScript**예요(`.tsx`/`.ts`). 낯선 표기는 [실무 TS 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보고, 타입 오류가 나면 `npm run build`의 메시지를 **파일(줄,칸) → 오류 번호 → 설명** 순서로 읽어요(Day 11).
 
 과정 78–79일차. 새 기술은 없어요. Day 27(브랜치·PR·리뷰·충돌), Day 24(Vercel 배포), Day 25–26(토큰·컴포넌트)에서 배운 것을 **팀으로** 해 보는 실습 회차입니다.
 주제·디자인은 하지 않아요. 팀 스타터(`08-team-project/starter`)의 예시 화면을 그대로 두고 **일하는 방식만** 연습합니다.
@@ -61,8 +65,8 @@
 | 이슈 | 담당 | 바뀌는 파일 | 볼 곳 |
 |---|---|---|---|
 | `[기능] 디자인 토큰 색 바꾸기` | 디자인 리드 | `app/tokens.css` | E절 |
-| `[기능] 소개 페이지(/about) 만들기` | 팀장 | `app/about/page.js` (새 파일) | D절 Step "새 페이지" |
-| `[기능] 푸터 컴포넌트 만들기` | 깃 관리자 | `components/Footer.js` (새 파일), `app/layout.js` | D절 Step "새 컴포넌트" |
+| `[기능] 소개 페이지(/about) 만들기` | 팀장 | `app/about/page.tsx` (새 파일) | D절 Step "새 페이지" |
+| `[기능] 푸터 컴포넌트 만들기` | 깃 관리자 | `components/Footer.tsx` (새 파일), `app/layout.tsx` | D절 Step "새 컴포넌트" |
 | `[문서] 회의록 링크를 README에 적기` | 누구나 (2일차로 미뤄도 됨) | `README.md` | C절 |
 
 ### 완료 기준
@@ -88,7 +92,7 @@
 ### 막히면 볼 자료
 - 브랜치·PR·리뷰·보호 규칙: [Day 27](../../07-github-collab/day27-branch-pr/)
 - 토큰 이름 규칙: [Day 25](../../06-figma-to-code/day25-tokens-layout/), [F05](../../00-figma-ux/f05-variables-styles/)
-- 새 페이지(`page.js`): [Day 21](../../05-nextjs/day21-next-start/)
+- 새 페이지(`page.tsx`): [Day 21](../../05-nextjs/day21-next-start/)
 - 이 문서 I절 "자주 생기는 문제와 해결"
 
 ---
@@ -115,7 +119,7 @@
 | `[기능] 예시 주소 /items 를 /places 로 바꾼다` (링크 포함) | 깃 관리자 | F절 "예시 주소를 팀 주소로 바꾸기" |
 | `[기능] 헤더 메뉴에 소개·장소 링크 정리` | 디자인 리드 | G절 충돌 연습과 같이 |
 
-> 💡 거르기(F절)와 주소 바꾸기는 둘 다 `app/items/page.js` 를 건드려요. **먼저 머지된 쪽을 다른 사람이 `git merge main` 으로 받아** 이어 가세요. 이것도 충돌 연습이 됩니다.
+> 💡 거르기(F절)와 주소 바꾸기는 둘 다 `app/items/page.tsx` 를 건드려요. **먼저 머지된 쪽을 다른 사람이 `git merge main` 으로 받아** 이어 가세요. 이것도 충돌 연습이 됩니다.
 
 ### 완료 기준
 - [ ] 1인 머지된 PR 2개 이상, 남긴 리뷰 2개 이상 (`is:pr is:merged author:아이디`, `is:pr reviewed-by:아이디`)
@@ -311,10 +315,13 @@ git branch -d feature/about-page
 > 💡 **리뷰 시간을 하루 두 번** 정해 두면(예: 11:30, 16:00) "리뷰가 안 와서 기다리는" 시간이 줄어요. 리뷰 시간에는 개발을 멈추고 리뷰만 합니다. 리뷰는 [코드 리뷰 체크리스트](../../08-team-project/templates/code-review-checklist.md)로, 한 PR에 15분 이내, **잘한 점 1개 + 제안 1개**.
 
 ### Step "새 페이지" — 소개 페이지 `/about` (1일차 팀장)
-`app` 폴더 안에 `about` 폴더를 만들고 그 안에 `page.js` 를 만들어 직접 칩니다(Day 21).
+`app` 폴더 안에 `about` 폴더를 만들고 그 안에 `page.tsx` 를 만들어 직접 칩니다(Day 21). 스타터의 `app/items/page.tsx` 를 열어 놓고 비교하며 쳐요.
 
-```js
-export const metadata = {
+```tsx
+import type { Metadata } from 'next';
+
+// Metadata: 페이지 제목·설명의 모양(타입). 이름을 틀리게 쓰면(예: titel) 빨간 줄이 생겨요.
+export const metadata: Metadata = {
   title: '소개 | 팀 프로젝트',
 };
 
@@ -329,16 +336,16 @@ export default function AboutPage() {
 }
 ```
 
-🔍 결과 확인: `npm run dev` 상태에서 http://localhost:3000/about 을 열면 헤더 아래에 "소개" 제목이 보입니다. 헤더는 `layout.js` 에 있어서 따로 넣지 않아도 나와요.
+🔍 결과 확인: `npm run dev` 상태에서 http://localhost:3000/about 을 열면 헤더 아래에 "소개" 제목이 보입니다. 헤더는 `layout.tsx` 에 있어서 따로 넣지 않아도 나와요.
 
 - 페이지 안에서만 쓰는 조각은 `components/about/` 처럼 페이지 이름 폴더에 만듭니다. 공통 `components/` 바로 아래는 주인 구역이에요.
-- 공통 컴포넌트는 `import Button from '@/components/Button';` 처럼 `@/` 로 불러옵니다. `@/` 는 프로젝트 맨 위 폴더를 뜻해요(`jsconfig.json` 에 설정).
+- 공통 컴포넌트는 `import Button from '@/components/Button';` 처럼 `@/` 로 불러옵니다. `@/` 는 프로젝트 맨 위 폴더를 뜻해요(`tsconfig.json` 의 `paths` 에 설정).
 
 ### Step "새 컴포넌트" — 푸터 (1일차 깃 관리자)
-`components/Footer.js` 를 새로 만들어 칩니다.
+`components/Footer.tsx` 를 새로 만들어 칩니다. (받는 값이 없는 컴포넌트라서 props 타입도 필요 없어요)
 
-```js
-// 모든 페이지 아래에 보이는 공통 푸터 (app/layout.js 에서 한 번만 사용)
+```tsx
+// 모든 페이지 아래에 보이는 공통 푸터 (app/layout.tsx 에서 한 번만 사용)
 export default function Footer() {
   return (
     <footer className="border-t border-border bg-surface">
@@ -350,13 +357,13 @@ export default function Footer() {
 }
 ```
 
-그다음 `app/layout.js` 에서 두 군데를 고칩니다.
+그다음 `app/layout.tsx` 에서 두 군데를 고칩니다.
 - 맨 위 `import Header from '@/components/Header';` 바로 아래에 `import Footer from '@/components/Footer';` 를 추가
-- `<main …>{children}</main>` 바로 아래, `</body>` 위에 `<Footer />` 를 추가
+- `<main …>{children}</main>` 바로 아래(스타터에서는 `</CartProvider>` 위, `<CartProvider>` 안), `<Footer />` 를 추가
 
 🔍 결과 확인: 모든 페이지 맨 아래에 "© 2026 팀 이름. 교육용 프로젝트입니다." 가 보여요. `body` 에 `flex min-h-screen flex-col` 이, `main` 에 `flex-1` 이 있어서 내용이 짧아도 푸터가 화면 아래에 붙어요.
 
-> 🔗 공통 컴포넌트 PR이 머지되면 **그 컴포넌트의 주인**이 팀 Figma 파일의 같은 컴포넌트에 **Dev resource** 로 GitHub 파일 주소(`components/Footer.js`)를 붙입니다(Day 26 "Figma ↔ GitHub 연결하기"). 리허설에는 시안이 없으니 생략하고, 프로젝트에서 꼭 해요.
+> 🔗 공통 컴포넌트 PR이 머지되면 **그 컴포넌트의 주인**이 팀 Figma 파일의 같은 컴포넌트에 **Dev resource** 로 GitHub 파일 주소(`components/Footer.tsx`)를 붙입니다(Day 26 "Figma ↔ GitHub 연결하기"). 리허설에는 시안이 없으니 생략하고, 프로젝트에서 꼭 해요.
 
 ## E. 첫 코드 PR: 디자인 토큰 바꾸기
 
@@ -402,28 +409,36 @@ git push -u origin style/design-tokens
 많은 팀의 기능이 "버튼을 누르면 목록이 걸러진다"예요. **원칙**: 데이터는 **페이지(서버 컴포넌트)** 에서 불러와 props로 넘기고, 클릭으로 바뀌는 부분만 **클라이언트 컴포넌트**가 맡습니다(Day 23).
 
 ### Step 1. 클라이언트 컴포넌트 만들기
-`components/items/ItemList.js` 파일을 새로 만들고 아래를 칩니다.
+`components/items/ItemList.tsx` 파일을 새로 만들고 아래를 칩니다.
 
-```js
+```tsx
 'use client';
 
 import { useState } from 'react';
 import Card from '@/components/Card';
+import type { Item } from '@/types';
 
 // 버튼에 보일 카테고리 목록. '전체'는 거르지 않는다는 뜻이에요.
 const categories = ['전체', '산책', '카페', '행사', '전시'];
+
+// 받는 값의 모양: 항목(Item)이 여러 개 든 배열
+type ItemListProps = {
+  items: Item[];
+};
 ```
 
 | 코드 | 뜻 |
 |---|---|
 | `'use client';` | 이 파일은 브라우저에서 동작하는 컴포넌트. **반드시 파일 맨 첫 줄** |
+| `import type { Item } from '@/types'` | 팀 공통 타입 `Item`(루트의 `types.ts`)을 **타입만** 가져와요. `Item`은 `id`, `title`, `category`, `summary`, `description`, `image` 칸을 가진 모양이에요 |
+| `items: Item[]` | "`Item` 모양이 여러 개 든 배열" (Day 14) |
 | `categories` | 데이터의 `category` 값과 **글자까지 똑같이** 적어야 걸러져요 |
 
 ### Step 2. 상태와 거르기
 같은 파일 맨 아래에 이어서 칩니다.
 
-```js
-export default function ItemList({ items }) {
+```tsx
+export default function ItemList({ items }: ItemListProps) {
   // 지금 선택된 카테고리 (처음에는 '전체')
   const [selected, setSelected] = useState('전체');
 
@@ -434,13 +449,13 @@ export default function ItemList({ items }) {
 
 | 코드 | 뜻 |
 |---|---|
-| `useState('전체')` | 선택된 카테고리를 기억하는 상태 (Day 13) |
+| `useState('전체')` | 선택된 카테고리를 기억하는 상태 (Day 13). 처음 값이 글자라서 TS가 `selected`를 `string`으로 **추론**해요 |
 | `items.filter(...)` | 조건에 맞는 것만 남긴 새 배열 (Day 04). 원래 `items` 는 바뀌지 않아요 |
 
 ### Step 3. 버튼과 카드 그리기
 `visibleItems` 줄 바로 아래에 이어서 칩니다.
 
-```js
+```tsx
   return (
     <div>
       <div className="mb-lg flex flex-wrap gap-sm">
@@ -463,7 +478,7 @@ export default function ItemList({ items }) {
 
 이어서 같은 `return` 안, 위 `</div>` 바로 아래에 칩니다(함수의 닫는 `}` 까지).
 
-```js
+```tsx
       {visibleItems.length === 0 && <p className="text-body text-text">해당하는 항목이 없어요.</p>}
 
       <ul className="grid gap-lg sm:grid-cols-2 lg:grid-cols-3">
@@ -485,13 +500,14 @@ export default function ItemList({ items }) {
 ```
 
 ### Step 4. 페이지에서 쓰기
-`app/items/page.js` 를 아래처럼 바꿉니다. 원래 있던 `<ul> … </ul>` 부분이 `<ItemList items={items} />` 한 줄로 바뀌어요.
+`app/items/page.tsx` 를 아래처럼 바꿉니다. 원래 있던 `<ul> … </ul>` 부분이 `<ItemList items={items} />` 한 줄로 바뀌어요. (스타터는 `import Card from '@/components/Card';` 도 있었는데, 이 파일에서는 이제 안 쓰니 그 줄도 지워요 — ESLint가 `'Card' is defined but never used` 경고로 알려 줘요.)
 
-```js
+```tsx
+import type { Metadata } from 'next';
 import ItemList from '@/components/items/ItemList';
-import items from '@/data/items.json';
+import { items } from '@/data/items';
 
-export const metadata = {
+export const metadata: Metadata = {
   title: '목록 | 팀 프로젝트',
 };
 
@@ -509,13 +525,24 @@ export default function ItemsPage() {
 
 🔍 결과 확인: http://localhost:3000/items 에서 버튼 5개가 보이고, **카페** 를 누르면 카페 카드 2장만, **전시** 를 누르면 1장만 남습니다. 누른 버튼만 `primary` 색으로 칠해져요.
 
+🤔 방금 친 줄이 무슨 일을 하는지 한 문장으로: `type ItemListProps = { items: Item[] };` 와 `{ items }: ItemListProps` 두 줄이 하는 일을 한 문장으로 적어 보세요. (힌트: 부모가 `items`를 안 넘기거나 엉뚱한 걸 넘기면?)
+
 🤔 예상해 보기: `categories` 에 `'공연'` 을 추가하고 눌러 보면 어떻게 될까요? 먼저 적어 보고 확인하세요.
 <details><summary>정답 보기</summary>
 
 예시 데이터에 `공연` 카테고리가 없어서 카드가 0장 → "해당하는 항목이 없어요." 문구가 보여요. 빈 결과 화면도 시안에 있어야 하는 이유입니다.
 </details>
 
-💥 일부러 틀려 보기: `ItemList.js` 맨 위의 `'use client';` 줄을 지우고 저장해 보세요. 화면(또는 `npm run build`)에 아래 오류가 나와요.
+💥 일부러 틀려 보기 ① 타입 오류: `app/items/page.tsx` 의 `<ItemList items={items} />` 를 `<ItemList />` 로 바꾸고 저장 → `npm run build`.
+
+```
+app/items/page.tsx(13,8): error TS2741: Property 'items' is missing in type '{}' but required in type 'ItemListProps'.
+Failed to type check.
+```
+
+"`ItemList` 가 꼭 받아야 하는 `items`(`ItemListProps` 에 적은 것)가 빠졌다"는 뜻이에요. (`TS2741` 은 "필수 props 가 빠짐"이에요.) 스타터의 `Item` 모양과 다르게(예: `items={['a', 'b']}`) 넘겨도 비슷하게 막혀요. 확인했으면 `items={items}` 로 되돌리세요.
+
+💥 일부러 틀려 보기 ② 서버/클라이언트: `ItemList.tsx` 맨 위의 `'use client';` 줄을 지우고 저장해 보세요. 화면(또는 `npm run build`)에 아래 오류가 나와요.
 
 ```
 Error: You're importing a module that depends on `useState` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `"use client"` directive.
@@ -529,11 +556,11 @@ Error: You're importing a module that depends on `useState` into a React Server 
 프로젝트에서는 예시 주소를 팀 주제의 주소로 바꿔요. 리허설에서는 `/places` 로 연습합니다.
 
 1. VS Code 탐색기에서 `app/items` 폴더 이름을 `app/places` 로 바꿉니다(안의 `[id]` 폴더는 그대로).
-2. 데이터 파일 이름도 바꾸려면 `data/items.json` → `data/places.json` 으로 바꾸고, 두 `page.js` 의 `import items from '@/data/items.json';` 를 함께 바꿉니다(리허설에서는 그대로 둬도 돼요).
+2. 데이터 파일 이름도 바꾸려면 `data/items.ts` → `data/places.ts` 으로 바꾸고, `items` 를 가져오는 파일(`app/items/page.tsx`, `app/items/[id]/page.tsx`)의 `import { items } from '@/data/items';` 를 함께 바꿉니다(리허설에서는 그대로 둬도 돼요). 데이터 한 항목의 모양 `Item`(`types.ts`)은 팀 주제에 맞게 이름·칸을 바꿔도 돼요(예: `Place`). 바꾸면 TS가 빨간 줄로 **고칠 곳을 모두** 알려 줘요.
 3. 링크 주소를 찾아 바꿉니다: **Edit → Find in Files**(`Ctrl + Shift + F`)에서 `/items` 검색.
-   - 목록의 `` href={`/items/${item.id}`} ``(F절을 했다면 `components/items/ItemList.js` 안), 상세 페이지의 "목록으로" `href="/items"`
-   - 홈(`app/page.js`)과 헤더(`components/Header.js`)의 링크도 **같은 PR에서** 고칩니다. 주소 변경과 링크 수정이 따로 머지되면 그사이 링크가 깨지기 때문이에요. 공통 파일이므로 주인에게 먼저 말하고, PR 설명에 "헤더·홈 링크 수정 — 주인 ○○ 동의"를 적고 주인을 리뷰어로 지정합니다.
-4. 데이터 필드 이름이 다르면(`title` → `name` 등) `item.title` 같은 곳도 함께 바꿉니다. 컴포넌트 이름도 팀 주제에 맞게 바꿀 수 있어요(`ItemList` → `PlaceList`, 파일·`import` 경로·함수 이름 모두).
+   - 목록의 `` href={`/items/${item.id}`} ``(F절을 했다면 `components/items/ItemList.tsx` 안), 상세 페이지의 "목록으로" `href="/items"`
+   - 홈(`app/page.tsx`)과 헤더(`components/Header.tsx`)의 링크도 **같은 PR에서** 고칩니다. 주소 변경과 링크 수정이 따로 머지되면 그사이 링크가 깨지기 때문이에요. 공통 파일이므로 주인에게 먼저 말하고, PR 설명에 "헤더·홈 링크 수정 — 주인 ○○ 동의"를 적고 주인을 리뷰어로 지정합니다.
+4. 데이터 필드 이름이 다르면(`title` → `name` 등) `item.title` 같은 곳도 함께 바꿉니다. 컴포넌트 이름도 팀 주제에 맞게 바꿀 수 있어요(`ItemList` → `PlaceList`, 파일·`import` 경로·함수 이름·`ItemListProps` 모두).
 
 ## G. 충돌 풀기
 
@@ -541,17 +568,17 @@ Error: You're importing a module that depends on `useState` into a React Server 
 PR을 올리기 전 내 브랜치에서 `git merge main` 을 했는데(D절 ④), 그사이 다른 사람이 **같은 파일의 같은 줄**을 고쳐 머지했을 때.
 
 ```
-Auto-merging components/Header.js
-CONFLICT (content): Merge conflict in components/Header.js
+Auto-merging components/Header.tsx
+CONFLICT (content): Merge conflict in components/Header.tsx
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 
-- `CONFLICT ... in components/Header.js` → 충돌이 난 파일 이름
+- `CONFLICT ... in components/Header.tsx` → 충돌이 난 파일 이름
 - `fix conflicts and then commit the result` → "충돌을 고친 다음 커밋하세요"
 
 ### 리허설: 일부러 충돌 내기 (2일차 13:00)
 1. 디자인 리드와 팀장이 **각자 최신 `main` 에서** 브랜치를 만듭니다(`feature/nav-about`, `feature/nav-label`).
-2. 둘 다 `components/Header.js` 의 `navItems` 에서 `{ href: '/items', label: '목록' },` 줄을 다르게 고칩니다. 예: 한 명은 `label: '장소'`, 다른 한 명은 `label: '둘러보기'` 로 바꾸고 아래에 `{ href: '/about', label: '소개' },` 추가.
+2. 둘 다 `components/Header.tsx` 의 `navItems` 에서 `{ href: '/items', label: '목록' },` 줄을 다르게 고칩니다. 예: 한 명은 `label: '장소'`, 다른 한 명은 `label: '둘러보기'` 로 바꾸고 아래에 `{ href: '/about', label: '소개' },` 추가.
 3. 먼저 끝낸 사람이 PR → 리뷰 → 머지합니다.
 4. 두 번째 사람이 D절 ④대로 `git merge main` → 충돌이 납니다. 아래 순서로 풀어요.
 
@@ -582,7 +609,7 @@ Automatic merge failed; fix conflicts and then commit the result.
 5. `npm run dev` 로 화면이 정상인지 확인한 뒤 커밋·푸시합니다.
 
 ```bash
-git add components/Header.js
+git add components/Header.tsx
 git commit -m "fix: main 반영하며 헤더 메뉴 충돌 해결"
 git push
 ```
@@ -655,7 +682,7 @@ Vercel 무료(Hobby) 배포 규칙은 공식 설명이 두 곳에서 달라요.
 | `git merge main` 후 VS Code에 `MERGE_MSG` 탭이 열리고 터미널이 멈춘 것 같음 | 합치기 커밋 메시지 확인 화면 (Day 09 편집기 설정 `code --wait`) | 수정 없이 탭을 닫으면 진행돼요 |
 | `fatal: Need to specify how to reconcile divergent branches.` | Day 09의 `pull.rebase false` 설정이 빠진 컴퓨터 | `git config --global pull.rebase false` 를 한 번 실행하고 다시 `git pull` |
 | `Module not found: Can't resolve '@/components/Footer'` | 아직 머지 안 된 컴포넌트를 불러옴, 또는 최신 `main` 을 안 받음 | 공통 PR 머지 확인 → 내 브랜치에서 `git merge main` |
-| `/places` 로 들어가면 404 | 폴더 이름과 주소가 다름 | `app/places/page.js` 위치 확인. 파일 이름은 반드시 `page.js` |
+| `/places` 로 들어가면 404 | 폴더 이름과 주소가 다름 | `app/places/page.tsx` 위치 확인. 파일 이름은 반드시 `page.tsx` |
 | 화면에 `<<<<<<< HEAD` 글자가 보이거나 빌드 오류 | 충돌 표시를 지우지 않고 저장 | `<<<<<<<` 검색해 남은 표시 정리 |
 | `error: You have not concluded your merge (MERGE_HEAD exists).` | 충돌을 푼 뒤 커밋을 안 함 | `git add 파일` → `git commit` |
 | 충돌을 풀다가 엉망이 됨 | — | `git merge --abort` 로 합치기 전으로. 그 뒤 팀원과 함께 다시 `git merge main` |
@@ -663,8 +690,9 @@ Vercel 무료(Hobby) 배포 규칙은 공식 설명이 두 곳에서 달라요.
 | PR에 내 파일 말고 다른 파일이 잔뜩 보임 | `main` 이 아니라 다른 사람 브랜치에서 브랜치를 만듦 | PR의 **base** 가 `main` 인지 확인. 꼬였으면 강사·깃 관리자와 함께 정리 |
 | Approve 버튼이 안 보임 | 내 PR은 내가 Approve 할 수 없음 | 팀원에게 리뷰 요청 |
 | Vercel 저장소 목록에 팀 저장소가 없음 | Vercel GitHub 앱 권한 없음, 또는 저장소 주인이 아닌 사람이 가져오려 함 | 저장소 주인이 **Adjust GitHub App Permissions** 에서 저장소 추가 |
-| 로컬에서는 되는데 Vercel에서만 `Module not found` | 파일 이름 대소문자 차이 (`Card.js` 를 `'@/components/card'` 로). Windows는 대소문자를 무시하지만 Vercel 서버는 구분함 | 파일 이름과 `import` 경로의 대소문자를 똑같이 |
+| 로컬에서는 되는데 Vercel에서만 `Module not found` | 파일 이름 대소문자 차이 (`Card.tsx` 를 `'@/components/card'` 로). Windows는 대소문자를 무시하지만 Vercel 서버는 구분함 | 파일 이름과 `import` 경로의 대소문자를 똑같이 |
 | 머지했는데 배포 주소가 옛날 화면 | 배포가 진행 중, 또는 Hobby 제한으로 막힘 | Vercel **Deployments** 확인. 막혔으면 H-3 표대로 |
+| Vercel 배포 로그에 `Failed to type check.` 와 `error TS…` | 타입 오류가 있는 PR을 `npm run build` 없이 머지함 | 로그의 `파일(줄,칸)` 로 가서 고치기. PR 올리기 전 `npm run build` 를 습관으로 |
 | `main` 이 빌드 실패 | 빌드 확인 없이 머지된 PR | 마지막으로 머지된 PR 작성자가 바로 `fix/` 브랜치로 고쳐 PR. 어렵다면 그 PR 화면 아래 **Revert** 버튼으로 되돌리는 PR을 만들어 머지 |
 | Notion 공유에서 팀원이 페이지를 못 엶 | 초대 메일을 안 열었거나 다른 이메일로 가입 | 초대한 이메일 주소와 팀원이 로그인한 주소가 같은지 확인 |
 | Notion에 GitHub 링크를 붙였는데 미리보기 대신 글자만 나옴 | 붙여 넣기 방식을 고르지 않음, 또는 GitHub 연결 안 함 | 다시 붙여 넣고 **Paste as: Preview** 선택, 연결 창에서 GitHub 로그인 |

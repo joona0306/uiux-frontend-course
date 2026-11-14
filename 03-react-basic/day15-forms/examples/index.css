@@ -68,3 +68,14 @@ body {
 }
 
 .empty { padding: 24px 0; text-align: center; color: #6e6e73; }
+
+/* Step 9 — 할 일 카드(패널) */
+.panel {
+  margin-top: 20px;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.panel-title { margin: 0; font-size: 16px; }

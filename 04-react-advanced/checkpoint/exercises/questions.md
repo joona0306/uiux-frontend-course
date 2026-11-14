@@ -8,7 +8,7 @@
 
 ### 문제 1. JSX 고치기 (3점) — Day 11
 아래 JSX에서 **틀린 곳 두 군데**를 찾아 고쳐 쓰세요.
-```jsx
+```tsx
 function Card() {
   return (
     <div class="card">
@@ -19,7 +19,7 @@ function Card() {
 ```
 
 ### 문제 2. props 기본값 (3점) — Day 12
-```jsx
+```tsx
 function Badge({ label, color = 'gray' }) {
   return <span className={`badge badge-${color}`}>{label}</span>;
 }
@@ -29,7 +29,7 @@ function Badge({ label, color = 'gray' }) {
 화면에 그려지는 HTML을 쓰세요.
 
 ### 문제 3. state 스냅숏 (3점) — Day 13
-```jsx
+```tsx
 const [count, setCount] = useState(0);
 
 function handleClick() {
@@ -41,7 +41,7 @@ function handleClick() {
 버튼을 **처음 한 번** 눌렀을 때 ① 화면의 숫자 ② 콘솔에 찍히는 값을 쓰세요.
 
 ### 문제 4. `&&` 와 0 (3점) — Day 14
-```jsx
+```tsx
 const likedCount = 0;
 return <p>{likedCount && `좋아요 ${likedCount}개`}</p>;
 ```
@@ -58,14 +58,14 @@ return <p>{likedCount && `좋아요 ${likedCount}개`}</p>;
 (힌트: `concat` 은 두 배열을 이은 **새 배열**을 돌려주는 함수예요.)
 
 ### 문제 6. 입력창 (3점) — Day 15
-```jsx
+```tsx
 const [text, setText] = useState('');
 return <input value={text} />;
 ```
 이 입력창에 글자를 치면 어떻게 되나요? 고친 코드를 쓰세요.
 
 ### 문제 7. useEffect 실행 시점 (3점) — Day 16
-```jsx
+```tsx
 useEffect(() => {
   console.log('A');
 }, []);
@@ -80,7 +80,7 @@ useEffect(() => {
 `App` 안에 `Header`(장바구니 개수 표시)와 `ProductListPage`(담기 버튼)가 있어요. 장바구니 state를 둘 컴포넌트와 그 **이유**를 한 문장으로 쓰세요.
 
 ### 문제 9. 주소와 Route (4점) — Day 17
-```jsx
+```tsx
 <Routes>
   <Route element={<Layout />}>
     <Route path="/" element={<ProductListPage />} />
@@ -94,7 +94,7 @@ useEffect(() => {
 
 ### 문제 10. useParams (3점) — Day 17
 `/products/3` 에서 아래 `product` 는 무엇이 되나요? 이유와 고친 코드를 쓰세요. (`products` 의 `id` 는 숫자예요)
-```jsx
+```tsx
 const { id } = useParams();
 const product = products.find((item) => item.id === id);
 ```

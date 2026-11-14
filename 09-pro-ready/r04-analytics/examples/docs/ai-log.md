@@ -7,7 +7,7 @@
 
 ## 질문 틀
 <!-- ===== R03 Step 1. 질문 틀 만들기 ===== -->
-- 상황: Next.js 16.4 App Router, JavaScript, Tailwind CSS 4 (팀 스타터 구조)
+- 상황: Next.js 16.4 App Router, TypeScript, Tailwind CSS 4 (팀 스타터 구조)
 - 파일: (파일 경로)
 - 코드: (관련 코드 전체)
 - 오류: (메시지 전체, 줄 번호 포함)
@@ -22,8 +22,8 @@
 | 날짜 · #이슈 | 도구 | 맡긴 것 | 받은 결과 | 직접 확인한 것 | 고친 것 · 버린 것 | 들어간 곳 | 저작권·개인정보 |
 |---|---|---|---|---|---|---|---|
 <!-- ===== R03 Step 6. 오늘 한 일 기록하기 ===== -->
-| 11/14 | 대화형 AI | 'use client' 오류 원인 (오류 원문 붙임) | 맨 위에 'use client' 추가하라는 답 | dev 화면, build 통과 | 없음 | components/VisitGuideButton.js | 개인정보 없음 ✅ |
-| 11/14 | 대화형 AI | 공유 버튼 컴포넌트 초안 | useState·clipboard 코드 | build 오류 2개, 키보드, 토큰 | 비밀 키 삭제, window 위치, div→button, 토큰 클래스 | components/ShareButton.js | 비밀 키 지움 ✅ |
+| 11/14 | 대화형 AI | 'use client' 오류 원인 (오류 원문 붙임) | 맨 위에 'use client' 추가하라는 답 | dev 화면, build 통과 | 없음 | components/VisitGuideButton.tsx | 개인정보 없음 ✅ |
+| 11/14 | 대화형 AI | 공유 버튼 컴포넌트 초안 | useState·clipboard 코드 | build 오류 2개, 키보드, 토큰 | 비밀 키 삭제, window 위치, div→button, 토큰 클래스 | components/ShareButton.tsx | 비밀 키 지움 ✅ |
 
 ### 칸 쓰는 법
 | 칸 | 예 |
@@ -33,5 +33,5 @@
 | 받은 결과 | "useState·clipboard 코드 20줄", "원인 설명 + 1줄 수정" |
 | 직접 확인한 것 | **무엇으로**: `npm run build` 통과 · `npm run lint` 0 · 키보드 Tab/Enter/Esc · 320/768/1280px · 공식 문서 링크 |
 | 고친 것 · 버린 것 | "비밀 키 삭제, window 위치 이동, div→button, 토큰 클래스" / 없으면 "없음" |
-| 들어간 곳 | 파일·화면·커밋·PR: `components/ShareButton.js` |
+| 들어간 곳 | 파일·화면·커밋·PR: `components/ShareButton.tsx` |
 | 저작권·개인정보 | "개인정보 넣지 않음 ✅", "출처 모르는 긴 코드 없음 ✅" |

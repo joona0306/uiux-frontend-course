@@ -1,7 +1,7 @@
 # Day 11 도전 과제 — 포트폴리오 표지 카드
 
 이번엔 TODO 가 없어요. 아래 요구사항만 보고 직접 설계해 보세요.
-기본 과제를 끝낸 `exercises/` 프로젝트의 `src/App.jsx` 에 이어서 만들면 됩니다.
+기본 과제를 끝낸 `exercises/` 프로젝트의 `src/App.tsx` 에 이어서 만들면 됩니다.
 
 ## 요구사항
 1. 내 정보를 **객체 하나**에 담으세요. 예: `const cover = { title: ..., subtitle: ..., year: ... };`
@@ -12,6 +12,7 @@
 ## 힌트
 - 기본 과제 카드와 표지 카드를 **함께** 보여 주려면, return 안 맨 바깥이 하나여야 해요. 이미 `<> </>` 로 감쌌다면 그 안에 넣으면 됩니다.
 - 객체에서 값을 꺼내는 방법은 Day 04 에서 배웠어요. `cover.title` 또는 구조 분해 `const { title, subtitle } = cover;`
+- 객체에 타입을 따로 적지 않아도 TypeScript 가 처음값을 보고 모양을 추론해요. `cover.titel` 처럼 없는 이름을 쓰면 `npm run build` 가 `TS2551` 오류로 알려 줘요.
 - 표지 느낌을 내려면 큰 글자(`font-size`), 배경색, `padding` 을 넉넉하게 써 보세요.
 
-정답 예시는 `solutions/src/App.jsx` 아래쪽에 있어요. **먼저 끝까지 해 본 다음** 비교하세요.
+정답 예시는 `solutions/src/App.tsx` 아래쪽에 있어요. **먼저 끝까지 해 본 다음** 비교하세요.

@@ -2,15 +2,19 @@
 
 > 📅 과정 59일차 · [109일 목차](../../README.md)
 
+> 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
 > Figma 속성 패널에서 `Padding 16`, `Radius 12`, `Fill White` 를 고르듯, 코드에서도 `p-4 rounded-xl bg-white` 처럼 **값을 class 이름으로 바로** 씁니다.
 > 오늘은 **Tailwind CSS**(테일윈드 CSS)로 상품 카드 화면을 다시 만들고, **hover**와 **반응형**까지 붙여요.
 
 > ✍️ **오늘의 약속**: 코드는 복사하지 말고 **직접 쳐 보세요.** 오타가 나고 그걸 고치는 과정이 공부입니다.
 > 막히면 `examples/` 폴더의 완성본과 **한 줄씩** 비교해 보세요. 파일 안의 `===== Step 번호. 제목 =====` 주석이 README의 Step과 같아요.
 
+> 📘 처음 보는 TypeScript 표기는 [실무 TypeScript 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요.
+
 ## 오늘의 목표
 - [ ] Vite 프로젝트에 Tailwind CSS를 설치하고, Figma 수치를 Tailwind class(간격·색·글꼴·모서리)로 옮길 수 있다.
-- [ ] `flex`, `hover:`, 조건부 class로 헤더·카드·필터 버튼을 만들 수 있다.
+- [ ] `flex`, `hover:`, 조건부 class로 헤더·카드·필터 버튼을 만들고, 상태별 class 묶음을 `Record<Variant, string>` 으로 정리할 수 있다.
 - [ ] `sm:` `md:` `lg:` 로 모바일과 데스크톱에서 다르게 보이는 반응형 화면을 만들 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
@@ -24,6 +28,7 @@
 | 반응형 (Responsive) | 화면 너비에 따라 배치가 바뀌는 것. Figma에서 모바일·데스크톱 프레임을 따로 그리는 것과 같아요 |
 | 브레이크포인트 (Breakpoint) | 배치가 바뀌는 기준 너비. `sm` = 640px, `md` = 768px, `lg` = 1024px |
 | 모바일 우선 (Mobile-first) | 접두사 없는 class = **모든 크기(모바일부터)**, 접두사 붙은 class = **그 너비 이상에서 덮어쓰기** |
+| `Record<K, V>` (레코드) | "K의 이름마다 V 값을 가진 객체". `Record<'selected' \| 'default', string>` = `selected` 와 `default` 칸이 **꼭 있고** 값은 글자 |
 | 임의 값 (Arbitrary value) | 정해진 크기표에 없는 값을 대괄호로 직접 쓰기. `w-[220px]`, `text-[28px]` |
 
 ---
@@ -44,7 +49,7 @@
 지금까지는 이렇게 했어요: ① CSS 파일에 이름(`.card`)을 짓고 ② 속성을 쓰고 ③ JSX에 그 이름을 붙이기.
 Tailwind는 **이름 짓기를 건너뛰고**, 속성 하나하나가 이미 class로 준비되어 있어요.
 
-```jsx
+```tsx
 // 읽기만 하세요 — 같은 결과, 다른 방식
 // CSS Modules (어제)
 <li className={styles.card}>          // + ProductCard.module.css 에 .card { ... } 7줄
@@ -97,9 +102,9 @@ npm install tailwindcss @tailwindcss/vite
 
 `package.json` 의 `"dependencies"` 에 `"tailwindcss"` 와 `"@tailwindcss/vite"` 가 생겼으면 성공. (숫자가 **4**로 시작하면 돼요.)
 
-**② `vite.config.js`** 를 엽니다. 맨 위 import 줄들 **아래에** 한 줄 추가하고, `plugins` 배열에 `tailwindcss()` 를 넣어요.
+**② `vite.config.ts`** 를 엽니다. 맨 위 import 줄들 **아래에** 한 줄 추가하고, `plugins` 배열에 `tailwindcss()` 를 넣어요.
 
-```js
+```ts
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'   // ← 새로 추가
@@ -119,7 +124,7 @@ export default defineConfig({
 
 > ⚠️ 인터넷에는 `tailwind.config.js` 를 만들고 `npx tailwindcss init` 을 치라는 글이 많아요. **옛날 버전(v3)** 방법이에요. 지금(v4)은 오늘처럼 플러그인 + CSS 한 줄이면 끝나요.
 
-> 💡 `vite.config.js` 를 바꾸면 개발 서버가 스스로 다시 시작해요. 화면이 이상하면 개발 서버 터미널에서 `Ctrl + C` → `npm run dev` 로 다시 켜 보세요.
+> 💡 `vite.config.ts` 를 바꾸면 개발 서버가 스스로 다시 시작해요. 화면이 이상하면 개발 서버 터미널에서 `Ctrl + C` → `npm run dev` 로 다시 켜 보세요.
 
 ### ✍️ 따라 치기 — Step 2. Tailwind 불러오고 첫 클래스 써 보기
 **① `src/index.css`** 맨 위에 한 줄을 추가하고, `* { box-sizing: border-box; }` 줄은 **지웁니다.** (Tailwind의 Preflight가 같은 일을 해 줘요.)
@@ -132,9 +137,9 @@ body {
   ...  (아래는 그대로)
 ```
 
-**② `src/pages/AboutPage.jsx`**: `<h2>MY SHOP 소개</h2>` 를 아래처럼 바꿉니다.
+**② `src/pages/AboutPage.tsx`**: `<h2>MY SHOP 소개</h2>` 를 아래처럼 바꿉니다.
 
-```jsx
+```tsx
       <h2 className="mb-4 text-3xl font-bold text-blue-600">MY SHOP 소개</h2>
 ```
 
@@ -175,9 +180,9 @@ Figma에서 빈 프레임에 텍스트를 넣으면 **기본 여백 없이** 시
 
 > 💡 순서가 중요해요. **class를 먼저 다 바꾸고**, 맨 마지막에 `import styles ...` 줄과 module 파일을 지워요. import 줄부터 지우면 아직 남은 `styles.xxx` 때문에 화면이 하얗게 되고 Console에 `Uncaught ReferenceError: styles is not defined` 가 나와요.
 
-**① `src/components/ProductCard.jsx` 의 `return (` 안을** 아래처럼 바꿉니다. 먼저 카드 바깥과 링크·사진:
+**① `src/components/ProductCard.tsx` 의 `return (` 안을** 아래처럼 바꿉니다. 먼저 카드 바깥과 링크·사진:
 
-```jsx
+```tsx
     <li className="relative w-55 overflow-hidden rounded-xl bg-white shadow-sm">
       <Link className="block" to={`/products/${product.id}`}>
         <img
@@ -189,7 +194,7 @@ Figma에서 빈 프레임에 텍스트를 넣으면 **기본 여백 없이** 시
 
 이어서 글자 영역:
 
-```jsx
+```tsx
         <div className="px-3.5 pt-3 pb-4">
           <span className="text-xs text-gray-500">{product.category}</span>
           <h2 className="mt-1 mb-2 text-base font-bold">{product.name}</h2>
@@ -200,13 +205,13 @@ Figma에서 빈 프레임에 텍스트를 넣으면 **기본 여백 없이** 시
 
 이어서 하트 버튼 (조건부 배경은 Step 6에서 해요. 지금은 늘 흰 배경 90%):
 
-```jsx
+```tsx
       <button
         className="absolute top-2.5 right-2.5 size-9 cursor-pointer rounded-full bg-white/90 text-lg text-red-500"
         type="button"
 ```
 
-**② `ProductCard.jsx` 위쪽의 `const likeClassName = ...` 3줄은 지웁니다.** (어제 만든 CSS Module용이에요.)
+**② `ProductCard.tsx` 위쪽의 `const likeClassName = ...` 3줄은 지웁니다.** (어제 만든 CSS Module용이에요.)
 
 **③ 이제 `import styles from './ProductCard.module.css';` 줄을 지웁니다.** 파일 안에 `styles.` 가 하나도 안 남았는지 `Ctrl + F` 로 찾아 확인하세요.
 
@@ -252,17 +257,18 @@ Tailwind는 모르는 class를 **그냥 무시**하거든요(CSS를 안 만들�
 | Wrap(줄 바꿈) | `flex-wrap` |
 
 ### ✍️ 따라 치기 — Step 4. flex로 헤더와 목록 배치하기
-**① `src/components/Layout.jsx`**: `getNavClassName` 함수를 바꿉니다.
+**① `src/components/Layout.tsx`**: `getNavClassName` 함수를 바꿉니다.
 
-```jsx
-function getNavClassName({ isActive }) {
+```tsx
+function getNavClassName({ isActive }: NavLinkRenderProps) {
   return isActive ? 'font-bold text-gray-900' : 'text-gray-500';
 }
 ```
+(`: NavLinkRenderProps` 와 그 `import type` 줄은 어제 그대로예요.)
 
 **② 같은 파일의 `<header>` 부분**을 바꿉니다.
 
-```jsx
+```tsx
       <header className="flex items-center justify-between gap-3 border-b border-gray-200 bg-white px-6 py-5">
         <h1 className="text-2xl font-bold">
           <Link to="/">MY SHOP</Link>
@@ -270,11 +276,15 @@ function getNavClassName({ isActive }) {
 
         <nav className="flex gap-5">
 ```
-(`<NavLink ...>` 두 개는 그대로 둬요. `className={getNavClassName}` 이 이미 붙어 있어요.)
+(`<NavLink ...>` 두 개는 그대로 둬요. `className={getNavClassName}` 이 이미 붙어 있어요.) 장바구니 개수 `<span>` 의 class도 바꿔요.
+
+```tsx
+          <span className="text-[15px] text-gray-900">장바구니 {cartIds.length}</span>
+```
 
 **③ 같은 파일 맨 위의 `import styles from './Layout.module.css';` 줄을 지우고**(이제 `styles.` 가 안 남았어요), **`src/components/Layout.module.css` 파일도 지웁니다.**
 
-**④ `src/pages/ProductListPage.jsx`**: 아래 표대로 바꿉니다. 필터 버튼(`styles.filterBtn`)과 맨 위 `import styles ...` 줄은 **Step 6에서** 바꿀 테니 그대로 둬요.
+**④ `src/pages/ProductListPage.tsx`**: 아래 표대로 바꿉니다. 필터 버튼(`styles.filterBtn`)과 맨 위 `import styles ...` 줄은 **Step 6에서** 바꿀 테니 그대로 둬요.
 
 | 지금 | 바꿀 것 |
 |---|---|
@@ -306,21 +316,21 @@ transition              바뀌는 순간을 부드럽게 (Figma의 Smart animate
 ```
 
 ### ✍️ 따라 치기 — Step 5. hover로 움직임 주기
-**① `ProductCard.jsx`** 의 `<li className="...">` 끝에 class 3개를 **덧붙입니다.**
+**① `ProductCard.tsx`** 의 `<li className="...">` 끝에 class 3개를 **덧붙입니다.**
 
-```jsx
+```tsx
     <li className="relative w-55 overflow-hidden rounded-xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
 ```
 
 **② 같은 파일의 하트 버튼** className 끝에 덧붙입니다.
 
-```jsx
+```tsx
         className="absolute top-2.5 right-2.5 size-9 cursor-pointer rounded-full bg-white/90 text-lg text-red-500 transition hover:scale-110"
 ```
 
-**③ `Layout.jsx`** 의 `getNavClassName` 에서 꺼진 메뉴에 hover를 덧붙입니다.
+**③ `Layout.tsx`** 의 `getNavClassName` 에서 꺼진 메뉴에 hover를 덧붙입니다.
 
-```jsx
+```tsx
   return isActive ? 'font-bold text-gray-900' : 'text-gray-500 hover:text-gray-900';
 ```
 
@@ -342,7 +352,7 @@ transition              바뀌는 순간을 부드럽게 (Figma의 Smart animate
 
 > ⚠️ **같은 속성의 class를 둘 다 붙이지 마세요.** `bg-white bg-red-100` 처럼 쓰면 어느 쪽이 이길지 **class를 쓴 순서로 정해지지 않아요.** (CSS 파일 안에서 Tailwind가 정한 순서로 정해져요.) 그래서 **바뀌는 class만** 조건으로 골라 붙여요.
 
-```js
+```ts
 // 읽기만 하세요
 // ❌ 공통에 bg-white/90 을 두고, 조건으로 bg-red-100 을 "더하기" → 결과를 장담할 수 없음
 // ✅ 배경 class는 조건으로 "둘 중 하나만" 고르기
@@ -350,31 +360,40 @@ const likeBgClass = product.liked ? 'bg-red-100' : 'bg-white/90';
 ```
 
 ### ✍️ 따라 치기 — Step 6. 조건부 클래스와 Tailwind
-**① `ProductCard.jsx`**: `function ProductCard(...) {` **바로 아래에** 추가.
+**① `ProductCard.tsx`**: `function ProductCard(...) {` **바로 아래에** 추가.
 
-```jsx
+```tsx
   const likeBgClass = product.liked ? 'bg-red-100' : 'bg-white/90';
 ```
 
 **② 하트 버튼 className** 을 템플릿 리터럴로 바꾸고, `bg-white/90` 은 빼고 끝에 `${likeBgClass}` 를 넣어요.
 
-```jsx
+```tsx
         className={`absolute top-2.5 right-2.5 size-9 cursor-pointer rounded-full text-lg text-red-500 transition hover:scale-110 ${likeBgClass}`}
 ```
 
-**③ `ProductListPage.jsx` 필터 버튼** className을 바꿉니다.
+**③ `ProductListPage.tsx`**: 필터 버튼은 상태가 둘이에요(고름 / 안 고름). Figma 버튼 컴포넌트의 **Variant** 처럼, 상태마다 바뀌는 class를 **한 묶음**으로 정리해 둘게요. `type ProductListPageProps` 줄 **바로 위에** 칩니다.
 
-```jsx
+```tsx
+type FilterVariant = 'selected' | 'default';
+
+const filterVariantClasses: Record<FilterVariant, string> = {
+  selected: 'border-gray-900 bg-gray-900 text-white',
+  default: 'border-gray-300 bg-white hover:bg-gray-100',
+};
+```
+
+**④ 같은 파일 필터 버튼** className을 바꿉니다.
+
+```tsx
           <button
             key={category}
             className={`cursor-pointer rounded-full border px-4 py-2 text-sm ${
-              category === selectedCategory
-                ? 'border-gray-900 bg-gray-900 text-white'
-                : 'border-gray-300 bg-white hover:bg-gray-100'
+              filterVariantClasses[category === selectedCategory ? 'selected' : 'default']
             }`}
 ```
 
-**④ `ProductListPage.jsx`** 맨 위 `import styles from './ProductListPage.module.css';` 줄을 지우고, **`ProductListPage.module.css` 파일도 지웁니다.**
+**⑤ `ProductListPage.tsx`** 맨 위 `import styles from './ProductListPage.module.css';` 줄을 지우고, **`ProductListPage.module.css` 파일도 지웁니다.**
 
 ### 🤔 예상해 보기
 `하의` 버튼을 누르면 그 버튼에는 어떤 class들이 붙을까요? `전체` 버튼에는요?
@@ -389,6 +408,18 @@ const likeBgClass = product.liked ? 'bg-red-100' : 'bg-white/90';
 |---|---|
 | `` `공통 class ${조건 ? 'A' : 'B'}` `` | 템플릿 리터럴 안에서 바로 삼항 연산자를 써도 돼요 |
 | `border` + `border-gray-900` | `border` = 두께 1px 테두리, `border-색` = 테두리 색. 둘이 한 쌍 |
+| `type FilterVariant = 'selected' \| 'default'` | 버튼 상태 이름 두 개 (Day 12 문자열 유니언, Figma Variant 값과 같은 생각) |
+| `Record<FilterVariant, string>` | "`selected`·`default` 두 열쇠가 **모두** 있고, 값은 글자인 객체". 하나라도 빠지거나 오타가 나면 TS가 알려 줘요 |
+| `filterVariantClasses[조건 ? 'selected' : 'default']` | 상태 이름으로 class 묶음을 꺼내요. 대괄호 `[ ]` 는 Day 05의 "객체에서 이름으로 꺼내기" |
+| (다른 코드에서는) `clsx(...)` · `cn(...)` | 실무 코드에서는 `className={clsx('px-4', isActive && 'bg-gray-900')}` 처럼 class를 조건으로 합쳐 주는 작은 도구를 자주 써요. 하는 일은 우리가 쓴 템플릿 리터럴 + 삼항과 같아요 |
+
+### 💥 일부러 틀려 보기 — 빠진 Variant
+`filterVariantClasses` 에서 `default: ...` 줄을 지우고 저장해 보세요. `filterVariantClasses` 아래에 빨간 밑줄이 생기고, `npx tsc -b` 로 보면:
+
+```
+src/pages/ProductListPage.tsx:15:7 - error TS2741: Property 'default' is missing in type '{ selected: string; }' but required in type 'Record<FilterVariant, string>'.
+```
+"`Record<FilterVariant, string>` 이라면 `default` 칸이 꼭 있어야 하는데 빠졌어요"라는 뜻이에요. Figma에서 Variant를 하나 빼먹은 채 컴포넌트를 넘기는 실수를, 코드에서는 TS가 잡아 줘요. (Tailwind class 이름 오타는 TS가 못 잡아요 — 그건 글자일 뿐이니까요.) 줄을 되돌려 두세요.
 
 ---
 
@@ -415,21 +446,21 @@ w-full sm:w-55
 > ⚠️ `sm:` 은 "작은 화면에서"가 **아니에요.** "640px **이상**에서"예요. 모바일에만 주고 싶은 스타일은 접두사 **없이** 쓰고, 큰 화면에서 되돌려요.
 
 ### ✍️ 따라 치기 — Step 7. 반응형 — sm·md·lg
-**① `ProductCard.jsx`** 의 `<li>` class에서 `w-55` 를 `w-full ... sm:w-55` 로 바꿉니다.
+**① `ProductCard.tsx`** 의 `<li>` class에서 `w-55` 를 `w-full ... sm:w-55` 로 바꿉니다.
 
-```jsx
+```tsx
     <li className="relative w-full overflow-hidden rounded-xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:w-55">
 ```
 
-**② `Layout.jsx`** 의 `<header>` class: 모바일에서는 위아래로 쌓고, 640px 이상에서 가로로.
+**② `Layout.tsx`** 의 `<header>` class: 모바일에서는 위아래로 쌓고, 640px 이상에서 가로로.
 
-```jsx
+```tsx
       <header className="flex flex-col gap-3 border-b border-gray-200 bg-white px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
 ```
 
-**③ `ProductListPage.jsx`** 의 검색창: `w-60` 을 `w-full ... sm:w-60` 으로.
+**③ `ProductListPage.tsx`** 의 검색창: `w-60` 을 `w-full ... sm:w-60` 으로.
 
-```jsx
+```tsx
           className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-base sm:w-60"
 ```
 
@@ -466,13 +497,13 @@ w-full sm:w-55
 3. `// TODO` 를 **번호 순서대로** 채웁니다. 각 TODO에는 **디자이너가 넘겨준 수치**가 적혀 있어요. 대응표를 보고 class로 바꾸세요.
 
 할 일 요약:
-1. `ProductDetailPage.jsx` — 불러오는 중 / 상품 없음 화면의 여백
+1. `ProductDetailPage.tsx` — 불러오는 중 / 상품 없음 화면의 여백
 2. 같은 파일 — 상세 영역: 모바일 세로 → `md` 이상 가로, 간격 32px
 3. 같은 파일 — 사진: 너비 100%, 최대 400px, 모서리 12px
 4. 같은 파일 — 정보 영역 4곳 (28px 제목은 임의 값 `[ ]` 으로)
-5. 같은 파일 — 좋아요 버튼: 공통 class + 바뀌는 class만 조건으로
+5. 같은 파일 — 좋아요 버튼: 공통 class + 바뀌는 class만 조건으로 (바로 아래 `장바구니 담기` 버튼도 함께)
 6. 같은 파일 — `← 목록으로` 링크: 회색, hover 밑줄
-7. `NotFoundPage.jsx` — 404 페이지
+7. `NotFoundPage.tsx` — 404 페이지
 8. 정리 — `App.css` 와 그 import 줄 지우기, `index.css` 의 `.product-category` 지우기
 
 **확인 방법**: `/products/1` 을 폰 크기(375)와 넓은 화면에서 각각 보세요. 모바일은 사진 아래 정보, 768px 이상은 사진 옆에 정보. 좋아요를 누르면 빨간 버튼, 다시 누르면 흰 버튼. `App.css` 가 없어도 멀쩡하면 성공!
@@ -491,7 +522,7 @@ w-full sm:w-55
 
 | 증상 (실제 메시지) | 원인 | 해결 |
 |---|---|---|
-| class를 써도 **아무 변화 없음** (오류 없음) | ① `index.css` 에 `@import "tailwindcss";` 가 없음 ② `vite.config.js` 에 `tailwindcss()` 를 안 넣음 ③ 개발 서버를 다시 안 켬 | Step 1·2 확인 후 `Ctrl + C` → `npm run dev` |
+| class를 써도 **아무 변화 없음** (오류 없음) | ① `index.css` 에 `@import "tailwindcss";` 가 없음 ② `vite.config.ts` 에 `tailwindcss()` 를 안 넣음 ③ 개발 서버를 다시 안 켬 | Step 1·2 확인 후 `Ctrl + C` → `npm run dev` |
 | 특정 class 하나만 안 먹음 (오류 없음) | class 이름 오타(`rounded-xll`, `text-gray500`) — Tailwind는 모르는 class를 무시 | IntelliSense로 확인, 대응표와 비교 |
 | 화면에 오류 창: `Failed to resolve import "./ProductCard.module.css"` | module 파일은 지웠는데 `import styles ...` 줄이 남음 | 그 import 줄 지우기 |
 | 화면이 하얗고 Console에 `Uncaught ReferenceError: styles is not defined` | import 줄은 지웠는데 `styles.xxx` 가 아직 남음 | 그 파일에서 `styles.` 를 검색(`Ctrl + F`)해 모두 Tailwind로 |
@@ -499,14 +530,18 @@ w-full sm:w-55
 | 제목이 안 굵고 문단 사이 여백이 없음 | Preflight가 기본 스타일을 지움 (정상) | `font-bold`, `mb-4` 등을 직접 붙이기 |
 | `sm:` 을 붙였는데 폰에서 적용 안 됨 | `sm:` = 640px **이상**에서만 | 모바일 스타일은 접두사 없이, 큰 화면을 `sm:` 으로 |
 | Tailwind class로만 꾸민 버튼에 손가락 커서가 안 나옴 | Tailwind v4 기본값(Preflight) | `cursor-pointer` |
+| `error TS2741: Property 'default' is missing in type '{ selected: string; }' but required in type 'Record<FilterVariant, string>'.` | `Record` 객체에 상태 하나를 빠뜨림 | 빠진 열쇠(`default`) 추가 |
+| `npm run build` 에서 `error TS6133: 'styles' is declared but its value is never read.` | `styles.` 를 다 바꿨는데 `import styles ...` 줄이 남음 | 그 import 줄과 `.module.css` 파일 지우기 |
 
 ## 오늘의 체크리스트
-- [ ] `npm install tailwindcss @tailwindcss/vite` → `vite.config.js` 플러그인 → `@import "tailwindcss";` 순서로 설치할 수 있다
+- [ ] `npm install tailwindcss @tailwindcss/vite` → `vite.config.ts` 플러그인 → `@import "tailwindcss";` 순서로 설치할 수 있다
 - [ ] Figma 수치(px)를 Tailwind 간격 class로 바꿀 수 있다 (px ÷ 4)
 - [ ] 크기표에 없는 값은 `w-[220px]` 처럼 임의 값으로 쓸 수 있다
 - [ ] `flex`, `gap`, `items-center`, `justify-between` 을 Auto Layout과 짝지어 설명할 수 있다
 - [ ] `hover:` 와 `transition` 으로 마우스 반응을 만들 수 있다
 - [ ] 바뀌는 class만 조건으로 골라 붙일 수 있다
+- [ ] 상태별 class 묶음을 `Record<FilterVariant, string>` 으로 만들고, 빠진 상태를 TS가 잡아 준다는 것을 확인했다
+- [ ] `npm run build` 와 `npm run lint` 가 오류 없이 끝난다
 - [ ] 모바일 우선으로 `sm:` `md:` `lg:` 반응형을 만들 수 있다
 
 ---

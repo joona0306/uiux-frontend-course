@@ -14,7 +14,7 @@
 | (캡처를 끌어다 놓기) | (캡처를 끌어다 놓기) |
 
 ## 기술
-Next.js 16 (App Router, JavaScript) · Tailwind CSS 4 · Vercel · (선택) Google 애널리틱스 4
+Next.js 16 (App Router, TypeScript) · Tailwind CSS 4 · Vercel · (선택) Google 애널리틱스 4
 
 ## 구현한 것
 - [ ] 반응형: ____ (예: 640px 2열, 1024px 3열)

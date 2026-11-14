@@ -16,7 +16,7 @@
 | 일 | 하는 일 | 맡은 사람 |
 |---|---|---|
 | 공통 컴포넌트 주인 | 컴포넌트마다 주인 1명(아래 3절 표). 고쳐 달라는 요청 처리, 머지 후 Figma 컴포넌트에 Dev resource(GitHub 파일 링크) 붙이기 | 컴포넌트별 |
-| 데이터 주인 | `data/*.json` 데이터 파일 만들기·관리, 필드 모양 지키기 | |
+| 데이터 주인 | `data/*.ts` 데이터 파일과 `types.ts` 의 타입 만들기·관리, 필드 모양 지키기 | |
 | 문서·README | `README.md`, 기획 문서·명세 최신 유지, 교육용 표시(프로젝트 1) | |
 
 > 💡 **"주인"이 있는 파일**은 다른 사람이 고치지 않습니다. 고쳐야 하면 주인에게 이슈로 요청해요. 여러 사람이 같은 파일을 동시에 고치면 충돌(conflict)이 나기 때문입니다.
@@ -34,13 +34,13 @@
 | 파일 | 주인 | 메모 |
 |---|---|---|
 | `app/tokens.css` (디자인 토큰), `app/globals.css` | 디자인 리드 | 토큰 변경은 따로 PR (`style/` 브랜치) |
-| `app/layout.js` | ____ | 헤더·푸터 위치 |
-| `components/Header.js` | ____ | 메뉴 추가는 이슈로 요청 |
-| `components/Footer.js` | ____ | 교육용 표시 문구(프로젝트 1) |
-| `components/Button.js` | ____ | |
-| `components/Card.js` | ____ | |
-| `components/____.js` (모바일 메뉴·모달·슬라이드 등) | ____ | `'use client'` 필요 |
-| `data/____.json` | 데이터 주인: ____ | 항목 추가·필드 변경은 주인에게 이슈로 |
+| `app/layout.tsx` | ____ | 헤더·푸터 위치 |
+| `components/Header.tsx` | ____ | 메뉴 추가는 이슈로 요청 |
+| `components/Footer.tsx` | ____ | 교육용 표시 문구(프로젝트 1) |
+| `components/Button.tsx` | ____ | |
+| `components/Card.tsx` | ____ | |
+| `components/____.tsx` (모바일 메뉴·모달·슬라이드 등) | ____ | `'use client'` 필요 |
+| `data/____.ts` | 데이터 주인: ____ | 항목 추가·필드 변경은 주인에게 이슈로 |
 | `README.md` | 문서·README: ____ | |
 
 ## 4. 우리 팀 약속

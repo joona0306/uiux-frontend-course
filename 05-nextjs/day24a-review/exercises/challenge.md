@@ -11,6 +11,6 @@
 - `ProjectList` 는 이미 클라이언트 컴포넌트라 `useState` 를 하나 더 쓰면 돼요. (Day 23 기본 과제의 검색창과 같은 모양)
 - 거르는 조건은 `const matchTag = ...;` `const matchSearch = ...;` 두 개를 `&&` 로. state에는 그대로, 거를 때만 `trim()`.
 - 0개 문구는 `{visibleProjects.length === 0 && (...)}` — `&&` 왼쪽은 비교식.
-- 데이터 읽기는 여전히 `page.js`(서버)에서. 클라이언트 파일에서 데이터를 새로 import 하지 않아도 돼요.
+- 데이터 읽기는 여전히 `page.tsx`(서버)에서. 클라이언트 파일에서 데이터를 새로 import 하지 않아도 돼요.
 
-정답 예시는 `solutions/components/ProjectList.js` 에 있어요.
+정답 예시는 `solutions/components/ProjectList.tsx` 에 있어요.

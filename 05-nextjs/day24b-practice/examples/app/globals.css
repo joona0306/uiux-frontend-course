@@ -108,3 +108,10 @@ body {
   text-align: center;
   color: #6e6e73;
 }
+
+/* Day 23 Step 9 에서 더한 규칙: 헤더의 찜 개수 */
+.wish-count {
+  font-size: 14px;
+  color: #ff3b30;
+  white-space: nowrap;
+}

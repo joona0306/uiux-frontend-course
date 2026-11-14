@@ -2,16 +2,21 @@
 
 > 📅 과정 58일차 · [109일 목차](../../README.md)
 
+> 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
 > Figma에서 컴포넌트 안의 레이어 이름이 `Title` 로 똑같아도 서로 섞이지 않죠? 컴포넌트마다 **자기 공간**이 있으니까요.
 > 오늘은 CSS에도 그런 공간을 만들어 주는 **CSS Modules**(CSS 모듈)로 상품 앱의 스타일을 정리합니다.
 
 > ✍️ **오늘의 약속**: 코드는 복사하지 말고 **직접 쳐 보세요.** 오타가 나고 그걸 고치는 과정이 공부입니다.
 > 막히면 `examples/` 폴더의 완성본과 **한 줄씩** 비교해 보세요. 파일 안의 `===== Step 번호. 제목 =====` 주석이 README의 Step과 같아요.
 
+> 📘 처음 보는 TypeScript 표기는 [실무 TypeScript 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요.
+
 ## 오늘의 목표
 - [ ] 전역 CSS에서 class 이름이 겹치면 어떤 문제가 생기는지 직접 보여 줄 수 있다.
 - [ ] `이름.module.css` 를 만들고 `styles.이름` 으로 컴포넌트에 적용할 수 있다.
 - [ ] 템플릿 리터럴과 삼항 연산자로 여러 class를 조합하고, 조건에 따라 class를 붙일 수 있다.
+- [ ] `styles` 의 타입이 무엇이고 TS가 어디까지 잡아 주는지(오타는 못 잡음) 설명할 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
 | 용어 | 쉬운 뜻 |
@@ -23,6 +28,8 @@
 | 해시 (hash) | 겹치지 않게 붙이는 알 수 없는 글자 조각. 예) `_card_1d7lw_4` 의 `1d7lw` |
 | camelCase (카멜 표기법) | `likeBtn` 처럼 두 번째 단어 첫 글자를 대문자로. CSS Module의 class 이름에 써요 |
 | 조건부 클래스 | 조건(예: 좋아요했나?)에 따라 class를 붙였다 뗐다 하는 것 |
+| `CSSModuleClasses` | Vite가 `.module.css` 를 import 한 값에 붙여 주는 타입. `{ readonly [key: string]: string }` = "어떤 이름으로 꺼내도 글자" |
+| `NavLinkRenderProps` | React Router가 `NavLink` 의 className 함수에 넣어 주는 값의 타입. 그 안에 `isActive: boolean` 이 있어요 |
 | 선택자 점수 (명시도, Specificity) | 같은 요소에 규칙이 겹칠 때 누가 이기는지 정하는 점수. class 2개 > class 1개 |
 
 ---
@@ -40,16 +47,19 @@ npm install
 npm run dev
 ```
 
-3. `http://localhost:5173/` 에서 Day 17과 같은 상품 목록, 헤더 메뉴(`상품` `소개`)가 보이면 준비 끝!
+3. `http://localhost:5173/` 에서 Day 17과 같은 상품 목록, 헤더 메뉴(`상품` `소개` `장바구니 0`)가 보이면 준비 끝!
 
 ```
 my-shop/src/
-├─ components/  Layout.jsx, ProductCard.jsx
-├─ pages/       ProductListPage.jsx, ProductDetailPage.jsx, AboutPage.jsx, NotFoundPage.jsx
-├─ App.jsx      라우트
+├─ components/  Layout.tsx, ProductCard.tsx
+├─ context/     CartContext.ts, CartProvider.tsx   (Day 17 장바구니 Context)
+├─ pages/       ProductListPage.tsx, ProductDetailPage.tsx, AboutPage.tsx, NotFoundPage.tsx
+├─ App.tsx      라우트
 ├─ App.css      Day 17에 추가한 스타일 (전역)
 ├─ index.css    Day 16 공통 앱 스타일 (전역)
-└─ main.jsx
+├─ main.tsx
+├─ types.ts     Category · Product
+└─ utils.ts     formatPrice
 ```
 
 ---
@@ -80,15 +90,15 @@ AboutPage    →  class="product-name"  (소개 글 속 추천 상품 강조)  �
 }
 ```
 
-**② `src/pages/AboutPage.jsx`**: 맨 위 `import { Link } from 'react-router';` **바로 아래에** 추가.
+**② `src/pages/AboutPage.tsx`**: 맨 위 `import { Link } from 'react-router';` **바로 아래에** 추가.
 
-```jsx
+```tsx
 import './AboutPage.css';
 ```
 
 **③ 같은 파일**: `<p>매일 입기 좋은 ...</p>` **바로 아래에** 추가.
 
-```jsx
+```tsx
       <p>
         이번 주 추천 상품: <span className="product-name">린넨 셔츠</span>
       </p>
@@ -99,7 +109,7 @@ import './AboutPage.css';
 
 ### 🔍 결과 확인
 목록의 상품 이름 8개가 **모두 빨간색**이 됐어요! 소개 페이지에 가지 않고 처음부터 `/` 를 새로고침해도 마찬가지예요.
-`AboutPage.css` 는 `AboutPage.jsx` 에서 import 했지만, 앱이 시작될 때 함께 불러와져 **모든 화면**에 적용되기 때문이에요.
+`AboutPage.css` 는 `AboutPage.tsx` 에서 import 했지만, 앱이 시작될 때 함께 불러와져 **모든 화면**에 적용되기 때문이에요.
 
 ### 💡 왜 이게 문제일까?
 지금은 파일이 몇 개뿐이라 금방 찾았지만, 팀 프로젝트(R06 팀 리허설·프로젝트 1·2)에서 여러 사람이 수십 개 화면을 만들면 "누가 어디서 이 이름을 썼는지" 찾기가 정말 어려워져요.
@@ -136,7 +146,7 @@ import styles from './AboutPage.module.css';
 ### ✍️ 따라 치기 — Step 2. 첫 CSS Module 만들기
 **① 파일 이름 바꾸기**: VS Code 탐색기에서 `AboutPage.css` 를 오른쪽 클릭 → **Rename** → `AboutPage.module.css`.
 
-> ⚠️ 이름을 바꾸고 나면 화면에 `Failed to resolve import "./AboutPage.css" from "src/pages/AboutPage.jsx". Does the file exist?` 오류 창이 떠요. `AboutPage.jsx` 는 아직 옛 이름을 찾고 있기 때문이에요. **③에서 import 줄을 고치면 사라지니** 그대로 ②, ③을 이어서 하세요.
+> ⚠️ 이름을 바꾸고 나면 화면에 `Failed to resolve import "./AboutPage.css" from "src/pages/AboutPage.tsx". Does the file exist?` 오류 창이 떠요. `AboutPage.tsx` 는 아직 옛 이름을 찾고 있기 때문이에요. **③에서 import 줄을 고치면 사라지니** 그대로 ②, ③을 이어서 하세요.
 
 **② `AboutPage.module.css` 를 아래처럼 고칩니다.** class 이름을 `productName` 으로 바꾸고, Day 17 `App.css` 에 있던 `.page` 규칙도 이 파일에 하나 만들어요.
 
@@ -151,19 +161,19 @@ import styles from './AboutPage.module.css';
 }
 ```
 
-**③ `AboutPage.jsx`**: `import './AboutPage.css';` 줄을 아래로 **바꿉니다.**
+**③ `AboutPage.tsx`**: `import './AboutPage.css';` 줄을 아래로 **바꿉니다.**
 
-```jsx
+```tsx
 import styles from './AboutPage.module.css';
 ```
 
 **④ 같은 파일**: `className` 두 곳을 바꿉니다. **따옴표 대신 중괄호**예요.
 
-```jsx
+```tsx
     <section className={styles.page}>
 ```
 
-```jsx
+```tsx
         이번 주 추천 상품: <span className={styles.productName}>린넨 셔츠</span>
 ```
 
@@ -178,14 +188,17 @@ import styles from './AboutPage.module.css';
 | `import styles from './AboutPage.module.css';` | 이름 표를 `styles` 라는 이름으로 받기. `styles` 대신 다른 이름도 되지만 보통 이렇게 써요 |
 | `className={styles.productName}` | 표에서 `productName` 의 **진짜 이름**을 꺼내 class로 쓰기 |
 | `{ }` | JSX 안에서 "여기는 JavaScript 값이에요" 표시 (Day 11) |
+| `styles` 의 타입 | VS Code에서 `styles` 위에 마우스를 올리면 `CSSModuleClasses` 가 보여요. 따로 타입을 적지 않아도 되는 이유는 프로젝트 설정(`tsconfig.app.json` 의 `"types": ["vite/client"]`)이 Vite의 타입 설명서를 불러오기 때문이에요 |
 
-### 💥 일부러 틀려 보기 — 오타
-이번엔 JSX만 `styles.productNmae` 로 오타를 내 보세요. 이번에는 **오류가 안 나요!** 그냥 빨간색만 사라집니다.
-표에 없는 이름을 꺼내면 `undefined` 가 나와서, class가 **아무것도 안 붙기** 때문이에요. 스타일이 갑자기 사라지면 Elements 탭에서 class가 붙어 있는지부터 확인하세요. 확인했으면 오타를 고쳐 두세요.
+> 💡 다른 프로젝트에서는 `src/vite-env.d.ts` 같은 파일이나 라이브러리 안에서 이런 줄을 보게 돼요. Vite가 실제로 넣어 둔 설명서(`vite/client.d.ts`)의 내용이에요: `declare module '*.module.css' { const classes: CSSModuleClasses; export default classes }` — "`.module.css` 로 끝나는 파일을 import 하면 `CSSModuleClasses` 모양의 값이 온다"는 **선언**(declare)이에요.
+
+### 💥 일부러 틀려 보기 — 오타 (TS도 못 잡아요)
+이번엔 JSX만 `styles.productNmae` 로 오타를 내 보세요. 이번에는 **오류가 안 나요!** VS Code에도 빨간 밑줄이 없고, `npm run build` 도 통과해요. 그냥 빨간색만 사라집니다.
+`styles` 의 타입이 `{ readonly [key: string]: string }`, 즉 "**어떤 이름**으로 꺼내도 글자"라서 TS는 CSS 파일 안에 그 이름이 진짜 있는지 몰라요. 실제로는 표에 없는 이름을 꺼내면 `undefined` 가 나와서, class가 **아무것도 안 붙어요.** 스타일이 갑자기 사라지면 Elements 탭에서 class가 붙어 있는지부터 확인하세요. 확인했으면 오타를 고쳐 두세요.
 
 ### 🔧 바꿔보기
 - `AboutPage.module.css` 의 `.productName` 에 `text-decoration: underline;` 을 추가해 보세요. 소개 페이지에만 밑줄이 생겨요.
-- `AboutPage.jsx` 에 `console.log(styles);` 를 `function AboutPage() {` **바로 아래 줄**에 넣고 Console을 보세요. `{page: '_page_...', productName: '_productName_...'}` 같은 객체가 보여요. 확인했으면 지워 주세요.
+- `AboutPage.tsx` 에 `console.log(styles);` 를 `function AboutPage() {` **바로 아래 줄**에 넣고 Console을 보세요. `{page: '_page_...', productName: '_productName_...'}` 같은 객체가 보여요. 확인했으면 지워 주세요.
 
 ---
 
@@ -196,7 +209,7 @@ import styles from './AboutPage.module.css';
 
 ```
 components/
-├─ ProductCard.jsx
+├─ ProductCard.tsx
 └─ ProductCard.module.css   ← 카드 모양은 카드 옆에!
 ```
 Figma에서 컴포넌트를 만들면 그 안에 레이어와 스타일이 함께 들어 있죠. 코드도 **컴포넌트 파일과 그 스타일 파일을 나란히** 두면, 카드를 고칠 때 이 두 파일만 보면 돼요.
@@ -287,15 +300,15 @@ Figma에서 컴포넌트를 만들면 그 안에 레이어와 스타일이 함�
 }
 ```
 
-**② `ProductCard.jsx`**: 맨 위 `import { Link } from 'react-router';` **바로 아래에** 추가.
+**② `ProductCard.tsx`**: 맨 위 `import { Link } from 'react-router';` **바로 아래에** 추가.
 
-```jsx
+```tsx
 import styles from './ProductCard.module.css';
 ```
 
 **③ 같은 파일**: `className="..."` 을 모두 `className={styles....}` 로 바꿉니다. `<Link>` 에도 `className={styles.link}` 를 **새로** 붙여요.
 
-```jsx
+```tsx
     <li className={styles.card}>
       <Link className={styles.link} to={`/products/${product.id}`}>
         <img className={styles.image} src={product.image} alt={product.name} />
@@ -315,10 +328,15 @@ Elements 탭에서 카드 `li` 를 보면 `class="_card_..."` 로 바뀌어 있�
 
 ### 💥 일부러 틀려 보기 — 하이픈 이름
 CSS에서는 `like-btn` 처럼 하이픈(-) 이름을 많이 썼죠. CSS Module에서도 그렇게 써 볼까요?
-`ProductCard.module.css` 의 `.likeBtn` 을 `.like-btn` 으로, `ProductCard.jsx` 의 `className={styles.likeBtn}` 을 `className={styles.like-btn}` 으로 바꾸고 저장하세요. 화면이 하얗게 되고 Console에:
+`ProductCard.module.css` 의 `.likeBtn` 을 `.like-btn` 으로, `ProductCard.tsx` 의 `className={styles.likeBtn}` 을 `className={styles.like-btn}` 으로 바꾸고 저장하세요. 화면이 하얗게 되고 Console에:
 
 ```
 Uncaught ReferenceError: btn is not defined
+```
+사실 저장하기 전에 VS Code가 먼저 빨간 밑줄로 알려 줘요. `npx tsc -b` 로 보면 이런 줄이 있어요(줄·칸 숫자는 달라요).
+
+```
+src/components/ProductCard.tsx:33:32 - error TS2304: Cannot find name 'btn'.
 ```
 JavaScript는 `styles.like-btn` 을 **`styles.like` 빼기(-) `btn`** 으로 읽어요. 그런데 `btn` 이라는 변수는 없죠. 그래서 CSS Module의 class 이름은 **camelCase**로 지어요. 원래대로 `likeBtn` 으로 돌려 두세요.
 
@@ -334,7 +352,7 @@ JavaScript는 `styles.like-btn` 을 **`styles.like` 빼기(-) `btn`** 으로 읽
 ### 개념 이해
 HTML에서 class를 여러 개 붙일 때는 `class="filter-btn is-active"` 처럼 **띄어쓰기로** 이었죠. CSS Modules에서도 똑같아요. 다만 진짜 이름이 `styles` 안에 있으니, **템플릿 리터럴**(Day 03)로 문자열을 만들어요.
 
-```jsx
+```tsx
 // 읽기만 하세요
 className={`${styles.likeBtn} ${styles.liked}`}
 // → 실제로는 class="_likeBtn_1d7lw_46 _liked_1d7lw_62"
@@ -351,9 +369,9 @@ Figma로 치면 **기본 버튼 스타일 + "좋아요 눌림" 상태 스타일*
 }
 ```
 
-**② `ProductCard.jsx`**: 하트 버튼의 `className={styles.likeBtn}` 을 아래로 바꿉니다.
+**② `ProductCard.tsx`**: 하트 버튼의 `className={styles.likeBtn}` 을 아래로 바꿉니다.
 
-```jsx
+```tsx
       <button
         className={`${styles.likeBtn} ${styles.liked}`}
 ```
@@ -375,9 +393,9 @@ Figma로 치면 **기본 버튼 스타일 + "좋아요 눌림" 상태 스타일*
 ### ✍️ 따라 치기 — Step 5. 조건부 클래스 만들기
 좋아요한 상품만 연분홍이어야겠죠. `product.liked` 가 `true` 일 때만 `liked` 를 붙여요.
 
-**① `ProductCard.jsx`**: `function ProductCard({ product, onToggleLike }) {` **바로 아래에** 추가.
+**① `ProductCard.tsx`**: `function ProductCard({ product, onToggleLike }: ProductCardProps) {` **바로 아래에** 추가.
 
-```jsx
+```tsx
   const likeClassName = product.liked
     ? `${styles.likeBtn} ${styles.liked}`
     : styles.likeBtn;
@@ -385,7 +403,7 @@ Figma로 치면 **기본 버튼 스타일 + "좋아요 눌림" 상태 스타일*
 
 **② 하트 버튼의 className을** 이 변수로 바꿉니다.
 
-```jsx
+```tsx
       <button
         className={likeClassName}
 ```
@@ -478,9 +496,9 @@ Figma로 치면 **기본 버튼 스타일 + "좋아요 눌림" 상태 스타일*
 }
 ```
 
-**② `ProductListPage.jsx`**: `import ProductCard ...` 줄 **바로 아래에** 추가.
+**② `ProductListPage.tsx`**: `import ProductCard ...` 줄 **바로 아래에** 추가.
 
-```jsx
+```tsx
 import styles from './ProductListPage.module.css';
 ```
 
@@ -497,7 +515,7 @@ import styles from './ProductListPage.module.css';
 
 **④ 필터 버튼**의 className을 바꿉니다.
 
-```jsx
+```tsx
           <button
             key={category}
             className={
@@ -513,7 +531,7 @@ import styles from './ProductListPage.module.css';
 ### ✍️ 따라 치기 — Step 7. NavLink에 CSS Modules 적용하기
 Day 17의 `NavLink` 는 지금 페이지일 때 `active` 라는 **전역 이름**을 붙여 줬어요. CSS Modules의 진짜 이름은 `_active_...` 라서, 그냥 두면 스타일이 안 맞아요. 다행히 `NavLink` 의 `className` 에는 **함수**를 줄 수 있어요.
 
-```jsx
+```tsx
 // 읽기만 하세요 — React Router 공식 문서의 모양
 <NavLink className={({ isActive }) => (isActive ? '켜진 class' : '꺼진 class')} />
 ```
@@ -563,23 +581,41 @@ React Router가 이 함수를 부르면서 `{ isActive: true }` 또는 `{ isActi
 }
 ```
 
-**② `Layout.jsx`**: import 줄 아래에 추가.
+이어서 아래에 (Day 17의 `.cart-count` 를 옮겨 와요):
 
-```jsx
+```css
+.cartCount {
+  color: #1d1d1f;
+  font-size: 15px;
+}
+```
+
+**② `Layout.tsx`**: 첫 import 줄 아래에 두 줄 추가.
+
+```tsx
+import type { NavLinkRenderProps } from 'react-router';
 import styles from './Layout.module.css';
 ```
 
 **③ 같은 파일**: `function Layout() {` **위에**(import 줄과 사이) 함수를 하나 만듭니다.
 
-```jsx
-function getNavClassName({ isActive }) {
+```tsx
+function getNavClassName({ isActive }: NavLinkRenderProps) {
   return isActive ? `${styles.navLink} ${styles.active}` : styles.navLink;
 }
 ```
 
+### 💥 일부러 틀려 보기 — 매개변수 타입 빠뜨리기
+`({ isActive }: NavLinkRenderProps)` 에서 `: NavLinkRenderProps` 를 지워 보세요. `isActive` 아래에 빨간 밑줄이 생기고, `npx tsc -b` 로 보면:
+
+```
+src/components/Layout.tsx:10:28 - error TS7031: Binding element 'isActive' implicitly has an 'any' type.
+```
+"`isActive` 의 타입을 알 수 없어서 아무거나(`any`)로 볼 수밖에 없어요"라는 뜻이에요. 컴포넌트 안에 바로 쓰는 화살표 함수는 TS가 자리를 보고 알아내지만(추론), **밖으로 뺀 함수**는 누가 무엇을 넣어 줄지 모르니 직접 적어야 해요. Day 15에서 이벤트 함수를 밖으로 뺄 때 `ChangeEvent<...>` 를 적은 것과 같은 이유예요. 다시 `: NavLinkRenderProps` 를 붙여 두세요.
+
 **④ JSX를 바꿉니다.**
 
-```jsx
+```tsx
       <header className={styles.header}>
         <h1 className={styles.logo}>
           <Link to="/">MY SHOP</Link>
@@ -592,9 +628,11 @@ function getNavClassName({ isActive }) {
           <NavLink className={getNavClassName} to="/about">
             소개
           </NavLink>
+          <span className={styles.cartCount}>장바구니 {cartIds.length}</span>
         </nav>
       </header>
 ```
+(`const { cartIds } = useCart();` 줄과 `useCart` import 는 Day 17 그대로 두면 돼요.)
 
 ### 🔍 결과 확인
 메뉴 모양은 Day 17과 같아요. Elements에서 지금 페이지 메뉴에 `_navLink_... _active_...` 두 class가 붙어 있어요.
@@ -602,7 +640,8 @@ function getNavClassName({ isActive }) {
 ### 한 줄씩 뜯어보기
 | 코드 | 뜻 |
 |---|---|
-| `function getNavClassName({ isActive })` | React Router가 넣어 주는 객체에서 `isActive` 만 구조 분해로 꺼내요 |
+| `function getNavClassName({ isActive }: NavLinkRenderProps)` | React Router가 넣어 주는 객체에서 `isActive` 만 구조 분해로 꺼내요. 그 객체의 모양이 `NavLinkRenderProps` (React Router가 만들어 둔 타입) |
+| `import type { NavLinkRenderProps }` | 라이브러리가 **내보내 둔 타입**을 가져와 쓰기. 실무에서는 직접 `{ isActive: boolean }` 을 적기보다 이렇게 라이브러리 타입을 가져다 써요 |
 | `className={getNavClassName}` | 함수를 **부르지 않고**(괄호 없이) 그대로 넘겨요. 부르는 건 React Router가 해요. `onClick={handleClick}` 과 같은 원리 |
 | `.logo a` | module 파일에서도 **태그 이름 선택자**는 그대로 써요. 해시는 class 이름에만 붙어요 |
 
@@ -638,18 +677,20 @@ body {
 ```
 마지막 `.product-category` 는 **상세 페이지가 아직 쓰고 있어서** 남겨 둬요. (기본 과제에서 옮겨요.)
 
-**② `src/App.css`**: 아래 **6개 규칙**을 지웁니다. (모두 module로 옮긴 것들이에요)
+**② `src/App.css`**: 아래 **7개 규칙**을 지웁니다. (모두 module로 옮긴 것들이에요)
 - `.header h1 a`
 - `.toolbar`
 - `.site-nav`
 - `.site-nav a`
 - `.site-nav a.active`
 - `.product-card a`
+- `.cart-count`
 
-`.page`, 그리고 `.detail` 부터 `.back-link` 까지(상세·404 페이지용)는 **남겨요.**
+`.page`, 그리고 `.detail` 부터 `.back-link` 까지(상세·404 페이지용, `.detail-cart` 포함)는 **남겨요.**
 
 ### 🔍 결과 확인
 모든 페이지를 한 번씩 눌러 보세요. 목록·소개·상세·404 모두 **Step 7과 똑같이** 보여야 해요.
+마지막으로 새 터미널에서 `npm run build` 와 `npm run lint` 를 쳐서 오류 없이 끝나는지 확인하세요. (`npm run build` 는 타입 검사 `tsc -b` 를 먼저 해요.)
 뭔가 모양이 깨졌다면, 그 화면의 class가 아직 전역 이름(`className="..."`)인데 규칙을 지운 거예요. `examples/src/` 의 같은 파일과 비교하세요.
 
 ### 🔧 바꿔보기
@@ -666,10 +707,10 @@ body {
 
 할 일 요약:
 1. `src/pages/ProductDetailPage.module.css` — `App.css` 의 상세 규칙을 옮기고 camelCase 이름으로 바꾸기 + `.liked` 새로 만들기 (파일 안의 표 참고)
-2. `ProductDetailPage.jsx` — `styles` 로 import 하기
-3. 같은 파일 — `className="..."` 9곳을 `styles.이름` 으로 바꾸기
+2. `ProductDetailPage.tsx` — `styles` 로 import 하기
+3. 같은 파일 — `className="..."` 11곳을 `styles.이름` 으로 바꾸기 (`장바구니 담기` 버튼 포함)
 4. 같은 파일 — 좋아요 버튼에 조건부 클래스 (`likeBtn` + `liked`)
-5. `NotFoundPage.module.css` 를 만들고 `NotFoundPage.jsx` 에 적용하기
+5. `NotFoundPage.module.css` 를 만들고 `NotFoundPage.tsx` 에 적용하기
 6. 정리 — `App.css` 파일과 그 import 줄 지우기, `index.css` 의 `.product-category` 지우기
 
 **확인 방법**: `/products/1` 의 모양이 전과 같고, `♡ 좋아요` 를 누르면 버튼이 **빨간 바탕에 흰 글씨**(`♥ 좋아요 취소`)가 돼요. `/hello` 의 404 글자는 가운데 정렬. `App.css` 가 없어도 모든 페이지가 멀쩡하면 성공!
@@ -690,7 +731,9 @@ body {
 |---|---|---|
 | 화면이 하얗고 Console에 `Uncaught ReferenceError: btn is not defined` | `styles.like-btn` 처럼 하이픈 이름을 점(.)으로 꺼냄 | CSS의 이름을 camelCase로(`likeBtn`) 바꾸고 `styles.likeBtn` |
 | class가 `NaN` 이고 Console에 `Received NaN for the className attribute` 비슷한 경고 | `styles.product-name` (하이픈 + `name`) | 위와 같아요. camelCase로 |
-| 오류는 없는데 스타일만 사라짐 | `styles.이름` 오타 → `undefined` → class가 안 붙음 | Elements에서 class가 붙었는지 확인, CSS 파일의 이름과 철자 비교 |
+| 오류는 없는데 스타일만 사라짐 (VS Code·`npm run build` 도 조용함) | `styles.이름` 오타 → `undefined` → class가 안 붙음. `styles` 타입이 "어떤 이름이든 글자"라 TS도 못 잡아요 | Elements에서 class가 붙었는지 확인, CSS 파일의 이름과 철자 비교 |
+| `error TS2304: Cannot find name 'btn'.` | `styles.like-btn` (하이픈 이름) | camelCase로 |
+| `error TS7031: Binding element 'isActive' implicitly has an 'any' type.` | 밖으로 뺀 함수의 매개변수 타입을 안 적음 | `({ isActive }: NavLinkRenderProps)` |
 | 화면이 하얗고 Console에 `Uncaught SyntaxError: The requested module '/src/components/ProductCard.css' does not provide an export named 'default'` | 파일 이름에 `.module` 이 빠짐 (`ProductCard.css`) — 보통 CSS 파일은 이름 표를 내보내지 않아요 | 파일 이름과 import 줄을 `이름.module.css` 로 |
 | 화면에 오류 창: `Failed to resolve import "./ProductCard.module.css"` | import 경로·파일 이름 철자가 다름 | 탐색기의 실제 파일 이름과 import 줄 비교 (대소문자도!) |
 | class가 `_a_..._1_b_..._2` 처럼 한 덩어리 | 템플릿 리터럴 안에서 띄어쓰기를 빠뜨림 | `` `${styles.a} ${styles.b}` `` |
@@ -704,6 +747,9 @@ body {
 - [ ] `` `${styles.a} ${styles.b}` `` 로 여러 class를 붙일 수 있다
 - [ ] 삼항 연산자로 조건부 class를 만들 수 있다 (하트, 필터 버튼, NavLink)
 - [ ] 전역 CSS에 남길 것과 module로 보낼 것을 구분할 수 있다
+- [ ] `styles.이름` 오타는 TS가 못 잡는 이유(`CSSModuleClasses`)를 설명할 수 있다
+- [ ] `NavLinkRenderProps` 처럼 라이브러리 타입을 `import type` 으로 가져와 쓸 수 있다
+- [ ] `npm run build` 와 `npm run lint` 가 오류 없이 끝난다
 
 ---
 

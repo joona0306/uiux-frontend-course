@@ -18,7 +18,7 @@
 
 ## 기술
 
-Next.js 16 (App Router, JavaScript) · Tailwind CSS 4 · Vercel 배포 · 데이터는 `data/` 폴더의 JSON 파일
+Next.js 16 (App Router, **TypeScript**) · Tailwind CSS 4 · Vercel 배포 · 데이터는 `data/` 폴더의 TypeScript 파일(모양은 `types.ts`)
 
 ---
 
@@ -49,26 +49,27 @@ npm run dev
 
 ```
 app/                  페이지 (폴더 이름 = 주소)
-├─ layout.js          모든 페이지를 감싸는 틀 (헤더 위치)
-├─ page.js            홈  /
+├─ layout.tsx         모든 페이지를 감싸는 틀 (헤더 위치)
+├─ page.tsx           홈  /
 ├─ globals.css        Tailwind 불러오기 + tokens.css 연결
 ├─ tokens.css         디자인 토큰 (@theme static) — 디자인 리드만 수정
 └─ items/
-   ├─ page.js         목록  /items
-   └─ [id]/page.js    상세  /items/1, /items/2 ...
+   ├─ page.tsx        목록  /items
+   └─ [id]/page.tsx   상세  /items/1, /items/2 ...
 components/           여러 페이지에서 같이 쓰는 조각 (주인 1명이 관리)
-├─ Header.js
-├─ Button.js
-└─ Card.js
-data/                 화면에 보여 줄 데이터 (JSON)
-└─ items.json
+├─ Header.tsx
+├─ Button.tsx
+└─ Card.tsx
+data/                 화면에 보여 줄 데이터
+└─ items.ts           예시 데이터 (export const items: Item[])
+types.ts              데이터 한 항목의 모양 (Item) — 다른 파일에서는 import type { Item } from '@/types'
 public/images/        직접 넣는 이미지 파일 → 코드·데이터에서는 "/images/파일이름.png" (public 은 빼고 씀)
 .github/              PR·이슈 양식 (지우지 않기)
 ```
 
-- **컴포넌트 파일**은 컴포넌트 이름과 같게 **PascalCase**(단어 첫 글자 대문자): `Header.js`, `PlaceCard.js`. `import` 할 때도 대소문자를 똑같이 씁니다.
-- **`app/` 안의 폴더·라우트 파일**은 Next 규칙대로 **영어 소문자와 하이픈(-)**: `app/about-us/page.js`. 폴더 이름이 곧 주소예요.
-- 한 페이지에서만 쓰는 조각은 `components/` 아래에 페이지 이름 폴더를 만들어 둡니다. 예: `components/home/Hero.js`
+- **컴포넌트 파일**은 컴포넌트 이름과 같게 **PascalCase**(단어 첫 글자 대문자): `Header.tsx`, `PlaceCard.tsx`. `import` 할 때도 대소문자를 똑같이 씁니다.
+- **`app/` 안의 폴더·라우트 파일**은 Next 규칙대로 **영어 소문자와 하이픈(-)**: `app/about-us/page.tsx`. 폴더 이름이 곧 주소예요.
+- 한 페이지에서만 쓰는 조각은 `components/` 아래에 페이지 이름 폴더를 만들어 둡니다. 예: `components/home/Hero.tsx`
 - 예시 페이지 `app/items/` 는 팀 주제에 맞게 **이름을 바꾸거나 지워도 됩니다.** (헤더 메뉴의 주소도 함께 바꾸세요)
 
 ## 디자인 토큰

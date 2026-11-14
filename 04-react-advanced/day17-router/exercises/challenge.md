@@ -1,6 +1,6 @@
 # Day 17 도전 과제 — 이전 상품 / 다음 상품 버튼
 
-이번엔 TODO가 없어요. 아래 요구사항을 보고 직접 설계해 보세요. 고칠 파일은 `src/pages/ProductDetailPage.jsx` 하나예요.
+이번엔 TODO가 없어요. 아래 요구사항을 보고 직접 설계해 보세요. 고칠 파일은 `src/pages/ProductDetailPage.tsx` 하나예요.
 
 ## 요구사항
 1. 상세 페이지의 `← 목록으로` 링크 아래에 `← 이전 상품`, `다음 상품 →` 링크 두 개를 만드세요.
@@ -18,4 +18,4 @@
 - 목록에서 `신발` 카테고리를 골라 둔 다음 상세 페이지에 갔다가 돌아오면, 카테고리가 다시 `전체`로 돌아가요. 왜 그럴까요?
   (힌트: 페이지를 떠나면 `ProductListPage` 컴포넌트가 화면에서 사라지고, 그 안의 state도 함께 사라져요. `products`처럼 `selectedCategory` state를 App으로 끌어올리면 어떻게 될까요?)
 
-정답은 `solutions/src/pages/ProductDetailPage.jsx` 에 있어요. 먼저 스스로 끝까지 해 본 다음 비교하세요.
+정답은 `solutions/src/pages/ProductDetailPage.tsx` 에 있어요. 먼저 스스로 끝까지 해 본 다음 비교하세요.

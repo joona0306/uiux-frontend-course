@@ -37,7 +37,7 @@
 
 | 고치기 전 | 고친 뒤 |
 |---|---|
-| `9:7 warning Using <img> could result in slower LCP …  @next/next/no-img-element`<br>`9:7 warning img elements must have an alt prop …  jsx-a11y/alt-text`<br>`✖ 2 problems (0 errors, 2 warnings)` | 출력 없음 (0개) |
+| `5:28 error Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any`<br>`5:40 error Unexpected any. …  @typescript-eslint/no-explicit-any`<br>`10:9 warning 'maxSellers' is assigned a value but never used  @typescript-eslint/no-unused-vars`<br>`16:7 warning Using <img> could result in slower LCP …  @next/next/no-img-element`<br>`16:7 warning img elements must have an alt prop …  jsx-a11y/alt-text`<br>`✖ 5 problems (2 errors, 3 warnings)` | 출력 없음 (0개) — `any`→`string`, 안 쓰는 `maxSellers` 삭제, `<img>`→`Image`+`alt` |
 
 ## 7. HTML 검사
 

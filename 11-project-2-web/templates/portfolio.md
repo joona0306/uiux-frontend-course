@@ -1,6 +1,6 @@
 # 포트폴리오 정리 — ____ (이름)
 
-> D18 오전에 프로젝트마다 한 장씩 채운 뒤, 개인 포트폴리오 사이트(Day 20·24의 `projects.js`)로 옮겨요.
+> D18 오전에 프로젝트마다 한 장씩 채운 뒤, 개인 포트폴리오 사이트(Day 20·24의 `projects.ts`)로 옮겨요.
 > 채용 담당자는 "팀이 무엇을 만들었나"보다 **"이 사람이 팀에서 무엇을 했나"** 를 궁금해해요. 모든 문장의 주어를 "나"로 써 보세요.
 
 ## 프로젝트 1 · 상용 서비스 클론 (교육용)
@@ -40,7 +40,7 @@
 - [ ] 팀원 이름을 공개해도 되는지 팀원에게 물었다 (GitHub 아이디만 써도 돼요)
 - [ ] 다른 사람이 만든 화면·코드를 내가 만든 것처럼 쓰지 않았다
 
-## `projects.js` 에 옮기는 예
+## `projects.ts` 에 옮기는 예
 ```js
 {
   slug: 'green-diary-web',
@@ -51,4 +51,4 @@
   description: '문제 → 내가 만든 화면·컴포넌트 → 협업에서 한 일 → 결과 → 배운 점',
 },
 ```
-필드 이름은 [Day 20](../../04-react-advanced/day20-mini-portfolio/)·[Day 24](../../05-nextjs/day24-deploy/)에서 쓴 `projects.js` 와 같아요(`slug`, `title`, `summary`, `tags`, `thumbnail`, `description`). 링크를 넣고 싶으면 내 사이트에서 쓰는 방식대로 필드를 하나 더해요.
+필드 이름은 [Day 20](../../04-react-advanced/day20-mini-portfolio/)·[Day 24](../../05-nextjs/day24-deploy/)에서 쓴 `projects.ts` 와 같아요(`slug`, `title`, `summary`, `tags`, `thumbnail`, `description`). 링크를 넣고 싶으면 내 사이트에서 쓰는 방식대로 필드를 하나 더해요.

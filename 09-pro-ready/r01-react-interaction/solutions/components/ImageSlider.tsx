@@ -1,0 +1,76 @@
+// ===== Step 8. 지금 몇 번째 사진인지 state로 기억하기 =====
+'use client';
+
+import { useState } from 'react';
+import type { KeyboardEvent } from 'react';
+import Image from 'next/image';
+import type { Item } from '@/types';
+
+type ImageSliderProps = {
+  slides: Item[];
+};
+
+export default function ImageSlider({ slides }: ImageSliderProps) {
+  const [index, setIndex] = useState(0);
+  const current = slides[index];
+
+  // 마지막에서 '다음'을 누르면 처음으로, 처음에서 '이전'을 누르면 마지막으로
+  function showPrev() {
+    setIndex(index === 0 ? slides.length - 1 : index - 1);
+  }
+  function showNext() {
+    setIndex(index === slides.length - 1 ? 0 : index + 1);
+  }
+
+  // ===== Step 10. 화살표 키로도 넘기기 =====
+  // React 의 KeyboardEvent<HTMLElement> → JSX 요소(<section>)에 단 키 이벤트
+  function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (event.key === 'ArrowLeft') showPrev();
+    if (event.key === 'ArrowRight') showNext();
+  }
+
+  // ===== Step 9. 화면 낭독기에게 알려 주기 =====
+  return (
+    <section
+      aria-roledescription="carousel"
+      aria-label="추천 장소"
+      onKeyDown={handleKeyDown}
+      className="overflow-hidden rounded-lg border border-border bg-surface"
+    >
+      <div aria-live="polite">
+        <div role="group" aria-roledescription="slide" aria-label={current.title}>
+          <Image
+            src={current.image}
+            alt={current.title}
+            width={800}
+            height={450}
+            className="aspect-video w-full object-cover"
+          />
+          <p className="px-md pt-md text-title font-bold">{current.title}</p>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between p-md">
+        <button
+          type="button"
+          onClick={showPrev}
+          aria-label="이전 사진"
+          className="rounded-full border border-border px-md py-xs text-label"
+        >
+          ←
+        </button>
+        <p className="text-caption text-text-muted">
+          {index + 1} / {slides.length}
+        </p>
+        <button
+          type="button"
+          onClick={showNext}
+          aria-label="다음 사진"
+          className="rounded-full border border-border px-md py-xs text-label"
+        >
+          →
+        </button>
+      </div>
+    </section>
+  );
+}

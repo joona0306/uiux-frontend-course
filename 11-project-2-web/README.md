@@ -5,6 +5,8 @@
 
 이 폴더는 따라 치기 자료가 아니라 **팀이 스스로 진행하는 운영 자료**예요. 프로젝트 기간에는 강의가 없어요. 매일 아침 강사가 그날 할 일을 알려 주면, 그날의 카드(`days/dNN.md`)를 열고 "오늘 할 일"부터 진행하세요. 강사는 순회하며 피드백하고 16:30에 체크포인트를 확인해요.
 
+> 📘 이 프로젝트의 코드는 **TypeScript**(`.tsx`·`.ts`)예요. 스타터가 이미 TypeScript이고, 처음 보는 표기는 [실무 TypeScript 읽기 사전](../docs/shared/ts-reading.md)에서 찾아보세요. 타입 오류는 `npm run build` 가 알려 줘요.
+
 ## 프로젝트 목표
 - [ ] 팀이 정한 범위 안에서 **반응형 웹사이트(페이지 4~6개)** 를 Figma 시안과 같은 모습으로 구현하고 Vercel로 배포한다.
 - [ ] 이슈 → 브랜치 → PR → 리뷰 → 머지 흐름과 Notion 회의록으로 **3명이 기록을 남기며** 협업한다.
@@ -20,7 +22,7 @@
 | 인터랙션 | **모바일 메뉴 · 슬라이드(캐러셀) · 모달 중 2개 이상** (R01에서 배운 방식) |
 | 운영 데이터 | GA4 이벤트 2개 이상 (R04에서 배운 방식) → 실제 사용 데이터로 개선안 1~2개 |
 | 품질 | `npm run build`·`npm run lint` 통과, HTML 검사 오류 0, Lighthouse 접근성 점검 |
-| 기술 | Next.js 16 (App Router, JavaScript) · Tailwind CSS 4 · GitHub(Issues, Projects, Pull requests) · Vercel · Figma(Education 플랜 팀) · Notion |
+| 기술 | Next.js 16 (App Router, TypeScript) · Tailwind CSS 4 · GitHub(Issues, Projects, Pull requests) · Vercel · Figma(Education 플랜 팀) · Notion |
 | 시작점 | [`08-team-project/starter/`](../08-team-project/starter/) 로 **새 저장소**를 만듦 (프로젝트 1 저장소와 따로) |
 
 > ⚠️ 로그인·결제·서버 저장·실시간 채팅·지도 API는 넣지 않아요. 화면만 디자인하고 동작은 빼는 것은 괜찮아요(예: 문의 양식은 제출하면 "감사합니다" 문구만).

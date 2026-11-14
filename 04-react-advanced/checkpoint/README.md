@@ -2,15 +2,19 @@
 
 > 📅 과정 62일차 · [109일 목차](../../README.md)
 
+> 🤖 **AI 사용**: 🔴 오늘은 **전부 AI 없이** 해요. 내 실력이 어디까지인지 보는 날이에요.
+
 > Day 11~20에서 배운 React를 **필기 문제**와 **고장 난 앱 고치기**로 점검하는 날이에요. 점수를 매기지만, 목적은 줄 세우기가 아니라 **내가 어디를 다시 봐야 하는지** 찾는 거예요.
 > Figma로 치면 디자인 시스템 QA예요. 컴포넌트를 하나씩 눌러 보며 "사양과 다른 곳"을 찾아 고치는 일이죠. 내일부터 Next.js는 오늘 점검하는 React 문법을 **그대로** 써요.
 
 > ✍️ **오늘의 약속**: 워밍업 코드는 복사하지 말고 **직접 쳐 보세요.** 막히면 `examples/` 의 완성본과 **한 줄씩** 비교하세요. 파일 안의 `===== Step 번호. 제목 =====` 주석이 이 문서의 Step과 같아요.
 > 점검 시간에는 강사가 안내한 **열람 규칙**(무엇을 봐도 되는지)을 꼭 지켜요.
 
+> 📘 처음 보는 TypeScript 표기는 [실무 TypeScript 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요.
+
 ## 오늘의 목표
 - [ ] 코드만 보고 결과를 예상하는 필기 문제를 풀어, 내가 약한 회차를 찾을 수 있다.
-- [ ] 오류 메시지가 있는 버그와 **없는** 버그를 사양과 비교해 찾아 고칠 수 있다.
+- [ ] 오류 메시지(Console·TS 타입 오류)가 있는 버그와 **없는** 버그를 사양과 비교해 찾아 고칠 수 있다.
 - [ ] 점검 결과에 맞는 보충 자료를 골라 스스로 다시 공부할 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
@@ -20,7 +24,8 @@
 | 버그 (Bug) | 프로그램이 사양과 다르게 동작하는 곳. 고치는 일은 디버깅(Debugging) |
 | 사양 (Spec) | "이 앱은 이렇게 동작해야 한다"는 약속 목록. Figma의 시안·주석과 같아요 |
 | 오류 메시지 | Console에 빨갛게 나오는 글. **무엇이·어디서** 잘못됐는지 알려 줘요 |
-| 조용한 버그 | 오류 메시지 **없이** 결과만 틀리는 버그. 사양과 비교해야 보여요 |
+| 타입 오류 | VS Code 빨간 밑줄·`npm run build` 의 `error TS...`. 실행 **전에** TS가 찾아 주는 버그 (Day 11) |
+| 조용한 버그 | 오류 메시지 **없이** 결과만 틀리는 버그. TS도 Console도 조용해서 사양과 비교해야 보여요 |
 | 기록표 | 버그마다 증상·원인·고친 방법을 한 줄로 적는 표 |
 | 보충 학습 | 점검에서 틀린 영역을 그 회차 자료로 다시 하는 것 |
 
@@ -41,13 +46,13 @@
 3. 워밍업 프로젝트를 만들어요. (`Oxlint`, `No`)
 
 ```bash
-npm create vite@latest checkpoint-warmup -- --template react
+npm create vite@latest checkpoint-warmup -- --template react-ts
 cd checkpoint-warmup
 npm install
 npm run dev
 ```
 
-4. 첫 화면 비우기: `src/App.jsx` 를 먼저 비우고 저장 → `src/App.css` 삭제. `src/index.css` 는 `examples/src/index.css` 를 통째로 복사해 붙여 넣기. `src/components`, `src/data` 폴더를 만들고 `docs/shared/projects.js` 를 `src/data/` 에 **그대로** 복사, `public/images/` 에 `docs/shared/images/` 의 `cafe.jpg` `travel.jpg` `fitness.jpg` 복사.
+4. 첫 화면 비우기: `src/App.tsx` 를 먼저 비우고 저장 → `src/App.css` 삭제. `src/index.css` 는 `examples/src/index.css` 를 통째로 복사해 붙여 넣기. `docs/shared/types.ts` 를 `src/types.ts` 로 복사하고, `src/components`, `src/data` 폴더를 만들어 `docs/shared/projects.ts` 를 `src/data/` 에 복사한 뒤 맨 위 import 줄만 `import type { Project } from '../types.ts';` 로 고치기(Day 20 Step 2), `public/images/` 에 `docs/shared/images/` 의 `cafe.jpg` `travel.jpg` `fitness.jpg` 복사.
 
 ## 오늘 진행 순서
 
@@ -64,13 +69,19 @@ npm run dev
 ## 1. 워밍업 — 프로젝트 카드와 좋아요 개수
 
 ### 개념 이해
-손을 푸는 시간이에요. Day 20 포트폴리오 데이터(`projects.js`)로 카드 목록을 만들고, 좋아요 개수를 **App 으로 끌어올려** 맨 위에 보여 줘요. props·`map`·`key`·state·끌어올리기가 한 번에 나와요.
+손을 푸는 시간이에요. Day 20 포트폴리오 데이터(`projects.ts`)로 카드 목록을 만들고, 좋아요 개수를 **App 으로 끌어올려** 맨 위에 보여 줘요. props·`map`·`key`·state·끌어올리기가 한 번에 나와요.
 
 ### ✍️ 따라 치기 — Step 1. 프로젝트 카드 목록
-① `src/components/ProjectCard.jsx` 를 만들고 칩니다.
+① `src/components/ProjectCard.tsx` 를 만들고 칩니다.
 
-```jsx
-function ProjectCard({ project }) {
+```tsx
+import type { Project } from '../types.ts';
+
+type ProjectCardProps = {
+  project: Project;
+};
+
+function ProjectCard({ project }: ProjectCardProps) {
   return (
     <li className="project-card">
       <img className="project-image" src={project.thumbnail} alt={project.title} />
@@ -81,7 +92,7 @@ function ProjectCard({ project }) {
 
 **바로 아래에** 태그 목록과 마무리를 칩니다.
 
-```jsx
+```tsx
         <ul className="tag-list">
           {project.tags.map((tag) => (
             <li key={tag} className="tag">
@@ -97,11 +108,11 @@ function ProjectCard({ project }) {
 export default ProjectCard;
 ```
 
-② `src/App.jsx` 에 칩니다.
+② `src/App.tsx` 에 칩니다.
 
-```jsx
-import { projects } from './data/projects.js';
-import ProjectCard from './components/ProjectCard.jsx';
+```tsx
+import { projects } from './data/projects.ts';
+import ProjectCard from './components/ProjectCard.tsx';
 
 function App() {
   return (
@@ -123,20 +134,20 @@ export default App;
 카드 3장: `동네 카페 주문 앱`, `여행 일정 웹 서비스`, `운동 기록 대시보드`. 카드마다 사진, 한 줄 소개, 회색 태그 2개.
 
 ### 💥 일부러 틀려 보기
-App.jsx 의 import 를 `import projects from './data/projects.js';` (중괄호 빼기)로 바꾸고 저장해 보세요. 화면이 하얘지고 Console에:
+App.tsx 의 import 를 `import projects from './data/projects.ts';` (중괄호 빼기)로 바꿔 보세요. VS Code가 먼저 빨간 밑줄로, `npx tsc -b` 로는 이렇게 알려 줘요(폴더 경로는 `…` 로 줄였어요).
 
 ```
-Uncaught SyntaxError: The requested module '/src/data/projects.js' does not provide an export named 'default'
+src/App.tsx:1:8 - error TS2613: Module '"…/src/data/projects"' has no default export. Did you mean to use 'import { projects } from "…/src/data/projects"' instead?
 ```
-`projects.js` 는 `export const projects` 로 **이름을 붙여** 내보냈으니 `{ projects }` 로 가져와야 해요. (Day 20 Step 2) 오류 메시지의 **파일 이름**과 **`default`** 라는 말에서 원인을 찾는 연습이에요. 중괄호를 다시 넣어 두세요.
+`projects.ts` 는 `export const projects` 로 **이름을 붙여** 내보냈으니 `{ projects }` 로 가져와야 해요. (Day 20 Step 2) 오류 메시지의 **파일 이름**과 **`default`** 라는 말에서 원인을 찾는 연습이에요. 중괄호를 다시 넣어 두세요.
 
 ### ✍️ 따라 치기 — Step 2. 좋아요를 App 으로 끌어올리기
-① `src/App.jsx` 맨 위에 `import { useState } from 'react';` 를 추가하고, `function App() {` **바로 아래에** 칩니다.
+① `src/App.tsx` 맨 위에 `import { useState } from 'react';` 를 추가하고, `function App() {` **바로 아래에** 칩니다.
 
-```jsx
-  const [likedSlugs, setLikedSlugs] = useState([]);
+```tsx
+  const [likedSlugs, setLikedSlugs] = useState<string[]>([]);
 
-  function handleToggleLike(slug) {
+  function handleToggleLike(slug: string) {
     if (likedSlugs.includes(slug)) {
       setLikedSlugs(likedSlugs.filter((likedSlug) => likedSlug !== slug));
     } else {
@@ -147,7 +158,7 @@ Uncaught SyntaxError: The requested module '/src/data/projects.js' does not prov
 
 ② `<h1>My Projects</h1>` **바로 아래에** 요약을 칩니다.
 
-```jsx
+```tsx
       <p className="summary">
         프로젝트 {projects.length}개 · 좋아요 {likedSlugs.length}개
       </p>
@@ -155,7 +166,7 @@ Uncaught SyntaxError: The requested module '/src/data/projects.js' does not prov
 
 ③ `<ProjectCard ... />` 를 아래로 바꿉니다.
 
-```jsx
+```tsx
           <ProjectCard
             key={project.slug}
             project={project}
@@ -164,9 +175,21 @@ Uncaught SyntaxError: The requested module '/src/data/projects.js' does not prov
           />
 ```
 
-④ `ProjectCard.jsx` 의 첫 줄을 `function ProjectCard({ project, liked, onToggleLike }) {` 로 바꾸고, `</ul>` **바로 아래에**(태그 목록 다음) 버튼을 칩니다.
+④ `ProjectCard.tsx` 의 `type ProjectCardProps` 에 두 줄을 더하고, 함수 첫 줄의 구조 분해에도 두 이름을 넣어요.
 
-```jsx
+```tsx
+type ProjectCardProps = {
+  project: Project;
+  liked: boolean;
+  onToggleLike: (slug: string) => void;
+};
+
+function ProjectCard({ project, liked, onToggleLike }: ProjectCardProps) {
+```
+
+그리고 `</ul>` **바로 아래에**(태그 목록 다음) 버튼을 칩니다.
+
+```tsx
         <button className="like-btn" type="button" onClick={() => onToggleLike(project.slug)}>
           {liked ? '♥ 좋아요' : '♡ 좋아요'}
         </button>
@@ -177,6 +200,8 @@ Uncaught SyntaxError: The requested module '/src/data/projects.js' does not prov
 
 ### 🔍 결과 확인
 `프로젝트 3개 · 좋아요 0개` → 카페·여행 → `좋아요 2개` → 카페 다시 → `좋아요 1개`.
+
+> 💡 ③ 을 하고 ④ 를 하기 전에는 `App.tsx` 의 `<ProjectCard ...>` 에 빨간 밑줄이 보일 수 있어요. `ProjectCardProps` 에 아직 `liked` 가 없는데 넘겼기 때문이에요. ④ 까지 마치면 사라져요. 마지막에 `npm run build` 로 확인하세요.
 
 ### 🔧 바꿔보기
 - 요약의 `{likedSlugs.length}` 를 `{likedSlugs.join(', ')}` 로 바꾸면? (→ 누른 카드의 slug 가 `cafe-app, travel-web` 처럼 보여요) 확인했으면 돌려 두세요.
@@ -197,6 +222,7 @@ Uncaught SyntaxError: The requested module '/src/data/projects.js' does not prov
 `exercises/coding-test.md` 를 끝까지 읽은 뒤 시작해요. `exercises/test-shop/` 은 **버그 8개**가 숨어 있고 **기능 2개**가 빠진 MY SHOP이에요.
 
 ### 버그를 찾는 순서 (Day 11~19에서 해 온 그대로)
+0. **VS Code 빨간 밑줄·`npm run build`** → `error TS...` 가 있으면 그 **파일:줄:칸** 부터 봐요. 일부 버그는 TS가 실행 전에 알려 줘요. (전부는 아니에요!)
 1. **화면이 하얗다** → F12 → Console의 **첫 빨간 줄**을 읽어요. 무엇이(`useRoutes()`, `Too many re-renders`), 어디서(`HomePage`, 파일 이름·줄 번호)를 찾아요.
 2. **경고가 있다** → 노란·빨간 글의 컴포넌트 이름(`Check the render method of ...`)으로 파일을 찾아요.
 3. **오류는 없는데 이상하다**(조용한 버그) → 사양표의 줄을 **하나씩 직접 눌러** 보며 다른 곳을 찾아요. 폰 크기 확인은 F12 → 기기 아이콘(`Ctrl + Shift + M`).
@@ -245,18 +271,20 @@ Uncaught Error: useRoutes() may be used only in the context of a <Router> compon
 
 | 증상 (실제 메시지) | 원인 | 해결 |
 |---|---|---|
-| 화면 하양 + `Uncaught Error: useRoutes() may be used only in the context of a <Router> component.` | `<BrowserRouter>` 로 안 감쌈 | `main.jsx` (Day 17 Step 2) |
+| 화면 하양 + `Uncaught Error: useRoutes() may be used only in the context of a <Router> component.` | `<BrowserRouter>` 로 안 감쌈 | `main.tsx` (Day 17 Step 2) |
 | 화면 하양 + `Uncaught Error: Too many re-renders. ...` | `onClick={함수(값)}` 처럼 바로 실행 | `onClick={() => 함수(값)}` |
 | `Each child in a list should have a unique "key" prop.` | `map` 결과에 `key` 없음 | 겹치지 않는 값으로 `key` |
 | `/about` 본문이 비고 `Functions are not valid as a React child. ...` | `element={AboutPage}` | `element={<AboutPage />}` |
-| 화면 하양 + ``does not provide an export named 'default'`` | 이름 붙여 내보낸 것을 중괄호 없이 가져옴 | `import { projects } from ...` |
-| 모든 상세 페이지가 "찾을 수 없어요" | 문자열 `id` 와 숫자 비교 | `Number(id)` |
+| `error TS2613: ... has no default export.` (화면에서는 ``does not provide an export named 'default'``) | 이름 붙여 내보낸 것을 중괄호 없이 가져옴 | `import { projects } from ...` |
+| `error TS2367: ... the types 'number' and 'string \| undefined' have no overlap.` (모든 상세 페이지가 "찾을 수 없어요") | 문자열 `id` 와 숫자 비교 | `Number(id)` |
+| `error TS2322: Type 'void' is not assignable to type 'MouseEventHandler<HTMLButtonElement> \| undefined'.` | `onClick={함수(값)}` — 함수를 **불러서** 그 결과(`void`)를 넘김 | `onClick={() => 함수(값)}` |
+| `error TS2322: Type '() => Element' is not assignable to type 'ReactNode'.` | `element={AboutPage}` | `element={<AboutPage />}` |
 | 메뉴 이동 후 state가 사라짐 | `<a href>` 사용 | `Link`/`NavLink` |
 | 폰에서 칸 수가 사양과 반대 | 접두사 없는 class가 모바일이라는 걸 놓침 | 모바일 값을 접두사 없이, 큰 화면을 `sm:` `lg:` 로 |
 
 ## 오늘의 체크리스트 (자기 점검표)
 - [ ] 필기에서 틀린 문제의 **이유**를 지금은 말할 수 있다
-- [ ] 화면이 하얄 때 Console 첫 빨간 줄부터 읽는다
+- [ ] `error TS...` 는 파일:줄:칸부터, 화면이 하얄 때는 Console 첫 빨간 줄부터 읽는다
 - [ ] 오류 없는 버그를 사양표와 비교해 찾았다
 - [ ] 버그마다 증상·원인·고친 방법을 기록표에 적었다
 - [ ] 내 보충 자료(4장)를 정했고, 오늘 한 개 이상 다시 했다

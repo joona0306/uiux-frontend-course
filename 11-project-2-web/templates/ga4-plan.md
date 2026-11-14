@@ -22,8 +22,8 @@
 ## 2. 이벤트 설계 (D12)
 | 질문 번호 | 이벤트 이름 (영어 소문자_밑줄) | 언제 보내나 | 매개변수 (이름: 값) | 코드 위치 | 담당 | PR |
 |---|---|---|---|---|---|---|
-| 1 | `select_category` | 카테고리 버튼 클릭 | `category`: 버튼 이름 | `components/places/PlaceList.js` |  | # |
-| 2 | `open_contact_modal` | 문의 모달 열기 | `page`: 지금 주소 | `components/ContactModal.js` |  | # |
+| 1 | `select_category` | 카테고리 버튼 클릭 | `category`: 버튼 이름 | `components/places/PlaceList.tsx` |  | # |
+| 2 | `open_contact_modal` | 문의 모달 열기 | `page`: 지금 주소 | `components/ContactModal.tsx` |  | # |
 
 ### 들어오는지 확인 (D12)
 - [ ] 배포 주소에서 이벤트를 일으켰다

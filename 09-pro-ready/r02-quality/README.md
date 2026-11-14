@@ -2,8 +2,12 @@
 
 > 📅 과정 72일차 · [109일 목차](../../README.md)
 
+> 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
 > 시안을 넘기기 전에 Figma에서 **프레임마다 겹침·잘림을 훑고, 대비 플러그인을 돌리는 것**처럼, 코드도 내보내기 전에 점검해요.
 > 오늘은 "눈으로 대충"이 아니라 **도구로, 숫자와 문장으로** 점검하고 고치는 순서를 익히고, 프로젝트마다 다시 쓸 **품질 점검표**를 채워요.
+
+> 🔤 TypeScript 표기가 낯설면 [실무 TS 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요.
 
 > ✍️ **오늘의 약속**: 코드는 복사하지 말고 **직접 쳐 보세요.** 오타가 나고 그걸 고치는 과정이 공부입니다.
 > 막히면 `examples/` 폴더의 완성본과 **한 줄씩** 비교해 보세요. (파일 안의 `===== Step 번호. 제목 =====` 주석이 이 문서의 Step과 같아요.)
@@ -26,6 +30,7 @@
 | `fetchPriority="high"` | "이 그림 먼저 받아 줘" |
 | `loading="eager"` | "미루지 말고 바로 받아 줘". `next/image`의 기본값은 `lazy`(화면 가까이 올 때 받기) |
 | `prefers-reduced-motion` | 운영체제의 "애니메이션 줄이기" 설정을 CSS에서 알아보는 조건 |
+| `@typescript-eslint/…` 규칙 | ESLint가 **TypeScript 코드의 습관**을 검사하는 규칙 묶음. 예: `no-explicit-any`(`any` 쓰지 마), `no-unused-vars`(안 쓰는 변수) |
 | W3C HTML 검사기 | 웹 표준 단체(W3C)가 운영하는 HTML 문법 검사 사이트 (validator.w3.org/nu) |
 | Error / Warning / Info | 검사 결과의 무게: 꼭 고칠 것 / 고치면 좋은 것 / 참고 |
 
@@ -142,8 +147,8 @@ R01을 막 끝낸 `pro-ready` 홈을 Lighthouse 13.6(모바일)으로 돌렸을 
 그래서 우리 규칙은 **"보조 글자색은 흰 바탕(카드·헤더·모달 안)에서만, 회색 페이지 바탕 위 글자는 `text-text`"** 예요(스타터 README "디자인 토큰"과 같아요). 토큰 값은 바꾸지 않아요.
 
 ### 💥 일부러 만들어 보기 — Step 3. 대비 실패를 일부러 만들고 고치기
-1. `app/page.js`의 설명 문장 `<p className="max-w-xl text-body text-text">`에서 `text-text`를 **`text-text-muted`로 바꾸고** 저장해요. 바로 위에 Step 주석도 쳐 두세요.
-```jsx
+1. `app/page.tsx`의 설명 문장 `<p className="max-w-xl text-body text-text">`에서 `text-text`를 **`text-text-muted`로 바꾸고** 저장해요. 바로 위에 Step 주석도 쳐 두세요.
+```tsx
       {/* ===== Step 3. 대비 실패를 일부러 만들고 고치기 ===== */}
       {/* 회색 페이지 바탕(bg-background) 위 글자는 text-text. text-text-muted 는 흰 바탕(bg-surface)에서만 */}
       <p className="max-w-xl text-body text-text-muted">
@@ -196,15 +201,15 @@ LCP resources shouldn't use loading=lazy       ✗
 첫 화면의 큰 그림(LCP)이 **슬라이드의 첫 사진**인데, `next/image` 기본값인 `loading="lazy"`(나중에 받기)로 되어 있다는 뜻이에요. Next.js 공식 문서는 이런 그림에 대부분 **`loading="eager"` 또는 `fetchPriority="high"`** 를 쓰라고 해요. (예전 자료나 AI가 권하는 `priority`는 Next.js 16에서 권장하지 않아요)
 
 ### ✍️ 따라 치기 — Step 4. 첫 화면의 큰 사진 먼저 받기
-`components/ImageSlider.js`의 `<Image` 속성에서 `height={450}` **아래**에 추가해요.
-```jsx
+`components/ImageSlider.tsx`의 `<Image` 속성에서 `height={450}` **아래**에 추가해요.
+```tsx
             // ===== Step 4. 첫 화면의 큰 사진 먼저 받기 =====
             // 첫 화면에서 가장 큰 그림(LCP)이라 미루지 말고(eager) 먼저(high) 받아요
             loading="eager"
             fetchPriority="high"
 ```
-상세 페이지 `app/items/[id]/page.js`의 `<Image`에도 `height={450}` **아래**에 추가해요. (R01 기본 과제로 `ImageZoomButton`을 넣었다면, 그 파일의 **버튼 안** `Image`에 넣어요)
-```jsx
+상세 페이지 `app/items/[id]/page.tsx`의 `<Image`에도 `height={450}` **아래**에 추가해요. (R01 기본 과제로 `ImageZoomButton`을 넣었다면, 그 파일의 **버튼 안** `Image`에 넣어요)
+```tsx
         // Step 4 — 상세 페이지 첫 화면의 큰 사진
         loading="eager"
         fetchPriority="high"
@@ -215,14 +220,14 @@ LCP resources shouldn't use loading=lazy       ✗
 ### ✍️ 따라 치기 — Step 5. 실제 보이는 크기 알려 주기(sizes)
 `sizes`가 없으면 브라우저는 "이 사진은 화면 폭 가득(100vw)"이라고 가정해서, 작게 보이는 사진도 큰 파일을 받을 수 있어요(Next.js 문서). 실제 폭을 알려 줘요.
 
-`components/ImageSlider.js`의 `fetchPriority="high"` **아래**에:
-```jsx
+`components/ImageSlider.tsx`의 `fetchPriority="high"` **아래**에:
+```tsx
             // ===== Step 5. 실제 보이는 크기 알려 주기(sizes) =====
             // 슬라이드는 최대 672px(max-w-2xl), 그보다 좁은 화면에서는 화면 폭 가득
             sizes="(min-width: 704px) 672px, 100vw"
 ```
-`components/Card.js`의 `height={450}` **아래**에:
-```jsx
+`components/Card.tsx`의 `height={450}` **아래**에:
+```tsx
         // Step 5 — 목록 격자: 1024px 이상 3열, 640px 이상 2열, 그보다 좁으면 1열
         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
 ```
@@ -280,23 +285,25 @@ LCP resources shouldn't use loading=lazy       ✗
 ## 6. ESLint — 코드 습관 검사
 
 ### 개념 이해
-Day 24에서 `npm run lint`를 처음 돌렸죠. Next.js 16부터는 `next lint` 명령이 없어지고 **ESLint를 직접**(`eslint`) 실행해요. 우리 설정(`eslint.config.mjs`)은 Next.js 공식 권장 설정 `core-web-vitals`예요.
+Day 24에서 `npm run lint`를 처음 돌렸죠. Next.js 16부터는 `next lint` 명령이 없어지고 **ESLint를 직접**(`eslint`) 실행해요. 우리 설정(`eslint.config.mjs`)은 Next.js 공식 권장 설정 두 가지예요. `core-web-vitals`(성능·접근성·React 규칙)와 **`typescript`**(TypeScript 규칙, `@typescript-eslint`).
 
 | 잡아 주는 것 (예) | 규칙 이름 |
 |---|---|
 | `<img>` 대신 `next/image`를 쓰라 | `@next/next/no-img-element` |
 | `<img>`에 `alt`가 없다 | `jsx-a11y/alt-text` |
 | 훅을 조건문 안에서 부른다 등 | `react-hooks/...` |
+| `any`를 쓴다 (타입 검사를 꺼 버림) | `@typescript-eslint/no-explicit-any` — **error** |
+| 만들고 쓰지 않은 변수·import | `@typescript-eslint/no-unused-vars` — warning |
 
-> ⚠️ 우리 설정은 **쓰지 않는 변수·import**는 잡지 않아요(직접 확인함). 그건 눈으로 정리해요.
+> 💡 같은 `npm run lint`인데 심각도가 달라요. `any`는 **error**, 안 쓰는 변수는 **warning**이에요. `build`는 ESLint를 돌리지 않아서 error가 있어도 빌드는 통과해요(우리가 확인했어요). 그래서 배포 전에 `npm run lint`를 **따로** 돌려야 해요.
 
 ### 💥 일부러 틀려 보기 — Step 7. ESLint 경고 읽기
-`app/page.js`의 `<h1 ...>` **바로 아래**에 한 줄을 넣고 저장 → 터미널에서 `npm run lint`.
-```jsx
+`app/page.tsx`의 `<h1 ...>` **바로 아래**에 한 줄을 넣고 저장 → 터미널에서 `npm run lint`.
+```tsx
       <img src="/images/river.jpg" />
 ```
 ```
-C:\...\pro-ready\app\page.js
+C:\...\pro-ready\app\page.tsx
   10:7  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. ...  @next/next/no-img-element
   10:7  warning  img elements must have an alt prop, either with meaningful text, or an empty string for decorative images  jsx-a11y/alt-text
 
@@ -307,6 +314,29 @@ C:\...\pro-ready\app\page.js
 - `warning`은 빌드를 막지 않지만, 점검표 기준은 **0개**예요.
 
 확인했으면 그 줄을 지우고 `npm run lint`를 다시 → 아무것도 안 나오면 통과.
+
+### 💥 일부러 틀려 보기 — Step 7½. TypeScript 규칙 경고 읽기
+`app/page.tsx`의 `HomePage` **위**에 함수 하나와 변수 하나를 넣고 저장 → `npm run lint`.
+```tsx
+function formatHours(open: any, close: any) {
+  return `${open} ~ ${close}`;
+}
+```
+그리고 `HomePage` 함수 안 맨 위에 `const maxSellers = 30;`을 넣어요. (쓰지 않을 변수예요)
+```
+app\page.tsx
+   5:28  error    Unexpected any. Specify a different type          @typescript-eslint/no-explicit-any
+   5:40  error    Unexpected any. Specify a different type          @typescript-eslint/no-explicit-any
+  10:9   warning  'maxSellers' is assigned a value but never used   @typescript-eslint/no-unused-vars
+
+✖ 3 problems (2 errors, 1 warning)
+```
+(실제 출력은 칸 사이가 더 넓고 파일 전체 경로가 맨 위에 나와요. 줄·칸 숫자는 넣은 위치에 따라 달라요)
+- `5:28` = 5번째 줄 28번째 글자. `any`가 **두 번** 있어서 두 개예요.
+- `any`는 "이 값은 아무거나"라며 타입 검사를 **끄는** 표기예요([읽기 사전](../../docs/shared/ts-reading.md) 3절). 고치는 법: 실제 타입(`string`)으로 바꾸기. `maxSellers`는 쓰지 않는 값이니 **지우기**.
+- `error`와 `warning`의 차이: error가 있으면 `npm run lint`가 **실패**(종료 코드 1)로 끝나요. 우리 점검표 기준은 둘 다 **0개**예요.
+
+확인했으면 두 줄을 지우고 `npm run lint`를 다시 → 아무것도 안 나오면 통과.
 
 ---
 
@@ -356,7 +386,7 @@ Info: Trailing slash on void elements has no effect and interacts badly with unq
    - HTML 검사는 이 사이트를 배포하지 않으니, 검사기에서 **text input**(직접 입력) 방식을 골라, 브라우저에서 `Ctrl + U`(페이지 소스 보기) → 전체 복사 → 붙여 넣기로 검사해요.
 3. 찾은 문제를 고치고 다시 돌려서 **접근성·SEO 100, 320px 가로 넘침 없음, `npm run lint` 0개**를 만들어요.
 
-할 일 요약 — 숨겨 둔 문제는 **9개**예요 (`app/layout.js` 2개, `app/page.js` 7개):
+할 일 요약 — 숨겨 둔 문제는 **11개**예요 (`app/layout.tsx` 2개, `app/page.tsx` 9개):
 1. 검색 결과에 보일 설명이 없다 (SEO)
 2. 문서 언어가 없다 (접근성·HTML 검사)
 3. 이미지가 `<img>`이고 `alt`가 없다 (ESLint 2개·접근성)
@@ -366,11 +396,13 @@ Info: Trailing slash on void elements has no effect and interacts badly with unq
 7. 회색 글자 대비가 부족하다 (접근성)
 8. 링크 안에 버튼이 있다 (HTML 검사)
 9. 아이콘 버튼에 이름이 없고 너무 작다 (접근성 — 이 사이트에서는 Lighthouse `Touch targets do not have sufficient size or spacing.`도 실제로 떴어요. 고칠 때 기준은 F06 터치 크기 규칙 44px)
+10. `any`를 썼다 (ESLint error 2개 — `@typescript-eslint/no-explicit-any`, 타입 검사를 꺼 버림)
+11. 쓰지 않는 변수가 있다 (ESLint warning — `@typescript-eslint/no-unused-vars`)
 
 ### 도전 과제 — 내 R01 결과물 점검표 완성
 R01 기본·도전 과제(사진 크게 보기, 탭)까지 넣은 `pro-ready`의 **모든 페이지**를 오늘 순서로 점검하고, 배포 주소 기준으로 점검표를 끝까지 채우세요. 특히 탭과 모달을 넣은 상세 페이지를 W3C 검사기로 검사해 보세요. 모달이 두 개인데 `id`가 겹치지 않는지(R01 `useId`)도 확인 포인트예요.
 
-정답: `solutions/quality-lab/`(고친 사이트, 고친 곳마다 "고침 ①~⑨" 주석)과 `solutions/quality-checklist-example.md`(채운 점검표 예시). `examples/`는 오늘 Step 1~9를 마친 `pro-ready`예요.
+정답: `solutions/quality-lab/`(고친 사이트, 고친 곳마다 "고침 ①~⑪" 주석)과 `solutions/quality-checklist-example.md`(채운 점검표 예시). `examples/`는 오늘 Step 1~9를 마친 `pro-ready`예요.
 
 ---
 
@@ -385,7 +417,9 @@ R01 기본·도전 과제(사진 크게 보기, 탭)까지 넣은 `pro-ready`의
 | `Lists do not contain only <li> elements …` / 검사기 `Element "div" not allowed as child of element "ul" in this context.` | `<ul>` 바로 안에 `<div>` | `<li>`로 바꾸거나 목록 밖으로 |
 | 검사기 `The element "button" must not appear as a descendant of the "a" element.` | `<a>` 안에 `<button>` | 둘 중 하나만. 이동이면 `Link`, 동작이면 `button` |
 | `Buttons do not have an accessible name` | 아이콘만 있는 버튼 | `aria-label="…"` |
-| `Document does not have a meta description` | `metadata`에 `description` 없음 | `layout.js` 또는 페이지의 `metadata.description` |
+| `Unexpected any. Specify a different type` (`@typescript-eslint/no-explicit-any`, error) | `any`로 타입 검사를 꺼 둠 | 실제 타입(`string` 등)으로 |
+| `'이름' is assigned a value but never used` (`@typescript-eslint/no-unused-vars`, warning) | 만들고 쓰지 않은 변수 | 지우기 |
+| `Document does not have a meta description` | `metadata`에 `description` 없음 | `layout.tsx` 또는 페이지의 `metadata.description` |
 | 고쳤는데 Lighthouse 결과가 그대로 | `npm run start`가 **예전 빌드**를 보여 줌 | `Ctrl + C` → `npm run build` → `npm run start` |
 | 검사기에 `localhost` 주소를 넣었더니 못 가져옴 | 검사기는 내 컴퓨터 주소에 못 들어와요 | 배포 주소로, 또는 text input에 소스 붙여 넣기 |
 
@@ -394,7 +428,7 @@ R01 기본·도전 과제(사진 크게 보기, 탭)까지 넣은 `pro-ready`의
 - [ ] Lighthouse 항목을 펼쳐 문제 요소와 영어 원문을 찾을 수 있다
 - [ ] "보조 글자색은 흰 바탕에서만" 규칙으로 대비 문제를 고칠 수 있다
 - [ ] 첫 화면 큰 사진에 `loading="eager"`·`fetchPriority="high"`, 폭이 바뀌는 사진에 `sizes`를 넣는다
-- [ ] `npm run lint` 경고를 읽고 0개로 만든다
+- [ ] `npm run lint` 결과(error·warning, `any`·안 쓰는 변수 포함)를 읽고 0개로 만든다
 - [ ] 배포 주소를 W3C 검사기로 검사하고 Error/Info를 구분한다
 - [ ] `docs/quality-checklist.md`를 채웠다
 

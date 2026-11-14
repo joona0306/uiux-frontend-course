@@ -8,7 +8,7 @@
 - 만든 때: 2026년 11월 (UIUX 과정 R05 개인 실습 예시)
 
 ## 기술
-Next.js 16 (App Router, JavaScript) · Tailwind CSS 4 · Vercel · (선택) Google 애널리틱스 4
+Next.js 16 (App Router, TypeScript) · Tailwind CSS 4 · Vercel · (선택) Google 애널리틱스 4
 
 ## 구현한 것
 - [x] 반응형: 640px 미만 1열, 640px 이상 2열, 1024px 이상 3열 + 간격 `md` → `lg`

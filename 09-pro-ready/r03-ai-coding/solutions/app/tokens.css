@@ -32,7 +32,7 @@
   --radius-lg: 16px;
   --radius-full: 9999px;
 
-  /* 글꼴 — app/layout.js 에서 불러온 Noto Sans KR 을 먼저 씁니다 */
+  /* 글꼴 — app/layout.tsx 에서 불러온 Noto Sans KR 을 먼저 씁니다 */
   --font-sans: var(--font-noto-sans-kr), 'Malgun Gothic', sans-serif;
 
   /* 텍스트 스타일 — Figma: Text styles (크기 / 줄 높이) */

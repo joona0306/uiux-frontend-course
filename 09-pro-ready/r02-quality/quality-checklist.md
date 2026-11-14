@@ -59,7 +59,7 @@
 
 ## 6. ESLint (R02 Step 7)
 
-- [ ] `npm run lint` → 경고·오류 0개
+- [ ] `npm run lint` → error·warning 0개 (`any`·안 쓰는 변수 포함)
 - 남긴 경고가 있다면 이유:
 
 ## 7. HTML 검사 — W3C (R02 Step 8)

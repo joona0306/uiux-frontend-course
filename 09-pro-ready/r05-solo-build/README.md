@@ -2,8 +2,12 @@
 
 > 📅 과정 75–77일차 · [109일 목차](../../README.md)
 
+> 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
 > 사흘 동안 **혼자서** 처음부터 끝까지 해 봐요: 내 Figma 시안 한 화면 → Next.js + Tailwind 코드 → 품질 점검 → Vercel 배포 → Figma에 Dev resource 연결.
 > 프로젝트 1·2에서는 이 흐름을 팀으로, 더 크게 해요. 그 전에 **혼자서 한 바퀴** 돌아 보며 어디서 막히는지 알아 두는 리허설이에요.
+
+> 🔤 팀 스타터는 **TypeScript**예요. 파일은 `.tsx`/`.ts`, 타입 오류는 `npm run build`가 알려 줘요. 낯선 표기는 [실무 TS 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요. 오류 메시지는 **파일(줄,칸) → 오류 번호 → 설명** 순서로 읽어요(Day 11).
 
 > 이 회차는 새 기술을 배우지 않아요. 막히면 아래 **"막히면 볼 곳"** 의 회차로 돌아가 그 부분만 다시 보세요.
 > 코드는 여전히 **직접 쳐요.** 앞 회차 파일을 통째로 복사하지 말고, 열어 놓고 보면서 내 화면에 맞게 쳐요.
@@ -58,7 +62,7 @@
 | 09:30–10:30 | 팀 스타터 복사로 새 프로젝트 `my-solo`(이름 자유) 만들기 → `npm install` → `npm run dev` → **첫 커밋 + GitHub 새 저장소(Public) push** | R01 준비하기·커밋하기, Day 10 |
 | 10:30–12:00 | Figma 변수 → `app/tokens.css` 옮기기 (색·간격·모서리·글자). 보조 글자색 `text-text-muted`는 흰 바탕(`bg-surface`)에서만 (R02 Step 3) | Day 25, 스타터 README "디자인 토큰", R02 Step 3 |
 | 13:00–14:30 | 화면을 **덩어리로 나누기**: Figma 레이어 → 컴포넌트 표 (`solo-plan.md` 2절) | Day 26 대응표 |
-| 14:30–17:00 | 공통 컴포넌트 2개 이상 만들기 (예: `Button`, `ProductCard`) + 데이터 파일(`data/*.json`)로 목록 그리기 | Day 26 Step 2~7, Day 23 |
+| 14:30–17:00 | 공통 컴포넌트 2개 이상 만들기 (예: `Button`, `ProductCard`) + 데이터 파일(`data/*.ts`, `Product[]` 타입)로 목록 그리기 | Day 26 Step 2~7, Day 23 |
 | 17:00–17:30 | 커밋·푸시, `solo-plan.md` 3절 "오늘 한 일" | 아래 "커밋하기" |
 
 ### 완료 기준 (1일차)
@@ -135,12 +139,13 @@
 | 파일 | 무엇 | 쓴 회차 |
 |---|---|---|
 | `app/tokens.css` | 스타터 토큰 그대로 (`text-muted`는 흰 바탕에서만 쓰는 규칙을 주석으로) | Day 25, R02 |
-| `app/layout.js` | 본문 바로가기, 헤더·푸터, GA4(환경 변수 있을 때만) | R01, R04 |
-| `app/page.js` | 서버 컴포넌트에서 `data/products.json` 읽기 | Day 23 |
-| `components/ProductBrowser.js` | 검색·카테고리(`aria-pressed`)·개수(`role="status"`)·빈 결과·좋아요 state, `select_category` 이벤트 | Day 16, R03, R04 |
-| `components/ProductCard.js` | Figma ProductCard ↔ props, `sizes`, 좋아요 아이콘 버튼 44px | Day 26, R02 |
-| `components/Header.js` + `MobileMenu.js` | 넓은 메뉴 / 모바일 메뉴 | R01 |
-| `app/privacy/page.js` | 개인정보 처리방침 | R04 |
+| `app/layout.tsx` | 본문 바로가기, 헤더·푸터, GA4(환경 변수 있을 때만) | R01, R04 |
+| `app/page.tsx` | 서버 컴포넌트에서 `data/products.ts`(`products: Product[]`) 읽기 | Day 23 |
+| `types.ts` | `Category`·`Product` 타입 (`docs/shared/types.ts` 그대로) | Day 14 |
+| `components/ProductBrowser.tsx` | 검색·카테고리(`aria-pressed`)·개수(`role="status"`)·빈 결과·좋아요 state, `select_category` 이벤트 | Day 16, R03, R04 |
+| `components/ProductCard.tsx` | Figma ProductCard ↔ props, `sizes`, 좋아요 아이콘 버튼 44px | Day 26, R02 |
+| `components/Header.tsx` + `MobileMenu.tsx` | 넓은 메뉴 / 모바일 메뉴 | R01 |
+| `app/privacy/page.tsx` | 개인정보 처리방침 | R04 |
 | `docs/quality-checklist.md` | 이 예시를 실제로 점검한 결과 | R02 |
 | `README.md` | `readme-template.md`를 채운 예 | 이 회차 |
 
@@ -152,6 +157,8 @@
 |---|---|---|
 | ``You're importing a module that depends on `useState` into a React Server Component module. …`` | state를 쓰는 파일에 `'use client'` 없음 | 그 파일 첫 줄에 `'use client';` (R01·R03) |
 | `ReferenceError: window is not defined` (빌드) | 컴포넌트 본문에서 `window` 사용 | 클릭 함수나 `useEffect` 안으로 (R03) |
+| `error TS2322: Type '{ id: number; name: string; category: string; … }[]' is not assignable to type 'Product[]'.` … 끝줄 `Type 'string' is not assignable to type 'Category'.` (`npm run build`) | `.json` 을 import 하면 `category` 가 `string` 으로 읽혀서 `Product[]` 에 못 넣음 | 데이터를 `data/products.ts` 에 `products: Product[]` 로 두기 (Day 14). `as Product[]` 로 우기면 오타도 못 잡아요 |
+| 타입 오류가 많이 나서 어디부터 볼지 모르겠음 | 한 오류가 다른 오류를 낳음 | **첫 번째 오류부터**, 파일(줄,칸)로 가서 고치고 다시 `npm run build` ([읽기 사전](../../docs/shared/ts-reading.md) 6절) |
 | 토큰 클래스(`bg-primary`)가 안 먹음 | `tokens.css`의 이름이 `--color-`로 시작하지 않음, 또는 `globals.css`에서 `@import './tokens.css'`를 지움 | 스타터 `globals.css`와 비교 |
 | `max-w-md`가 16px로 좁아짐 | 간격 토큰 `md`와 이름이 겹침 | `max-w-xl` 이상이나 `max-w-[28rem]` (스타터 README) |
 | 배포 사이트에서만 이미지가 안 나옴 | 파일 이름 대소문자가 코드와 다름 (`Shirt.jpg` vs `shirt.jpg`) | 파일 이름과 코드를 똑같이 (Day 24 표) |

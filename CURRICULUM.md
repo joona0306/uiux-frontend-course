@@ -13,8 +13,8 @@
 | 2. Figma·UX | 22–29 | 8 | 서비스 분석·리서치 → 사용자 여정·IA·와이어프레임 → 컴포넌트·Variables·반응형 프레임 → 프로토타입·사용성 테스트, AI 디자인 도구 기록 |
 | 3. JavaScript | 30–45 | 16 | 변수~배열·객체, DOM·이벤트, 모바일 메뉴·탭·아코디언·슬라이드·`<dialog>` 모달·폼 검사, 모듈·fetch, 디버깅 — 퍼블리싱 페이지에 동작 붙이기 |
 | 4. Git·GitHub 협업 | 46–48 | 3 | 버전 기록, GitHub·Pages 배포, 브랜치·PR·리뷰·충돌 해결 |
-| 5. React | 49–62 | 14 | 컴포넌트·props·state·폼·useEffect, Router, CSS Modules, Tailwind, 미니 포트폴리오 |
-| 6. Next.js · Figma → 코드 | 63–70 | 8 | App Router, 동적 라우트, 서버/클라이언트 컴포넌트, Vercel 배포, Figma 토큰·컴포넌트를 코드로 + Dev resource 연결 |
+| 5. React (TypeScript) | 49–62 | 14 | 컴포넌트·props·state·폼·useEffect, Router, CSS Modules, Tailwind, 미니 포트폴리오 — 처음부터 TypeScript로(props·데이터 타입, 이벤트 타입, 타입 오류 읽기) |
+| 6. Next.js · Figma → 코드 (TypeScript) | 63–70 | 8 | App Router, 동적 라우트, 서버/클라이언트 컴포넌트, Vercel 배포, Figma 토큰·컴포넌트를 코드로 + Dev resource 연결 |
 | 7. 실무 준비 | 71–80 | 10 | 접근성 있는 React 인터랙션, 반응형·품질 점검(Lighthouse·린트), AI 코딩 도구, GA4 운영 데이터, 개인 실습(시안 → 배포), 팀 리허설, 프로젝트 준비 |
 | 8. 프로젝트 1 · 상용 서비스 클론 | 81–91 | 11 | 분석 → Figma 재설계 → Next.js 구현 → 배포 → 발표 |
 | 9. 프로젝트 2 · 반응형 웹사이트 | 92–108.5 | 17.5 | 자체 기획 → Figma → Next.js → 배포 → 운영 데이터·개선 → 발표 → 포트폴리오 |
@@ -28,6 +28,7 @@
 - **토큰 한 벌**: W17 CSS 변수 → F05 Figma Variables → Day 25 Tailwind `@theme static` 까지 같은 이름(`--color-primary`, `--spacing-md` …).
 - **Figma 파일 한 개**: F01에서 Education 팀 안에 만든 `my-shop-design` 을 F 단원 내내 키우고, Day 25·26에서 다시 열어 코드로 옮긴다.
 - **브레이크포인트**: 640 · 768 · 1024 (목록 1 → 2 → 3열, 머리글은 768에서 한 줄) — CSS·Figma·Tailwind 모두 같다.
+- **언어**: JavaScript 기초(30–48일)는 Vanilla JS, React부터는 TypeScript. 실무·Figma Make·AI가 주는 코드를 읽을 수 있게, 실무에서 자주 보는 TS 표기(`interface`·제네릭·`Record`·`Omit`·`satisfies`·`PageProps` 등)를 **회차마다 만드는 프로젝트 코드 안에서 직접 쓴다**(`docs/TS-도입-설계.md`). 처음 보는 표기는 `docs/shared/ts-reading.md` 사전에서 찾아본다.
 - **포트폴리오**: Day 20(React) → Day 24(Next.js, Vercel) → 프로젝트 1·2 결과물.
 
 ## 3. 프로젝트 운영 원칙

@@ -11,6 +11,7 @@
      .detail-name             →  .name
      .detail-price            →  .price
      .detail-like             →  .likeBtn
+     .detail-cart             →  .cartBtn
      .back-link               →  .backLink
    그리고 새 class 하나를 더 만드세요.
      .liked  →  background: #ff3b30; color: #ffffff;   (좋아요한 상태의 버튼) */

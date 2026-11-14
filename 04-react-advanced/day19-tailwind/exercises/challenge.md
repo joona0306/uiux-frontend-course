@@ -1,7 +1,7 @@
 # Day 19 도전 과제 — 소개 페이지 새로 디자인하기 (반응형)
 
 Tailwind를 설치한 뒤 소개 페이지를 보면 문단 사이 간격이 사라져 답답하죠? (Preflight가 `p` 의 기본 여백을 지웠기 때문이에요.)
-이번엔 TODO 없이, 아래 "디자인 시안 설명"을 보고 `src/pages/AboutPage.jsx` 를 **Tailwind만으로** 다시 만들어 보세요.
+이번엔 TODO 없이, 아래 "디자인 시안 설명"을 보고 `src/pages/AboutPage.tsx` 를 **Tailwind만으로** 다시 만들어 보세요.
 
 ## 디자인 시안 설명
 ```
@@ -39,4 +39,4 @@ Tailwind를 설치한 뒤 소개 페이지를 보면 문단 사이 간격이 사
 - 글자 사이 넓게: `tracking-widest`, 줄 간격: `leading-relaxed`, 대문자: `uppercase`
 - 그림자 크기 바꾸기: `shadow-sm` → `hover:shadow-md`, 움직임을 부드럽게: `transition`
 
-정답은 `solutions/src/pages/AboutPage.jsx` 에 있어요. 먼저 스스로 끝까지 해 본 다음 비교하세요.
+정답은 `solutions/src/pages/AboutPage.tsx` 에 있어요. 먼저 스스로 끝까지 해 본 다음 비교하세요.

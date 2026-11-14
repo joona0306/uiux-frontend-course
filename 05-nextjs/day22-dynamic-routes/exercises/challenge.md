@@ -15,4 +15,4 @@
 - 이전 = `projects[번호 - 1]`, 다음 = `projects[번호 + 1]`. 배열에 없는 번호를 꺼내면 `undefined`가 나와요.
 - "있을 때만 보여 주기"는 Day 14에서 배운 조건부 렌더링(`&&`)으로 해결할 수 있어요.
 
-정답 예시는 `solutions/app/projects/[slug]/page.js`에 있어요. 먼저 스스로 해 본 다음 비교하세요.
+정답 예시는 `solutions/app/projects/[slug]/page.tsx`에 있어요. 먼저 스스로 해 본 다음 비교하세요.

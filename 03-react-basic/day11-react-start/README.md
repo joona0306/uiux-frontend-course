@@ -2,18 +2,23 @@
 
 > 📅 과정 49일차 · [109일 목차](../../README.md)
 
+> 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
 > Day 08에서는 데이터가 바뀔 때마다 `render()`를 **직접 불러** 화면을 다시 그렸죠?
 > React는 그 "다시 그리기"를 대신해 주는 도구예요. Figma에서 **메인 컴포넌트**를 고치면 인스턴스가 저절로 바뀌는 것처럼요.
 > 오늘은 React 프로젝트를 만들고, React에서 화면을 쓰는 문법 **JSX** 를 배워 프로필 카드를 만듭니다.
+> React 코드는 처음부터 **TypeScript**(타입스크립트)로 써요. JS 단원에서 배운 코드에 "이 값은 글자예요, 숫자예요" 같은 **타입**을 붙인 것이에요. 실무 React 코드도, Figma Make·AI가 주는 코드도 대부분 TypeScript예요.
+> 📖 처음 보는 TS 표기는 [실무 TS 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요.
 
 > ✍️ **오늘의 약속**: 코드는 복사하지 말고 **직접 쳐 보세요.** 오타가 나고 그걸 고치는 과정이 공부입니다.
-> 막히면 `examples/` 폴더의 완성본과 **한 줄씩** 비교해 보세요. (`examples/step4-clear-app/` 처럼 Step 번호별 폴더에 그 단계의 `src` 파일이 들어 있어요. Step 1~3은 설치·터미널 작업이라 폴더가 없어요.)
+> 막히면 `examples/` 폴더의 완성본과 **한 줄씩** 비교해 보세요. (`examples/step4-clear-app/` 처럼 Step 번호별 폴더에 그 단계의 `src` 파일이 들어 있어요. Step 1~3과 Step 10은 설치·터미널 작업이라 폴더가 없어요.)
 > 💾 코드를 여러 조각으로 나눠 칠 때, 조각을 다 치기 전에 저장하면 오류 창이 뜰 수 있어요. 마지막 조각까지 치고 저장하면 사라져요.
 
 ## 오늘의 목표
 - [ ] Node.js LTS를 설치하고 터미널에서 `node -v`로 버전을 확인할 수 있다.
 - [ ] `npm create vite@latest`로 React 프로젝트를 만들고 `npm run dev`로 브라우저에 띄울 수 있다.
 - [ ] JSX 규칙 4가지(하나의 부모, `className`, 닫는 태그, `{}` 안의 JS)를 지켜 프로필 카드를 만들 수 있다.
+- [ ] 변수에 `: string`, `: number` 타입을 붙이고, `npm run build` 가 알려 주는 타입 오류(`TS2322` 등)를 읽고 고칠 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
 | 용어 | 쉬운 뜻 |
@@ -30,7 +35,15 @@
 | 개발 서버 (Dev server) | 내 컴퓨터 안에서만 도는 작은 웹 서버. Live Server와 비슷한 역할 |
 | `localhost` (로컬호스트) | "바로 이 컴퓨터"를 뜻하는 주소. `http://localhost:5173` = 내 컴퓨터의 5173번 문 |
 | 컴포넌트 (Component) | 화면 조각을 만드는 **함수**. 오늘은 `App` 하나만 쓰고, Day 12에서 여러 개로 나눠요 |
-| JSX (제이에스엑스) | JavaScript 안에 HTML처럼 생긴 화면 코드를 쓰는 문법. 파일 확장자는 `.jsx` |
+| JSX (제이에스엑스) | JavaScript 안에 HTML처럼 생긴 화면 코드를 쓰는 문법 |
+| TypeScript (타입스크립트, TS) | JavaScript + **타입**. 타입 부분은 실행할 때 지워지고, 남는 것은 우리가 아는 JS예요 |
+| 타입 (Type) | 값의 종류(모양) 설명서. `string`(글자), `number`(숫자), `boolean`(참/거짓) 등 |
+| 타입 표기 (Type annotation) | 변수 이름 뒤에 `: string` 처럼 붙여 "이 상자에는 글자만"이라고 적는 것 |
+| 추론 (Inference) | 타입을 안 적어도 TS가 **처음값을 보고 알아서** 타입을 정하는 것. `const career = 2` → 숫자 |
+| `.tsx` / `.ts` | TypeScript 파일 확장자. JSX(화면 코드)가 있으면 `.tsx`, 없으면 `.ts` |
+| `tsc` (티에스씨) | TypeScript 검사기(컴파일러). 코드의 타입이 맞는지 검사해요. `npm run build` 가 먼저 실행해요 |
+| 타입 오류 | 타입이 안 맞는다는 알림. `src/App.tsx:3:9 - error TS2322: ...` 처럼 **파일:줄:칸**, **오류 번호(TS숫자)**, 설명이 나와요 |
+| `npm run build` | 배포용 결과물(`dist/`)을 만드는 명령. 우리 프로젝트에서는 **타입 검사(`tsc -b`)를 먼저** 하고, 통과해야 만들어요 |
 | 프래그먼트 (Fragment) | `<>` `</>`. 화면에 아무 흔적도 남기지 않는 "투명 포장지" |
 | HMR (Hot Module Replacement) | 저장하면 새로고침 없이 바뀐 부분만 화면에 바로 반영되는 기능 |
 | `{/* */}` | JSX 안에서 쓰는 주석. 일반 JS 주석 `//`은 JSX 태그 사이에서는 못 쓴다 |
@@ -78,7 +91,7 @@ searchInput.addEventListener('input', (event) => {
 
 React에서는 이렇게 씁니다. (**읽기만 하세요.** Day 13~16에서 직접 쳐 봐요.)
 
-```jsx
+```tsx
 const [searchText, setSearchText] = useState('');
 
 <input className="search" value={searchText} onChange={(event) => setSearchText(event.target.value)} />
@@ -174,7 +187,7 @@ npm create vite@latest
 |---|---|---|
 | `Project name:` | 프로젝트(폴더) 이름 | `day11-profile` 입력 후 Enter |
 | `Select a framework:` | 어떤 도구로? | **React** |
-| `Select a variant:` | 어떤 언어로? | **JavaScript** (TypeScript 아님!) |
+| `Select a variant:` | 어떤 언어로? | **TypeScript** (맨 위 첫 번째. `TypeScript + React Compiler` 가 아니라 그냥 `TypeScript`) |
 | `Which linter to use?` | 코드 검사 도구 | **Oxlint** (기본값) |
 | `Install with npm and start now?` | 지금 바로 설치하고 켤까? | **No** (오늘은 직접 해 볼 거예요) |
 
@@ -193,7 +206,9 @@ npm create vite@latest
 
 "이제 이 세 줄을 치세요"라는 안내예요. Step 3에서 그대로 칩니다.
 
-> 💡 질문에 답하기 귀찮을 때는 `npm create vite@latest day11-profile -- --template react` 처럼 이름과 템플릿을 한 번에 줄 수도 있어요. (이 경우에도 linter와 설치 여부는 물어봐요.) Day 12부터는 이 방법을 씁니다.
+> 💡 질문에 답하기 귀찮을 때는 `npm create vite@latest day11-profile -- --template react-ts` 처럼 이름과 템플릿을 한 번에 줄 수도 있어요. `react-ts` 가 "React + TypeScript" 라는 뜻이에요. (이 경우에도 linter와 설치 여부는 물어봐요.) Day 12부터는 이 방법을 씁니다.
+>
+> 질문 화면의 글자와 순서는 create-vite 9.3.4 기준이에요. 버전에 따라 조금 다를 수 있어요.
 
 ### ✍️ 따라 하기 — Step 3. 개발 서버 켜기
 터미널에 **한 줄씩** 칩니다.
@@ -207,7 +222,7 @@ npm run dev
 ### 🔍 결과 확인
 `npm install` 이 끝나면 (처음에는 1분 가까이 걸릴 수 있어요):
 ```
-added 24 packages, and audited 25 packages in 35s
+added ○○ packages, and audited ○○ packages in 35s
 ...
 found 0 vulnerabilities
 ```
@@ -220,13 +235,15 @@ found 0 vulnerabilities
   ➜  Network: use --host to expose
 ```
 
-`http://localhost:5173/` 을 **Ctrl 누른 채 클릭**(Mac은 Cmd + 클릭)하면 브라우저가 열려요. 화면 가운데에 **Get started** 라는 큰 제목, `Edit src/App.jsx and save to test HMR` 문장, **Count is 0** 버튼이 보이면 성공! 버튼을 누르면 숫자가 올라가요. 아래쪽에는 **Documentation**, **Connect with us** 칸이 있어요. (숫자 `1414 ms`, `35s` 는 컴퓨터마다 달라요.)
+(`○○` 자리 숫자는 컴퓨터와 그날 버전에 따라 달라요.)
+
+`http://localhost:5173/` 을 **Ctrl 누른 채 클릭**(Mac은 Cmd + 클릭)하면 브라우저가 열려요. 화면 가운데에 **Get started** 라는 큰 제목, `Edit src/App.tsx and save to test HMR` 문장, **Count is 0** 버튼이 보이면 성공! 버튼을 누르면 숫자가 올라가요. 아래쪽에는 **Documentation**, **Connect with us** 칸이 있어요. (숫자 `1414 ms`, `35s` 는 컴퓨터마다 달라요.)
 
 ### 한 줄씩 뜯어보기
 | 명령어 | 뜻 |
 |---|---|
 | `cd day11-profile` | change directory. "`day11-profile` 폴더 **안으로 들어가**" |
-| `npm install` | `package.json`에 적힌 패키지(React, Vite 등)를 내려받아 `node_modules` 폴더에 넣기. **프로젝트마다 처음 한 번** |
+| `npm install` | `package.json`에 적힌 패키지(React, Vite, TypeScript 등)를 내려받아 `node_modules` 폴더에 넣기. **프로젝트마다 처음 한 번** |
 | `npm run dev` | `package.json`의 `"dev"` 명령(= `vite`)을 실행해 개발 서버 켜기 |
 
 > ⚠️ 개발 서버가 켜져 있는 동안 그 터미널은 **계속 일하는 중**이에요. 다른 명령을 치려면 터미널 오른쪽 위 **`+`** 를 눌러 새 터미널을 여세요.
@@ -246,35 +263,38 @@ day11-profile/
 ├─ src/               ← ★ 우리가 코드를 쓰는 곳
 │  ├─ assets/         ← 시작 화면용 그림 (hero.png, react.svg, vite.svg)
 │  ├─ App.css         ← App 화면용 스타일
-│  ├─ App.jsx         ← ★ 화면을 만드는 컴포넌트
+│  ├─ App.tsx         ← ★ 화면을 만드는 컴포넌트
 │  ├─ index.css       ← 전체 공통 스타일
-│  └─ main.jsx        ← 시작점: App 을 index.html 에 붙이는 파일
+│  └─ main.tsx        ← 시작점: App 을 index.html 에 붙이는 파일
 ├─ .gitignore         ← Git에 안 올릴 목록 (node_modules 등)
 ├─ .oxlintrc.json     ← 코드 검사(Oxlint) 설정
 ├─ index.html         ← 브라우저가 처음 여는 HTML
 ├─ package.json       ← 프로젝트 정보 + 쓰는 패키지 목록 + 명령어(dev, build...)
 ├─ package-lock.json  ← 설치된 정확한 버전 기록 (npm install 이 만듦)
 ├─ README.md          ← Vite가 써 준 영어 설명서
-└─ vite.config.js     ← Vite 설정 (React 플러그인 연결)
+├─ tsconfig.json      ← TypeScript 설정 (아래 두 파일을 묶는 목록)
+├─ tsconfig.app.json  ← src/ 코드를 얼마나 엄격하게 검사할지 (strict 등)
+├─ tsconfig.node.json ← vite.config.ts 검사 설정
+└─ vite.config.ts     ← Vite 설정 (React 플러그인 연결)
 ```
 
 화면이 뜨는 순서는 이래요.
 
 ```
-index.html  ──>  src/main.jsx  ──>  src/App.jsx
+index.html  ──>  src/main.tsx  ──>  src/App.tsx
 <div id="root">   App 을 root 에      우리가 만드는
   (빈 상자)        붙여 줘!            화면 내용
 ```
 
-`index.html`을 열어 보면 `<body>` 안에 `<div id="root"></div>` 하나와 `<script type="module" src="/src/main.jsx">` 만 있어요. Day 07에서 배운 **모듈 스크립트**죠. `src/main.jsx` 를 열어 보세요. (**읽기만 하세요.**)
+`index.html`을 열어 보면 `<body>` 안에 `<div id="root"></div>` 하나와 `<script type="module" src="/src/main.tsx">` 만 있어요. Day 07에서 배운 **모듈 스크립트**죠. `src/main.tsx` 를 열어 보세요. (**읽기만 하세요.**)
 
-```jsx
+```tsx
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.jsx'
+import App from './App.tsx'
 
-createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
   </StrictMode>,
@@ -283,18 +303,24 @@ createRoot(document.getElementById('root')).render(
 
 | 코드 | 뜻 |
 |---|---|
-| `import App from './App.jsx'` | App.jsx 가 `export default` 로 내보낸 App 을 가져오기 (Day 07의 import) |
+| `import App from './App.tsx'` | App.tsx 가 `export default` 로 내보낸 App 을 가져오기 (Day 07의 import) |
 | `import './index.css'` | CSS 파일도 import 로 연결할 수 있어요. `<link>` 대신이에요 |
-| `document.getElementById('root')` | index.html 의 빈 상자 `<div id="root">` 찾기 |
+| `document.getElementById('root')!` | index.html 의 빈 상자 `<div id="root">` 찾기. 끝의 **`!`** 는 아래 설명 |
 | `createRoot(...).render(<App />)` | "그 상자 안에 App 화면을 그려 줘" |
 | `<StrictMode>` | 개발 중에 실수를 더 잘 찾아 주는 **검사 모드**. 화면에는 안 보여요 |
 
-> 💡 Vite가 만든 파일에는 줄 끝 `;`(세미콜론)이 없어요. 우리가 쓰는 코드에는 수업 규칙대로 붙입니다. **둘 다 정상 동작**해요. `main.jsx`는 앞으로도 고치지 않아요.
+**끝의 `!` 는 무슨 뜻일까요?** (실무 코드에서 자주 보는 표기예요)
+`getElementById` 는 그 id 가 없으면 `null`(없음)을 돌려줘요. 그래서 TypeScript는 "null 일 수도 있는데 괜찮아?" 하고 걱정해요. 뒤에 붙인 `!` 는 **"이건 절대 null 아니에요"라고 우기는 표시**(non-null 단언)예요. `index.html` 에 `<div id="root">` 가 꼭 있으니 여기서는 괜찮아요.
+- 하지만 `!` 는 검사가 아니라 **약속**이에요. 틀리면(예: id 오타) 실행 중에 화면이 하얗게 멈춰요. 그래서 우리 코드에서는 `!` 를 이 한 곳에만 두고, 다른 곳에서는 Day 16처럼 `if (!값) return` 으로 **직접 확인**하는 방법을 써요.
+
+> 💡 Vite가 만든 파일에는 줄 끝 `;`(세미콜론)이 없어요. 우리가 쓰는 코드에는 수업 규칙대로 붙입니다. **둘 다 정상 동작**해요. `main.tsx`는 앞으로도 고치지 않아요.
+>
+> 💡 **왜 확장자가 `.tsx` 일까?** `.ts` 는 TypeScript 파일, 끝의 `x` 는 "JSX(화면 코드)가 들어 있다"는 뜻이에요. 화면 코드가 없는 파일(예: Day 14의 `types.ts`)은 `.ts` 로 만들어요.
 
 ### ✍️ 따라 치기 — Step 4. 첫 화면 비우기
-1. `src/App.jsx` 를 열고 내용을 **전부 지운 뒤** 아래를 직접 칩니다.
+1. `src/App.tsx` 를 열고 내용을 **전부 지운 뒤** 아래를 직접 칩니다.
 
-```jsx
+```tsx
 function App() {
   return <h1>안녕, React!</h1>;
 }
@@ -313,7 +339,7 @@ export default App;
 |---|---|
 | `function App() { ... }` | **컴포넌트** = 화면 조각을 돌려주는 함수. 이름은 꼭 **대문자로 시작** |
 | `return <h1>...</h1>;` | "내 화면 모양은 이거야" — HTML처럼 생긴 이 부분이 **JSX** |
-| `export default App;` | main.jsx 가 가져갈 수 있게 App 을 내보내기 |
+| `export default App;` | main.tsx 가 가져갈 수 있게 App 을 내보내기 |
 
 ### 💡 왜 이렇게 쓸까?
 React에서 화면은 **함수가 돌려주는 값**이에요. 함수를 다시 부르면 화면도 다시 만들어지죠. Day 13에서 이 점이 "알아서 다시 그리기"의 비밀이 됩니다.
@@ -336,9 +362,9 @@ JSX는 HTML과 많이 닮았지만, 사실은 **JavaScript** 예요. 그래서 H
 | ④ JS 값 넣기 | (못 함) | `{변수}` 처럼 **중괄호** |
 
 ### ✍️ 따라 치기 — Step 5. 하나의 부모로 감싸기
-`src/App.jsx` 의 `function App() { ... }` 부분을 아래로 바꿉니다. (`export default App;` 줄은 그대로 둬요.)
+`src/App.tsx` 의 `function App() { ... }` 부분을 아래로 바꿉니다. (`export default App;` 줄은 그대로 둬요.)
 
-```jsx
+```tsx
 function App() {
   return (
     <div>
@@ -359,13 +385,13 @@ function App() {
 [plugin:vite:oxc] Transform failed with 1 error:
 
 [PARSE_ERROR] Adjacent JSX elements must be wrapped in an enclosing tag.
-   ╭─[ src/App.jsx:4:5 ]
+   ╭─[ src/App.tsx:4:5 ]
  4 │     <p>오늘은 JSX를 배워요.</p>
    │ Help: Did you want a JSX fragment `<>...</>`?
 ```
 
 - `Adjacent JSX elements must be wrapped in an enclosing tag` → "나란히 있는 JSX 태그들은 **감싸는 태그 하나**로 묶어야 해요"
-- `src/App.jsx:4:5` → App.jsx 의 **4번째 줄 5번째 글자**에서 문제 발견
+- `src/App.tsx:4:5` → App.tsx 의 **4번째 줄 5번째 글자**에서 문제 발견
 - `Help: Did you want a JSX fragment <>...</>?` → "프래그먼트 `<>...</>` 로 감싸려던 거 아니에요?" 라는 **힌트**까지 줘요.
 - `PARSE_ERROR` 는 Day 01의 SyntaxError 처럼 **문법 오류**예요. 파일 전체를 읽지 못해서 **화면 전체가 멈춰요.**
 
@@ -401,9 +427,9 @@ day11-profile/
 > ⚠️ 주소에 `/public/images/...` 처럼 `public` 을 넣으면 개발 중에는 사진이 보여도 터미널에 노란 경고 `Files in the public directory are served at the root path.` 가 뜨고, 나중에 `npm run build` 로 만든 결과물(`dist/`)에는 `public` 폴더가 없어서 사진이 깨져요.
 
 ### ✍️ 따라 치기 — Step 6. className과 닫는 태그
-`src/App.jsx` 의 `return (` 안을 아래처럼 고칩니다. `<div>` 에 `className="box"` 를 붙이고, `<p>` 아래에 `<img />` 를 추가해요.
+`src/App.tsx` 의 `return (` 안을 아래처럼 고칩니다. `<div>` 에 `className="box"` 를 붙이고, `<p>` 아래에 `<img />` 를 추가해요.
 
-```jsx
+```tsx
     <div className="box">                       {/* ← className 추가 */}
       <h1>안녕, React!</h1>
       <p>오늘은 JSX를 배워요.</p>
@@ -442,25 +468,28 @@ day11-profile/
    Invalid DOM property `class`. Did you mean `className`?
    ```
    점선은 그대로 보이지만 콘솔이 "`className` 쓰려던 거죠?"라고 알려 줘요. 화면이 된다고 넘어가지 말고 **콘솔 빨간 글씨가 0개**가 되게 고치는 습관을 들이세요. 다시 `className` 으로 고쳐 두세요.
+   (이 실수는 Step 10의 `npm run build` 타입 검사에서도 `Property 'class' does not exist on type ... Did you mean 'className'?` 로 잡혀요.)
 
 ### 🔧 바꿔보기
 - `index.css` 의 `.box` 에서 `#aa3bff` 를 `#ff3b30` 으로 바꾸면 테두리가 무슨 색이 될까요? (빨간색)
 - `<img ... />` 아래에 `<br />` 와 `<input placeholder="이름" />` 을 추가해 보세요. 둘 다 `/>` 로 닫아야 해요.
 
 ### ✍️ 따라 치기 — Step 7. 중괄호 {} 안에 JS 쓰기
-`src/App.jsx` 의 `function App() {` 바로 아래, **`return (` 위에** 변수 두 개를 만듭니다.
+`src/App.tsx` 의 `function App() {` 바로 아래, **`return (` 위에** 변수 두 개를 만듭니다.
 
-```jsx
+```tsx
 function App() {
-  const userName = '민지';     // ← 새로 추가
-  const ruleCount = 3;         // ← 새로 추가
+  const userName: string = '민지';   // ← 새로 추가
+  const ruleCount: number = 3;       // ← 새로 추가
 
   return (
 ```
 
+> 변수 이름 뒤의 `: string`, `: number` 는 처음 보죠? **타입 표기**예요. 이 Step 아래 "TypeScript 첫걸음"에서 설명해요. 일단 그대로 쳐 보세요.
+
 그리고 `return (` 안의 `<h1>`, `<p>` 를 아래처럼 고치고 두 줄을 더해요. (`<img />` 는 Step 6 그대로)
 
-```jsx
+```tsx
       <h1>안녕, {userName}님!</h1>
       <p>지금까지 배운 JSX 규칙: {ruleCount}개</p>
       <p>이번 Step까지 배우면 {ruleCount + 1}개</p>
@@ -491,8 +520,71 @@ function App() {
 > 💡 중괄호 안에는 **값이 되는 것**(변수, 계산, 함수 호출)만 넣을 수 있어요. `if`, `for` 같은 문장은 못 넣어요. 조건에 따라 보여 주는 법은 Day 14에서 배워요.
 
 ### 🔧 바꿔보기
-- Step 7의 `const userName = '민지';` 에서 `'민지'` 를 여러분 이름으로 바꿔 보세요. 화면의 **두 군데**(`안녕, ○○님!`, `○○님의 React 첫날`)가 한꺼번에 바뀌죠? 데이터를 한 곳에서만 고치면 되는 게 변수의 힘이에요.
+- Step 7의 `const userName: string = '민지';` 에서 `'민지'` 를 여러분 이름으로 바꿔 보세요. 화면의 **두 군데**(`안녕, ○○님!`, `○○님의 React 첫날`)가 한꺼번에 바뀌죠? 데이터를 한 곳에서만 고치면 되는 게 변수의 힘이에요.
 - `<img ... />` 의 `alt="풍경 사진"` 을 ``alt={`${userName}님이 고른 풍경 사진`}`` 으로 바꿔 보세요. **속성값에도** `{}` 를 쓸 수 있어요. 이때는 따옴표 `"` 없이 `alt={...}` 처럼 써요.
+
+### 🧩 TypeScript 첫걸음 — 타입 표기
+JS 단원에서는 `const ruleCount = 3;` 처럼 썼죠. Step 7에서는 `const ruleCount: number = 3;` 처럼 이름 뒤에 **`: 타입`** 을 붙였어요. "이 상자에는 **숫자만** 넣어요"라는 약속이에요. Figma에서 텍스트 속성에는 글자만, 불리언 속성에는 켬/끔만 넣는 것과 비슷해요.
+
+| 코드 | 뜻 |
+|---|---|
+| `const userName: string = '민지';` | `userName` 상자에는 **글자(string)** 만 |
+| `const ruleCount: number = 3;` | `ruleCount` 상자에는 **숫자(number)** 만 |
+| (참고) `: boolean` | 참/거짓(`true`/`false`)만. Day 13에서 써요 |
+
+타입 부분(`: string`)은 **실행할 때 지워져요.** 브라우저가 실제로 실행하는 건 JS 단원에서 배운 코드 그대로예요. 타입은 "실행 전에 실수를 찾아 주는 설명서"예요.
+
+### 💥 일부러 틀려 보기 — 타입 오류
+Step 7의 `const ruleCount: number = 3;` 에서 `3` 을 따옴표로 감싸 `'3'` 으로 바꾸고 저장해 보세요.
+
+```tsx
+  const ruleCount: number = '3';
+```
+
+### 🤔 예상해 보기
+브라우저 화면의 `이번 Step까지 배우면 {ruleCount + 1}개` 줄은 어떻게 나올까요? 먼저 적어 보세요.
+
+### 🔍 결과 확인
+브라우저에는 **오류 창이 안 뜨고**, 이렇게 나와요.
+```
+이번 Step까지 배우면 31개
+```
+글자 `'3'` 에 `1` 을 더하면 JS는 글자를 이어 붙여 `'31'` 을 만들어요(Day 01에서 본 글자 + 숫자). 화면은 멀쩡히 떠서 실수를 놓치기 쉬워요.
+
+> ⚠️ `npm run dev`(개발 서버)는 빠르게 보여 주려고 **타입 검사를 하지 않아요.** 타입 부분을 지우고 바로 실행해요. 타입 검사는 `npm run build` 가 해요. (VS Code 편집기에서도 그 줄에 빨간 밑줄로 보일 수 있어요.)
+
+개발 서버는 그대로 두고, 터미널 오른쪽 위 **`+`** 로 새 터미널을 열어 아래를 칩니다. (새 터미널은 `react-basic` 에서 열리니 먼저 `cd day11-profile`)
+
+```bash
+cd day11-profile
+npm run build
+```
+
+```
+src/App.tsx:3:9 - error TS2322: Type 'string' is not assignable to type 'number'.
+
+3   const ruleCount: number = '3';
+          ~~~~~~~~~
+
+
+Found 1 error in src/App.tsx:3
+```
+
+**TS 오류 읽는 법** — 앞에서부터 네 조각으로 나눠 읽어요.
+
+| 조각 | 뜻 |
+|---|---|
+| `src/App.tsx:3:9` | **어디서?** `src/App.tsx` 의 **3번째 줄, 9번째 칸** (Step 5의 JSX 오류와 같은 `파일:줄:칸` 모양) |
+| `error TS2322` | **오류 번호.** `TS2322` = "타입이 안 맞아요". 번호로 검색하면 같은 오류를 겪은 사람들의 글이 나와요 |
+| `Type 'string' is not assignable to type 'number'.` | **설명.** "string(글자)을 number(숫자) 자리에 넣을 수 없어요" |
+| `~~~~~~~~~` | 문제가 있는 곳에 물결 밑줄 |
+
+> 💡 다른 도구(자동 검사 기록 등)에서는 같은 오류가 `src/App.tsx(3,9): error TS2322: ...` 처럼 **괄호 모양**으로 보이기도 해요. 뜻은 똑같아요(3번째 줄, 9번째 칸).
+
+`'3'` 을 다시 `3` 으로 고치고 `npm run build` 를 한 번 더 쳐 보세요. 오류 대신 `✓ built in ...` 이 나오면 통과예요. (`npm run build` 가 하는 일은 Step 10에서 자세히 봐요.)
+
+### 🔧 바꿔보기
+- `const userName: string = '민지';` 의 `'민지'` 를 따옴표 없는 숫자 `7` 로 바꾸고 `npm run build` 를 쳐 보세요. 이번엔 어떤 오류일까요? → `Type 'number' is not assignable to type 'string'.` (반대 방향이에요) 확인했으면 `'민지'` 로 돌려 두세요.
 
 ---
 
@@ -501,9 +593,9 @@ function App() {
 이제 배운 규칙을 모아 프로필 카드를 만들어요. "정적"은 아직 **눌러도 바뀌지 않는** 화면이라는 뜻이에요. (움직이는 건 Day 13!)
 
 ### ✍️ 따라 치기 — Step 8. 프로필 카드 만들기
-`src/App.jsx` 의 `function App() { ... }` 를 **통째로 지우고** 새로 씁니다. 먼저 데이터(변수)부터.
+`src/App.tsx` 의 `function App() { ... }` 를 **통째로 지우고** 새로 씁니다. 먼저 데이터(변수)부터.
 
-```jsx
+```tsx
 function App() {
   const name = '김민지';
   const job = 'UI/UX 디자이너';
@@ -514,7 +606,7 @@ function App() {
 
 이어서 **바로 아래에** 화면 모양(JSX)의 앞부분을 칩니다.
 
-```jsx
+```tsx
   return (
     <div className="profile-card">
       <img className="profile-image" src={imageUrl} alt={`${name} 프로필 사진`} />
@@ -524,7 +616,7 @@ function App() {
 
 이어서 **바로 아래에** 나머지를 칩니다. 마지막 `}` 는 `function App() {` 를 닫는 괄호예요.
 
-```jsx
+```tsx
       <p className="profile-career">
         경력 {career}년 차 · 내년이면 {career + 1}년 차
       </p>
@@ -537,6 +629,9 @@ function App() {
 ```
 
 맨 아래 `export default App;` 은 그대로 있어야 해요. 마지막으로 `src/index.css` 의 `.box { ... }` 를 **지웁니다**. (이제 안 써요.)
+
+> 💡 **이번에는 `: string` 을 안 적었어요. 괜찮을까요?** 네! TypeScript는 처음값을 보고 타입을 **알아서 정해요.** 이걸 **추론**이라고 해요. `const career = 2;` 는 숫자, `const name = '김민지';` 는 글자로 정해져요. 그래서 실무 코드에서는 처음값이 있으면 타입을 거의 안 적어요. 우리도 앞으로 그렇게 하고, **처음값만으로 알 수 없을 때**(Day 12의 props, Day 16의 빈 배열 등)만 적어요.
+> VS Code에서 `career` 이름 위에 마우스를 올려 보면 TS가 정한 타입이 보여요. `const` 는 값이 바뀌지 않으니 `2` 처럼 **값 그대로** 보일 수 있어요(정확히 2인 숫자라는 뜻).
 
 ### 🤔 예상해 보기
 저장하기 전에, 경력 문장(`<p className="profile-career">`)이 화면에 정확히 어떻게 나올지 적어 보세요. (힌트: `career` 는 2)
@@ -603,11 +698,49 @@ body {
 회색 배경 가운데에 흰 카드, 동그란 사진, 가운데 정렬된 이름·직무·경력, 파란 이메일 링크가 보여요.
 
 ### 💡 왜 이렇게 쓸까?
-`App.jsx` 는 **무엇을** 보여 줄지(구조와 데이터), `index.css` 는 **어떻게** 보일지(모양)를 맡아요. HTML과 CSS를 나눴던 것과 같은 생각이에요. 클래스 이름은 Figma 레이어 이름처럼 `profile-name` 같이 **뜻이 보이게** 지어요.
+`App.tsx` 는 **무엇을** 보여 줄지(구조와 데이터), `index.css` 는 **어떻게** 보일지(모양)를 맡아요. HTML과 CSS를 나눴던 것과 같은 생각이에요. 클래스 이름은 Figma 레이어 이름처럼 `profile-name` 같이 **뜻이 보이게** 지어요.
 
 ### 🔧 바꿔보기
 - Step 8의 `const career = 2;` 에서 `2` 를 `5` 로 바꾸면 경력 문장은 어떻게 될까요? → `경력 5년 차 · 내년이면 6년 차`
 - `index.css` 의 `.profile-image` 에서 `border-radius: 50%;` 를 `12px` 로 바꾸면? → 동그라미가 모서리 둥근 사각형이 돼요.
+
+---
+
+## 7. 타입 검사하고 빌드하기
+
+### ✍️ 따라 하기 — Step 10. npm run build 로 마무리 검사
+회차가 끝날 때마다 하는 **마무리 검사**예요. 개발 서버 터미널은 그대로 두고, Step 7에서 연 **두 번째 터미널**(줄 앞에 `day11-profile` 이 보이는 곳)에 칩니다.
+
+```bash
+npm run build
+```
+
+### 🔍 결과 확인
+```
+> day11-profile@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 16 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.31 kB
+dist/assets/index-○○○○.css        1.06 kB │ gzip:  0.48 kB
+dist/assets/index-○○○○.js       220.68 kB │ gzip: 69.14 kB
+
+✓ built in 1.26s
+```
+마지막에 **`✓ built in`** 이 나오면 통과예요. (크기·시간 숫자와 파일 이름의 `○○○○` 부분은 컴퓨터와 코드에 따라 달라요.) 왼쪽 탐색기에 `dist/` 폴더가 새로 생겨요. 배포할 때 쓰는 결과물이라 지금은 열어 보지 않아도 돼요. `.gitignore` 에 `dist` 가 있어서 Git에도 안 올라가요.
+
+### 한 줄씩 뜯어보기
+| 코드 | 뜻 |
+|---|---|
+| `tsc -b` | **1단계: 타입 검사.** TypeScript 검사기(`tsc`)가 모든 `.ts`/`.tsx` 파일의 타입을 확인해요. 오류가 있으면 여기서 멈춰요 |
+| `&&` | "앞이 성공하면 뒤를 실행" (Day 02의 "그리고" `&&` 와 같은 생각) |
+| `vite build` | **2단계: 결과물 만들기.** 타입이 통과해야 `dist/` 를 만들어요 |
+
+> 💡 **개발 서버 vs 빌드**: `npm run dev` 는 빨리 보여 주는 게 일이라 타입을 검사하지 않고, `npm run build` 는 꼼꼼히 검사해요. 그래서 **회차 끝, 커밋하기 전에 `npm run build` 로 확인**하는 습관을 들여요. 배포할 때(Day 24)도 이 검사를 통과해야 올라가요.
 
 ---
 
@@ -618,11 +751,11 @@ body {
 
 1. VS Code **File → Open Folder…** 로 `exercises/` 폴더를 엽니다.
 2. 터미널(**Terminal → New Terminal**)에서 `npm install` → `npm run dev` 를 칩니다.
-3. `src/App.jsx` 의 **TODO** 를 순서대로 채웁니다. (CSS는 `src/index.css`에, 사진은 `public/images/profile-1.jpg` 에 준비돼 있어요. 사진 주소는 `'/images/profile-1.jpg'`.)
+3. `src/App.tsx` 의 **TODO** 를 순서대로 채웁니다. (CSS는 `src/index.css`에, 사진은 `public/images/profile-1.jpg` 에 준비돼 있어요. 사진 주소는 `'/images/profile-1.jpg'`.)
    `// TODO` 와 `{/* TODO */}` 는 주석이에요. 지우지 말고 **그 아래 빈 줄에** 코드를 치세요.
 
 할 일 요약:
-1. 이름·직무·경력 연수·이메일·사진 주소를 `const` 변수 5개로 만들기
+1. 이름·직무·경력 연수·이메일·사진 주소를 `const` 변수 5개로 만들기 (이름 뒤에 `: string`, `: number` 타입 붙이기)
 2. `<img />` 로 사진 넣기 (`className`, `src`, `alt` 는 템플릿 리터럴, 스스로 닫기)
 3. 이름은 `<h1>`, 직무는 `<p>` 에 `{}` 로 넣기
 4. `경력 ○년 차 · 내년이면 ○년 차` 문장을 `{}` 계산으로 만들기
@@ -633,6 +766,8 @@ body {
 `exercises/challenge.md` 를 읽고 직접 설계해 보세요. (힌트만 있어요!)
 - 정보를 **객체 하나**에 담고 `{cover.title}` 처럼 꺼내 쓰기
 - 버튼처럼 보이는 링크 2개, 클래스 이름과 CSS 직접 정하기
+
+다 했으면 `exercises/` 터미널에서 **`npm run build`** 로 마무리 검사를 하세요. `✓ built in` 이 나오면 통과예요. (TODO 1만 하고 아직 변수를 안 쓴 상태라면 `'myName' is declared but its value is never read.` 오류가 나요. 아래 오류 표 참고)
 
 정답은 `solutions/` 폴더에 있어요(`npm install` → `npm run dev` 로 바로 실행). **먼저 스스로 끝까지 해 본 다음** 비교하세요.
 
@@ -645,6 +780,10 @@ body {
 | `node` 를 찾을 수 없다는 메시지 (PowerShell: `'node' 용어가 cmdlet, 함수, ... 이름으로 인식되지 않습니다`) | Node.js 미설치, 또는 설치 전에 켜 둔 VS Code | 설치 확인 후 **VS Code를 완전히 껐다 켜기** |
 | PowerShell 터미널에서 `...npm.ps1 파일을 로드할 수 없습니다` 처럼 스크립트 실행이 막혔다는 빨간 글씨 | PowerShell 실행 정책이 스크립트를 막음 | Step 1 아래 안내대로 `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` (공용 PC는 강사 확인), 또는 기본 터미널을 **Git Bash** 로 바꾸기 |
 | `npm error enoent Could not read package.json` | 프로젝트 폴더 **밖**에서 `npm install`/`npm run dev` 를 침 | `cd day11-profile` 로 들어간 뒤 다시 |
+| `npm run build`: `error TS2322: Type 'string' is not assignable to type 'number'.` (화면은 나옴) | `: number` 상자에 `'3'` 같은 글자를 넣음 | 따옴표를 빼서 숫자로, 또는 타입을 값에 맞게 |
+| `npm run build`: `error TS2322: Type '{ class: string; ... }' is not assignable to type ...` / `Property 'class' does not exist on type ... Did you mean 'className'?` | `class=` 를 씀 | `className=` 으로 |
+| `npm run build`: `error TS6133: 'myName' is declared but its value is never read.` | 변수를 만들어 놓고 아직 JSX에서 안 씀 (우리 설정은 안 쓰는 변수도 오류로 알려 줘요) | 그 변수를 `{myName}` 처럼 쓰거나, 필요 없으면 지우기 |
+| `npm run build`: `error TS2552: Cannot find name 'userNmae'. Did you mean 'userName'?` | 변수 이름 오타 | `Did you mean` 뒤의 이름으로 고치기 |
 | `[PARSE_ERROR] Adjacent JSX elements must be wrapped in an enclosing tag.` (**화면 전체 멈춤**) | return 안 맨 바깥 태그가 둘 이상 | `<div>` 나 `<> </>` 로 감싸기 |
 | `[PARSE_ERROR] Expected corresponding JSX closing tag for 'img'.` (**화면 전체 멈춤**) | `<img>`, `<input>`, `<br>` 를 안 닫음 | `<img />` 처럼 `/>` 로 닫기 |
 | 콘솔: ``Invalid DOM property `class`. Did you mean `className`?`` (화면은 나옴) | `class=` 를 씀 | `className=` 으로 |
@@ -657,7 +796,10 @@ body {
 ## 오늘의 체크리스트
 - [ ] `node -v`, `npm -v` 로 버전을 확인할 수 있다
 - [ ] `npm create vite@latest` → `npm install` → `npm run dev` 순서를 안다
-- [ ] `index.html` → `main.jsx` → `App.jsx` 로 화면이 이어지는 흐름을 설명할 수 있다
+- [ ] `index.html` → `main.tsx` → `App.tsx` 로 화면이 이어지는 흐름을 설명할 수 있다
+- [ ] `: string`, `: number` 타입 표기와 **추론**(안 적어도 TS가 정함)의 차이를 말할 수 있다
+- [ ] TS 오류에서 `파일:줄:칸`, `TS번호`, 설명을 나눠 읽을 수 있다
+- [ ] `npm run build` 가 타입 검사(`tsc -b`) 후 결과물을 만든다는 것을 알고, 통과(`✓ built in`)를 확인할 수 있다
 - [ ] JSX 규칙 4가지를 지킬 수 있다 (하나의 부모, `className`, `/>`, `{}`)
 - [ ] 개발 서버를 `Ctrl + C` 로 끄고 다시 켤 수 있다
 
@@ -679,6 +821,8 @@ React 단원에서는 **프로젝트 폴더 하나 = Git 저장소 하나**예�
 > | `docs:` | 문서 (README 등) | `docs: README에 실행 방법 추가` |
 
 > 💡 **학원 공용 PC라면** 시작 전에 터미널에서 `git config user.email` 을 쳐 보세요. 내 noreply 이메일이 나오면 그대로 진행하고, **아무것도 나오지 않으면**(Day 09 수업 끝에 지웠다면) Day 09 Step 2(내 이름과 이메일 등록하기)를 다시 한 뒤 시작합니다.
+
+**0. 마무리 검사** — 커밋 전에 Step 10처럼 `npm run build` 가 통과하는지 확인해요.
 
 **1. 저장소 만들고 첫 커밋** — 개발 서버 터미널은 그대로 두고 **새 터미널**(`+`)을 엽니다. 새 터미널은 VS Code로 연 폴더인 `react-basic` 에서 열려요. **먼저 프로젝트 폴더로 들어갑니다.**
 

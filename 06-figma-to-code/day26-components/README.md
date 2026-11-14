@@ -2,6 +2,8 @@
 
 > 📅 과정 70일차 · [109일 목차](../../README.md)
 
+> 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
 > Figma의 **컴포넌트 세트**(Variants)와 React의 **컴포넌트 + props** 는 쌍둥이예요.
 > 오늘은 F04에서 만든 `Button` 세트와 `ProductCard` 를 `my-shop-design` 파일에서 다시 열어 **같은 속성 이름**을 React props로 옮기고, F06의 `list-mobile`·`list-desktop` 두 프레임을 반응형 코드 하나로 만듭니다.
 > Figma에서는 새로 만들기보다 **확인하고, 필요하면 보강**해요.
@@ -9,9 +11,13 @@
 > ✍️ **오늘의 약속**: 코드는 복사하지 말고 **직접 쳐 보세요.** 오타가 나고 그걸 고치는 과정이 공부입니다.
 > 막히면 `examples/` 폴더의 완성본과 **한 줄씩** 비교해 보세요.
 
+> 📘 Day 11부터 React는 **TypeScript**(`.tsx`)로 써요. 처음 보는 타입 표기는 [실무 TypeScript 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요.
+> 🤖 오늘 만드는 `Button` 은 Figma Make·AI가 만들어 주는 React 컴포넌트와 같은 모양의 TypeScript예요. 오늘 끝에는 그 모양을 읽을 수 있어요.
+
 ## 오늘의 목표
 - [ ] Figma 컴포넌트의 Variant·Text 속성을 React props(`variant`, `size`, `disabled`, `children`)로 옮길 수 있다.
 - [ ] props 값에 따라 Tailwind 클래스를 고르는 객체(`variantClasses`)를 만들 수 있다.
+- [ ] Figma Variant 값 목록을 유니언 타입(`'primary' | 'secondary'`)으로, `<button>` 이 원래 받는 속성을 `interface ButtonProps extends ComponentProps<'button'>` 으로 옮길 수 있다.
 - [ ] F06의 `list-mobile`·`list-desktop` 프레임 차이를 `sm:`, `md:`, `lg:` 반응형 클래스로 옮길 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
@@ -22,6 +28,9 @@
 | Component set (컴포넌트 세트) | 여러 Variant를 하나로 묶은 보라색 점선 상자 |
 | Variant (배리언트) | 한 컴포넌트의 여러 모양. 예: primary / secondary |
 | Component property (컴포넌트 속성) | 인스턴스에서 바꿀 수 있게 열어 둔 값. 공식 도움말 기준 Variant·Text·Boolean·Instance swap·Slot 다섯 종류가 있고, 오늘은 주요 4종(Slot 빼고)을 다룬다 |
+| 유니언 타입 (union) | 값이 될 수 있는 것을 `\|` 로 나열한 타입. `'primary' \| 'secondary'` — Figma Variant 값 목록과 같다 |
+| `interface` (인터페이스) | 객체의 모양을 적는 또 다른 방법. `type` 과 거의 같고, `extends` 로 다른 타입을 이어받을 수 있다 |
+| `ComponentProps<'button'>` | `<button>` 태그가 원래 받는 속성(`disabled`, `onClick`, `children` …)을 모은 React 타입 |
 | props (프롭스) | React 컴포넌트에 넘기는 값 (Day 12). Figma 컴포넌트 속성의 코드 버전 |
 | 기본값 (default value) | 값을 안 넘겼을 때 쓰는 값. `variant = 'primary'` |
 | `children` (칠드런) | 컴포넌트 태그 **사이에** 쓴 내용. `<Button>담기</Button>` 의 `담기` |
@@ -50,7 +59,7 @@
 | `ProductCard` 의 Text 속성 `category`·`name`·`description`·`price` | 같은 이름의 props `category`·`name`·`description`·`price` (Step 6) |
 | 속성의 기본값 | 매개변수 기본값 `variant = 'primary'` |
 | 인스턴스 크기 설정 (예: 인스턴스 Width를 Fill container로, F06의 min height 44) | 크기용 prop (예: `fullWidth` → `w-full`) — 실습 과제에서 |
-| 메인 컴포넌트를 고치면 인스턴스 전부 바뀜 | `Button.jsx` 를 고치면 모든 `<Button>` 이 바뀜 |
+| 메인 컴포넌트를 고치면 인스턴스 전부 바뀜 | `Button.tsx` 를 고치면 모든 `<Button>` 이 바뀜 |
 
 ### B. 플랜 확인
 F04에서 만든 **컴포넌트, Variants, Component properties** 는 Figma 공식 도움말 기준 **모든 플랜(무료 Starter 포함)** 에서 됩니다. (라이브러리로 **게시**하는 것은 무료 Starter에서는 안 되고 Professional 등급부터 돼요. 우리 Education 플랜은 Professional 등급이지만, 오늘은 한 파일 안에서만 쓰니 게시는 하지 않아요.) 값은 Day 25처럼 **Dev Mode**(`Shift + D`)의 Inspect 패널에서 읽어요. Dev Mode가 안 되면 Day 25의 "방법 ② 오른쪽 사이드바에서 읽기"를 씁니다.
@@ -72,7 +81,7 @@ Day 25와 같은 순서예요. 수업 폴더에서 칩니다.
 > ⚠️ 이 폴더가 **이미 Git 저장소 안**(예: Day 09에 `git init` 한 `js-practice` 안)이면 안 돼요. 오늘 만들 프로젝트가 자기만의 저장소를 갖도록, 바탕화면이나 `react-basic`처럼 Git 저장소가 아닌 폴더에서 시작하세요.
 
 ```bash
-npm create vite@latest figma-day26 -- --template react
+npm create vite@latest figma-day26 -- --template react-ts
 cd figma-day26
 npm install
 npm install tailwindcss @tailwindcss/vite
@@ -80,7 +89,7 @@ npm install tailwindcss @tailwindcss/vite
 
 VS Code **File → Open Folder…** 로 `figma-day26` 을 열고 정리합니다.
 1. `src/App.css` 를 지웁니다.
-2. `vite.config.js` 를 Day 25 Step 6처럼 고칩니다(`import tailwindcss from '@tailwindcss/vite';` 추가, `plugins` 에 `tailwindcss()` 추가).
+2. `vite.config.ts` 를 Day 25 Step 6처럼 고칩니다(`import tailwindcss from '@tailwindcss/vite';` 추가, `plugins` 에 `tailwindcss()` 추가).
 3. `index.html` 을 Day 25 준비하기 D-5처럼 고칩니다(`lang="ko"`, 글꼴 세 줄, 제목 `Day 26 컴포넌트`).
 4. `src/components/` 폴더와 `src/data/` 폴더를 새로 만듭니다.
 5. 강의 자료 `docs/shared/products.json` 을 `src/data/` 폴더에 **복사**합니다(Day 14·16에서 쓴 그 상품 데이터, 내용은 바꾸지 않아요).
@@ -94,9 +103,9 @@ figma-day26/
    ├─ components/      ← 오늘 만들 컴포넌트
    ├─ data/
    │  └─ products.json ← docs/shared 에서 복사
-   ├─ App.jsx
+   ├─ App.tsx
    ├─ index.css
-   └─ main.jsx
+   └─ main.tsx
 ```
 
 ---
@@ -118,9 +127,9 @@ body {
 }
 ```
 
-3. `src/App.jsx` 를 아래로 바꾸고 `npm run dev` 로 켭니다.
+3. `src/App.tsx` 를 아래로 바꾸고 `npm run dev` 로 켭니다.
 
-```jsx
+```tsx
 function App() {
   return (
     <div className="min-h-screen">
@@ -185,10 +194,17 @@ Figma에서 버튼을 화면마다 따로 그리면, 색 하나 바꿀 때 전�
 ## 3. Button을 React 컴포넌트로
 
 ### ✍️ 따라 치기 — Step 2. Button 뼈대 — Text 속성은 children으로
-`src/components/Button.jsx` 를 새로 만들어 칩니다. 지금은 primary · md 한 모양만 있어요.
+`src/components/Button.tsx` 를 새로 만들어 칩니다. 지금은 primary · md 한 모양만 있어요.
 
-```jsx
-function Button({ children }) {
+```tsx
+import type { ReactNode } from 'react';
+
+// children 은 태그 사이에 쓴 것(글자·태그). 화면에 그릴 수 있는 것 = ReactNode (Day 12)
+type ButtonProps = {
+  children: ReactNode;
+};
+
+function Button({ children }: ButtonProps) {
   return (
     <button
       type="button"
@@ -202,10 +218,10 @@ function Button({ children }) {
 export default Button;
 ```
 
-`src/App.jsx` 를 아래로 바꿉니다. (`<p>토큰 연결 완료</p>` 자리에 버튼 견본 영역이 들어가요.)
+`src/App.tsx` 를 아래로 바꿉니다. (`<p>토큰 연결 완료</p>` 자리에 버튼 견본 영역이 들어가요.)
 
-```jsx
-import Button from './components/Button.jsx';
+```tsx
+import Button from './components/Button.tsx';
 
 function App() {
   return (
@@ -230,25 +246,38 @@ export default App;
 |---|---|
 | `function Button(…)` | 메인 컴포넌트 |
 | `<Button>기본 버튼</Button>` | 인스턴스를 놓고 `label` 에 `기본 버튼` 입력 |
-| `{ children }` | Text 속성 `label` — 태그 사이의 내용이 `children` 으로 들어와요 (Day 12) |
+| `type ButtonProps = { children: ReactNode }` | Figma Text 속성 `label` 의 타입. 글자뿐 아니라 태그도 들어올 수 있어서 `string` 이 아니라 `ReactNode` 예요 (Day 12) |
+| `{ children }: ButtonProps` | Text 속성 `label` — 태그 사이의 내용이 `children` 으로 들어와요 (Day 12) |
 | `type="button"` | 폼 안에서도 "제출" 버튼으로 동작하지 않게 (Day 06 기본 동작) |
 | `border border-transparent` | 투명한 1px 테두리. 이유는 Step 3에서 |
 
 ### ✍️ 따라 치기 — Step 3. variant prop — Variant 속성 옮기기
-`Button.jsx` **맨 위**(`function Button` 위)에 객체를 추가합니다. Figma의 값 이름(`primary`, `secondary`)을 **그대로 키 이름**으로 써요.
+`Button.tsx` **맨 위**(`function Button` 위)에 객체를 추가합니다. Figma의 값 이름(`primary`, `secondary`)을 **그대로 키 이름**으로 써요.
 
-```jsx
-const variantClasses = {
+```tsx
+// Figma Variant 의 값 목록 = 유니언 타입. 여기 없는 값을 넘기면 TypeScript 가 빨간 줄로 알려 줘요.
+type ButtonVariant = 'primary' | 'secondary';
+
+// Record<ButtonVariant, string> : variant 값마다 클래스 글자 하나씩 — 하나라도 빠지면 오류
+const variantClasses: Record<ButtonVariant, string> = {
   primary: 'border-transparent bg-primary text-on-primary',
   secondary: 'border-primary bg-surface text-primary',
 };
+```
 
+그리고 위쪽 `ButtonProps` 에 한 줄을 더합니다. `?` 는 "안 넘겨도 돼요"라는 뜻이에요.
+
+```tsx
+type ButtonProps = {
+  children: ReactNode;
+  variant?: ButtonVariant; // ← 추가
+};
 ```
 
 그리고 `function Button` 부분을 아래처럼 고칩니다. 바뀐 곳은 두 군데예요.
 
-```jsx
-function Button({ variant = 'primary', children }) {              // ← variant 추가
+```tsx
+function Button({ variant = 'primary', children }: ButtonProps) {  // ← variant 추가
   return (
     <button
       type="button"
@@ -260,9 +289,9 @@ function Button({ variant = 'primary', children }) {              // ← variant
 }
 ```
 
-`App.jsx` 의 `<Button>기본 버튼</Button>` **바로 아래**에 한 줄 추가합니다.
+`App.tsx` 의 `<Button>기본 버튼</Button>` **바로 아래**에 한 줄 추가합니다.
 
-```jsx
+```tsx
           <Button variant="secondary">보조 버튼</Button>
 ```
 
@@ -272,7 +301,9 @@ function Button({ variant = 'primary', children }) {              // ← variant
 ### 한 줄씩 뜯어보기
 | 코드 | 뜻 |
 |---|---|
-| `const variantClasses = { … }` | Figma 값 이름 → Tailwind 클래스 묶음 표 (Day 04 객체) |
+| `type ButtonVariant = 'primary' \| 'secondary'` | Figma Variant 값 목록을 **유니언 타입**으로. `\|` 는 "또는" — 이 두 글자 말고는 못 넣어요 |
+| `Record<ButtonVariant, string>` | "키는 `ButtonVariant` 의 값들, 값은 글자"인 객체의 타입 (Day 04 객체 + 타입). `primary`·`secondary` 중 하나라도 빠지거나 `tertiary` 를 더하면 TS가 알려 줘요 |
+| `variant?: ButtonVariant` | `?` = 안 넘겨도 되는 prop. 안 넘기면 아래 기본값 `'primary'` |
 | `variant = 'primary'` | 기본값. `<Button>` 처럼 `variant` 를 안 쓰면 primary — Figma에서 인스턴스를 처음 놓았을 때의 값 |
 | `` className={`…`} `` | 백틱 문자열(Day 03 템플릿 리터럴)로 클래스를 이어 붙여요 |
 | `variantClasses[variant]` | 대괄호로 객체의 값 꺼내기. `variant` 가 `'secondary'` 면 `'border-primary bg-surface text-primary'` |
@@ -281,32 +312,47 @@ function Button({ variant = 'primary', children }) {              // ← variant
 ### 💡 왜 객체로 클래스를 고를까?
 `` `bg-${variant}` `` 처럼 글자를 **이어 붙여 클래스 이름을 만들면 안 돼요.** Tailwind 공식 문서에 따르면 Tailwind는 파일을 **글자 그대로** 읽어서 클래스를 찾기 때문에, 이어 붙여서 만든 이름은 못 찾고 CSS도 안 만들어요. 그래서 **클래스 이름을 통째로 적어 둔 객체**에서 골라 쓰는 거예요. 이 방식은 Figma의 Variant 표와 모양도 비슷해서 읽기 쉬워요.
 
-### 💥 일부러 틀려 보기
-`App.jsx` 에 `<Button variant="tertiary">세 번째</Button>` 을 추가해 보세요.
+### 💥 일부러 틀려 보기 — 타입 오류
+`App.tsx` 에 `<Button variant="tertiary">세 번째</Button>` 을 추가해 보세요. `variant` 아래에 **빨간 물결 밑줄**이 생겨요. 마우스를 올리거나, 새 터미널에서 `npx tsc -b` 를 치면 이렇게 나와요.
+
+```
+src/App.tsx:39:19 - error TS2322: Type '"tertiary"' is not assignable to type 'ButtonVariant | undefined'.
+```
+(`파일:줄:칸 - error TS번호: 설명` 모양이에요. 줄·칸 숫자는 내 파일에 따라 달라요.) "`'tertiary'` 는 `ButtonVariant`(또는 안 넘김) 자리에 넣을 수 없어요"라는 뜻이에요. Figma에 없는 Variant 값을 고르려 하면 드롭다운에 없어서 못 고르는 것과 같아요. 이 오류는 **Figma 값 이름과 코드 값 이름이 어긋나는 것**을 코드를 실행하기도 전에 잡아 줘요.
 
 ### 🤔 예상해 보기
-화면에 어떻게 보일까요? 오류가 날까요? 먼저 적어 본 다음 저장하세요.
+`npm run dev` 화면에는 이 버튼이 어떻게 보일까요? 먼저 적어 본 다음 저장하고 확인하세요.
 <details>
 <summary>정답 보기</summary>
 
-**오류는 안 나고**, 배경이 없는 버튼이 보여요. 테두리는 남는데(`border` 는 공통 클래스라서) 색을 정해 주는 클래스가 없어서 **글자색(검정) 테두리**가 생겨요. `variantClasses['tertiary']` 는 객체에 없어서 `undefined` 가 되고, 클래스 자리에 `undefined` 라는 글자가 들어가요. F12 → Elements에서 버튼을 보면 `class="… undefined …"` 가 보여요. Figma엔 없는 값을 넘기면 이렇게 조용히 망가지니, **Figma 값 이름과 똑같이** 쓰는 게 중요해요. 확인했으면 이 줄은 지우세요.
+**화면은 떠요**(`npm run dev` 는 타입 오류가 있어도 화면을 띄워 줘요. 타입 검사는 VS Code와 `npm run build` 가 해요). 배경이 없는 버튼이 보이고 테두리는 글자색(검정)이에요. `variantClasses['tertiary']` 는 객체에 없어서 `undefined` 가 되고, 클래스 자리에 `undefined` 라는 글자가 들어가요. F12 → Elements에서 `class="… undefined …"` 가 보여요. **TypeScript가 없었다면** 이렇게 조용히 망가졌을 거예요. 확인했으면 이 줄은 지우세요.
 </details>
 
-### ✍️ 따라 치기 — Step 4. size prop 더하기
-`Button.jsx` 의 `variantClasses` 객체 **바로 아래**에 추가합니다.
+### 🤔 방금 친 줄이 무슨 일을 하는지 한 문장으로
+`type ButtonVariant = 'primary' | 'secondary';` 한 줄이 하는 일을 한 문장으로 말해 보세요. (예: "Figma Variant 값 목록처럼, variant 에 넣을 수 있는 값을 두 글자로 제한해요.")
 
-```jsx
-const sizeClasses = {
+### ✍️ 따라 치기 — Step 4. size prop 더하기
+`Button.tsx` 의 `variantClasses` 객체 **바로 아래**에 추가합니다.
+
+```tsx
+type ButtonSize = 'sm' | 'md';
+
+const sizeClasses: Record<ButtonSize, string> = {
   sm: 'px-sm py-xs text-caption',
   md: 'px-md py-sm text-label',
 };
+```
 
+`ButtonProps` 에도 한 줄을 더합니다.
+
+```tsx
+  size?: ButtonSize; // ← 추가 (variant 줄 아래)
 ```
 
 `function Button` 의 두 곳을 고칩니다.
 
-```jsx
-function Button({ variant = 'primary', size = 'md', children }) {   // ← size 추가
+```tsx
+function Button({ variant = 'primary', size = 'md', children }: ButtonProps) {   // ← size 추가
   return (
     <button
       type="button"
@@ -314,9 +360,9 @@ function Button({ variant = 'primary', size = 'md', children }) {   // ← size 
     >
 ```
 
-`App.jsx` 의 `보조 버튼` 줄 **아래**에 두 줄 추가합니다.
+`App.tsx` 의 `보조 버튼` 줄 **아래**에 두 줄 추가합니다.
 
-```jsx
+```tsx
           <Button size="sm">작은 버튼</Button>
           <Button variant="secondary" size="sm">작은 보조 버튼</Button>
 ```
@@ -324,20 +370,40 @@ function Button({ variant = 'primary', size = 'md', children }) {   // ← size 
 ### 🔍 결과 확인
 버튼 4개가 보이고, 뒤의 두 개가 작으면 성공! Figma 인스턴스에서 `variant` 와 `size` 를 **따로따로** 고를 수 있던 것처럼, props도 따로따로 넘겨요.
 
+### 한 줄씩 뜯어보기
+| 코드 | 뜻 |
+|---|---|
+| `type ButtonSize = 'sm' \| 'md'` | Figma `size` 속성의 값 목록. Variant 속성이 하나 늘 때마다 유니언 하나, `Record` 하나가 늘어요 |
+| `size?: ButtonSize` | `variant` 와 따로따로 고를 수 있어요 — 인스턴스에서 드롭다운이 따로 있는 것과 같아요 |
+
 ### 🔧 바꿔보기
-`App.jsx` 의 `<Button size="sm">작은 버튼</Button>` 에서 `size="sm"` 을 지워 보세요. 어떤 크기가 될까요? → 기본값 `md` 가 돼서 `기본 버튼` 과 같은 크기. 확인했으면 되돌려 두세요.
+`App.tsx` 의 `<Button size="sm">작은 버튼</Button>` 에서 `size="sm"` 을 지워 보세요. 어떤 크기가 될까요? → 기본값 `md` 가 돼서 `기본 버튼` 과 같은 크기. 확인했으면 되돌려 두세요.
 
 ### ✍️ 따라 치기 — Step 5. disabled prop — 상태 속성 옮기기
-`function Button` 전체를 아래처럼 고칩니다. 바뀐 곳에 `←` 표시가 있어요.
+Figma `disabled` 는 HTML `<button>` 이 **원래 가진 속성**이에요. 그래서 새로 만들지 않고 `<button>` 의 속성을 **이어받아요.** `Button.tsx` 맨 위 `import` 를 고치고, `ButtonProps` 를 `type` 에서 `interface` 로 바꿉니다.
 
-```jsx
-function Button({ variant = 'primary', size = 'md', disabled = false, onClick, children }) {  // ← disabled, onClick 추가
+```tsx
+import type { ComponentProps } from 'react';   // ← ReactNode 대신 ComponentProps (children 도 이어받아서 ReactNode 는 필요 없어요)
+```
+
+```tsx
+// extends ComponentProps<'button'> : <button> 이 원래 받는 속성(disabled, onClick, children …)을 이어받아요.
+// 그 위에 Figma 에만 있는 속성(variant, size)을 더해요.
+interface ButtonProps extends ComponentProps<'button'> {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+}
+```
+
+그리고 `function Button` 전체를 아래처럼 고칩니다. 바뀐 곳에 `←` 표시가 있어요.
+
+```tsx
+function Button({ variant = 'primary', size = 'md', className = '', children, ...rest }: ButtonProps) {  // ← className, ...rest 추가
   return (
     <button
       type="button"
-      className={`cursor-pointer rounded-md border font-bold ${variantClasses[variant]} ${sizeClasses[size]} disabled:cursor-not-allowed disabled:opacity-40`}  // ← 끝에 두 개 추가
-      disabled={disabled}  // ← 추가
-      onClick={onClick}    // ← 추가
+      className={`cursor-pointer rounded-md border font-bold ${variantClasses[variant]} ${sizeClasses[size]} disabled:cursor-not-allowed disabled:opacity-40 ${className}`}  // ← 끝에 세 개 추가
+      {...rest}  // ← 추가 (disabled, onClick 같은 나머지 속성을 그대로 진짜 버튼에)
     >
       {children}
     </button>
@@ -345,26 +411,32 @@ function Button({ variant = 'primary', size = 'md', disabled = false, onClick, c
 }
 ```
 
-`App.jsx` 의 `작은 보조 버튼` 줄 **아래**에 추가합니다.
+`App.tsx` 의 `작은 보조 버튼` 줄 **아래**에 추가합니다.
 
-```jsx
+```tsx
           <Button disabled>못 누르는 버튼</Button>
 ```
 
 ### 🔍 결과 확인
-마지막 버튼이 흐리게(40%) 보이고, 마우스를 올리면 커서가 🚫 모양이 되면 성공!
+마지막 버튼이 흐리게(40%) 보이고, 마우스를 올리면 커서가 🚫 모양이 되면 성공! 그리고 `<Button disabled=` 까지 치면 VS Code가 `disabled`·`onClick`·`type` 같은 `<button>` 의 속성을 자동 완성으로 보여 줘요. `interface` 에 한 줄도 안 썼는데도요.
 
 ### 한 줄씩 뜯어보기
 | 코드 | 뜻 |
 |---|---|
-| `disabled = false` | 기본은 누를 수 있음 — Figma `disabled=false` 가 기본값인 것과 같아요 |
-| `<Button disabled>` | 값 없이 이름만 쓰면 `disabled={true}` 와 같아요 |
-| `disabled={disabled}` | 진짜 HTML 버튼에 "누를 수 없음"을 전달. 이게 있어야 **클릭도 막혀요** (흐리게만 하면 눌려요) |
+| `interface ButtonProps { … }` | 객체 모양을 적는 `type` 의 친척. 실무 코드에서 props 에 많이 써서 읽을 줄 알아야 해요 (Figma Make·AI가 만든 컴포넌트도 대부분 이 모양이에요) |
+| `extends ComponentProps<'button'>` | "`<button>` 태그가 받는 속성을 전부 이어받는다". `'button'` 자리에 `'input'`, `'a'` 를 쓰면 그 태그의 속성이에요 |
+| `...rest` | 구조 분해(Day 04)로 꺼내고 남은 **나머지 속성 전부**. `disabled`·`onClick`·`aria-label` 같은 것이 들어 있어요 |
+| `{...rest}` | 나머지 속성을 진짜 `<button>` 에 그대로 전달. 이게 있어야 `disabled` 가 **클릭도 막아요** (흐리게만 하면 눌려요) |
+| `className = ''` | 밖에서 `className` 을 넘기면 우리 클래스 **뒤에 이어 붙여요** (`${className}`). 안 넘기면 빈 글자라 아무 일도 없어요 |
 | `disabled:opacity-40` | `disabled` 상태일 때만 Opacity 40% — Figma에서 만든 값 그대로 |
-| `onClick={onClick}` | 밖에서 받은 클릭 함수를 진짜 버튼에 연결 (Step 9에서 씀) |
+
+> 💡 다른 코드에서는 `const Button: React.FC<ButtonProps> = (…) => …` 처럼 쓴 것도 볼 수 있어요. 옛 코드의 표기이고, 우리가 쓴 `function Button(props: ButtonProps)` 와 같은 일을 해요.
+
+### 🤔 방금 친 줄이 무슨 일을 하는지 한 문장으로
+`interface ButtonProps extends ComponentProps<'button'>` 한 줄을 한 문장으로 말해 보세요. (예: "진짜 button 이 받는 속성은 다 받고, 거기에 variant 와 size 를 더했어요.")
 
 ### 💡 Figma 컴포넌트와 다른 점
-Figma의 `disabled=true` 는 **모양만** 바꾼 거예요. 코드에서는 모양(`disabled:opacity-40`)과 **동작**(`disabled={disabled}`)을 둘 다 챙겨야 해요. 디자인 인수인계 때 "이 상태에서는 무엇이 안 되나요?"를 같이 적어 두면 좋아요.
+Figma의 `disabled=true` 는 **모양만** 바꾼 거예요. 코드에서는 모양(`disabled:opacity-40`)과 **동작**(`{...rest}` 로 진짜 버튼에 넘겨진 `disabled`)을 둘 다 챙겨야 해요. 디자인 인수인계 때 "이 상태에서는 무엇이 안 되나요?"를 같이 적어 두면 좋아요.
 
 ---
 
@@ -387,19 +459,28 @@ Figma의 `disabled=true` 는 **모양만** 바꾼 거예요. 코드에서는 모
 | `image` 의 사진 (Fill 이미지 오버라이드) | `image` (`/images/shirt.jpg`) | 사진 경로를 넘겨요 |
 | 안의 `Button` 인스턴스 | `<Button size="sm">담기</Button>` | 같음 — 인스턴스 안의 인스턴스 |
 
-> 💡 **이름 맞추기**: Figma 컴포넌트 이름 `ProductCard` = React 파일 `ProductCard.jsx` = 함수 `ProductCard`. 이름이 같으면 디자이너와 "ProductCard 고쳐 주세요"라고 말할 때도, 오늘 끝에 Dev resource 링크를 붙일 때도 헷갈리지 않아요.
+> 💡 **이름 맞추기**: Figma 컴포넌트 이름 `ProductCard` = React 파일 `ProductCard.tsx` = 함수 `ProductCard`. 이름이 같으면 디자이너와 "ProductCard 고쳐 주세요"라고 말할 때도, 오늘 끝에 Dev resource 링크를 붙일 때도 헷갈리지 않아요.
 
 > 💡 F06에서 메인 `ProductCard` 안 버튼에 **min height 44**(모바일 터치 크기)를 걸었다면 Dev Mode에 `min-height: 44px` 가 보여요. 이건 Variant가 아니라 그 자리 **인스턴스의 크기 설정**이라, 코드로는 실습 과제의 `fullWidth` 처럼 크기용 prop으로 옮겨요. 오늘 따라 치기에서는 F05까지의 모양(버튼 높이 26)으로 옮깁니다.
 
 ### ✍️ 따라 치기 — Step 6. ProductCard 컴포넌트 — 인스턴스 넣기
-`src/components/ProductCard.jsx` 를 새로 만들어 칩니다. Figma 컴포넌트 이름과 **같은 이름**이에요. 먼저 바깥 틀과 사진·글자예요(Day 25 `TailwindCard` 와 거의 같아요).
+`src/components/ProductCard.tsx` 를 새로 만들어 칩니다. Figma 컴포넌트 이름과 **같은 이름**이에요. 먼저 바깥 틀과 사진·글자예요(Day 25 `TailwindCard` 와 거의 같아요).
 
 > ⚠️ 이 Step은 **두 조각을 다 친 뒤에** 저장하세요. 첫 조각만 치고 저장하면 태그가 닫히지 않아 브라우저에 빨간 오류 화면이 나와요. 두 번째 조각까지 치고 저장하면 사라지니 걱정하지 마세요(정상이에요).
 
-```jsx
-import Button from './Button.jsx';
+```tsx
+import Button from './Button.tsx';
 
-function ProductCard({ category, name, description, price, image }) {
+// Figma Text 속성은 글자라서 string, 가격은 계산할 숫자라서 number 예요.
+type ProductCardProps = {
+  category: string;
+  name: string;
+  description?: string; // ? = 안 넘겨도 됨 (products.json 에는 설명이 없어요)
+  price: number;
+  image: string;
+};
+
+function ProductCard({ category, name, description, price, image }: ProductCardProps) {
   return (
     <article className="flex flex-col gap-md rounded-lg border border-border bg-surface p-lg">
       <img className="block h-40 w-full rounded-md bg-background object-cover" src={image} alt={name} />
@@ -412,7 +493,7 @@ function ProductCard({ category, name, description, price, image }) {
 
 이어서 가격 줄과 닫는 부분을 칩니다.
 
-```jsx
+```tsx
       <div className="flex items-center gap-sm">
         <strong className="flex-1 text-title">{price.toLocaleString('ko-KR')}원</strong>
         <Button size="sm">담기</Button>
@@ -424,15 +505,15 @@ function ProductCard({ category, name, description, price, image }) {
 export default ProductCard;
 ```
 
-`App.jsx` 맨 위 `import Button …` 줄 **아래**에 한 줄 추가합니다.
+`App.tsx` 맨 위 `import Button …` 줄 **아래**에 한 줄 추가합니다.
 
-```jsx
-import ProductCard from './components/ProductCard.jsx';
+```tsx
+import ProductCard from './components/ProductCard.tsx';
 ```
 
-`App.jsx` 의 버튼 견본 `</section>` **바로 아래**에 추가합니다.
+`App.tsx` 의 버튼 견본 `</section>` **바로 아래**에 추가합니다.
 
-```jsx
+```tsx
         <section className="grid grid-cols-1 gap-md">
           <ProductCard
             category="상의"
@@ -450,30 +531,42 @@ import ProductCard from './components/ProductCard.jsx';
 ### 한 줄씩 뜯어보기
 | 코드 | 뜻 |
 |---|---|
-| `import Button from './Button.jsx';` | 같은 `components` 폴더 안이라 `./` |
+| `import Button from './Button.tsx';` | 같은 `components` 폴더 안이라 `./` |
 | `<Button size="sm">담기</Button>` | Figma에서 ProductCard 안에 Button **인스턴스**를 넣고 속성을 고른 것 |
+| `type ProductCardProps = { … }` | Figma Text 속성 이름 그대로 props 의 모양을 적어요. 글자는 `string`, 가격은 숫자 `number`, `description?` 의 `?` 는 안 넘겨도 된다는 뜻 (Day 12) |
 | `{ category, name, description, price, image }` | Figma Text 속성 이름 그대로 props로 받기. 순서도 Figma 레이어 순서(태그 → 이름 → 설명 → 가격)에 맞췄어요 |
 | `{description && <p …>…</p>}` | `description` 을 넘겼을 때만 설명 줄을 그려요 (Day 14 조건부 렌더링). 안 넘기면 `undefined` 라서 아무것도 안 그려요 |
 | `price={39000}` | 숫자는 따옴표 없이 중괄호로 (Day 12) |
 | `price.toLocaleString('ko-KR')` | `39000` → `'39,000'` 처럼 세 자리마다 쉼표를 넣은 글자로 |
 
+### 💥 일부러 틀려 보기 — 타입 오류
+`App.tsx` 의 `<ProductCard … />` 에서 `price="39000"` 처럼 **따옴표로** 가격을 넘겨 보세요(또는 `price` 줄을 지워 보세요). `price` 아래에 빨간 밑줄이 생겨요.
+
+```
+src/App.tsx:50:15 - error TS2322: Type 'string' is not assignable to type 'number'.
+```
+`price` 는 계산에 쓸 숫자(`number`)인데 글자(`string`)를 넘겼다는 뜻이에요. 줄을 지웠을 때는 `error TS2741: Property 'price' is missing in type … but required in type 'ProductCardProps'.` ("`price` 가 빠졌는데 꼭 필요해요")가 나와요. 글자를 넘기면 화면에는 쉼표 없는 `39000원` 처럼 조용히 틀어져 보일 수 있어요. 확인했으면 되돌려 두세요.
+
+### 🤔 방금 친 줄이 무슨 일을 하는지 한 문장으로
+`description?: string;` 에서 `?` 가 하는 일을 한 문장으로 말해 보세요. (예: "description 은 안 넘겨도 된다는 표시예요. 안 넘기면 undefined 가 돼요.")
+
 ### 🔧 바꿔보기
-`Button.jsx` 의 `sizeClasses` 에서 `sm` 값의 `text-caption` 을 `text-label` 로 고쳐 보세요. 견본의 작은 버튼 **과** 카드 안의 `담기` 가 함께 커져요. 메인 컴포넌트를 고치면 인스턴스가 다 바뀌는 것과 같아요. 확인했으면 되돌려 두세요.
+`Button.tsx` 의 `sizeClasses` 에서 `sm` 값의 `text-caption` 을 `text-label` 로 고쳐 보세요. 견본의 작은 버튼 **과** 카드 안의 `담기` 가 함께 커져요. 메인 컴포넌트를 고치면 인스턴스가 다 바뀌는 것과 같아요. 확인했으면 되돌려 두세요.
 
 ---
 
 ## 5. 데이터로 카드 여러 장
 
 ### ✍️ 따라 치기 — Step 7. 데이터로 카드 여러 장 그리기
-`App.jsx` 맨 위 `import` 줄들 **맨 위**에 추가합니다.
+`App.tsx` 맨 위 `import` 줄들 **맨 위**에 추가합니다.
 
-```jsx
+```tsx
 import products from './data/products.json';
 ```
 
 `<section className="grid grid-cols-1 gap-md">` 안의 `<ProductCard category="상의" … />` 전체(`<ProductCard` 부터 `/>` 까지 7줄)를 **지우고** 아래로 바꿉니다.
 
-```jsx
+```tsx
           {products.map((product) => (
             <ProductCard
               key={product.id}
@@ -491,7 +584,7 @@ import products from './data/products.json';
 ### 한 줄씩 뜯어보기
 | 코드 | 뜻 |
 |---|---|
-| `import products from './data/products.json';` | Vite에서는 JSON 파일을 `import` 하면 바로 배열로 들어와요. (Day 16처럼 `fetch` 해도 되지만, 프로젝트 안의 파일이면 이게 더 간단해요) |
+| `import products from './data/products.json';` | Vite에서는 JSON 파일을 `import` 하면 바로 배열로 들어와요. TypeScript가 JSON 안을 읽어서 `products[0].price` 가 숫자라는 것도 알아요(그래서 `ProductCard` 의 `price: number` 에 넘길 수 있어요). (Day 16처럼 `fetch` 해도 되지만, 프로젝트 안의 파일이면 이게 더 간단해요) |
 | `products.map(…)` | 배열 → 카드 목록 (Day 14) |
 | `key={product.id}` | 목록마다 겹치지 않는 값 (Day 14) |
 
@@ -522,9 +615,9 @@ Figma에서는 **화면 크기마다 프레임을 따로** 그려요(F06의 `lis
 카드는 열 수만큼 왼쪽→오른쪽으로 채우고, 넘치면 다음 줄로 내려가요(Figma Grid 흐름과 같은 순서).
 
 ### ✍️ 잠깐 쳐 보기 (Step 아님) — Grid 열 수 바꾸기
-`App.jsx` 카드 목록 `<section>` 의 `className` 에서 `grid-cols-1` 을 `grid-cols-2` 로 고치고 저장하세요.
+`App.tsx` 카드 목록 `<section>` 의 `className` 에서 `grid-cols-1` 을 `grid-cols-2` 로 고치고 저장하세요.
 
-```jsx
+```tsx
         <section className="grid grid-cols-2 gap-md">
 ```
 
@@ -566,15 +659,15 @@ F06에서 만든 화면을 Dev Mode로 읽어서, 코드에 옮길 값을 표로
 > 💡 Auto layout의 Grid 흐름은 비교적 새 기능이에요(공식 도움말에 **베타(open beta)** 로 소개된 적이 있어요). F06에서 Grid 대신 **Vertical**(모바일) / **Horizontal + Wrap**(넓은 화면)으로 만들었다면, 카드 줄 수를 세어 열 수를 읽으면 돼요. 코드에서는 둘 다 CSS Grid로 옮깁니다.
 
 ### ✍️ 따라 치기 — Step 8. 반응형 격자 — 프레임 두 개를 코드 하나로
-`App.jsx` 에서 카드 목록 `<section>` 의 `className` 을 고칩니다.
+`App.tsx` 에서 카드 목록 `<section>` 의 `className` 을 고칩니다.
 
-```jsx
+```tsx
         <section className="grid grid-cols-1 gap-md sm:grid-cols-2 lg:grid-cols-3 lg:gap-lg">  {/* ← 바뀜 */}
 ```
 
 `<div className="min-h-screen">` **바로 아래**(`<main` 위)에 헤더를 추가합니다.
 
-```jsx
+```tsx
       <header className="flex flex-col gap-xs border-b border-border bg-surface p-md md:flex-row md:items-center md:justify-between md:px-lg">
         <h1 className="text-title font-bold">MY SHOP</h1>
         <p className="text-body text-text-muted">장바구니 0개</p>
@@ -614,31 +707,39 @@ F12를 열고 위쪽의 **기기 모양 아이콘(Toggle device toolbar)** 을 �
 ## 7. 버튼에 동작 붙이기
 
 ### ✍️ 따라 치기 — Step 9. 담기 버튼 동작 붙이기
-`ProductCard.jsx` 에서 두 곳을 고칩니다. props에 `added`, `onAdd` 를 추가하고, `Button` 인스턴스의 속성을 상태에 따라 바꿔요.
+`ProductCard.tsx` 에서 두 곳을 고칩니다. props에 `added`, `onAdd` 를 추가하고, `Button` 인스턴스의 속성을 상태에 따라 바꿔요.
 
-```jsx
-function ProductCard({ category, name, description, price, image, added, onAdd }) {  // ← added, onAdd 추가
+```tsx
+function ProductCard({ category, name, description, price, image, added, onAdd }: ProductCardProps) {  // ← added, onAdd 추가
 ```
 
-```jsx
+그리고 위쪽 `ProductCardProps` 에 두 줄을 더합니다.
+
+```tsx
+  added?: boolean;
+  onAdd?: () => void; // 받는 값도, 돌려주는 값도 없는 함수 (Day 13)
+```
+
+```tsx
         <Button size="sm" variant={added ? 'secondary' : 'primary'} disabled={added} onClick={onAdd}>
           {added ? '담김' : '담기'}
         </Button>
 ```
 
-`App.jsx` 맨 위 **첫 줄**에 추가합니다.
+`App.tsx` 맨 위 **첫 줄**에 추가합니다.
 
-```jsx
+```tsx
 import { useState } from 'react';
 ```
 
 `function App() {` **바로 아래**(`return` 위)에 추가합니다.
 
-```jsx
+```tsx
   // 장바구니에 담은 상품의 id 를 모아 두는 배열
-  const [cartIds, setCartIds] = useState([]);
+  // 빈 배열로 시작하면 무엇이 들어갈지 몰라서, <number[]>(숫자 배열)라고 적어 줘요.
+  const [cartIds, setCartIds] = useState<number[]>([]);
 
-  function addToCart(id) {
+  function addToCart(id: number) {
     setCartIds([...cartIds, id]);
   }
 
@@ -646,13 +747,13 @@ import { useState } from 'react';
 
 헤더의 `장바구니 0개` 를 고칩니다.
 
-```jsx
+```tsx
         <p className="text-body text-text-muted">장바구니 {cartIds.length}개</p>
 ```
 
 `products.map` 안의 `<ProductCard … />` 에 두 줄을 추가합니다(`image={product.image}` 아래).
 
-```jsx
+```tsx
               added={cartIds.includes(product.id)}
               onAdd={() => addToCart(product.id)}
 ```
@@ -664,13 +765,15 @@ import { useState } from 'react';
 <details>
 <summary>정답 보기</summary>
 
-**1개**예요. 한 번 누르면 버튼이 `담김`(secondary, 흐림)으로 바뀌고 `disabled` 가 돼서 두 번째 클릭은 막혀요. Step 5에서 `disabled={disabled}` 를 진짜 버튼에 넘겨 둔 덕분이에요.
+**1개**예요. 한 번 누르면 버튼이 `담김`(secondary, 흐림)으로 바뀌고 `disabled` 가 돼서 두 번째 클릭은 막혀요. Step 5에서 `{...rest}` 로 `disabled` 를 진짜 버튼에 넘겨 둔 덕분이에요.
 </details>
 
 ### 한 줄씩 뜯어보기
 | 코드 | 뜻 |
 |---|---|
-| `useState([])` | 빈 배열로 시작하는 state (Day 13) |
+| `useState<number[]>([])` | 빈 배열로 시작하는 state. 비어 있으면 TS가 안에 뭐가 들어갈지 모르니 `<number[]>` 로 알려 줘요 (Day 13) |
+| `onAdd?: () => void` | "누르면 부르는 함수"의 타입. 받는 값 없음, 돌려주는 값 없음. `?` 라서 안 넘겨도 돼요 |
+| `(id: number)` | 함수가 받는 값에도 타입을 적어요. 글자를 넘기면 TS가 알려 줘요 |
 | `[...cartIds, id]` | 기존 배열을 펼치고 새 id를 끝에 붙인 **새 배열** (Day 04 전개 연산자) |
 | `cartIds.includes(product.id)` | 배열에 그 값이 있으면 `true` — "이미 담았나?". Day 04 검색에서 쓴 문자열 `includes`(글자가 들어 있나?)의 **배열 버전**이에요 |
 | `variant={added ? 'secondary' : 'primary'}` | 상태에 따라 Variant를 고르기. F07 프로토타입에서 **Change to** 로 Variant를 바꾼 것과 같아요 |
@@ -681,7 +784,7 @@ import { useState } from 'react';
 ## 실습 과제
 
 ### 기본 과제 — 포트폴리오 프로젝트 카드
-Day 20·24의 포트폴리오 데이터(`projects.js`)로 프로젝트 카드 화면을 만듭니다.
+Day 20·24의 포트폴리오 데이터(`projects.ts`)로 프로젝트 카드 화면을 만듭니다.
 
 **① Figma에서 먼저** — `my-shop-design` 파일에서 해요. 있는 것은 확인하고, 없는 것만 더해요.
 - (보강) `Button` 컴포넌트 세트의 `variant` 에 값 **`ghost`** 를 추가: 배경 없음, 테두리는 **두께 1은 그대로 두고 불투명도 0%**(primary처럼 — 그래야 다른 버튼과 크기가 같아요), 글자 `color/primary`. (기존 primary 변형 하나를 `Ctrl + D` 로 복제해 고치고, 오른쪽 사이드바에서 그 변형의 `variant` 값을 `ghost` 로 바꾸면 돼요.)
@@ -690,16 +793,16 @@ Day 20·24의 포트폴리오 데이터(`projects.js`)로 프로젝트 카드 �
 - (새로) `Components` 페이지에 컴포넌트 **`ProjectCard`**: 이미지 → 태그 줄(Horizontal + Wrap, Gap `space/xs`, 안에 `Tag` 인스턴스) → 제목(Title) → 요약(Body, muted) → 버튼 줄(Horizontal) 안에 `Button` 인스턴스(variant ghost, `label` `자세히 보기`, 인스턴스 Width **Fill container**). 레이어 이름과 값은 `ProductCard` 를 참고하세요.
 - (새로) `Screens` 페이지에 F06과 같은 이름 규칙으로 프레임 `projects-mobile`(375, 1열)과 `projects-desktop`(1280, 3열). F06의 `list-mobile`·`list-desktop` 을 `Ctrl + D` 로 복제해 카드만 `ProjectCard` 인스턴스로 바꿔도 돼요.
 
-**② 코드로** — 강의 자료의 `exercises/` 폴더를 VS Code로 열고 `npm install` → `npm run dev`. (프로젝트 사진 3개는 `public/images/` 에, 데이터는 `src/data/projects.js` 에 이미 들어 있어요.) **TODO** 를 순서대로 채우세요. TODO 주석은 지우지 말고 그 아래(또는 안내된 자리)에 칩니다.
+**② 코드로** — 강의 자료의 `exercises/` 폴더를 VS Code로 열고 `npm install` → `npm run dev`. (프로젝트 사진 3개는 `public/images/` 에, 데이터는 `src/data/projects.ts` 에 이미 들어 있어요.) **TODO** 를 순서대로 채우세요. TODO 주석은 지우지 말고 그 아래(또는 안내된 자리)에 칩니다.
 
 할 일 요약:
-1. `src/components/Button.jsx` — `variantClasses` 에 `ghost` 추가
-2. `Button.jsx` — `fullWidth` prop 추가 (`w-full` — 인스턴스 Width Fill container)
-3. `src/components/Tag.jsx` — `toneClasses` 객체 채우기
-4. `src/components/ProjectCard.jsx` — `tags` 를 `map` 으로 `Tag` 목록 그리기 (첫 태그만 primary)
-5. `ProjectCard.jsx` — `Button` 인스턴스 놓기 (ghost, fullWidth). `fullWidth` 를 지웠다 붙였다 하며 Hug(글자만큼)와 Fill(가로 꽉)의 차이를 확인
-6. `src/App.jsx` — `projects` 를 `map` 으로 `ProjectCard` 그리기
-7. `App.jsx` — `<main>` 에 반응형 격자 클래스 (1열 → md 2열 → lg 3열)
+1. `src/components/Button.tsx` — 유니언 `ButtonVariant` 에 `'ghost'` 를 더하고, 빨간 줄이 알려 주는 `variantClasses` 에 `ghost` 추가
+2. `Button.tsx` — `fullWidth` prop 추가 (`interface` 에 `fullWidth?: boolean`, `w-full` — 인스턴스 Width Fill container)
+3. `src/components/Tag.tsx` — `toneClasses` 객체 채우기
+4. `src/components/ProjectCard.tsx` — `tags` 를 `map` 으로 `Tag` 목록 그리기 (첫 태그만 primary)
+5. `ProjectCard.tsx` — `Button` 인스턴스 놓기 (ghost, fullWidth). `fullWidth` 를 지웠다 붙였다 하며 Hug(글자만큼)와 Fill(가로 꽉)의 차이를 확인
+6. `src/App.tsx` — `projects` 를 `map` 으로 `ProjectCard` 그리기
+7. `App.tsx` — `<main>` 에 반응형 격자 클래스 (1열 → md 2열 → lg 3열)
 
 > 💡 처음 열면 화면에 카드가 하나도 없는 게 정상이에요(TODO 6을 해야 보여요). 순서대로 하되, 결과를 빨리 보고 싶으면 TODO 6을 먼저 해도 괜찮아요.
 
@@ -716,12 +819,14 @@ Day 20·24의 포트폴리오 데이터(`projects.js`)로 프로젝트 카드 �
 
 | 증상 (실제 메시지) | 원인 | 해결 |
 |---|---|---|
-| 버튼 색이 안 나오고, Elements에서 `class="… undefined …"` 가 보임 | Figma와 다른 값 이름을 넘김(`variant="Primary"`, `"tertiary"`) — 대소문자도 구분 | 객체의 키 이름과 똑같이 |
+| VS Code·`npm run build` 에 `error TS2322: Type '"tertiary"' is not assignable to type 'ButtonVariant \| undefined'.` (화면에서는 버튼 색이 안 나오고 Elements에 `class="… undefined …"`) | Figma와 다른 값 이름을 넘김(`variant="Primary"`, `"tertiary"`) — 대소문자도 구분 | 유니언·객체의 값 이름과 똑같이. 새 Variant 값이면 유니언에 먼저 더하기 |
+| `error TS2322: Type 'string' is not assignable to type 'number'.` | 숫자 prop 에 따옴표로 글자를 넘김(`price="39000"`) | 숫자는 `price={39000}` 처럼 중괄호로 |
+| `Property 'price' is missing in type … but required in type 'ProductCardProps'` | 꼭 필요한 prop 을 안 넘김 | prop 을 넘기거나, 안 넘겨도 되는 값이면 타입에 `?` |
 | `` `bg-${variant}` `` 로 썼더니 색이 안 나옴 (오류 없음) | Tailwind는 이어 붙인 클래스 이름을 못 찾음 | 클래스 이름을 통째로 적은 객체에서 고르기 |
 | 화면이 하얗게 되고 콘솔에 `Uncaught TypeError: Cannot read properties of undefined (reading 'toLocaleString')` | `<ProductCard>` 에 `price` 를 안 넘김(또는 철자가 다름, `prise`) | `price={product.price}` 확인 |
-| 브라우저에 빨간 오류 화면: `Failed to resolve import "./data/product.json" from "src/App.jsx". Does the file exist?` | 파일 이름·경로 오타 (`products` 의 `s`) | `src/data/products.json` 이 있는지, 철자 확인 |
+| 브라우저에 빨간 오류 화면: `Failed to resolve import "./data/product.json" from "src/App.tsx". Does the file exist?` | 파일 이름·경로 오타 (`products` 의 `s`) | `src/data/products.json` 이 있는지, 철자 확인 |
 | 콘솔 경고 `Each child in a list should have a unique "key" prop.` | `map` 안의 `<ProductCard>` 에 `key` 빠짐 | `key={product.id}` |
-| `disabled` 인데 흐리게만 보이고 클릭이 됨 | `disabled:opacity-40` 만 쓰고 `disabled={disabled}` 를 버튼에 안 넘김 | Step 5의 `disabled={disabled}` |
+| `disabled` 인데 흐리게만 보이고 클릭이 됨 | `disabled:opacity-40` 만 쓰고 `{...rest}` 를 `<button>` 에 안 넘김 | Step 5의 `{...rest}` (`<button ... {...rest}>`) |
 | primary와 secondary 버튼 높이가 2px 다름 | secondary에만 `border` 가 있음 | 공통 `border` + primary는 `border-transparent` |
 | 넓은 화면에서도 카드가 1열 | `sm:grid-cols-2` 의 접두사 오타, 또는 `grid` 를 빠뜨림 | `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3` |
 | Figma: `ghost` 변형을 세트에 넣었더니 속성 값이 이상하게 묶임 | 레이어 이름의 슬래시 개수가 다른 변형과 다름 | `Button/ghost/md/false` 처럼 슬래시 3개로 맞추기 (F04 💥 일부러 틀려 보기) |
@@ -731,10 +836,11 @@ Day 20·24의 포트폴리오 데이터(`projects.js`)로 프로젝트 카드 �
 | Dev resource 링크를 눌렀더니 GitHub `404` 화면 | 주소를 잘못 복사함, 또는 저장소가 Private인데 그 브라우저에서 GitHub에 로그인이 안 됐거나 권한이 없는 사람이 엶 | GitHub에서 파일을 다시 열어 주소 복사. 저장소 **Settings** 에서 공개 여부 확인(오늘은 Public) |
 
 ## 오늘의 체크리스트
-- [ ] Figma Variant 속성과 값 이름을 React prop 이름과 값으로 그대로 옮길 수 있다
+- [ ] Figma Variant 속성과 값 이름을 React prop 이름과 유니언 타입 값으로 그대로 옮길 수 있다
+- [ ] `interface ButtonProps extends ComponentProps<'button'>` 이 하는 일을 말할 수 있고, Figma Make·AI가 만든 컴포넌트에서 같은 모양을 찾을 수 있다
 - [ ] Button의 Text 속성 `label` 은 `children`, ProductCard의 Text 속성은 같은 이름의 props, Boolean 속성은 조건부 렌더링이라는 걸 설명할 수 있다
 - [ ] 클래스 이름을 이어 붙이지 않고 객체에서 고르는 이유를 말할 수 있다
-- [ ] `disabled` 를 모양과 동작 두 곳에 모두 적용할 수 있다
+- [ ] `disabled` 를 모양(`disabled:opacity-40`)과 동작(`{...rest}` 로 진짜 버튼에 전달) 두 곳에 모두 적용할 수 있다
 - [ ] 모바일 먼저 + `sm:`/`md:`/`lg:` 로 F06의 `list-mobile`·`list-desktop` 프레임을 코드 하나로 옮길 수 있다
 - [ ] Figma 컴포넌트에 Dev resource로 GitHub 코드 링크를 붙일 수 있다 (오늘 작업 커밋하기 끝)
 
@@ -766,13 +872,13 @@ git push -u origin main
 ### 🔗 Figma ↔ GitHub 연결하기 — Dev resource
 코드가 GitHub에 올라갔으니, 이제 Figma 컴포넌트에 **"이 버튼의 코드는 여기 있어요"** 라는 링크를 붙여 둘 수 있어요. 개발자가 시안에서 버튼을 클릭하면 바로 코드로 갈 수 있게요. Figma는 이것을 **Dev resource**(개발 자료 링크)라고 불러요. (Education·Professional 이상 플랜 기능)
 
-1. GitHub의 `figma-day26` 저장소에서 `src` → `components` → `Button.jsx` 를 열고, 브라우저 주소창의 주소를 **복사**합니다.
+1. GitHub의 `figma-day26` 저장소에서 `src` → `components` → `Button.tsx` 를 열고, 브라우저 주소창의 주소를 **복사**합니다.
 2. Figma에서 `my-shop-design` 파일의 `Components` 페이지를 열고 `Shift + D` 로 **Dev Mode**를 켭니다.
 3. 캔버스에서 `Button` 컴포넌트 세트(보라색 점선 상자)를 클릭합니다.
 4. 오른쪽 **Inspect** 패널에서 **Layer options** → **Add a dev resource link** 를 누르고, 나타난 입력 칸에 주소를 붙여 넣고 `Enter`. (버튼 위치와 이름은 Figma 화면 버전에 따라 조금 다를 수 있어요.)
-5. 확인: 붙인 링크를 클릭하면 GitHub의 `Button.jsx` 가 열려요. 그다음 `Button` **인스턴스**(메인 `ProductCard` 안의 버튼, `Screens` 페이지 카드 안의 버튼 등)를 클릭해 같은 링크가 보이는지 확인하세요. Figma 공식 도움말에 따르면 **메인 컴포넌트**에 붙인 링크는 그 인스턴스들이 이어받아요. 인스턴스에서 링크가 안 보이면, 세트 안의 변형(예: `primary / md / false`)을 하나 클릭해 같은 방법으로 붙이고 그 변형의 인스턴스에서 다시 확인하세요.
+5. 확인: 붙인 링크를 클릭하면 GitHub의 `Button.tsx` 가 열려요. 그다음 `Button` **인스턴스**(메인 `ProductCard` 안의 버튼, `Screens` 페이지 카드 안의 버튼 등)를 클릭해 같은 링크가 보이는지 확인하세요. Figma 공식 도움말에 따르면 **메인 컴포넌트**에 붙인 링크는 그 인스턴스들이 이어받아요. 인스턴스에서 링크가 안 보이면, 세트 안의 변형(예: `primary / md / false`)을 하나 클릭해 같은 방법으로 붙이고 그 변형의 인스턴스에서 다시 확인하세요.
 
-6. 같은 방법으로 메인 `ProductCard` 에 GitHub의 `src/components/ProductCard.jsx` 주소를 붙여 보세요. Figma 이름과 파일 이름이 같아서 어느 파일을 붙일지 헷갈리지 않아요.
+6. 같은 방법으로 메인 `ProductCard` 에 GitHub의 `src/components/ProductCard.tsx` 주소를 붙여 보세요. Figma 이름과 파일 이름이 같아서 어느 파일을 붙일지 헷갈리지 않아요.
 
 > 💡 링크를 지우려면 Inspect 패널에서 링크 옆 **Additional options** → **Delete link**.
 

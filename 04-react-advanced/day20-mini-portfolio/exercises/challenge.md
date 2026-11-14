@@ -23,4 +23,4 @@
 - 아래쪽에 footer(저작권 한 줄, 이메일 링크) 추가
 - Home 첫 화면을 `md` 이상에서 "글 왼쪽 + 사진 오른쪽" 2단으로
 
-정답 예시는 `solutions/src/pages/ProjectsPage.jsx` (①), `solutions/src/pages/ProjectDetailPage.jsx` (②) 에 있어요. 먼저 스스로 해 본 다음 비교하세요.
+정답 예시는 `solutions/src/pages/ProjectsPage.tsx` (①), `solutions/src/pages/ProjectDetailPage.tsx` (②) 에 있어요. 먼저 스스로 해 본 다음 비교하세요.

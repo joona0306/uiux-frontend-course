@@ -2,24 +2,34 @@
 
 > 📅 과정 67일차 · [109일 목차](../../README.md)
 
+> 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
 > Day 21~24에서 Next.js의 **폴더 = 주소**, `[slug]` 동적 라우트, 서버·클라이언트 컴포넌트, `next/image`, 메타데이터, 빌드·배포를 배웠어요. 오늘은 그걸 **표 한 장**과 **결과 맞히기 문제**로 정리하고, 작은 포트폴리오를 **처음부터 빠르게 한 번 더** 만들어요.
 > Figma로 치면 "새 파일 → 페이지 → 컴포넌트 → 프로토타입 → 공유 링크"를 한 번에 다시 해 보는 연습이에요. 다음 실습 회차와 팀 프로젝트는 모두 Next.js라서, 오늘 손에 붙여 두면 편해요.
 
 > ✍️ **오늘의 약속**: 코드는 복사하지 말고 **직접 쳐 보세요.** 오타가 나고 그걸 고치는 과정이 공부입니다.
 > 막히면 `examples/` 폴더의 완성본과 **한 줄씩** 비교해 보세요. 파일 안의 `===== Step 번호. 제목 =====` 주석이 이 문서의 Step과 같아요.
 
+> 📘 처음 보는 타입 표기는 [실무 TypeScript 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요.
+
 ## 오늘의 목표
 - [ ] 파일 위치만 보고 주소를, 컴포넌트가 하는 일만 보고 서버/클라이언트를 고를 수 있다.
 - [ ] `create-next-app` 부터 목록 → `[slug]` 상세 → 404 → `npm run build` 까지 혼자 만들 수 있다.
 - [ ] 빌드 결과 표의 `○` `●` `ƒ` 가 무슨 뜻인지 읽고, 배포 전 점검 순서를 말할 수 있다.
+- [ ] Next.js 코드의 타입(`PageProps`, `Metadata`, `type ...Props`)을 읽고, 타입 오류 메시지의 뜻을 말할 수 있다.
+- [ ] 값마다 "서버 / 주소(URL) / `useState` / Context" 중 어디에 둘지 고를 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
 | 용어 | 쉬운 뜻 | 처음 배운 곳 |
 |---|---|---|
-| App Router / 파일 기반 라우팅 | `app/` 안의 **폴더 이름 = 주소**, 그 안의 `page.js` = 화면 | Day 21 |
-| `layout.js` / `children` | 여러 페이지를 감싸는 틀 / 그 안에 끼워지는 지금 페이지 | Day 21 |
+| App Router / 파일 기반 라우팅 | `app/` 안의 **폴더 이름 = 주소**, 그 안의 `page.tsx` = 화면 | Day 21 |
+| `layout.tsx` / `children` | 여러 페이지를 감싸는 틀 / 그 안에 끼워지는 지금 페이지 | Day 21 |
 | `Link` (`next/link`) | 사이트 안 이동. `href` 를 써요 (React Router는 `to`) | Day 21 |
 | `[slug]` 폴더 / `params` | 아무 값이나 받는 주소 자리 / 그 값이 담긴 상자. **Promise라 `await`** | Day 22 |
+| `PageProps<'/projects/[slug]'>` / `LayoutProps<'/'>` | 페이지·레이아웃이 받는 값의 **타입**. Next.js가 자동으로 만들어 줘서 import 없이 써요 | Day 21·22 |
+| `searchParams` | 주소의 `?` 뒤 값(`?tag=모바일`). `params` 처럼 Promise. 필터·검색어처럼 공유될 화면 상태는 여기에 | Day 22 |
+| `Metadata` / `type ...Props` / `import type` | 탭 제목 객체의 모양 / 컴포넌트가 받는 값의 모양 / 타입만 가져오기 | Day 12·21 |
+| Context / Provider | 여러 컴포넌트가 props 없이 같이 쓰는 값. Provider 는 `'use client'` | Day 17·23 |
 | `notFound()` | 404 화면을 보여 주고 멈추기 | Day 22 |
 | `next/image` (`Image`) | 사진 컴포넌트. 문자열 주소면 `width`·`height` 필수 | Day 22 |
 | `metadata` / `generateMetadata` | 탭 제목·설명. 고정이면 객체, 데이터에 따라 바뀌면 함수 | Day 22 |
@@ -49,11 +59,11 @@ next-course/
 
 | 하고 싶은 것 | Next.js에서 | React(Vite)였다면 | ✔/✘ |
 |---|---|---|---|
-| 페이지(주소) 추가 | `app/about/page.js` 파일 만들기 | `<Route path="/about" ...>` | |
-| 모든 페이지 공통 틀 | `app/layout.js` + `{children}` | `Layout` + `<Outlet />` | |
+| 페이지(주소) 추가 | `app/about/page.tsx` 파일 만들기 | `<Route path="/about" ...>` | |
+| 모든 페이지 공통 틀 | `app/layout.tsx` + `{children}` | `Layout` + `<Outlet />` | |
 | 사이트 안 이동 | `import Link from 'next/link';` → `<Link href="/about">` | `<Link to="/about">` | |
-| 상세 페이지 | `app/projects/[slug]/page.js` + `const { slug } = await params;` | `:slug` + `useParams()` | |
-| 없는 데이터 | `notFound();` → `app/not-found.js` | "찾을 수 없어요" JSX를 return | |
+| 상세 페이지 | `app/projects/[slug]/page.tsx` + `const { slug } = await props.params;` | `:slug` + `useParams()` | |
+| 없는 데이터 | `notFound();` → `app/not-found.tsx` | "찾을 수 없어요" JSX를 return | |
 | 사진 | `<Image src="/images/cafe.jpg" alt="..." width={600} height={400} />` | `<img>` | |
 | 탭 제목 | `export const metadata = { title: 'About' };` | `index.html` 의 `<title>` | |
 | 데이터 읽기 | 서버 컴포넌트에서 `await` (파일 읽기도 OK) | `useEffect` + `fetch` + 로딩 state | |
@@ -69,28 +79,29 @@ next-course/
 
 ### 🤔 예상해 보기 — 문제 1. 파일과 주소
 다음 파일은 각각 어떤 주소가 될까요? 주소가 안 되는 파일도 있어요.
-① `app/contact/page.js` ② `app/projects/[slug]/page.js` ③ `app/blog/post.js` ④ `components/Header.js` ⑤ `app/About/page.js`
+① `app/contact/page.tsx` ② `app/projects/[slug]/page.tsx` ③ `app/blog/post.tsx` ④ `components/Header.tsx` ⑤ `app/About/page.tsx`
 
 <details>
 <summary>정답 보기</summary>
 
-① `/contact` ② `/projects/아무거나` (예: `/projects/cafe-app`) ③ **주소 없음** — 이름이 `page.js` 여야 페이지가 돼요 ④ **주소 없음** — `app/` 밖이에요 ⑤ `/About` — 폴더 이름이 그대로 주소가 돼요. 주소는 소문자로 짓는 게 약속이에요. (Day 21)
+① `/contact` ② `/projects/아무거나` (예: `/projects/cafe-app`) ③ **주소 없음** — 이름이 `page.tsx` 여야 페이지가 돼요 ④ **주소 없음** — `app/` 밖이에요 ⑤ `/About` — 폴더 이름이 그대로 주소가 돼요. 주소는 소문자로 짓는 게 약속이에요. (Day 21)
 </details>
 
 ### 🤔 예상해 보기 — 문제 2. await 를 빼면
-```jsx
-export default async function ProjectDetailPage({ params }) {
-  const { slug } = params;
+```tsx
+export default async function ProjectDetailPage(props: PageProps<'/projects/[slug]'>) {
+  const { slug } = props.params;
   return <h1>{slug}</h1>;
 }
 ```
-`/projects/cafe-app` 에서 화면과 터미널은?
+`npm run build` 의 결과와, `npm run dev` 로 `/projects/cafe-app` 을 열었을 때 화면과 터미널은?
 
 <details>
 <summary>정답 보기</summary>
 
-제목이 **텅 비고**, 터미널에 ``Error: Route "/projects/[slug]" used `params.slug`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties.``
-`params` 는 Promise라 `const { slug } = await params;` 로 꺼내요. (Day 22 틀려 보기, nextjs.org `page.js` 문서: "Since the `params` prop is a promise, you must use async/await")
+`npm run build` 는 **타입 오류**로 멈춰요: `error TS2339: Property 'slug' does not exist on type 'Promise<{ slug: string; }>'.` / `Failed to type check.` (`slug` 는 Promise 안에 있어요)
+`npm run dev` 에서는 제목이 **텅 비고**, 터미널에 ``Error: Route "/projects/[slug]" used `params.slug`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties.``
+`params` 는 Promise라 `const { slug } = await props.params;` 로 꺼내요. (Day 22 틀려 보기, nextjs.org `page.tsx` 문서: "Since the `params` prop is a promise, you must use async/await")
 </details>
 
 ### 🤔 예상해 보기 — 문제 3. 서버일까, 클라이언트일까?
@@ -104,7 +115,7 @@ export default async function ProjectDetailPage({ params }) {
 </details>
 
 ### 🤔 예상해 보기 — 문제 4. 서버 컴포넌트에 useState
-`'use client'` 가 **없는** `ProductCard.js` 에 `import { useState } from 'react';` 와 `useState` 를 쓰면?
+`'use client'` 가 **없는** `ProductCard.tsx` 에 `import { useState } from 'react';` 와 `useState` 를 쓰면?
 
 <details>
 <summary>정답 보기</summary>
@@ -113,10 +124,10 @@ export default async function ProjectDetailPage({ params }) {
 </details>
 
 ### 🤔 예상해 보기 — 문제 5. console.log 는 어디에?
-```jsx
-// app/page.js (서버 컴포넌트)
+```tsx
+// app/page.tsx (서버 컴포넌트)
 console.log('A');
-// components/LikeButton.js ('use client') 의 handleClick 안
+// components/LikeButton.tsx ('use client') 의 handleClick 안
 console.log('B');
 ```
 페이지를 열고 하트를 누르면 `A` 와 `B` 는 각각 어디에 찍힐까요?
@@ -128,7 +139,7 @@ console.log('B');
 </details>
 
 ### 🤔 예상해 보기 — 문제 6. Image 크기
-```jsx
+```tsx
 <Image src="/images/cafe.jpg" alt="카페 앱" className="w-full" />
 ```
 저장하면?
@@ -140,7 +151,7 @@ console.log('B');
 </details>
 
 ### 🤔 예상해 보기 — 문제 7. 탭 제목
-`app/layout.js` 에 `title: { default: 'Next 복습', template: '%s | Next 복습' }`, `app/projects/page.js` 에 `title: 'Projects'` 가 있어요. ① `/` ② `/projects` 의 탭 제목은?
+`app/layout.tsx` 에 `title: { default: 'Next 복습', template: '%s | Next 복습' }`, `app/projects/page.tsx` 에 `title: 'Projects'` 가 있어요. ① `/` ② `/projects` 의 탭 제목은?
 
 <details>
 <summary>정답 보기</summary>
@@ -149,7 +160,7 @@ console.log('B');
 </details>
 
 ### 🤔 예상해 보기 — 문제 8. 서버에서 함수를 넘기면
-서버 컴포넌트 `page.js` 에서 `<LikeButton onClick={() => console.log('hi')} />` 처럼 **함수**를 클라이언트 컴포넌트에 넘기면?
+서버 컴포넌트 `page.tsx` 에서 `<LikeButton onClick={() => console.log('hi')} />` 처럼 **함수**를 클라이언트 컴포넌트에 넘기면?
 
 <details>
 <summary>정답 보기</summary>
@@ -183,7 +194,47 @@ console.log('B');
 ⓑ → ⓒ → ⓐ → ⓓ. Vercel은 GitHub의 코드로 **똑같이 빌드**하니까, 내 컴퓨터에서 빌드가 실패하면 Vercel에서도 실패해요. Next.js 16부터는 `npm run build` 가 린트를 대신 해 주지 않아서 `npm run lint` 도 따로 해요. (Day 24 Step 5)
 </details>
 
-> 📝 **채점해 보기**: 10문제 중 몇 개? 틀린 문제의 Day 번호를 적어 두고 아래 실습에서 같은 코드를 만나면 동그라미!
+### 🤔 예상해 보기 — 문제 11. 빨간 밑줄
+```tsx
+const project = projects.find((item) => item.slug === slug);
+return <h1>{project.title}</h1>;
+```
+`project.title` 의 `project` 아래에 빨간 밑줄이 생겼어요. 마우스를 올리면 뭐라고 나올까요? 어떻게 고칠까요?
+
+<details>
+<summary>정답 보기</summary>
+
+`error TS18048: 'project' is possibly 'undefined'.` — `find` 는 못 찾으면 `undefined` 를 돌려주니까요(결과 타입 `Project` 또는 `undefined`). `if (!project) { notFound(); }` 를 `project` 쓰기 **전에** 두면, `notFound()` 가 돌아오지 않는 함수라서 그 아래에서는 `project` 가 `Project` 로 **좁혀져요**. (Day 22 Step 5)
+</details>
+
+### 🤔 예상해 보기 — 문제 12. `searchParams`
+```tsx
+export default async function ProjectsPage(props: PageProps<'/projects'>) {
+  const { tag } = await props.searchParams;
+  const selectedTag = tag;
+  const visible = selectedTag
+    ? projects.filter((p) => p.tags.includes(selectedTag))
+    : projects;
+```
+`npm run build` 가 `Argument of type 'string | string[]' is not assignable to parameter of type 'string'.` 라고 멈춰요. 왜일까요? 어떻게 고칠까요?
+
+<details>
+<summary>정답 보기</summary>
+
+주소는 사용자가 마음대로 칠 수 있어서 `?tag=a&tag=b` 처럼 **여러 번**(`string[]`)이거나 **없을 수도**(`undefined`) 있어요. 그래서 `tag` 의 타입이 `string` 또는 `string[]` 또는 `undefined` 예요. `typeof tag === 'string' ? tag : undefined` 로 글자일 때만 쓰도록 **좁혀요**. (Day 22 Step 13)
+</details>
+
+### 🤔 예상해 보기 — 문제 13. 이 값은 어디에 둘까?
+다음 값은 서버 컴포넌트 / 주소(URL) / `useState` / Context 중 어디에 두는 게 알맞을까요?
+① 상품 목록 데이터 ② 링크로 보내면 친구도 같은 필터로 보이길 원하는 카테고리 ③ 메뉴가 열렸는지 ④ 헤더와 카드가 같이 쓰는 찜 개수
+
+<details>
+<summary>정답 보기</summary>
+
+① **서버 컴포넌트** (`await` 로 읽기) ② **주소** `?category=` (공유·북마크·새로고침에도 그대로) ③ **`useState`** (한 화면 안에서만 쓰는 값) ④ **Context** (여러 컴포넌트가 같이 쓰는 브라우저 값, Provider 는 `'use client'`). (Day 22 Step 13, Day 23 마지막 표)
+</details>
+
+> 📝 **채점해 보기**: 13문제 중 몇 개? 틀린 문제의 Day 번호를 적어 두고 아래 실습에서 같은 코드를 만나면 동그라미!
 
 ---
 
@@ -194,17 +245,17 @@ Day 21~22에서 이틀 걸린 포트폴리오를, 오늘은 **한 번에** 다�
 
 | 주소 | 파일 | 종류 |
 |---|---|---|
-| `/` | `app/page.js` | 서버 |
-| `/projects` | `app/projects/page.js` | 서버 |
-| `/projects/:slug` | `app/projects/[slug]/page.js` | 서버 + 클라이언트 `LikeButton` |
-| 없는 주소 | `app/not-found.js` | 서버 |
-| (모든 페이지) | `app/layout.js` + `components/Header.js` + 클라이언트 `components/NavLink.js` | |
+| `/` | `app/page.tsx` | 서버 |
+| `/projects` | `app/projects/page.tsx` | 서버 |
+| `/projects/:slug` | `app/projects/[slug]/page.tsx` | 서버 + 클라이언트 `LikeButton` |
+| 없는 주소 | `app/not-found.tsx` | 서버 |
+| (모든 페이지) | `app/layout.tsx` + `components/Header.tsx` + 클라이언트 `components/NavLink.tsx` | |
 
 ### ✍️ 따라 치기 — Step 1. 프로젝트 만들고 재료 넣기
 ① `next-course` 터미널에서 **한 줄로** 칩니다. (Day 21과 같고 이름만 달라요)
 
 ```bash
-npx create-next-app@latest next-review --js --tailwind --eslint --app --no-src-dir --no-react-compiler --no-cache-components --import-alias "@/*" --no-agents-md --use-npm
+npx create-next-app@latest next-review --ts --tailwind --eslint --app --no-src-dir --no-react-compiler --no-cache-components --import-alias "@/*" --no-agents-md --use-npm
 ```
 
 ② **File → Open Folder…** 로 `next-course\next-review` 를 엽니다.
@@ -214,28 +265,34 @@ npx create-next-app@latest next-review --js --tailwind --eslint --app --no-src-d
 @import "tailwindcss";
 ```
 
-④ 재료 복사: 프로젝트 맨 위에 `data` 폴더 → `docs/shared/projects.js` 를 **그대로** 복사. `public` 안에 `images` 폴더 → `docs/shared/images/` 의 `cafe.jpg` `travel.jpg` `fitness.jpg` 복사. 프로젝트 맨 위에 `components` 폴더 만들기.
+④ 재료 복사: `docs/shared/types.ts` 를 프로젝트 맨 위(`app` 과 같은 높이)에 `types.ts` 로 복사. 프로젝트 맨 위에 `data` 폴더 → `docs/shared/projects.ts` 를 복사하고 첫 줄 import 의 `'./types'` 만 `'@/types'` 로 고침. `public` 안에 `images` 폴더 → `docs/shared/images/` 의 `cafe.jpg` `travel.jpg` `fitness.jpg` 복사. 프로젝트 맨 위에 `components` 폴더 만들기.
 
 ### 🔍 결과 확인
-아직 `npm run dev` 는 켜지 않아요. 탐색기에 `app/` `components/` `data/projects.js` `public/images/` 3장이 보이면 OK.
+아직 `npm run dev` 는 켜지 않아요. 탐색기에 `app/` `components/` `data/projects.ts` `public/images/` 3장이 보이면 OK.
 
 ### ✍️ 따라 치기 — Step 2. 레이아웃과 지금 메뉴 표시
-① `components/NavLink.js` (클라이언트 — 지금 주소를 알아야 하니까)
+① `components/NavLink.tsx` (클라이언트 — 지금 주소를 알아야 하니까)
 
-```jsx
+```tsx
 'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import type { ReactNode } from 'react';
 
-export default function NavLink({ href, children }) {
+type NavLinkProps = {
+  href: string;
+  children: ReactNode;
+};
+
+export default function NavLink({ href, children }: NavLinkProps) {
   const pathname = usePathname();
   const isActive = href === '/' ? pathname === '/' : pathname.startsWith(href);
 ```
 
 **바로 아래에**:
 
-```jsx
+```tsx
   return (
     <Link href={href} className={isActive ? 'font-bold text-blue-600' : 'text-zinc-600 hover:text-blue-600'}>
       {children}
@@ -244,9 +301,9 @@ export default function NavLink({ href, children }) {
 }
 ```
 
-② `components/Header.js` (서버)
+② `components/Header.tsx` (서버)
 
-```jsx
+```tsx
 import Link from 'next/link';
 import NavLink from '@/components/NavLink';
 
@@ -259,7 +316,7 @@ export default function Header() {
 
 **바로 아래에**:
 
-```jsx
+```tsx
         <ul className="flex gap-6 text-sm">
           <li><NavLink href="/">Home</NavLink></li>
           <li><NavLink href="/projects">Projects</NavLink></li>
@@ -270,13 +327,14 @@ export default function Header() {
 }
 ```
 
-③ `app/layout.js` 를 **전부 지우고** 칩니다.
+③ `app/layout.tsx` 를 **전부 지우고** 칩니다.
 
-```jsx
+```tsx
+import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import './globals.css';
 
-export const metadata = {
+export const metadata: Metadata = {
   title: {
     default: 'Next 복습',
     template: '%s | Next 복습',
@@ -287,8 +345,8 @@ export const metadata = {
 
 **바로 아래에**:
 
-```jsx
-export default function RootLayout({ children }) {
+```tsx
+export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="ko">
       <body className="bg-zinc-50 text-zinc-900">
@@ -300,9 +358,9 @@ export default function RootLayout({ children }) {
 }
 ```
 
-④ `app/page.js` 를 **전부 지우고** 칩니다.
+④ `app/page.tsx` 를 **전부 지우고** 칩니다.
 
-```jsx
+```tsx
 import Link from 'next/link';
 
 export default function HomePage() {
@@ -325,21 +383,22 @@ export default function HomePage() {
 > 📄 `AGENTS.md` 가 생겼다면 Day 21에서 본 그 파일이에요(AI 코딩 도구 안에서 켰을 때만 생겨요). 그대로 두세요.
 
 ### ✍️ 따라 치기 — Step 3. 목록 페이지와 next/image
-`app/projects/page.js` 를 만들고 칩니다.
+`app/projects/page.tsx` 를 만들고 칩니다.
 
-```jsx
+```tsx
 import Link from 'next/link';
 import Image from 'next/image';
+import type { Metadata } from 'next';
 import { projects } from '@/data/projects';
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Projects',
 };
 ```
 
 **바로 아래에**:
 
-```jsx
+```tsx
 export default function ProjectsPage() {
   return (
     <section>
@@ -358,7 +417,7 @@ export default function ProjectsPage() {
 
 `{/* 카드는 다음 조각 */}` 줄을 지우고 그 자리에:
 
-```jsx
+```tsx
             <Link
               href={`/projects/${project.slug}`}
               className="block overflow-hidden rounded-xl bg-white shadow-sm hover:shadow-md"
@@ -375,14 +434,16 @@ export default function ProjectsPage() {
 `/projects` → 사진이 있는 카드 3장, 메뉴 `Projects` 가 굵게, 탭 제목 `Projects | Next 복습` (문제 7). 카드를 누르면 아직 404.
 
 ### ✍️ 따라 치기 — Step 4. 상세 페이지 — await params와 notFound
-`app/projects` 안에 `[slug]` 폴더 → `page.js`. 위쪽:
+(타입은 Day 22와 같아요: `PageProps<'/projects/[slug]'>` · `Promise<Metadata>` · `{ slug: string }[]`)
+`app/projects` 안에 `[slug]` 폴더 → `page.tsx`. 위쪽:
 
-```jsx
+```tsx
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
 import { projects } from '@/data/projects';
 
-export function generateStaticParams() {
+export function generateStaticParams(): { slug: string }[] {
   return projects.map((project) => ({
     slug: project.slug,
   }));
@@ -391,9 +452,11 @@ export function generateStaticParams() {
 
 **바로 아래에** 탭 제목 함수:
 
-```jsx
-export async function generateMetadata({ params }) {
-  const { slug } = await params;
+```tsx
+export async function generateMetadata(
+  props: PageProps<'/projects/[slug]'>
+): Promise<Metadata> {
+  const { slug } = await props.params;
   const project = projects.find((item) => item.slug === slug);
   if (!project) {
     notFound();
@@ -407,9 +470,9 @@ export async function generateMetadata({ params }) {
 
 **바로 아래에** 페이지:
 
-```jsx
-export default async function ProjectDetailPage({ params }) {
-  const { slug } = await params;
+```tsx
+export default async function ProjectDetailPage(props: PageProps<'/projects/[slug]'>) {
+  const { slug } = await props.params;
   const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
@@ -419,7 +482,7 @@ export default async function ProjectDetailPage({ params }) {
 
 **바로 아래에** 화면과 마무리:
 
-```jsx
+```tsx
   return (
     <article>
       <Image src={project.thumbnail} alt={project.title} width={600} height={400} className="w-full rounded-xl bg-zinc-200" />
@@ -435,22 +498,27 @@ export default async function ProjectDetailPage({ params }) {
 카드 → `/projects/cafe-app` 상세, 탭 제목 `동네 카페 주문 앱 | Next 복습`. `/projects/hello` → `404 This page could not be found.`
 
 ### 💥 일부러 틀려 보기 — `await` 빼기
-페이지 함수 안의 `const { slug } = await params;` 에서 `await ` 를 지우고 저장한 뒤 `/projects/cafe-app` 을 보세요.
+페이지 함수 안의 `const { slug } = await props.params;` 에서 `await ` 를 지우고 저장한 뒤 `/projects/cafe-app` 을 보세요.
+- 타입 검사: `slug` 에 빨간 밑줄, `npm run build` 는 `error TS2339: Property 'slug' does not exist on type 'Promise<{ slug: string; }>'.` 로 멈춰요. (`npm run dev` 는 멈추지 않아요)
 - 화면: **404 화면**이 나와요. `slug` 를 못 꺼내서(`undefined`) `find` 가 아무것도 못 찾고 → `notFound()` 가 불렸거든요. (지금은 기본 404 `This page could not be found.`, Step 6 뒤라면 우리가 만든 404) 문제 2처럼 `slug` 를 바로 보여 주기만 하면 제목이 비고, 오늘처럼 `find` 에 쓰면 404가 돼요.
 - 터미널: 문제 2와 같은 오류 ``Route "/projects/[slug]" used `params.slug`. `params` is a Promise and must be unwrapped with `await` ...``
 
 **오류 메시지 안에 고치는 방법(`await`)까지 적혀 있다**는 걸 확인하고 `await` 를 다시 붙여 두세요.
 
 ### ✍️ 따라 치기 — Step 5. 클라이언트 컴포넌트 — 좋아요 버튼
-① `components/LikeButton.js`
+① `components/LikeButton.tsx`
 
-```jsx
+```tsx
 'use client';
 
 import { useState } from 'react';
 
-export default function LikeButton({ title }) {
-  const [count, setCount] = useState(0);
+type LikeButtonProps = {
+  title: string;
+};
+
+export default function LikeButton({ title }: LikeButtonProps) {
+  const [count, setCount] = useState(0); // 처음 값이 0 → number 로 추론
 
   function handleClick() {
     setCount(count + 1);
@@ -460,7 +528,7 @@ export default function LikeButton({ title }) {
 
 **바로 아래에**:
 
-```jsx
+```tsx
   return (
     <button
       type="button"
@@ -473,11 +541,14 @@ export default function LikeButton({ title }) {
 }
 ```
 
-② `[slug]/page.js` 맨 위 import 들 아래에 `import LikeButton from '@/components/LikeButton';`, `{project.description}` 줄 **바로 아래에**:
+② `[slug]/page.tsx` 맨 위 import 들 아래에 `import LikeButton from '@/components/LikeButton';`, `{project.description}` 줄 **바로 아래에**:
 
-```jsx
+```tsx
       <LikeButton title={project.title} />
 ```
+
+### 🤔 방금 친 줄 중 하나를 말해 보기
+`type LikeButtonProps = { title: string; };` 가 무엇을 약속하는지 한 문장으로 말해 보세요. (예: "`LikeButton` 은 글자 `title` 하나를 받아요.")
 
 ### 🤔 예상해 보기
 버튼을 두 번 누르면 `동네 카페 주문 앱 좋아요: 2` 는 터미널과 브라우저 콘솔 중 어디에 찍힐까요? (문제 5)
@@ -486,9 +557,9 @@ export default function LikeButton({ title }) {
 버튼이 `♥ 좋아요 1` → `2`. 로그는 **브라우저 콘솔에만**. 페이지(서버)는 글자 `title` 만 넘겼고, 클릭 함수는 LikeButton(클라이언트) **안에서** 만들었어요.
 
 ### ✍️ 따라 치기 — Step 6. 404 페이지와 빌드 확인
-① `app/not-found.js`
+① `app/not-found.tsx`
 
-```jsx
+```tsx
 import Link from 'next/link';
 
 export default function NotFound() {
@@ -535,7 +606,9 @@ Route (app)
 
 ### 🔧 바꿔보기
 - `generateStaticParams` 함수 전체를 잠깐 주석으로 감싸고(`/*` … `*/`) 다시 `npm run build` 하면 상세 3줄이 사라지고 `ƒ /projects/[slug]` 한 줄이 돼요(Day 22에서 본 모양). 확인했으면 주석을 풀어 두세요.
-- `layout.js` 의 `template` 을 `'%s · REVIEW'` 로 바꾸면 탭 제목이 어떻게 될까요? 확인 후 되돌려 두세요.
+- `layout.tsx` 의 `template` 을 `'%s · REVIEW'` 로 바꾸면 탭 제목이 어떻게 될까요? 확인 후 되돌려 두세요.
+
+> 💡 오늘 `/projects` 의 태그 버튼은 클라이언트 컴포넌트(`ProjectList`)의 `useState` 로 만들어요. 서버·클라이언트 나누기 복습이 목적이라서요. 같은 필터를 **링크로 공유**하고 싶다면 Day 22 Step 13처럼 주소(`?tag=`)에 담는 방법도 있어요. (문제 13의 ②)
 
 🎉 Day 21~24의 핵심을 한 번에 다시 만들었어요.
 
@@ -549,10 +622,10 @@ Route (app)
 3. `TODO` 를 **번호 순서대로** 채웁니다. TODO 주석은 지우지 말고 그 아래에 쳐요.
 
 할 일 요약:
-1. `/about` 페이지 — `app/about/page.js` 를 **새로 만들어** `metadata`(title `About`) + 제목·소개(1-1), `Header.js` 에 About 메뉴(1-2)
+1. `/about` 페이지 — `app/about/page.tsx` 를 **새로 만들어** `metadata`(title `About`) + 제목·소개(1-1), `Header.tsx` 에 About 메뉴(1-2)
 2. 상세 페이지 — `project.tags` 를 `map` 으로 태그 배지
 3. 홈 — `projects[0]` 대표 작업 카드(`Link` + `Image`)
-4. `/projects` — 클라이언트 `components/ProjectList.js` 에 태그 버튼과 거르기(4-1), 페이지는 `<ProjectList projects={projects} />` 만(4-2)
+4. `/projects` — 클라이언트 `components/ProjectList.tsx` 에 태그 버튼과 거르기(4-1), 페이지는 `<ProjectList projects={projects} />` 만(4-2)
 
 **확인 방법**: 탭 제목 `About | Next 복습`, 메뉴 `About` 이 굵게. 상세에 `모바일` `UX 리서치` 배지. 홈의 대표 작업 카드 → `/projects/cafe-app`. `/projects` 에서 `웹` 버튼 → `1개 프로젝트`(여행 일정 웹 서비스), `전체` → 3개. `npm run build` 통과.
 
@@ -563,13 +636,38 @@ Route (app)
 
 ---
 
+## AI 코드 다루기
+
+> 🤖 **AI 사용**: 이 과제는 🔴 **AI 없이** 해요. 오늘은 AI 를 *쓰는* 게 아니라, AI 가 만든 코드를 **판단하는** 연습이에요.
+
+AI 에게 "Next.js 프로젝트 상세 페이지를 만들어 줘. 사진·제목·요약을 보여 주고 좋아요 버튼도 달아 줘"라고 시킨 **것처럼 꾸민** 코드예요. 겉으로는 멀쩡해 보이지만 **틀린 곳이 4군데** 있어요. (어디인지는 비밀이에요!) `npm run build` 가 잡는 것, `npm run lint` 가 잡는 것, **`npm run dev` 화면에서만** 드러나는 것이 섞여 있어요.
+
+1. **예상** — `exercises/ai-draft/` 의 `page.tsx` 와 `LikeButtonDraft.tsx` 를 읽고, **실행하기 전에** `npm run build`·`npm run lint`·`/draft/cafe-app` 화면에서 무엇이 일어날지 공책에 적어요.
+2. **찾기** — 오늘 만든 프로젝트에 `app/draft/[slug]/` 폴더를 만들고 **두 파일을 함께** 복사해요. `npm run build`, `npm run lint`, `npm run dev` 로 틀린 곳을 찾아요. (끝나면 `app/draft/` 폴더를 지워요)
+3. **고치기** — 한 군데씩 고치고 다시 확인해요. 고치면 **다음 문제**가 나타날 수 있어요.
+4. **설명** — 고친 줄마다 아래 표에 **한 줄**씩 적어요. (`any` 는 TS 검사를 끄는 표기예요. [TS 읽기 표](../../docs/shared/ts-reading.md))
+
+| 줄 | 무엇이 틀렸나 | 어떻게 고쳤나 | 왜 |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |
+| | | | |
+
+정답과 설명은 `solutions/ai-draft/` (`정답.md`, 고친 `page.tsx`·`LikeButtonDraft.tsx`)에 있어요. **끝까지 해 본 다음** 비교하세요.
+(`ai-draft/` 폴더는 일부러 틀린 파일이라 `tsconfig.json` 의 `exclude` 와 `eslint.config.mjs` 의 `globalIgnores` 로 빼 두었어요. 내 프로젝트에서는 `app/draft/[slug]/` 에 복사하면 검사 대상이 돼요.)
+
+---
+
 ## 자주 나는 오류
 
 | 증상 (실제 메시지) | 원인 | 해결 |
 |---|---|---|
-| 화면에 `404 This page could not be found.` | 폴더 이름 오타, 파일 이름이 `page.js` 가 아님 | `app/폴더/page.js` 모양 확인 (문제 1) |
-| `Error: The default export is not a React Component in "/about/page"` | `page.js` 에 `export default` 가 없음 (빈 파일 포함) | `export default function ...` |
-| 제목이 텅 빔(상세에서 `find` 를 쓰면 404 화면) + ``Route "/projects/[slug]" used `params.slug`. `params` is a Promise ...`` | `await params` 를 안 함 | `const { slug } = await params;` + 함수에 `async` |
+| 화면에 `404 This page could not be found.` | 폴더 이름 오타, 파일 이름이 `page.tsx` 가 아님 | `app/폴더/page.tsx` 모양 확인 (문제 1) |
+| `Error: The default export is not a React Component in "/about/page"` | `page.tsx` 에 `export default` 가 없음 (빈 파일 포함) | `export default function ...` |
+| 제목이 텅 빔(상세에서 `find` 를 쓰면 404 화면) + ``Route "/projects/[slug]" used `params.slug`. `params` is a Promise ...`` / 타입 오류 `Property 'slug' does not exist on type 'Promise<{ slug: string; }>'` | `await props.params` 를 안 함 | `const { slug } = await props.params;` + 함수에 `async` |
+| `error TS18048: 'project' is possibly 'undefined'.` | `find` 결과가 `undefined` 일 수 있는데 확인 없이 씀 | `if (!project) { notFound(); }` 를 먼저 |
+| `error TS2322: Type '...' is not assignable to type '...'.` + `Failed to type check.` | props 타입(`type ...Props`)과 다른 값을 넘김 | 빨간 줄의 `파일(줄,칸)` 으로 가서 값이나 타입 고치기. 타입 오류가 있으면 `npm run build` 는 멈춰요 |
 | `Image with src "..." is missing required "width" property.` | `Image` 에 크기 없음 | `width={600} height={400}` |
 | ``You're importing a module that depends on `useState` into a React Server Component module.`` (`usePathname` 도 같은 모양) | `'use client'` 없는 파일에서 훅 사용 | 그 파일 맨 위 코드 줄에 `'use client';` |
 | `Event handlers cannot be passed to Client Component props.` | 서버 컴포넌트에서 함수를 props로 넘김 | 함수는 클라이언트 컴포넌트 안에서 만들기 |
@@ -577,12 +675,14 @@ Route (app)
 | 모든 페이지에서 Home 메뉴가 켜짐 | 홈도 `startsWith('/')` 로 검사 | 홈은 `pathname === '/'` |
 
 ## 오늘의 체크리스트 (자기 점검표)
-- [ ] 파일 위치를 보고 주소를 말할 수 있다 (`page.js`, `[slug]`, `app/` 밖)
-- [ ] `params` 를 `await` 로 꺼내는 이유를 말할 수 있다
+- [ ] 파일 위치를 보고 주소를 말할 수 있다 (`page.tsx`, `[slug]`, `app/` 밖)
+- [ ] `params` 를 `await` 로 꺼내는 이유와 `PageProps<'/projects/[slug]'>` 가 무엇인지 말할 수 있다
+- [ ] `find` 결과가 `undefined` 일 수 있어 `notFound()` 로 좁히는 이유를 말할 수 있다
 - [ ] 서버/클라이언트를 고르는 기준(훅·이벤트·브라우저 기능 → 클라이언트)을 말할 수 있다
 - [ ] 서버 → 클라이언트로 함수는 넘길 수 없다는 걸 안다
 - [ ] `Image` 에 `width`·`height` 를 넣고, `metadata` 와 `generateMetadata` 를 구분해 쓴다
-- [ ] `npm run build` 표의 `○` `●` `ƒ` 를 읽고, `npm run lint` 까지 통과시킨 뒤 push 한다
+- [ ] `npm run build` 표의 `○` `●` `ƒ` 를 읽고, `npm run lint` 까지 통과시킨 뒤 push 한다 (build 는 타입 오류도 잡아요)
+- [ ] 서버 데이터 / 주소(URL) / `useState` / Context 중 값마다 둘 곳을 고를 수 있다
 
 ---
 
@@ -611,4 +711,4 @@ git push -u origin main
 > 💡 `node_modules/` 와 `.next/` 는 `.gitignore` 덕분에 올라가지 않아요. 원하면 Day 24처럼 Vercel에 Import 해 배포 연습을 한 번 더 해 봐도 좋아요. (선택)
 
 ## 다음 시간 예고
-다음 시간은 **Next.js 실습**이에요. Day 23에 만든 `next-shop` 에 **상품 상세 페이지**, **검색 결과 페이지(`/search?q=셔츠`)**, **우리 가게 404**, **불러오는 중 화면**을 붙여요. 오늘 복습한 `[slug]`·`await params`·`notFound()` 가 그대로 나오고, 주소 뒤 `?q=` 를 읽는 **`searchParams`** 를 새로 배워요.
+다음 시간은 **Next.js 실습**이에요. Day 23에 만든 `next-shop` 에 **상품 상세 페이지**, **검색 결과 페이지(`/search?q=셔츠`)**, **우리 가게 404**, **불러오는 중 화면**을 붙여요. 오늘 복습한 `[slug]`·`await props.params`·`notFound()` 가 그대로 나오고, 주소 뒤 `?q=` 를 읽는 **`searchParams`** 를 새로 배워요.

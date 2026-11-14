@@ -32,7 +32,7 @@ Dark 모드는 F05에서 이미 만들었어요. 새로 만들지 말고 **값�
      /* … 나머지 색도 같은 이름으로 … */
    }
    ```
-2. `src/App.jsx` 에서 `useState`(Day 13)로 `'light'` 또는 `'dark'` 를 기억하세요.
+2. `src/App.tsx` 에서 `useState`(Day 13)로 `'light'` 또는 `'dark'` 를 기억하세요. 값이 둘 중 하나뿐이니 `type Theme = 'light' | 'dark';` 를 만들어 `useState<Theme>('light')` 처럼 적어 보세요(Day 12 유니언 — Figma 변수 Mode 이름과 같아요).
 3. 버튼을 하나 만들고, 누르면 `'light'` ↔ `'dark'` 가 바뀌게 하세요. (삼항 연산자 Day 02)
 4. `<main className="page">` 를 `<div>` 로 한 번 감싸고, 그 `<div>` 에 `data-theme={theme}` 를 붙이세요. 버튼은 이 `<div>` 안, `<main>` 위에 두세요. (버튼을 `.page` 안에 넣으면 카드와 같은 줄에 끼어서 배치가 흐트러져요.)
 5. 배경과 글자색은 `<body>` 에 칠해져 있어서 바뀌지 않아요. 감싼 `<div>` 에도 `bg-background text-text` 와 `min-h-screen` 을 붙여 보세요. 왜 그래야 하는지 생각해 보세요.
@@ -41,4 +41,4 @@ Dark 모드는 F05에서 이미 만들었어요. 새로 만들지 말고 **값�
 - 버튼을 누르면 두 카드(CSS Modules, Tailwind) **모두** 어두워지면 성공!
 - 왜 두 방식이 다 바뀔까요? (힌트: `bg-surface` 클래스가 실제로 만드는 CSS는 `background-color: var(--color-surface)` 예요.)
 
-정답: `solutions/src/tokens.css` 아래쪽, `solutions/src/App.jsx`
+정답: `solutions/src/tokens.css` 아래쪽, `solutions/src/App.tsx`

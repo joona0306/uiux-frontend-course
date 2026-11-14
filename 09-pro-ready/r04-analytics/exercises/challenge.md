@@ -7,10 +7,10 @@
 
 | 알고 싶은 질문 | 이벤트 이름 | 언제 보내나 | 매개변수 (이름: 값) | 코드 위치 |
 |---|---|---|---|---|
-| 사람들이 홈 슬라이드를 넘겨 보나? 어느 쪽으로? | `change_slide` | ← → 버튼, 화살표 키로 넘길 때 | `direction`: `next` / `prev`, `slide_title`: 새로 보이는 장소 이름 | `components/ImageSlider.js` |
+| 사람들이 홈 슬라이드를 넘겨 보나? 어느 쪽으로? | `change_slide` | ← → 버튼, 화살표 키로 넘길 때 | `direction`: `next` / `prev`, `slide_title`: 새로 보이는 장소 이름 | `components/ImageSlider.tsx` |
 
 ## 2. 심기
-- `ImageSlider.js` 의 `showPrev`, `showNext` 안에서 `sendGAEvent` 를 불러요.
+- `ImageSlider.tsx` 의 `showPrev`, `showNext` 안에서 `sendGAEvent` 를 불러요.
 - 새로 보이는 슬라이드의 이름은 `slides[새 번호].title` 이에요. (`current` 는 **바뀌기 전** 슬라이드라는 점에 주의!)
 - 같은 클릭에 이벤트가 **두 번** 가지 않게: 화살표 키(Step 10)는 `showPrev`/`showNext` 를 부르니까, 이벤트는 그 두 함수 안에만 넣으면 돼요.
 
@@ -22,4 +22,4 @@
 ## 4. 이번 이벤트로 확인할 것 한 줄
 `docs/ga4-insight.md` 맨 아래에 `## 3. (도전) 이번 이벤트로 확인할 것` 절을 만들고, `change_slide` 숫자로 나중에 확인하고 싶은 것을 한 줄 적어요.
 
-정답 예시: `solutions/components/ImageSlider.js`, `solutions/docs/ga4-plan.md`, `solutions/docs/ga4-insight-example.md`
+정답 예시: `solutions/components/ImageSlider.tsx`, `solutions/docs/ga4-plan.md`, `solutions/docs/ga4-insight-example.md`

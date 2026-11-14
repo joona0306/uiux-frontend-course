@@ -2,8 +2,12 @@
 
 > 📅 과정 73일차 · [109일 목차](../../README.md)
 
+> 🤖 **AI 사용**: 🟢 오늘은 AI를 직접 써요. 대신 AI가 준 코드는 **빌드·타입 검사로 확인하고, 한 줄씩 설명할 수 있을 때만** 써요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
 > AI는 **일 잘하는 신입 동료**예요. 빠르고 아는 것도 많지만, 우리 프로젝트 사정은 모르고, 가끔 자신 있게 틀려요.
 > 오늘은 AI에게 **잘 묻고**, 받은 코드를 **직접 검증**하고, **무엇을 맡기고 무엇을 확인했는지 기록**하는 습관을 만들어요. F08(AI 디자인 도구)에서 시안 작업에 AI를 쓴 것처럼, 이번엔 코드 작업이에요.
+
+> 🔤 TypeScript 표기가 낯설면 [실무 TS 읽기 사전](../../docs/shared/ts-reading.md)을 열어 두세요. 오늘은 특히 **3절 "조심해서 읽어야 하는 표기"**(`!`, `as`, `any`, `@ts-ignore`)가 검증의 재료예요.
 
 > ✍️ **오늘의 약속**: 코드는 복사하지 말고 **직접 쳐 보세요.** 오타가 나고 그걸 고치는 과정이 공부입니다.
 > 막히면 `examples/` 폴더의 완성본과 **한 줄씩** 비교해 보세요. (파일 안의 `===== Step 번호. 제목 =====` 주석이 이 문서의 Step과 같아요.)
@@ -25,6 +29,9 @@
 | 환각 (Hallucination) | AI가 **없는 기능·틀린 사실**을 그럴듯하게 지어내는 것 |
 | 검증 | 받은 결과가 맞는지 **내가 직접** 확인하는 것: 실행, 린트, 빌드, 키보드, 공식 문서 |
 | 비밀 값 (Secret) | API 키, 비밀번호, 토큰처럼 남이 알면 안 되는 값. `.env.local`에 두고 Git·AI에 올리지 않아요 |
+| `any` | TypeScript의 **"타입 검사 끄기"**. AI 코드에 아주 많아요. 보이면 진짜 타입으로 바꿀 수 있는지 확인해요 |
+| `!`(non-null) · `as`(단언) | "절대 null 아니야" / "이 타입이라고 치자" 하고 **TS에게 우기는** 표기. 틀려도 TS가 못 잡아요 |
+| `@ts-ignore` | 다음 줄의 타입 오류를 **숨기는** 주석. 고친 게 아니라 가린 거예요 |
 | `AGENTS.md` | AI 코딩 도구가 프로젝트를 열 때 읽는 **안내 파일**. AI 코딩 도구 안에서 `npm run dev` 를 켜면 Next.js 16.4가 만들어 줘요 (Day 21) |
 | AI 사용 기록 | AI에게 맡긴 일과 내가 확인한 것을 적는 표. 프로젝트 평가 "AI활용도"의 근거가 돼요 |
 
@@ -48,8 +55,8 @@ AI는 우리 화면을 못 보고, 우리 폴더도 몰라요. Figma 시안을 �
 
 | 질문에 넣을 것 | 예 |
 |---|---|
-| ① 상황 (기술·버전) | Next.js 16.4 App Router, JavaScript, Tailwind CSS 4 |
-| ② 위치·코드 | `components/VisitGuideButton.js` 전체 코드 |
+| ① 상황 (기술·버전) | Next.js 16.4 App Router, TypeScript, Tailwind CSS 4 |
+| ② 위치·코드 | `components/VisitGuideButton.tsx` 전체 코드 |
 | ③ 오류 메시지 (있으면 **전체를 그대로**) | 터미널·브라우저에 나온 빨간 글 |
 | ④ 원하는 결과 | "버튼을 누르면 모달이 열리고, Esc로 닫히면 포커스가 버튼으로" |
 | ⑤ 지킬 규칙 | "색·간격은 `tokens.css` 토큰 클래스(`bg-primary`, `p-md`)만", "새 라이브러리 설치 없이" |
@@ -58,7 +65,7 @@ AI는 우리 화면을 못 보고, 우리 폴더도 몰라요. Figma 시안을 �
 ### ✍️ 따라 치기 — Step 1. 질문 틀 만들기
 `docs/ai-log.md`의 `## 질문 틀` **아래 일곱 줄(템플릿에 들어 있던 것)을 지우고**, 그 자리에 아래를 직접 쳐요. 치면서 각 줄이 왜 필요한지 위 표와 맞춰 보세요. 앞으로 질문할 때마다 이 틀을 복사해 채워요.
 ```markdown
-- 상황: Next.js 16.4 App Router, JavaScript, Tailwind CSS 4 (팀 스타터 구조)
+- 상황: Next.js 16.4 App Router, TypeScript, Tailwind CSS 4 (팀 스타터 구조)
 - 파일: (파일 경로)
 - 코드: (관련 코드 전체)
 - 오류: (메시지 전체, 줄 번호 포함)
@@ -71,7 +78,7 @@ AI는 우리 화면을 못 보고, 우리 폴더도 몰라요. Figma 시안을 �
 아래 두 질문 중 어느 쪽이 **우리 프로젝트에 바로 쓸 수 있는** 답을 받을까요? 이유도 적어 보세요. (읽기만 하세요)
 ```
 A: 모달 만드는 법 알려줘
-B: Next.js 16.4 App Router + Tailwind 4 프로젝트예요. components/Modal.js 에서
+B: Next.js 16.4 App Router + Tailwind 4 프로젝트예요. components/Modal.tsx 에서
    <dialog>를 useRef와 useEffect로 열고 닫는데, Esc로 닫은 뒤 다시 열리지 않아요.
    (코드 붙임) 새 패키지 없이 고치는 방법을, 바뀐 줄만 이유와 함께 알려 주세요.
 ```
@@ -87,14 +94,14 @@ Step 1 틀의 `규칙:` 줄에 여러분 팀 규칙 하나를 더 적어 보세�
 ## 2. 오류 메시지로 묻기
 
 ### 💥 일부러 틀려 보기 — Step 2. 오류를 내고 그대로 묻기
-① `components/VisitGuideButton.js` 맨 위의 `'use client';` 줄을 **지우고** 저장 → 브라우저에서 `/items/1`을 열어요. 화면과 터미널에 오류가 나와요. 핵심 줄은 이거예요. (import 줄의 첫 번째 훅 이름이 들어가서, 이 파일은 `useRef`예요)
+① `components/VisitGuideButton.tsx` 맨 위의 `'use client';` 줄을 **지우고** 저장 → 브라우저에서 `/items/1`을 열어요. 화면과 터미널에 오류가 나와요. 핵심 줄은 이거예요. (import 줄의 첫 번째 훅 이름이 들어가서, 이 파일은 `useRef`예요)
 ```
 You're importing a module that depends on `useRef` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `"use client"` directive.
 ```
 ② `docs/ai-log.md`의 질문 틀을 복사해 채우고 AI에게 보내요. **오류는 요약하지 말고** 나온 그대로 붙여요. (경로에 내 이름이 들어 있으면 `C:\Users\○○\` 처럼 가려도 돼요.)
 ```markdown
-- 상황: Next.js 16.4 App Router, JavaScript, Tailwind CSS 4
-- 파일: components/VisitGuideButton.js
+- 상황: Next.js 16.4 App Router, TypeScript, Tailwind CSS 4
+- 파일: components/VisitGuideButton.tsx
 - 코드: (파일 전체)
 - 오류: You're importing a module that depends on `useRef` into a React Server Component module. ...
 - 원하는 결과: 상세 페이지에서 '방문 전 확인하기' 버튼이 모달을 연다
@@ -119,53 +126,58 @@ AI 코드를 받으면 **바로 붙여 넣지 않고** 아래 순서로 확인�
 | 순서 | 무엇을 | 어떻게 |
 |---|---|---|
 | 1 | **읽기** — 모르는 줄이 있나? | 모르는 줄에 표시하고 AI에게 "이 줄이 무슨 뜻이에요?" 되묻기. 설명할 수 없는 코드는 넣지 않아요 |
-| 2 | **위험한 줄** — 비밀 값, 모르는 주소, 새 패키지 | 키·토큰 문자열은 지우고, 새 패키지는 팀과 상의 |
+| 2 | **위험한 줄** — 비밀 값, 모르는 주소, 새 패키지, **`any`·`!`·`as`·`@ts-ignore`** | 키·토큰 문자열은 지우고, 새 패키지는 팀과 상의. TS 표기는 [읽기 사전](../../docs/shared/ts-reading.md) 3절로 하나씩 확인 |
 | 3 | **실행** | `npm run dev`로 화면에서 직접 눌러 보기 |
-| 4 | **린트·빌드** | `npm run lint`, `npm run build` |
+| 4 | **린트·빌드** | `npm run lint`(`any`·`@ts-ignore`를 잡아요), `npm run build`(타입 오류를 잡아요) |
 | 5 | **접근성** | R01의 ⌨️ 키보드 점검표 |
 | 6 | **팀 규칙** | 토큰 클래스, 파일 위치·이름, 서버/클라이언트 나누기 |
 | 7 | **공식 문서** | 처음 보는 함수·옵션은 nextjs.org, react.dev, MDN에서 이름을 찾아 확인 |
 
 ### 오늘의 재료 — AI가 준 "공유 버튼" 초안
-누군가 AI에게 "Next.js 상세 페이지에 지금 주소를 복사하는 공유 버튼 컴포넌트 만들어 줘"라고 물어서 받은 코드예요. `exercises/ai-draft/ShareButton.js`에 있어요. **읽기만 하세요.**
-```jsx
+누군가 AI에게 "Next.js 상세 페이지에 지금 주소를 복사하는 공유 버튼 컴포넌트를 TypeScript로 만들어 줘"라고 물어서 받은 코드예요. `exercises/ai-draft/ShareButton.tsx`에 있어요. **읽기만 하세요.**
+```tsx
 import { useState } from 'react';
 
 const API_KEY = 'sk-test-1234567890abcdef'; // 공유 횟수 통계용 키
 
-export default function ShareButton() {
-  const [copied, setCopied] = useState(false);
+export default function ShareButton(props: any) {
+  const [message, setMessage] = useState(null);
   const url = window.location.href;
+  const title = document.querySelector('h1')!.textContent;
 
   function handleClick() {
-    navigator.clipboard.writeText(url);
-    setCopied(true);
+    navigator.clipboard.writeText(`${title as string} ${url}`);
+    setMessage('복사 완료!');
+    // @ts-ignore
+    document.getElementById('share-count').textContent = '1';
+    props.onCopy(url);
   }
 ```
-```jsx
+```tsx
   return (
     <div
       onClick={handleClick}
       className="cursor-pointer rounded-md bg-[#2563eb] px-4 py-2 text-white"
     >
-      {copied ? '복사 완료!' : '링크 복사'}
+      {message ?? '링크 복사'}
     </div>
   );
 }
 ```
+> 💡 AI가 TypeScript로 써 줬는데도 **타입이 약한 줄**이 여러 개예요. AI는 "오류 없이 돌아가는 코드"를 내려고 `any`, `!`, `as`, `@ts-ignore`를 쉽게 써요. 타입 검사를 **끄거나 우겨서** 지나가게 만드는 표기들이에요.
 
 ### 🤔 예상해 보기
-위 표의 1~7 순서로 읽으면서, 문제가 될 줄을 **최소 4개** 적어 보세요. (힌트: 서버/클라이언트, 비밀 값, 키보드, 토큰)
+위 표의 1~7 순서로 읽으면서, 문제가 될 줄을 **최소 6개** 적어 보세요. (힌트: 서버/클라이언트, 비밀 값, 키보드, 토큰, 그리고 [읽기 사전](../../docs/shared/ts-reading.md) 3절의 `any`·`!`·`as`·`@ts-ignore`)
 
 ### ✍️ 따라 치기 — Step 3. 초안을 넣고 빌드로 확인하기
 일부러 초안을 **그대로** 넣어서 도구가 무엇을 잡는지 봐요.
-1. `exercises/ai-draft/ShareButton.js`를 `pro-ready/components/ShareButton.js`로 복사해요. (오늘 유일하게 **복사하는** 파일이에요. 검증 연습 재료라서요.)
-2. `app/items/[id]/page.js`에서 `import VisitGuideButton ...` **아래**에 import를 넣고,
-```jsx
+1. `exercises/ai-draft/ShareButton.tsx`를 `pro-ready/components/ShareButton.tsx`로 복사해요. (오늘 유일하게 **복사하는** 파일이에요. 검증 연습 재료라서요.)
+2. `app/items/[id]/page.tsx`에서 `import VisitGuideButton ...` **아래**에 import를 넣고,
+```tsx
 import ShareButton from '@/components/ShareButton';
 ```
 `<VisitGuideButton placeName={item.title} />` **바로 아래**에 한 줄을 넣어요.
-```jsx
+```tsx
         <ShareButton />
 ```
 3. 개발 서버를 `Ctrl + C`로 끄고 빌드해요.
@@ -173,16 +185,17 @@ import ShareButton from '@/components/ShareButton';
 npm run build
 ```
 
-### 🔍 결과 확인
+### 🔍 결과 확인 — 첫 번째 오류
 빌드가 실패해요. Step 2(2장)에서 본 그 오류예요. (이번 파일은 `useState`만 불러와서 훅 이름이 `useState`로 나와요)
 ```
-You're importing a module that depends on `useState` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `"use client"` directive.
+./components/ShareButton.tsx:3:10
+Error: You're importing a module that depends on `useState` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `"use client"` directive.
 ```
-AI는 우리 파일이 **서버 컴포넌트 페이지 안에** 들어간다는 걸 몰랐어요. 질문에 "App Router"를 안 썼으니까요.
+AI는 우리 파일이 **서버 컴포넌트 페이지 안에** 들어간다는 걸 몰랐어요. 질문에 "App Router"를 안 썼으니까요. (이 단계는 TypeScript 검사 **전**이라 타입 오류는 아직 안 보여요.)
 
 ### ✍️ 따라 치기 — Step 4. 'use client'를 넣고 다시 빌드하기
-`components/ShareButton.js` **맨 첫 줄**에 추가하고 다시 빌드해요.
-```jsx
+`components/ShareButton.tsx` **맨 첫 줄**에 추가하고 다시 빌드해요.
+```tsx
 // ===== Step 4. 'use client'를 넣고 다시 빌드하기 =====
 'use client';
 ```
@@ -190,8 +203,18 @@ AI는 우리 파일이 **서버 컴포넌트 페이지 안에** 들어간다는 
 npm run build
 ```
 
-### 🔍 결과 확인 — 두 번째 오류
-이번엔 페이지를 미리 만드는 단계(`Generating static pages`)에서 실패해요. 핵심 줄은 이거예요.
+### 💥 두 번째 오류 — 타입 오류 읽기
+이번엔 컴파일은 통과하고 **TypeScript 검사**(`Running TypeScript ...`)에서 멈춰요. 핵심 줄은 이거예요.
+```
+components/ShareButton.tsx(15,16): error TS2345: Argument of type '"복사 완료!"' is not assignable to parameter of type 'SetStateAction<null>'.
+Failed to type check.
+```
+(줄·칸 숫자는 내 파일 위쪽 주석 줄 수에 따라 조금 달라요)
+- 읽는 법(Day 11): **파일(줄,칸) → 오류 번호 → 설명**. `setMessage('복사 완료!')` 줄에서, 글자(`"복사 완료!"`)를 `SetStateAction<null>` 자리에 넣을 수 없다는 뜻이에요.
+- 원인은 위쪽 `useState(null)`이에요. 처음 값이 `null`뿐이라 TS가 "이 state에는 `null`만 들어가요"라고 **추론**했어요. 글자도 담으려면 `useState<string | null>(null)`이나 `useState('')`가 맞아요 (Day 16).
+- ⚠️ AI가 흔히 하는 "고침"이 있어요. 이 줄 위에 `// @ts-ignore`를 붙이면 빌드가 통과해요. 하지만 **오류를 고친 게 아니라 가린 거예요.** 초안에도 이미 그런 줄이 하나 있어요(아래 표에서 찾아요).
+
+먼저 `useState(null)`을 `useState('')`로 고치고 다시 빌드해 보세요. 이번에는 타입 검사는 통과하고, 페이지를 미리 만드는 단계(`Generating static pages`)에서 실패해요.
 ```
 Error occurred prerendering page "/items/1". Read more: https://nextjs.org/docs/messages/prerender-error
 ReferenceError: window is not defined
@@ -200,14 +223,38 @@ Export encountered an error on /items/[id]/page: /items/1, exiting the build.
 ```
 > 줄 번호(`> 10 |`)는 파일 위쪽 주석 줄 수에 따라 조금 다를 수 있어요.
 - `'use client'` 컴포넌트도 **처음 HTML은 서버(빌드)에서 한 번 그려요**(Day 23). 서버에는 브라우저 창(`window`)이 없어요.
-- `const url = window.location.href;`가 컴포넌트 **본문**(그리는 중)에 있어서 서버에서도 실행된 거예요.
+- `const url = window.location.href;`가 컴포넌트 **본문**(그리는 중)에 있어서 서버에서도 실행된 거예요. 바로 아래 `document.querySelector(...)`도 같은 문제예요.
 - 고치는 법: `window`는 **클릭했을 때** 실행되는 함수 안에서만 써요. 클릭은 브라우저에서만 일어나니까요.
 
-> 💡 이 오류는 `npm run dev`에서는 화면을 열어 봐야 보이고, `npm run build`에서는 바로 드러나요. AI 코드는 **빌드까지** 돌려 봐야 하는 이유예요.
+> 💡 이 오류는 `npm run dev`에서는 화면을 열어 봐야 보이고, `npm run build`에서는 바로 드러나요. AI 코드는 **빌드까지** 돌려 봐야 하는 이유예요. 그리고 타입 오류를 **가린 줄**(`@ts-ignore`)이나 **우긴 줄**(`!`, `as`)은 빌드가 못 잡아요. 그래서 다음의 린트와 눈으로 읽기가 필요해요.
 
-### ✍️ 따라 치기 — Step 5. 직접 고치기 — 비밀 값·window·버튼
-`components/ShareButton.js`의 `'use client';` **아래를 모두 지우고** 다시 칩니다. 위에서부터 차례로.
-```jsx
+### ✍️ 따라 해 보기 — Step 4½. 린트와 눈으로 타입을 약하게 만든 줄 찾기
+초안 상태(`'use client'`와 `useState('')`만 고친 채)에서 `npm run lint`를 돌려요.
+```
+components/ShareButton.tsx
+   6:7   warning  'API_KEY' is assigned a value but never used
+   8:44  error    Unexpected any. Specify a different type          @typescript-eslint/no-explicit-any
+  16:5   error    Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free
+
+✖ 3 problems (2 errors, 1 warning)
+```
+(실제 출력은 줄 끝에 규칙 이름이 한 칸씩 더 붙어요. 여기서는 줄여 적었어요)
+- `any`와 `@ts-ignore`는 **린트가** 잡아 줘요. 하지만 `!`와 `as`는 린트도 안 잡아요(우리 설정 기준). **눈으로** 읽어야 해요.
+- `API_KEY`는 쓰이지도 않는 비밀 값이에요(경고). 비밀 값은 코드에 두지 않아요.
+
+AI 초안에서 [읽기 사전](../../docs/shared/ts-reading.md) 3절의 표기를 하나씩 확인해요.
+| 초안의 줄 | 무슨 일이 생길 수 있나 | 고치는 방향 |
+|---|---|---|
+| `props: any` | props 검사를 **껐어요.** `props.onCpy(url)`처럼 오타를 내도 TS가 몰라요 | 쓰는 props가 없으면 지우기, 있으면 `type ShareButtonProps = { … }` |
+| `document.querySelector('h1')!.textContent` | `!`로 "h1은 반드시 있어"라고 우겼어요. 없는 페이지에서는 **실행 중에 터져요** | 쓰지 않거나, `?.`·`if`로 확인 |
+| `` `${title as string} ...` `` | `textContent`는 `string \| null`인데 `as string`으로 `null` 가능성을 **지웠어요.** `null`이면 "null"이라는 글자가 복사돼요 | `as` 없이 `?? ''`처럼 값을 정하기 |
+| `// @ts-ignore` + `getElementById('share-count').textContent = ...` | "`null`일 수 있음" 오류를 숨겼어요. 그런 id가 없으면 **실행 중에** `TypeError` | 지우기. 필요하면 `if (el) el.textContent = …` |
+| `useState(null)` | 위 💥에서 본 타입 오류의 원인 | `useState('')` |
+| `props.onCopy(url)` | `props`가 `any`라서 `onCopy`가 없어도 TS가 몰라요 | 쓰지 않으니 지우기 |
+
+### ✍️ 따라 치기 — Step 5. 직접 고치기 — 비밀 값·타입·window·버튼
+`components/ShareButton.tsx`의 `'use client';` **아래를 모두 지우고** 다시 칩니다. 위에서부터 차례로.
+```tsx
 // ===== Step 5. 직접 고치기 — 비밀 값·window·버튼 =====
 import { useState } from 'react';
 
@@ -216,7 +263,7 @@ export default function ShareButton() {
   const [message, setMessage] = useState('');
 ```
 이어서 칩니다.
-```jsx
+```tsx
   // window 는 클릭했을 때(브라우저에서만) 읽어요
   async function handleClick() {
     try {
@@ -228,7 +275,7 @@ export default function ShareButton() {
   }
 ```
 이어서 칩니다.
-```jsx
+```tsx
   return (
     <div className="flex items-center gap-sm">
       <button
@@ -250,12 +297,18 @@ export default function ShareButton() {
 | 초안 | 고친 코드 | 왜 |
 |---|---|---|
 | `const API_KEY = 'sk-...'` | 지움 | 비밀 값은 코드·GitHub·AI 대화에 두지 않아요. 필요하면 `.env.local` (R04) |
+| `props: any` | 지움 | 타입 검사를 끈 `any`. 받는 값이 없으면 안 받아요 |
+| `useState(null)` | `useState('')` | 처음 값으로 TS가 타입을 **추론**해요. `null`이면 `null`만 담는 state가 돼요 (타입 오류의 원인) |
+| `!` · `as string` · `@ts-ignore` | 모두 지움 | 오류를 우기거나 가린 것. 쓰지 않는 기능(제목·카운트)이라 코드째 지웠어요 |
 | 본문의 `window.location.href` | 클릭 함수 안 | 서버에서 그릴 때는 `window`가 없어요 |
 | `navigator.clipboard.writeText(url);` | `await` + `try { } catch { }` | 복사는 시간이 걸리고 **실패할 수도** 있어요(권한·보안 환경). `async`/`await`는 Day 07 |
 | `<div onClick>` | `<button type="button">` | `<div>`는 `Tab`으로 못 가고 `Enter`로 못 눌러요. 버튼은 진짜 `<button>` (R01) |
 | `bg-[#2563eb] px-4 py-2 text-white` | `bg-primary px-md py-sm text-on-primary` | 팀 규칙: 토큰 클래스만 (스타터 README) |
 | `'복사 완료!'`로 버튼 글자 바꾸기 | 옆에 `role="status"` 문장 | 버튼 이름은 그대로 두고, 결과는 상태 문장으로. `role="status"`는 `aria-live="polite"`와 같은 효과라 낭독기가 읽어 줘요 |
 | `catch {` | (새 문법) | 오류 내용을 쓰지 않을 때는 `catch (error)`의 괄호를 생략할 수 있어요 |
+
+### 🤔 방금 친 줄이 무슨 일을 하는지 한 문장으로
+`const [message, setMessage] = useState('');` — 이 줄에서 TS는 `message`를 어떤 타입으로 알고 있을까요? 한 문장으로 적어 보세요. (힌트: 처음 값이 `''`)
 
 ### 🔍 결과 확인
 1. `npm run build` → 통과, `npm run lint` → 아무 경고 없이 끝.
@@ -277,8 +330,8 @@ Step 5의 `setMessage('링크를 복사했어요.');`를 `setMessage('주소를 
 ### ✍️ 따라 치기 — Step 6. 오늘 한 일 기록하기
 `docs/ai-log.md`의 `## 기록` 표에서 비어 있는 줄(`|  |  | …`)을 지우고, 그 자리에 오늘 두 건을 적어요. (표 머리 줄은 템플릿에 이미 있어요. 아래는 **예시**이니 여러분 말로 쓰세요.)
 ```markdown
-| 11/14 | 대화형 AI | 'use client' 오류 원인 (오류 원문 붙임) | 맨 위에 'use client' 추가하라는 답 | dev 화면, build 통과 | 없음 | components/VisitGuideButton.js | 개인정보 없음 ✅ |
-| 11/14 | 대화형 AI | 공유 버튼 컴포넌트 초안 | useState·clipboard 코드 | build 오류 2개, 키보드, 토큰 | 비밀 키 삭제, window 위치, div→button, 토큰 클래스 | components/ShareButton.js | 비밀 키 지움 ✅ |
+| 11/14 | 대화형 AI | 'use client' 오류 원인 (오류 원문 붙임) | 맨 위에 'use client' 추가하라는 답 | dev 화면, build 통과 | 없음 | components/VisitGuideButton.tsx | 개인정보 없음 ✅ |
+| 11/14 | 대화형 AI | 공유 버튼 컴포넌트 초안 | useState·clipboard 코드 | build 오류 2개, 키보드, 토큰 | 비밀 키 삭제, window 위치, div→button, 토큰 클래스 | components/ShareButton.tsx | 비밀 키 지움 ✅ |
 ```
 
 ### 💡 기록할 때 기준
@@ -384,22 +437,23 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## 실습 과제
 
 ### 기본 과제 — "AI 코드 검토" 연습
-`exercises/ai-draft/ScrollTopButton.js`는 AI가 만든 "맨 위로 가기" 버튼 초안이에요.
-1. 파일을 **읽고**, 문제라고 생각하는 줄 옆에 `// 문제:` 주석으로 이유를 적으세요. (TODO 1~4가 힌트예요)
-2. `pro-ready/components/ScrollTopButton.js`로 복사한 뒤 고치고, `app/layout.js`의 `</main>` **아래**에 `<ScrollTopButton />`을 넣어 확인하세요. (import도 잊지 말고요)
+`exercises/ai-draft/ScrollTopButton.tsx`는 AI가 만든 "맨 위로 가기" 버튼 초안이에요.
+1. 파일을 **읽고**, 문제라고 생각하는 줄 옆에 `// 문제:` 주석으로 이유를 적으세요. (TODO 1~5가 힌트예요)
+2. `pro-ready/components/ScrollTopButton.tsx`로 복사한 뒤 고치고, `app/layout.tsx`의 `</main>` **아래**에 `<ScrollTopButton />`을 넣어 확인하세요. (import도 잊지 말고요)
 3. `npm run lint`·`npm run build` 통과 + 키보드로 눌러지는지 확인.
 4. `docs/ai-log.md`에 한 줄 기록.
 
-할 일 요약 (TODO 4개):
+할 일 요약 (TODO 5개):
 1. 서버/클라이언트 — 이 파일에 필요한 첫 줄
 2. 서버에서 그릴 때 없는 것을 본문에서 쓰는 줄
 3. 키보드로 누를 수 없는 요소
 4. 토큰을 안 쓴 클래스
+5. 타입 검사를 꺼 버린 곳(`any`) — `npm run lint`가 알려 줘요. 쓰지 않는 값은 지우세요
 
 ### 도전 과제 — 질문부터 기록까지 혼자
 `exercises/challenge.md`를 읽고, **처음부터 AI에게 질문을 써서** "카드 목록 카테고리 필터 버튼"을 만들어 보세요. 질문 원문·받은 답에서 고친 곳·검증 결과를 모두 기록하는 것까지가 과제예요.
 
-정답은 `solutions/` 폴더(그대로 `npm install` → `npm run dev`로 실행되는 프로젝트)의 `components/ScrollTopButton.js`, `components/CategoryFilter.js`, `docs/ai-log.md`(기록 예시)에 있어요.
+정답은 `solutions/` 폴더(그대로 `npm install` → `npm run dev`로 실행되는 프로젝트)의 `components/ScrollTopButton.tsx`, `components/CategoryFilter.tsx`, `docs/ai-log.md`(기록 예시)에 있어요.
 
 ---
 
@@ -408,6 +462,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 | 증상 (실제 메시지) | 원인 | 해결 |
 |---|---|---|
 | ``You're importing a module that depends on `useState` into a React Server Component module. ...`` | AI 코드에 `'use client'`가 없음 (AI가 App Router인 걸 모름) | 파일 첫 줄에 `'use client';`, 질문 틀 `상황:`에 "App Router" |
+| `error TS2345: Argument of type '"…"' is not assignable to parameter of type 'SetStateAction<null>'.` (빌드 `Running TypeScript` 단계) | `useState(null)`이라 TS가 "`null`만 담는 state"로 추론함 | `useState('')` 또는 `useState<string \| null>(null)`. `@ts-ignore`로 가리지 않기 |
+| `Unexpected any. Specify a different type` (`npm run lint`, `@typescript-eslint/no-explicit-any`) | AI 코드의 `any` | 실제 타입으로. 안 쓰는 값이면 지우기 |
 | `ReferenceError: window is not defined` (빌드의 `Generating static pages` 단계) | `window`·`document`·`localStorage`를 컴포넌트 **본문**에서 씀 | 클릭 함수나 `useEffect` 안으로 옮기기 |
 | `npx next lint` → `Invalid project directory provided, no such directory: C:\...\pro-ready\lint` | AI가 알려 준 `next lint`는 Next.js 16에서 없어져서, `lint`를 **폴더 이름**으로 알아들음 | `npm run lint` (`eslint`) |
 | `Module not found: Can't resolve 'framer-motion'` 처럼 처음 보는 패키지 | AI가 설치 안 된 패키지를 씀 | 질문 규칙에 "새 패키지 설치 없이". 꼭 필요하면 팀과 상의 후 설치 |
@@ -417,6 +473,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - [ ] 질문 틀(상황·파일·코드·오류·원하는 결과·규칙·답 모양)로 AI에게 물을 수 있다
 - [ ] AI 코드를 검증 순서 1~7로 확인하고, 적어도 `lint`와 `build`는 꼭 돌린다
 - [ ] `window is not defined`가 왜 나는지 설명할 수 있다
+- [ ] AI 코드에서 `any`·`!`·`as`·`@ts-ignore`를 찾고 왜 위험한지 말할 수 있다
 - [ ] 비밀 값·개인정보를 AI에 붙이지 않는다
 - [ ] `docs/ai-log.md`에 오늘 두 건 이상 기록했다
 

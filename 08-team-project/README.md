@@ -46,8 +46,8 @@
 
 ## 스타터 (`starter/`)
 
-- 폴더 규칙, 디자인 토큰 자리(`app/tokens.css` 의 `@theme static`), 공통 컴포넌트 예시(`Header`, `Button`, `Card`), 목록 → 상세 예시(`/items`, `/items/[id]`), 예시 데이터(`data/items.json`, 이미지 6장), PR·이슈 양식이 들어 있어요.
-- 기술: Next.js 16 (App Router, JavaScript) · Tailwind CSS 4 · GitHub(Issues, Projects, Pull requests) · Vercel
+- 폴더 규칙, 디자인 토큰 자리(`app/tokens.css` 의 `@theme static`), 공통 컴포넌트 예시(`Header`, `Button`, `Card`), 목록 → 상세 예시(`/items`, `/items/[id]`), 예시 데이터(`data/items.ts`, 이미지 6장), PR·이슈 양식이 들어 있어요.
+- 기술: Next.js 16 (App Router, TypeScript) · Tailwind CSS 4 · GitHub(Issues, Projects, Pull requests) · Vercel
 - 저장소 만드는 법: [R06 A절](../09-pro-ready/r06-team-rehearsal/README.md). 팀 README·브랜치 규칙·커밋 규칙은 [`starter/README.md`](starter/README.md)에 있어요.
 
 ## 평가 기준 요약
@@ -67,8 +67,9 @@
 |---|---|
 | `map`, 구조 분해, `import`/`export` | Day 04, 07 |
 | 컴포넌트, props, `useState`, 목록과 `key` | Day 12–15 |
-| `page.js`/`layout.js`, `Link`, 동적 주소 `[id]`, `Image` | Day 21–22 |
-| `'use client'` (클릭·입력이 있는 컴포넌트) | Day 23 |
+| `page.tsx`/`layout.tsx`, `Link`, 동적 주소 `[id]`, `Image` | Day 21–22 |
+| `'use client'` (클릭·입력이 있는 컴포넌트), 여러 페이지가 함께 쓰는 값(Context) | Day 17, 23 |
+| 타입 표기(`type Props`, 유니언), 타입 오류 읽기 | Day 11–12, 14 |
 | Tailwind, Vercel 배포 | Day 19, 24 |
 | Figma 변수 → `@theme static` 토큰, Variants → props, Dev Mode로 값 읽기, Dev resource로 컴포넌트에 코드 링크 | Day 25–26, F04–F06 |
 | 브랜치, PR, 리뷰, 충돌 해결, Issues, Projects, PR·이슈에 Figma 시안 링크 | Day 27, R06 |

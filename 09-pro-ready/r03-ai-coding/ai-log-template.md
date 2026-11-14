@@ -6,7 +6,7 @@
 > 비밀 값(API 키·비밀번호·토큰)과 개인정보는 질문에도, 이 기록에도 적지 않아요.
 
 ## 질문 틀
-- 상황: Next.js 16.4 App Router, JavaScript, Tailwind CSS 4 (팀 스타터 구조)
+- 상황: Next.js 16.4 App Router, TypeScript, Tailwind CSS 4 (팀 스타터 구조)
 - 파일:
 - 코드:
 - 오류:
@@ -29,5 +29,5 @@
 | 받은 결과 | "useState·clipboard 코드 20줄", "원인 설명 + 1줄 수정" |
 | 직접 확인한 것 | **무엇으로**: `npm run build` 통과 · `npm run lint` 0 · 키보드 Tab/Enter/Esc · 320/768/1280px · 공식 문서 링크 |
 | 고친 것 · 버린 것 | "비밀 키 삭제, window 위치 이동, div→button, 토큰 클래스" / 없으면 "없음" |
-| 들어간 곳 | 파일·화면·커밋·PR: `components/ShareButton.js` |
+| 들어간 곳 | 파일·화면·커밋·PR: `components/ShareButton.tsx` |
 | 저작권·개인정보 | "개인정보 넣지 않음 ✅", "출처 모르는 긴 코드 없음 ✅" |

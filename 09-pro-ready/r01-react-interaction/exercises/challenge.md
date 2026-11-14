@@ -20,14 +20,16 @@ JS 인터랙션 ①에서 만든 탭을 React로, 그리고 **키보드와 화�
    - (더 해 보기) `Home`은 첫 탭, `End`는 마지막 탭.
 
 ## 힌트
+- 탭 하나의 모양을 `type Tab = { id: string; label: string; content: string }`로 먼저 적으면 props 타입(`tabs: Tab[]`)이 쉬워요.
+- 화살표 키 함수의 이벤트는 `KeyboardEvent<HTMLButtonElement>`예요 (`import type { KeyboardEvent } from 'react'`).
 - 탭 목록은 배열로 props에 받으면 편해요: `tabs={[{ id: 'intro', label: '소개', content: … }, …]}`
 - 상태는 "몇 번째 탭인가" 숫자 하나(`selectedIndex`)면 충분해요. 슬라이드(Step 8)와 같아요.
 - "고른 탭 하나에만 `Tab`이 오게": 고른 탭은 `tabIndex={0}`, 나머지는 `tabIndex={-1}`.
   (`-1`은 "`Tab`으로는 못 오지만 `focus()`로는 올 수 있음")
 - 내용 `<div>`는 탭 수만큼 **모두** 그리고, 고르지 않은 것은 `hidden={index !== selectedIndex}`로 숨겨요. 그래야 모든 탭의 `aria-controls`가 실제로 있는 패널을 가리켜요(R01 Step 2 모바일 메뉴와 같은 이유).
 - 화살표 키로 포커스를 옮기려면 그 탭 요소에 `focus()`를 불러야 해요. 탭마다 `id`가 있으니
-  `document.getElementById('tab-' + id).focus()` 처럼 찾아도 돼요.
-- 상세 페이지는 서버 컴포넌트예요. 탭은 `'use client'`가 붙은 **새 컴포넌트**(`components/Tabs.js`)로 만들어 넣으세요.
+  `document.getElementById('tab-' + id)?.focus()` 처럼 찾아도 돼요. (`getElementById`는 못 찾으면 `null`이라 `?.`가 필요해요)
+- 상세 페이지는 서버 컴포넌트예요. 탭은 `'use client'`가 붙은 **새 컴포넌트**(`components/Tabs.tsx`)로 만들어 넣으세요.
 - 참고 문서: W3C WAI-ARIA Authoring Practices "Tabs Pattern" — https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
 
 ## 확인
@@ -35,4 +37,4 @@ JS 인터랙션 ①에서 만든 탭을 React로, 그리고 **키보드와 화�
 - `F12` → Elements에서 고른 탭의 `aria-selected="true"`, 다른 탭은 `"false"`.
 - `npm run lint`, `npm run build` 통과.
 
-정답 예시는 `solutions/components/Tabs.js`와 `solutions/app/items/[id]/page.js`에 있어요.
+정답 예시는 `solutions/components/Tabs.tsx`와 `solutions/app/items/[id]/page.tsx`에 있어요.

@@ -2,16 +2,19 @@
 
 > 📅 과정 56일차 · [109일 목차](../../README.md)
 
+> 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
 > 어제 Day 08 상품 앱을 React로 다시 만들었죠? 오늘은 그 `my-shop` 에 쇼핑몰이라면 꼭 있는 기능 세 가지, **가격 정렬 · 가격 범위 · 장바구니 담기**를 직접 붙여요.
 > Figma로 치면 완성된 화면에 **필터 드롭다운, 슬라이더, 장바구니 배지**를 추가하는 작업이에요. 새 문법은 거의 없고, Day 13~16에서 배운 것을 **조합**하는 연습이에요.
 
 > ✍️ **오늘의 약속**: 코드는 복사하지 말고 **직접 쳐 보세요.** 오타가 나고 그걸 고치는 과정이 공부입니다.
 > 막히면 `examples/` 폴더의 완성본과 **한 줄씩** 비교해 보세요. 파일 안의 `===== Step 번호. 제목 =====` 주석이 이 문서의 Step과 같아요.
 > 💾 코드를 여러 조각으로 나눠 칠 때, 조각을 다 치기 전에 저장하면 오류 창이 뜰 수 있어요. 마지막 조각까지 치고 저장하면 사라져요.
+> 📘 오늘은 새 TypeScript 표기 없이 Day 11~16에서 배운 것(`type`, `useState<타입>`, 함수 props 타입, 좁히기, `?.`·`??`)을 **적용**해요. 헷갈리면 [실무 TS 읽기 사전](../../docs/shared/ts-reading.md) 을 펼쳐 보세요.
 
 ## 오늘의 목표
 - [ ] `<select>` 와 `<input type="range">` 를 제어 컴포넌트로 만들어 목록을 정렬하고 거를 수 있다.
-- [ ] `{ id, quantity }` 객체 배열 state로 장바구니 담기를 만들고, 개수·금액을 **계산값**으로 보여 줄 수 있다.
+- [ ] `CartItem` 타입(`{ id, quantity }`)의 배열 state(`useState<CartItem[]>([])`)로 장바구니 담기를 만들고, 개수·금액을 **계산값**으로 보여 줄 수 있다.
 - [ ] 연습용 브랜치에서 작업하고 커밋한 뒤 `main` 으로 돌아올 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
@@ -26,6 +29,9 @@
 | 계산값 | state로 **계산해서** 얻는 값. 오늘은 장바구니 개수·금액 (React 복습 ①) |
 | 브랜치 (Branch) | 원본(`main`)을 건드리지 않고 작업하는 **갈래** (Day 27) |
 | `git switch -c 이름` | 새 브랜치를 만들고 그리로 옮겨 가기 (Day 27) |
+| `type CartItem = { id: number; quantity: number };` | 장바구니 항목 하나의 **모양**에 이름 붙이기 (Day 12의 `type`) |
+| `Product | undefined` | `find` 가 돌려주는 값의 타입. "찾았으면 Product, 못 찾았으면 undefined" |
+| 좁히기 (Narrowing) | `if (product)` 처럼 **있는지 확인한 뒤** 쓰면, 그 안에서는 TypeScript 가 `product` 를 `Product` 로 봐 줘요 (Day 16의 `Product | null` 과 같은 방법) |
 
 ---
 
@@ -47,12 +53,13 @@ npm run dev
 my-shop/
 ├─ public/            images/ (8장), products.json
 └─ src/
-   ├─ components/ProductCard.jsx   ← Step 7에서 담기 버튼
-   ├─ App.jsx                      ← 오늘 대부분 여기
+   ├─ components/ProductCard.tsx   ← Step 7에서 담기 버튼
+   ├─ App.tsx                      ← 오늘 대부분 여기
    ├─ index.css                    공통 앱 스타일 (그대로 둬요)
    ├─ practice.css                 ← Step 1에서 새로 만들어요
-   ├─ main.jsx
-   └─ utils.js                     formatPrice
+   ├─ main.tsx
+   ├─ types.ts                     Category, Product (그대로 둬요)
+   └─ utils.ts                     formatPrice
 ```
 
 ---
@@ -136,9 +143,9 @@ git switch -c practice/shop-plus
 }
 ```
 
-④ `src/App.jsx` 맨 위 import 줄들 중 `import ProductCard ...` **바로 아래에** 한 줄 추가합니다.
+④ `src/App.tsx` 맨 위 import 줄들 중 `import ProductCard ...` **바로 아래에** 한 줄 추가합니다.
 
-```jsx
+```tsx
 import './practice.css';
 ```
 
@@ -168,15 +175,15 @@ Day 16 도전 과제에 있던 정렬을 오늘은 **함께** 만들어요. `<se
 고른 `<option>` 의 **`value` 글자**가 `event.target.value` 로 들어와요. 화면에 보이는 글자(`낮은 가격 순`)가 아니라 `value="low"` 의 `'low'` 예요.
 
 ### ✍️ 따라 치기 — Step 2. 정렬 select 만들기
-① `src/App.jsx` 의 `const [error, setError] = useState('');` **바로 아래에** state를 추가합니다.
+① `src/App.tsx` 의 `const [error, setError] = useState('');` **바로 아래에** state를 추가합니다. 처음값 `'default'` 가 글자라서 `sortOrder` 는 저절로 `string` 이에요(추론). `<타입>` 을 적지 않아도 돼요.
 
-```jsx
+```tsx
   const [sortOrder, setSortOrder] = useState('default');
 ```
 
 ② return 안의 `</nav>` **바로 아래에** 옵션 줄과 select를 칩니다.
 
-```jsx
+```tsx
       <div className="options">
         <select
           className="sort-select"
@@ -204,7 +211,7 @@ Use the `defaultValue` or `value` props on <select> instead of setting `selected
 ### ✍️ 따라 치기 — Step 3. 정렬된 목록 그리기
 ① `const visibleProducts = products.filter(...);` 덩어리 **바로 아래에** 칩니다.
 
-```jsx
+```tsx
   let sortedProducts = visibleProducts;
   if (sortOrder === 'low') {
     sortedProducts = [...visibleProducts].sort((a, b) => a.price - b.price);
@@ -215,7 +222,7 @@ Use the `defaultValue` or `value` props on <select> instead of setting `selected
 
 ② return 안 `<ul className="product-list">` 의 `visibleProducts.map(` 을 `sortedProducts.map(` 으로 바꿉니다.
 
-```jsx
+```tsx
         {sortedProducts.map((product) => (
 ```
 
@@ -256,19 +263,19 @@ Use the `defaultValue` or `value` props on <select> instead of setting `selected
 ### ✍️ 따라 치기 — Step 4. 가격 범위 슬라이더 만들기
 ① `const [sortOrder, ...]` **바로 아래에** state를 추가합니다. 처음엔 가장 큰 값이라 모든 상품이 보여요.
 
-```jsx
+```tsx
   const [maxPrice, setMaxPrice] = useState(100000);
 ```
 
-② `src/App.jsx` 맨 위 import 줄들 중 `import ProductCard ...` **바로 아래에** 가격 도구를 가져옵니다. (`./practice.css` import 보다 위)
+② `src/App.tsx` 맨 위 import 줄들 중 `import ProductCard ...` **바로 아래에** 가격 도구를 가져옵니다. (`./practice.css` import 보다 위)
 
-```jsx
-import { formatPrice } from './utils.js';
+```tsx
+import { formatPrice } from './utils.ts';
 ```
 
 ③ return 안의 `</select>` **바로 아래에**(`</div>` 위) 슬라이더를 칩니다.
 
-```jsx
+```tsx
         <label className="price-range">
           최대 {formatPrice(maxPrice)}
           <input
@@ -290,13 +297,13 @@ import { formatPrice } from './utils.js';
 |---|---|
 | `min="20000" max="100000"` | 손잡이가 움직이는 범위 (가장 싼 상품이 29,000원이라 2만 원부터) |
 | `step="10000"` | 한 칸에 10,000씩 |
-| `Number(event.target.value)` | `'90000'` → `90000`. state에는 **숫자**로 넣어 두면 비교·표시가 편해요 |
+| `Number(event.target.value)` | `'90000'` → `90000`. state에는 **숫자**로 넣어 두면 비교·표시가 편해요. `useState(100000)` 이라 `maxPrice` 는 `number` 라서, `Number()` 를 빼면 `npm run build` 가 `Argument of type 'string' is not assignable to parameter of type 'SetStateAction<number>'.` 로 알려 줘요 |
 | `<label>` 로 감싸기 | 글자와 슬라이더를 한 묶음으로. 글자를 눌러도 슬라이더가 선택돼요 |
 
 ### ✍️ 따라 치기 — Step 5. 가격 조건 더하기
 `products.filter(...)` 안을 고칩니다. `const matchSearch = ...` **바로 아래에** 한 줄을 추가하고, `return` 줄에 `&& matchPrice` 를 붙여요.
 
-```jsx
+```tsx
     const matchSearch = product.name.includes(searchText.trim());
     const matchPrice = product.price <= maxPrice;          // ← 새로 추가
     return matchCategory && matchSearch && matchPrice;     // ← && matchPrice 추가
@@ -323,7 +330,7 @@ import { formatPrice } from './utils.js';
 ### 개념 이해
 장바구니에는 "**몇 번 상품을 몇 개**" 담았는지만 기억하면 돼요. 상품 이름·가격은 이미 `products` 에 있으니까 또 저장하지 않아요.
 
-```js
+```ts
 // 읽기만 하세요 — 린넨 셔츠 2개, 캔버스 토트백 1개를 담았을 때의 cart
 [
   { id: 1, quantity: 2 },
@@ -341,16 +348,25 @@ App  ← cart (state), handleAddToCart, getQuantity
 ```
 
 ### ✍️ 따라 치기 — Step 6. 장바구니 state와 담기 함수
-① `const [maxPrice, ...]` **바로 아래에** state를 추가합니다.
+① 장바구니 항목의 모양에 이름을 붙여요. `src/App.tsx` 의 `type CategoryFilter = ...` 줄 **바로 아래에**(함수 밖) 칩니다.
 
-```jsx
-  const [cart, setCart] = useState([]);
+```tsx
+type CartItem = {
+  id: number;
+  quantity: number;
+};
 ```
 
-② `handleToggleLike` 함수 **아래에** 담기 함수를 칩니다.
+② `const [maxPrice, ...]` **바로 아래에** state를 추가합니다. 빈 배열로 시작하니 `<CartItem[]>` 를 꼭 적어요. (Day 16 `useState<Product[]>([])` 와 같아요)
 
-```jsx
-  function handleAddToCart(id) {
+```tsx
+  const [cart, setCart] = useState<CartItem[]>([]);
+```
+
+③ `handleToggleLike` 함수 **아래에** 담기 함수를 칩니다.
+
+```tsx
+  function handleAddToCart(id: number) {
     const found = cart.find((item) => item.id === id);
     if (found) {
       setCart(cart.map((item) => (item.id === id ? { ...item, quantity: item.quantity + 1 } : item)));
@@ -366,16 +382,17 @@ App  ← cart (state), handleAddToCart, getQuantity
 ### 한 줄씩 뜯어보기
 | 코드 | 뜻 |
 |---|---|
-| `cart.find((item) => item.id === id)` | 이미 담긴 상품인지 찾기. 없으면 `undefined` (Day 04) |
-| `if (found)` | 찾았으면(이미 담겼으면) |
+| `type CartItem = { ... }` | `{ id, quantity }` 모양에 이름 붙이기. `{ id, quantity: 1 }` 처럼 칸이 빠지거나 `quantity: '1'` 처럼 글자를 넣으면 `npm run build` 가 잡아 줘요 |
+| `cart.find((item) => item.id === id)` | 이미 담긴 상품인지 찾기. 없으면 `undefined` (Day 04). 그래서 `found` 의 타입은 `CartItem | undefined` 예요 |
+| `if (found)` | 찾았으면(이미 담겼으면). 이 안에서는 `found` 가 `CartItem` 이에요(좁히기) |
 | `{ ...item, quantity: item.quantity + 1 }` | 그 항목만 개수를 1 올린 **새 객체** (Day 15 `handleToggle` 과 같은 모양) |
 | `[...cart, { id, quantity: 1 }]` | 처음 담는 상품이면 맨 끝에 1개짜리로 추가. `{ id }` 는 `{ id: id }` 의 줄임 |
 
 ### ✍️ 따라 치기 — Step 7. 카드에 담기 버튼
 ① `handleAddToCart` **아래에** "이 상품을 몇 개 담았는지" 알려 주는 함수를 칩니다.
 
-```jsx
-  function getQuantity(id) {
+```tsx
+  function getQuantity(id: number) {
     const cartItem = cart.find((item) => item.id === id);
     return cartItem ? cartItem.quantity : 0;
   }
@@ -383,7 +400,7 @@ App  ← cart (state), handleAddToCart, getQuantity
 
 ② return 안의 `<ProductCard ... />` 를 아래처럼 바꿉니다. (props 가 늘어서 여러 줄로 써요)
 
-```jsx
+```tsx
           <ProductCard
             key={product.id}
             product={product}
@@ -393,15 +410,22 @@ App  ← cart (state), handleAddToCart, getQuantity
           />
 ```
 
-③ `src/components/ProductCard.jsx` 의 첫 함수 줄에서 받는 props를 늘립니다.
+③ `src/components/ProductCard.tsx` 에서 props 타입과 받는 props를 늘립니다. `type ProductCardProps = { ... }` 와 함수 첫 줄을 아래처럼 바꿔요.
 
-```jsx
-function ProductCard({ product, quantity, onToggleLike, onAddToCart }) {
+```tsx
+type ProductCardProps = {
+  product: Product;
+  quantity: number;
+  onToggleLike: (id: number) => void;
+  onAddToCart: (id: number) => void;
+};
+
+function ProductCard({ product, quantity, onToggleLike, onAddToCart }: ProductCardProps) {
 ```
 
 ④ 같은 파일의 `<p className="product-price">...</p>` **바로 아래에**(`</div>` 위) 담기 버튼을 칩니다.
 
-```jsx
+```tsx
         <button className="cart-btn" type="button" onClick={() => onAddToCart(product.id)}>
           {quantity > 0 ? `담기 (${quantity})` : '담기'}
         </button>
@@ -418,26 +442,29 @@ function ProductCard({ product, quantity, onToggleLike, onAddToCart }) {
 ### 한 줄씩 뜯어보기
 | 코드 | 뜻 |
 |---|---|
-| `cartItem ? cartItem.quantity : 0` | 찾았으면 그 개수, 못 찾았으면 0 |
+| `cartItem ? cartItem.quantity : 0` | 찾았으면 그 개수, 못 찾았으면 0. 삼항의 `?` 왼쪽에서 확인했으니 `cartItem.quantity` 를 써도 돼요(좁히기) |
+| `onAddToCart: (id: number) => void;` | "숫자 id 를 받고 돌려주는 값은 없는 함수" (Day 13·16의 함수 props 타입). App 에서 `onAddToCart` 를 안 넘기면 `npm run build` 가 `Property 'onAddToCart' is missing ...` 으로 알려 줘요 |
 | `quantity={getQuantity(product.id)}` | 여기서는 괄호를 붙여 **바로 실행**해요. "숫자"를 넘기는 거라서요 (`onClick` 처럼 "나중에 실행할 함수"를 넘기는 자리와 달라요) |
 | ``{quantity > 0 ? `담기 (${quantity})` : '담기'}`` | 담은 게 있으면 개수까지 (Day 14 삼항 + Day 03 템플릿 리터럴) |
 
 ### ✍️ 따라 치기 — Step 8. 머리 영역에 장바구니 요약
-① `src/App.jsx` 의 `let sortedProducts ...` 덩어리 **아래에**(`let countText` 위) 계산을 칩니다.
+① `src/App.tsx` 의 `let sortedProducts ...` 덩어리 **아래에**(`let countText` 위) 계산을 칩니다.
 
-```jsx
+```tsx
   let cartCount = 0;
   let cartTotal = 0;
   for (const item of cart) {
     const product = products.find((p) => p.id === item.id);
     cartCount += item.quantity;
-    cartTotal += product.price * item.quantity;
+    if (product) {
+      cartTotal += product.price * item.quantity;
+    }
   }
 ```
 
 ② return 안의 `<h1>MY SHOP</h1>` **바로 아래에** 요약을 칩니다.
 
-```jsx
+```tsx
         <p className="cart-summary">
           🛒 {cartCount}개 · {formatPrice(cartTotal)}
         </p>
@@ -457,10 +484,28 @@ Step 7처럼 린넨 셔츠 2개, 캔버스 토트백 1개를 담았다면 요약
 | `for (const item of cart)` | 담은 항목을 하나씩 꺼내 반복 (Day 04) |
 | `products.find((p) => p.id === item.id)` | 그 id 의 상품 정보(이름·가격) 찾기. 이름을 `p` 로 짧게 쓴 건, 바깥의 `product` 와 헷갈리지 않게 하려고요 |
 | `cartCount += item.quantity` | 개수는 **수량을** 더해요 (항목 수가 아니라) |
+| `if (product) { ... }` | `find` 는 못 찾으면 `undefined` 를 줘요(`Product | undefined`). **있을 때만** 금액에 더해요 |
 | `product.price * item.quantity` | 가격 × 개수 |
 
 ### 💡 왜 cartCount 를 state로 만들지 않았을까?
 `cartCount` 와 `cartTotal` 은 `cart` 와 `products` 로 **언제든 계산**할 수 있어요. 따로 state로 두면 담을 때마다 세 군데(`cart`, 개수, 금액)를 함께 바꿔야 하고, 한 곳만 빠뜨려도 숫자가 틀려요. (React 복습 ① 문제 9, react.dev "Avoid redundant state")
+
+### 💥 일부러 틀려 보기 — 확인 없이 꺼내 쓰면
+Step 8 ①의 `if (product) {` 줄과 짝이 되는 `}` 줄을 지워서, 가운데 `cartTotal += product.price * item.quantity;` 한 줄만 남기고 저장하세요. 화면은 **그대로 잘 돼요.** (`npm run dev` 는 타입 검사를 안 해요.) 새 터미널에서 `npm run build` 를 쳐 보세요.
+
+```
+src/App.tsx:109:18 - error TS18048: 'product' is possibly 'undefined'.
+
+109     cartTotal += product.price * item.quantity;
+                     ~~~~~~~
+
+
+Found 1 error in src/App.tsx:109
+```
+
+- "`product` 는 undefined 일 수도 있어요." → `find` 는 못 찾으면 `undefined` 를 주니까요. (줄 번호는 여러분 파일에 따라 달라요)
+- 지금 데이터로는 늘 찾아지지만, 나중에 상품이 목록에서 빠지면(품절 삭제 등) 화면이 통째로 멈출 수 있어요. TypeScript 가 그 **가능성**을 미리 알려 준 거예요.
+- `if (product) { ... }` 로 되돌리고 `npm run build` 가 통과하는지 확인하세요. Day 16의 `Product | null` 을 `?.` 로 안전하게 꺼낸 것과 같은 생각이에요.
 
 🎉 **세 기능 완성!** 정렬 · 가격 범위 · 장바구니가 서로 방해하지 않고 함께 동작해요.
 
@@ -478,13 +523,15 @@ Step 7처럼 린넨 셔츠 2개, 캔버스 토트백 1개를 담았다면 요약
 3. `// TODO` 를 **번호 순서대로** 채웁니다. TODO 주석은 지우지 말고 그 아래에 쳐요. (필요한 CSS는 `practice.css` 에 준비돼 있어요)
 
 할 일 요약:
-1. `App.jsx` — `handleRemoveFromCart(id)`: 1개면 빼기(`filter`), 아니면 개수 −1(`map`)
-2. `App.jsx` — `<ProductCard>` 에 `onRemoveFromCart` 내려 주기
-3. `ProductCard.jsx` — props 받기(3-1), 담은 게 있을 때만 `빼기` 버튼(3-2)
-4. `App.jsx` — `handleClearCart()`(4-1), 머리 영역에 `비우기` 버튼 + 비었을 때 `disabled`(4-2)
-5. `App.jsx` — 장바구니 문구 `cartText`: 비었으면 `🛒 비어 있어요`
+1. `App.tsx` — `handleRemoveFromCart(id: number)`: 1개면 빼기(`filter`), 아니면 개수 −1(`map`)
+2. `App.tsx` — `<ProductCard>` 에 `onRemoveFromCart` 내려 주기
+3. `ProductCard.tsx` — props 받기(3-1: `ProductCardProps` 에 `onRemoveFromCart: (id: number) => void;` 추가), 담은 게 있을 때만 `빼기` 버튼(3-2)
+4. `App.tsx` — `handleClearCart()`(4-1), 머리 영역에 `비우기` 버튼 + 비었을 때 `disabled`(4-2)
+5. `App.tsx` — 장바구니 문구 `cartText`: 비었으면 `🛒 비어 있어요`
 
-**확인 방법**: 처음 `🛒 비어 있어요` 와 흐린 `비우기`(눌리지 않음). 린넨 셔츠 `담기` 2번 → `🛒 2개 · 78,000원`, 카드에 `빼기` 가 생김. `빼기` 2번 → 카드의 `빼기` 가 사라지고 다시 `🛒 비어 있어요`. 여러 개 담고 `비우기` → 한 번에 비어요.
+> 💡 TODO 2를 먼저 하면 3-1을 끝낼 때까지 `npm run build` 가 `error TS2322` 와 함께 `Property 'onRemoveFromCart' does not exist on type 'IntrinsicAttributes & ProductCardProps'.` 를 보여 줘요. 타입에 아직 그 칸이 없어서예요. 3-1까지 하면 사라져요.
+
+**확인 방법**: 마지막에 `npm run build` 와 `npm run lint` 가 오류 없이 끝나는지도 확인하세요. 처음 `🛒 비어 있어요` 와 흐린 `비우기`(눌리지 않음). 린넨 셔츠 `담기` 2번 → `🛒 2개 · 78,000원`, 카드에 `빼기` 가 생김. `빼기` 2번 → 카드의 `빼기` 가 사라지고 다시 `🛒 비어 있어요`. 여러 개 담고 `비우기` → 한 번에 비어요.
 
 ### 도전 과제 — 장바구니 패널과 무료 배송 안내
 `exercises/challenge.md` 를 읽고 직접 설계해 보세요. (힌트만 있어요!)
@@ -503,7 +550,12 @@ Step 7처럼 린넨 셔츠 2개, 캔버스 토트백 1개를 담았다면 요약
 | 드롭다운·슬라이더를 움직여도 안 바뀜 + 콘솔: ``You provided a `value` prop to a form field without an `onChange` handler. ...`` | `value` 만 있고 `onChange` 가 없음 | `onChange={(event) => setSortOrder(event.target.value)}` |
 | 정렬을 골라도 목록 순서가 그대로 (오류 없음) | `<ul>` 안이 아직 `visibleProducts.map` | `sortedProducts.map` 으로 |
 | 슬라이더 옆 글자가 `90000원` 처럼 쉼표 없이 나옴 | `Number()` 없이 글자를 그대로 state에 넣음 | `setMaxPrice(Number(event.target.value))` |
-| 화면이 하얗고 콘솔: `Uncaught ReferenceError: formatPrice is not defined` | App.jsx 에 `formatPrice` import 를 안 함 | Step 4 ②의 import 줄 |
+| 화면이 하얗고 콘솔: `Uncaught ReferenceError: formatPrice is not defined` | App.tsx 에 `formatPrice` import 를 안 함 | Step 4 ②의 import 줄 |
+| `npm run build`: `error TS2345: Argument of type 'string' is not assignable to parameter of type 'SetStateAction<number>'.` | 슬라이더 값을 `Number()` 없이 넣음 | `setMaxPrice(Number(event.target.value))` |
+| `npm run build`: `error TS18048: 'product' is possibly 'undefined'.` | `find` 결과를 확인 없이 씀 | `if (product) { ... }` 로 좁히기 |
+| `npm run build`: `error TS2741: Property 'onAddToCart' is missing in type '{ ... }' but required in type 'ProductCardProps'.` | `<ProductCard>` 에 `onAddToCart` 를 안 넘김 | `onAddToCart={handleAddToCart}` |
+| `npm run build`: `error TS2322: Type '{ ... onRemoveFromCart: (id: number) => void; }' is not assignable to type 'IntrinsicAttributes & ProductCardProps'.` 아래 줄에 `Property 'onRemoveFromCart' does not exist on type 'IntrinsicAttributes & ProductCardProps'.` | App 에서 넘긴 prop 이 `ProductCardProps` 에 없음 | `ProductCardProps` 에 `onRemoveFromCart: (id: number) => void;` 추가 |
+| `npm run build`: `error TS2339: Property 'id' does not exist on type 'never'.` | `useState([])` 처럼 빈 배열 state 에 타입을 안 적음 | `useState<CartItem[]>([])` |
 | 화면은 그대로이고 `담기` 를 눌러도 반응 없음 + 콘솔: `Uncaught TypeError: onAddToCart is not a function` | `<ProductCard>` 에 `onAddToCart` 를 안 넘김, 또는 이름 오타 | 넘기는 이름과 받는 이름을 똑같이 |
 | `담기` 숫자가 늘 그대로 | `cart.push(...)` 처럼 원래 배열을 고침 | `setCart([...cart, ...])` / `setCart(cart.map(...))` |
 | 카드에 숫자 `0` 이 보임 | `{quantity && <button>...}` 처럼 `&&` 왼쪽에 숫자 | `{quantity > 0 && ...}` (Day 14) |
@@ -514,7 +566,8 @@ Step 7처럼 린넨 셔츠 2개, 캔버스 토트백 1개를 담았다면 요약
 - [ ] `sort` 전에 `[...배열]` 로 복사하는 이유를 말할 수 있다
 - [ ] range 입력값을 `Number()` 로 바꿔 state에 넣는다
 - [ ] 거르기 조건을 `const matchXxx` + `&&` 로 늘릴 수 있다
-- [ ] `{ id, quantity }` 배열로 담기를 만들고, 개수·금액을 계산값으로 보여 줄 수 있다
+- [ ] `type CartItem` 과 `useState<CartItem[]>([])` 로 담기를 만들고, 개수·금액을 계산값으로 보여 줄 수 있다
+- [ ] `find` 결과(`Product | undefined`)를 `if` 로 좁혀 쓰고, `npm run build`·`npm run lint` 를 통과시킬 수 있다
 - [ ] 연습용 브랜치에서 커밋하고 `main` 으로 돌아올 수 있다
 
 ---

@@ -21,7 +21,7 @@
 - VS Code, Chrome (1일차부터) — VS Code 확장 **Live Server** (1–48일차)
 - Figma 계정 — **Education 플랜**(교육 인증은 기관이 훈련생 명단을 제출해 처리, F01 전에 Dev Mode가 켜지는지 확인) (22일차부터)
 - Git, GitHub 계정 (46일차부터)
-- Node.js LTS (49일차부터, 설치는 그날 자료에서 안내)
+- Node.js LTS (49일차부터, 설치는 그날 자료에서 안내) — React·Next.js는 **TypeScript**로 배워요(JavaScript 기초 30–48일은 Vanilla JS). 처음 보는 TS 표기는 [실무 TypeScript 읽기 사전](docs/shared/ts-reading.md)
 - Notion 계정 (78일차 팀 리허설부터)
 
 ## 목차
@@ -145,6 +145,7 @@
 - [docs/현재-기수-일정표.md](docs/현재-기수-일정표.md) — 지금 기수(18일차부터)용 92일 일정
 - [CURRICULUM.md](CURRICULUM.md) — 단원별 목표와 흐름 요약
 - [docs/작성가이드.md](docs/작성가이드.md) — 자료 형식, 타이핑 학습 규칙, 검토 기준
+- [docs/TS-도입-설계.md](docs/TS-도입-설계.md) — React부터 TypeScript로 배우는 기준, 회차별 TS 개념 지도
 - [docs/작성자-공통지시.md](docs/작성자-공통지시.md) — 자료를 고치거나 늘릴 때의 공통 지시
 - [docs/shared/](docs/shared/) — 여러 회차가 같이 쓰는 데이터·스타일·그림(`images/`) 기준 파일
 - [08-team-project/instructor-guide.md](08-team-project/instructor-guide.md) — 강사용 진행 가이드 (Figma Education 사전 준비 포함)

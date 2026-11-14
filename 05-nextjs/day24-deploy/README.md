@@ -2,11 +2,15 @@
 
 > 📅 과정 66일차 · [109일 목차](../../README.md)
 
+> 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
 > 지금까지 만든 포트폴리오는 **내 컴퓨터 안에서만** 보여요. 오늘은 옷매무새(브랜드 색·글꼴)를 정리하고, Day 20 작업을 Next.js로 옮긴 뒤, **링크 하나로 누구나 볼 수 있게** 내보내는 흐름을 배워요.
 > Figma로 치면 시안을 다듬고 → 프로토타입 **공유 링크**를 만드는 날이에요.
 
 > ✍️ **오늘의 약속**: 코드는 복사하지 말고 **직접 쳐 보세요.** 오타가 나고 그걸 고치는 과정이 공부입니다.
 > 막히면 `examples/` 폴더의 완성본과 **한 줄씩** 비교해 보세요. (파일 안의 `===== Step 번호. 제목 =====` 주석이 이 문서의 Step과 같아요.)
+
+> 📘 처음 보는 타입 표기는 [실무 TypeScript 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요.
 
 ## 오늘의 목표
 - [ ] Tailwind의 `@theme`에 브랜드 색과 글꼴을 등록해 `text-brand`, `font-sans` 같은 클래스로 쓸 수 있다.
@@ -44,11 +48,11 @@ Day 21에서 `--tailwind`로 만들었기 때문에 Tailwind는 **이미 연결�
 | 무엇을 | Day 19 (Vite) | Next.js (create-next-app이 만든 설정) |
 |---|---|---|
 | 설치된 패키지 | `tailwindcss`, `@tailwindcss/vite` | `tailwindcss`, `@tailwindcss/turbopack` (`package.json`의 devDependencies) |
-| 연결 설정 | `vite.config.js`의 `plugins: [tailwindcss()]` | `next.config.mjs`의 `turbopack: { rules: { '*.css': ... } }` |
+| 연결 설정 | `vite.config.ts`의 `plugins: [tailwindcss()]` | `next.config.ts`의 `turbopack: { rules: { '*.css': ... } }` |
 | CSS에서 불러오기 | `@import "tailwindcss";` | 똑같이 `app/globals.css`의 `@import "tailwindcss";` |
 | 클래스 쓰기 | `className="text-xl"` | 똑같아요 |
 
-> 💡 Tailwind 공식 문서의 Next.js 안내에는 `postcss.config.mjs`를 만드는 방법도 나와요. 우리는 create-next-app이 만들어 준 설정(위 표)을 **그대로** 쓰고, `next.config.mjs`의 `turbopack` 부분은 지우지 않아요.
+> 💡 Tailwind 공식 문서의 Next.js 안내에는 `postcss.config.mjs`를 만드는 방법도 나와요. 우리는 create-next-app이 만들어 준 설정(위 표)을 **그대로** 쓰고, `next.config.ts`의 `turbopack` 부분은 지우지 않아요.
 
 지금까지는 `text-blue-600`처럼 Tailwind 기본 색을 바로 썼어요. 그런데 브랜드 색을 바꾸려면 파일을 다 뒤져야 하죠. **토큰으로 한 번 등록**해 두면 한 곳만 고치면 돼요.
 
@@ -60,8 +64,8 @@ Day 21에서 `--tailwind`로 만들었기 때문에 Tailwind는 **이미 연결�
   --color-brand-soft: #eff6ff;
 }
 ```
-그리고 `app/page.js`의 `text-blue-600`을 `text-brand`로 바꿔요.
-```jsx
+그리고 `app/page.tsx`의 `text-blue-600`을 `text-brand`로 바꿔요.
+```tsx
       <p className="text-sm font-bold text-brand">UIUX DESIGNER</p>
 ```
 
@@ -81,8 +85,8 @@ Day 21에서 `--tailwind`로 만들었기 때문에 Tailwind는 **이미 연결�
 ### ✍️ 따라 치기 — Step 2. 글꼴을 Tailwind와 연결하기
 Day 22에서는 글꼴을 `className`으로 `<html>`에 바로 입혔어요. 이번엔 Tailwind의 `font-sans`가 Noto Sans KR을 가리키게 해서, Tailwind 안에서 글꼴도 토큰으로 관리해요.
 
-`app/layout.js`의 글꼴 설정에 `variable` 한 줄을 추가합니다.
-```jsx
+`app/layout.tsx`의 글꼴 설정에 `variable` 한 줄을 추가합니다.
+```tsx
 const notoSansKr = Noto_Sans_KR({
   weight: ['400', '700'],
   subsets: ['latin'],
@@ -90,7 +94,7 @@ const notoSansKr = Noto_Sans_KR({
 });
 ```
 `<html>`과 `<body>`를 이렇게 바꿉니다. (`className` → `variable`, body에 `font-sans` 추가 — 이 `font-sans`는 "기본 글꼴을 쓴다"는 걸 **눈에 보이게 적어 두는 용도**예요. 아래 설명 참고)
-```jsx
+```tsx
     <html lang="ko" className={notoSansKr.variable}>
       <body className="bg-zinc-50 font-sans text-zinc-900">
 ```
@@ -120,19 +124,25 @@ const notoSansKr = Noto_Sans_KR({
 Day 17의 React Router에는 `NavLink`가 있어서 지금 페이지 메뉴에 `active` 스타일을 줄 수 있었죠. Next.js의 `Link`에는 그 기능이 없어서 **`usePathname`으로 지금 주소를 읽어** 직접 만들어요. 주소는 브라우저에서만 알 수 있으니 **클라이언트 컴포넌트**예요. (Day 23: 필요한 작은 부분만 `'use client'`)
 
 ### ✍️ 따라 치기 — Step 3. 지금 페이지 메뉴 표시하기
-`components/NavLink.js`를 새로 만들어 칩니다.
-```jsx
+`components/NavLink.tsx`를 새로 만들어 칩니다.
+```tsx
 'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import type { ReactNode } from 'react';
 
-export default function NavLink({ href, children }) {
+type NavLinkProps = {
+  href: string;
+  children: ReactNode;
+};
+
+export default function NavLink({ href, children }: NavLinkProps) {
   const pathname = usePathname();
   const isActive = href === '/' ? pathname === '/' : pathname.startsWith(href);
 ```
 이어서 같은 파일에 칩니다.
-```jsx
+```tsx
   return (
     <Link
       href={href}
@@ -143,12 +153,12 @@ export default function NavLink({ href, children }) {
   );
 }
 ```
-`components/Header.js`에서는 import를 하나 추가하고,
-```jsx
+`components/Header.tsx`에서는 import를 하나 추가하고,
+```tsx
 import NavLink from '@/components/NavLink';
 ```
 메뉴 `<li>` 안의 `<Link href="/" className="hover:text-blue-600">Home</Link>` 3개를 아래처럼 바꿉니다. (로고 `MINJI`의 `Link`는 그대로 두고 `className`에 `text-brand`만 추가해요. Day 21 과제로 **Contact** 메뉴를 만들었다면 그것도 `<NavLink href="/contact">Contact</NavLink>` 로 바꿔요.)
-```jsx
+```tsx
           <li>
             <NavLink href="/">Home</NavLink>
           </li>
@@ -174,18 +184,18 @@ import NavLink from '@/components/NavLink';
 | `usePathname()` | 지금 주소의 경로 부분. `/projects/cafe-app?x=1` 이면 `'/projects/cafe-app'` |
 | `문자열.startsWith('/projects')` | 그 글자로 **시작하면** `true` |
 | `조건 ? A : B` | 삼항 연산자 (Day 02) |
-| `{ href, children }` | 메뉴 글자(`Home`)는 `children`으로 받아요 (Day 12) |
+| `{ href, children }: NavLinkProps` | 메뉴 글자(`Home`)는 `children`으로 받아요 (Day 12). `type NavLinkProps` 에 "`href` 는 글자, `children` 은 화면에 그릴 수 있는 것(`ReactNode`)"이라고 적었어요 |
 
 ### 💡 왜 이렇게 쓸까?
-`Header.js` 전체를 클라이언트 컴포넌트로 만들 수도 있지만, 그러면 헤더 전체 코드가 브라우저로 가요. **주소를 알아야 하는 `NavLink`만** 클라이언트로 두고 `Header`는 서버 컴포넌트로 둔 거예요.
+`Header.tsx` 전체를 클라이언트 컴포넌트로 만들 수도 있지만, 그러면 헤더 전체 코드가 브라우저로 가요. **주소를 알아야 하는 `NavLink`만** 클라이언트로 두고 `Header`는 서버 컴포넌트로 둔 거예요.
 
 ---
 
 ## 3. Day 20 포트폴리오를 Next.js로 옮기기
 
 ### 개념 이해 — React Router ↔ Next.js 대응표
-Day 20 `my-portfolio`의 `src/App.jsx`는 이런 모양이었죠. (읽기만 하세요)
-```jsx
+Day 20 `my-portfolio`의 `src/App.tsx`는 이런 모양이었죠. (읽기만 하세요)
+```tsx
 <Routes>
   <Route element={<Layout />}>
     <Route path="/" element={<HomePage />} />
@@ -196,46 +206,46 @@ Day 20 `my-portfolio`의 `src/App.jsx`는 이런 모양이었죠. (읽기만 하
   </Route>
 </Routes>
 ```
-바깥 `<Route element={<Layout />}>`가 모든 페이지를 감싸고, `Layout.jsx` 안의 `<Outlet />` 자리에 각 페이지가 들어갔어요. Next.js에서는 이 코드 전체가 **폴더 구조**로 바뀌어요.
+바깥 `<Route element={<Layout />}>`가 모든 페이지를 감싸고, `Layout.tsx` 안의 `<Outlet />` 자리에 각 페이지가 들어갔어요. Next.js에서는 이 코드 전체가 **폴더 구조**로 바뀌어요.
 
 | Day 20 (React Router) | Next.js (App Router) |
 |---|---|
-| `main.jsx`의 `<BrowserRouter>`, `App.jsx`의 `<Routes>` | **필요 없음** (`app/` 폴더 구조가 그 역할) |
-| `<Route element={<Layout />}>` + `Layout.jsx`의 `<Outlet />` | `app/layout.js` + `{children}` |
-| `<Route path="/" element={<HomePage />} />` | `app/page.js` |
-| `<Route path="/about" element={<AboutPage />} />` | `app/about/page.js` |
-| `<Route path="/projects" element={<ProjectsPage />} />` | `app/projects/page.js` |
-| `<Route path="/projects/:slug" element={<ProjectDetailPage />} />` | `app/projects/[slug]/page.js` |
-| `<Route path="*" element={<NotFoundPage />} />` | `app/not-found.js` |
+| `main.tsx`의 `<BrowserRouter>`, `App.tsx`의 `<Routes>` | **필요 없음** (`app/` 폴더 구조가 그 역할) |
+| `<Route element={<Layout />}>` + `Layout.tsx`의 `<Outlet />` | `app/layout.tsx` + `{children}` |
+| `<Route path="/" element={<HomePage />} />` | `app/page.tsx` |
+| `<Route path="/about" element={<AboutPage />} />` | `app/about/page.tsx` |
+| `<Route path="/projects" element={<ProjectsPage />} />` | `app/projects/page.tsx` |
+| `<Route path="/projects/:slug" element={<ProjectDetailPage />} />` | `app/projects/[slug]/page.tsx` |
+| `<Route path="*" element={<NotFoundPage />} />` | `app/not-found.tsx` |
 | `import { Link } from 'react-router'` + `<Link to="/about">` | `import Link from 'next/link'` + `<Link href="/about">` |
-| `NavLink` + `getNavClassName({ isActive })` | Step 3의 `components/NavLink.js` (`usePathname`) |
-| `const { slug } = useParams();` | `const { slug } = await params;` (페이지 함수에 `async`) |
-| 못 찾았을 때 `return (<section>...찾을 수 없어요...</section>)` | `notFound();` → `app/not-found.js` 화면 |
-| `index.html`의 `<title>My Portfolio</title>` | `export const metadata = { title: ... }` |
+| `NavLink` + `getNavClassName({ isActive })` | Step 3의 `components/NavLink.tsx` (`usePathname`) |
+| `const { slug } = useParams();` | `const { slug } = await props.params;` (페이지 함수에 `async`, `props: PageProps<'/projects/[slug]'>`) |
+| 못 찾았을 때 `return (<section>...찾을 수 없어요...</section>)` | `notFound();` → `app/not-found.tsx` 화면 |
+| `index.html`의 `<title>My Portfolio</title>` | `export const metadata: Metadata = { title: ... }` |
 | `<img src=... alt=... />` | `<Image src=... alt=... width={600} height={400} />` (`next/image`) |
-| `import ... from '../data/projects.js'` (상대 주소 + 확장자) | `import ... from '@/data/projects'` (`@/` + 확장자 없이) |
+| `import ... from '../data/projects.ts'` (상대 주소 + 확장자) | `import ... from '@/data/projects'` (`@/` + 확장자 없이) |
 | 컴포넌트 안 `useState`, `useEffect`, `onClick` | 그 파일 맨 첫 줄에 `'use client'` |
 
 ### 파일별로 어디로 옮길까
 | Day 20 `my-portfolio/` 파일 | Next.js `next-portfolio/` 위치 | 옮길 때 할 일 |
 |---|---|---|
-| `src/components/Layout.jsx` | `app/layout.js` + `components/Header.js` | 바깥 틀(`min-h-screen bg-...`)·`<main>`은 `layout.js`로, `<header>` 부분은 `Header.js`로. `<Outlet />` → `{children}` |
-| `Layout.jsx`의 `getNavClassName` + `NavLink` | `components/NavLink.js` | `isActive` 계산을 `usePathname`으로 (Step 3) |
-| `src/pages/HomePage.jsx` | `app/page.js` | `to` → `href`, import 주소 고치기 |
-| `src/pages/AboutPage.jsx` | `app/about/page.js` | 〃 |
-| `src/pages/ProjectsPage.jsx` | `app/projects/page.js` | 〃 (태그 필터처럼 `useState`가 있으면 그 부분을 `'use client'` 컴포넌트로 떼기) |
-| `src/pages/ProjectDetailPage.jsx` | `app/projects/[slug]/page.js` | `useParams()` → `await params`, 못 찾음 → `notFound()`, `<img>` → `<Image>` |
-| `src/pages/NotFoundPage.jsx` | `app/not-found.js` | Step 4 |
-| `src/components/ProjectCard.jsx` | `components/ProjectCard.js` | `to` → `href`, `<img>` → `<Image>` |
-| `src/data/projects.js` | `data/projects.js` | 내용 그대로 (Day 22에 이미 넣었어요) |
+| `src/components/Layout.tsx` | `app/layout.tsx` + `components/Header.tsx` | 바깥 틀(`min-h-screen bg-...`)·`<main>`은 `layout.tsx`로, `<header>` 부분은 `Header.tsx`로. `<Outlet />` → `{children}` |
+| `Layout.tsx`의 `getNavClassName` + `NavLink` | `components/NavLink.tsx` | `isActive` 계산을 `usePathname`으로 (Step 3) |
+| `src/pages/HomePage.tsx` | `app/page.tsx` | `to` → `href`, import 주소 고치기 |
+| `src/pages/AboutPage.tsx` | `app/about/page.tsx` | 〃 |
+| `src/pages/ProjectsPage.tsx` | `app/projects/page.tsx` | 〃 (태그 필터가 `useState` 라면 Day 22 Step 13처럼 **주소 `?tag=`** 로 바꾸면 `'use client'` 가 필요 없어요. 아니면 그 부분만 `'use client'` 컴포넌트로 떼기) |
+| `src/pages/ProjectDetailPage.tsx` | `app/projects/[slug]/page.tsx` | `useParams()` → `await props.params`, 못 찾음 → `notFound()`, `<img>` → `<Image>` |
+| `src/pages/NotFoundPage.tsx` | `app/not-found.tsx` | Step 4 |
+| `src/components/ProjectCard.tsx` | `components/ProjectCard.tsx` | `to` → `href`, `<img>` → `<Image>` |
+| `src/data/projects.ts` | `data/projects.ts` | 내용 그대로 (Day 22에 이미 넣었어요) |
 | `src/index.css` | `app/globals.css` | 내가 더한 CSS가 있으면 `@import "tailwindcss";` 아래로 |
-| `index.html`의 `<title>` | `app/layout.js`의 `metadata` | Day 22 |
+| `index.html`의 `<title>` | `app/layout.tsx`의 `metadata` | Day 22 |
 
 ### 예시 — 상세 페이지 옮기기
-Day 20 `src/pages/ProjectDetailPage.jsx`의 핵심만 줄이면 이래요. (읽기만 하세요)
-```jsx
+Day 20 `src/pages/ProjectDetailPage.tsx`의 핵심만 줄이면 이래요. (읽기만 하세요)
+```tsx
 import { useParams, Link } from 'react-router';
-import { projects } from '../data/projects.js';
+import { projects } from '../data/projects.ts';
 
 function ProjectDetailPage() {
   const { slug } = useParams();
@@ -246,14 +256,14 @@ function ProjectDetailPage() {
   return <Link to="/projects">← 프로젝트 목록</Link>;
 }
 ```
-Next.js `app/projects/[slug]/page.js`에서는 이렇게 바뀌어요. (읽기만 하세요)
-```jsx
+Next.js `app/projects/[slug]/page.tsx`에서는 이렇게 바뀌어요. (읽기만 하세요)
+```tsx
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { projects } from '@/data/projects';
 
-export default async function ProjectDetailPage({ params }) {
-  const { slug } = await params;
+export default async function ProjectDetailPage(props: PageProps<'/projects/[slug]'>) {
+  const { slug } = await props.params;
   const project = projects.find((item) => item.slug === slug);
   if (!project) {
     notFound();
@@ -261,13 +271,13 @@ export default async function ProjectDetailPage({ params }) {
   return <Link href="/projects">← 프로젝트 목록</Link>;
 }
 ```
-바뀐 곳: import 3줄(`next/link`, `notFound`, `@/data/projects`), `useParams()` → `await params`, 함수에 `async`, 못 찾음 화면 → `notFound()`, `to` → `href`. 나머지(데이터, `find`, Tailwind 클래스)는 **그대로**예요.
+바뀐 곳: import 3줄(`next/link`, `notFound`, `@/data/projects`), `useParams()` → `await props.params`(그리고 `props: PageProps<'/projects/[slug]'>` 타입), 함수에 `async`, 못 찾음 화면 → `notFound()`, `to` → `href`. 나머지(데이터, `find`, Tailwind 클래스)는 **그대로**예요. 타입(`Project`, `projects: Project[]`)은 Day 20에서 쓰던 `types.ts` 를 같은 이름으로 복사해 오면 돼요.
 
 > 💡 Day 20 도전 과제에서 `useEffect`로 `window.scrollTo(0, 0)`을 했다면, 먼저 **빼고** 옮긴 뒤 브라우저에서 확인해 보세요. Next.js 공식 문서에 따르면 `Link`로 이동했을 때 새 페이지가 화면에 보이지 않으면 Next.js가 그 페이지 맨 위로 스크롤해 줘요. 그래도 위치가 남아 불편하면 그때 `useEffect`가 든 작은 `'use client'` 컴포넌트로 다시 넣으면 돼요. (`useEffect`는 클라이언트 컴포넌트에서만 써요 — Day 23)
 
 ### ✍️ 따라 치기 — Step 4. 404 페이지 만들기
-대응표의 `path="*"` 줄을 직접 옮겨 봐요. Day 20 `NotFoundPage.jsx`에 해당하는 `app/not-found.js`를 만들고 칩니다. (Day 21 도전 과제로 이미 만들었다면 색만 `brand`로 바꿔 보세요.)
-```jsx
+대응표의 `path="*"` 줄을 직접 옮겨 봐요. Day 20 `NotFoundPage.tsx`에 해당하는 `app/not-found.tsx`를 만들고 칩니다. (Day 21 도전 과제로 이미 만들었다면 색만 `brand`로 바꿔 보세요.)
+```tsx
 import Link from 'next/link';
 
 export default function NotFound() {
@@ -292,13 +302,14 @@ export default function NotFound() {
 ### 내 Day 20 작업 옮기기 — 체크리스트
 오늘 실습의 핵심이에요. Day 20 `my-portfolio` 폴더를 VS Code **새 창**(File → New Window)으로 열어 두고, 위 "파일별로 어디로 옮길까" 표를 보며 `next-portfolio`로 **한 페이지씩** 옮기세요. 한 페이지 옮길 때마다 브라우저로 확인!
 - [ ] 소개 문장·About 내용·연락처 같은 **글**을 내 것으로 바꾸기
-- [ ] `ProjectCard.jsx` 같은 컴포넌트를 `components/`로 복사하고 확장자를 `.js`로 (파일 이름은 대문자로 시작하는 그대로)
-- [ ] import 주소를 `@/...`로, **확장자 없이**: `'../components/ProjectCard.jsx'` → `'@/components/ProjectCard'`, `'../data/projects.js'` → `'@/data/projects'`
+- [ ] `ProjectCard.tsx` 같은 컴포넌트를 `components/`로 복사하기 (확장자 `.tsx` 와 대문자로 시작하는 파일 이름 그대로. 컴포넌트 위의 `type ...Props` 도 같이 옮겨 와요)
+- [ ] import 주소를 `@/...`로, **확장자 없이**: `'../components/ProjectCard.tsx'` → `'@/components/ProjectCard'`, `'../data/projects.ts'` → `'@/data/projects'`
 - [ ] `to=` → `href=`, `react-router`의 `Link` import → `import Link from 'next/link';`
 - [ ] `useState`·`useEffect`·`onClick`이 있는 컴포넌트 파일 **맨 첫 줄**에 `'use client';`
-- [ ] `useParams()`를 쓰던 곳은 `page.js`의 `await params`로 (함수에 `async`)
+- [ ] `useParams()`를 쓰던 곳은 `page.tsx`의 `await props.params`로 (함수에 `async`, 타입은 `PageProps<'/주소/[slug]'>`)
+- [ ] Day 20의 `types.ts`(`Project`) 를 `next-portfolio/types.ts` 에 두고, import 는 `@/types` 로
 - [ ] "프로젝트를 찾을 수 없어요" JSX를 돌려주던 곳은 `notFound();` 한 줄로
-- [ ] `<img>`는 `<Image>`로: `import Image from 'next/image';` 그리고 `width={600} height={400}`(projects.js 사진의 원본 크기) 추가. 사진이 `public/images/` 안의 내 파일(`/images/...`)이면 `next.config.mjs`에 따로 설정할 것은 없어요 (다른 웹사이트 사진만 `remotePatterns` 허락이 필요 — Day 22 참고 상자)
+- [ ] `<img>`는 `<Image>`로: `import Image from 'next/image';` 그리고 `width={600} height={400}`(projects.ts 사진의 원본 크기) 추가. 사진이 `public/images/` 안의 내 파일(`/images/...`)이면 `next.config.ts`에 따로 설정할 것은 없어요 (다른 웹사이트 사진만 `remotePatterns` 허락이 필요 — Day 22 참고 상자)
 - [ ] 프로젝트 사진 3장(`cafe.jpg` `travel.jpg` `fitness.jpg`)은 Day 22에 이미 `next-portfolio/public/images/`에 넣었어요. Day 20에서 **내가 따로 추가한** 그림이 있을 때만 그 파일을 `next-portfolio/public/images/`로 복사 (Vite가 만든 `favicon.svg`·`icons.svg`는 옮기지 않아도 돼요)
 
 > 💡 Day 20을 CSS Modules(Day 18)로 꾸몄다면 `*.module.css` 파일을 컴포넌트 옆에 그대로 복사하고 `import styles from './ProjectCard.module.css';` 처럼 쓰면 Next.js에서도 똑같이 동작해요.
@@ -322,26 +333,44 @@ Route (app)
 ┌ ○ /
 ├ ○ /_not-found
 ├ ○ /about
-├ ○ /projects
+├ ƒ /projects
 └   /projects/[slug]
   ├ ● /projects/cafe-app
   ├ ● /projects/travel-web
   └ ● /projects/fitness-dashboard
 ```
-빨간 `Build error occurred` 없이 이 표가 나오면 통과예요. (내 페이지를 더 만들었다면 줄이 더 있어요.)
+빨간 `Build error occurred` 나 `Failed to type check.` 없이 이 표가 나오면 통과예요. (내 페이지를 더 만들었다면 줄이 더 있어요. `/projects` 가 `ƒ` 인 건 Day 22 Step 13에서 주소의 `?tag=` 를 읽기 때문이에요.)
+
+**`npm run build` 는 타입도 검사해요.** 빌드 안에 `Running TypeScript ...` 단계가 있고, Next.js 공식 문서도 "TypeScript 오류가 있으면 프로덕션 빌드(`next build`)가 실패한다"고 안내해요. 그래서 `npm run dev` 에서는 화면이 떠도, 타입 오류가 하나라도 있으면 build 는 여기서 멈춰요. 이 빌드를 Vercel도 똑같이 하니까, **내 컴퓨터에서 build 가 통과하면 타입 오류 때문에 배포가 실패할 일은 없어요.**
 
 ```bash
 npm run lint
 ```
 아무 경고 없이 끝나면 통과예요. Next.js 16부터는 **`npm run build`가 린트를 대신 해 주지 않아서** 따로 실행해야 해요.
 
+### 💥 일부러 틀려 보기 — 타입 오류가 있으면 빌드가 멈춰요
+`components/Header.tsx` 의 `<NavLink href="/about">About</NavLink>` 를 `<NavLink href={42}>About</NavLink>` 로 바꾸고 `npm run build` 를 실행해 보세요.
+```
+components/Header.tsx(21,22): error TS2322: Type 'number' is not assignable to type 'string'.
+Failed to type check.
+```
+"`href` 는 글자(`string`)여야 하는데 숫자(`number`)를 줬어요" 라는 뜻이에요. (`파일(줄,칸)` 숫자는 내 파일에 따라 달라요.) 이 상태로 GitHub 에 올리면 Vercel 의 빌드 로그에서도 같은 오류로 배포가 멈춰요. **로컬에서 먼저 잡는 이유**예요. 확인했으면 `"/about"` 으로 되돌려 두세요.
+
+### 💥 일부러 틀려 보기 — 타입 오류가 있으면 빌드가 멈춰요
+`components/Header.tsx` 의 `<NavLink href="/about">About</NavLink>` 를 `<NavLink href={42}>About</NavLink>` 로 바꾸고 `npm run build` 를 실행해 보세요.
+```
+components/Header.tsx(21,22): error TS2322: Type 'number' is not assignable to type 'string'.
+Failed to type check.
+```
+"`href` 는 글자(`string`)여야 하는데 숫자(`number`)를 줬어요" 라는 뜻이에요. (`파일(줄,칸)` 숫자는 내 파일에 따라 달라요.) 이 상태로 GitHub 에 올리면 Vercel 의 빌드 로그에서도 같은 오류로 배포가 멈춰요. **로컬에서 먼저 잡는 이유**예요. 확인했으면 `"/about"` 으로 되돌려 두세요.
+
 ### 💥 일부러 틀려 보기 — 린트 경고 읽기
-`app/about/page.js`의 `return (` 안, `<h1>` 위에 아래 한 줄을 넣고 `npm run lint`를 실행해 보세요.
-```jsx
+`app/about/page.tsx`의 `return (` 안, `<h1>` 위에 아래 한 줄을 넣고 `npm run lint`를 실행해 보세요.
+```tsx
       <img src="/images/profile-1.jpg" alt="프로필 사진" />
 ```
 ```
-C:\...\next-portfolio\app\about\page.js
+C:\...\next-portfolio\app\about\page.tsx
   12:7  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` ...  @next/next/no-img-element
 
 ✖ 1 problem (0 errors, 1 warning)
@@ -365,7 +394,7 @@ git add .
 git commit -m "style: 브랜드 색·글꼴 토큰과 현재 메뉴 표시"
 git push
 ```
-GitHub의 `next-portfolio` 저장소 페이지에서 오늘 바꾼 파일(`app/globals.css`, `components/NavLink.js` 등)과 커밋 메시지가 보이면 준비 끝이에요.
+GitHub의 `next-portfolio` 저장소 페이지에서 오늘 바꾼 파일(`app/globals.css`, `components/NavLink.tsx` 등)과 커밋 메시지가 보이면 준비 끝이에요.
 
 > ⚠️ `.env` 로 시작하는 파일(비밀 키)은 `.gitignore`에 들어 있어 올라가지 않아요. 비밀 값은 GitHub에 절대 올리지 않아요.
 
@@ -411,6 +440,8 @@ GitHub의 `next-portfolio` 저장소 페이지에서 오늘 바꾼 파일(`app/g
 |---|---|---|
 | `Module not found: Can't resolve '@/components/header'` | 대소문자 다른 import (Linux 서버는 대소문자를 엄격히 구분) | 파일 이름과 똑같이 고쳐서 다시 push |
 | `Build error occurred` | 내 컴퓨터에서도 build가 실패하는 코드 | 내 컴퓨터에서 `npm run build`로 먼저 재현 → 고치고 push |
+| `error TS2322: Type '...' is not assignable to type '...'.` 그리고 `Failed to type check.` | 타입이 안 맞는 코드. `npm run dev` 에서는 화면이 떠도 build 는 타입을 검사해서 멈춰요 | 로그의 `파일(줄,칸)` 으로 가서 고치기 → 내 컴퓨터에서 `npm run build` 통과 확인 → push |
+| `error TS2322: Type '...' is not assignable to type '...'.` 그리고 `Failed to type check.` | 타입이 안 맞는 코드. `npm run dev` 에서는 화면이 떠도 build 는 타입을 검사해서 멈춰요 | 로그의 `파일(줄,칸)` 으로 가서 고치기 → 내 컴퓨터에서 `npm run build` 통과 확인 → push |
 | 저장소가 Import 목록에 없음 | Vercel GitHub App에 저장소 권한이 없음 | 2)의 권한 조정 |
 
 ---
@@ -418,8 +449,8 @@ GitHub의 `next-portfolio` 저장소 페이지에서 오늘 바꾼 파일(`app/g
 ## 실습 과제
 
 ### 기본 과제 — 푸터 컴포넌트 (바깥 링크)
-1. `exercises/components/Footer.js`를 `next-portfolio/components/Footer.js` 위치로 **복사**(새 파일)하고 TODO 1~3을 채우세요.
-2. TODO 4는 `app/layout.js`를 **직접 고쳐요.** (덮어쓰지 않아요. 여러분이 바꾼 브랜드·글꼴 설정이 그대로 남아야 하니까요)
+1. `exercises/components/Footer.tsx`를 `next-portfolio/components/Footer.tsx` 위치로 **복사**(새 파일)하고 TODO 1~3을 채우세요.
+2. TODO 4는 `app/layout.tsx`를 **직접 고쳐요.** (덮어쓰지 않아요. 여러분이 바꾼 브랜드·글꼴 설정이 그대로 남아야 하니까요)
    - 4-1. `import Header from '@/components/Header';` 줄 **바로 아래**에 `import Footer from '@/components/Footer';` 추가
    - 4-2. `<footer className="py-8 ...">` 부터 `</footer>` 까지 지우고, 그 자리에 `<Footer />` 한 줄
 
@@ -427,7 +458,7 @@ GitHub의 `next-portfolio` 저장소 페이지에서 오늘 바꾼 파일(`app/g
 1. 푸터에 GitHub·Instagram **바깥 링크** 2개를 `<a>`로 만들기
 2. 두 링크에 `target="_blank"`, `rel="noopener noreferrer"` 넣기
 3. 두 링크에 `hover:text-brand` 넣기
-4. `layout.js`에서 `Footer`를 불러와 기존 `<footer>`를 `<Footer />`로 바꾸기 (4-1 import, 4-2 교체)
+4. `layout.tsx`에서 `Footer`를 불러와 기존 `<footer>`를 `<Footer />`로 바꾸기 (4-1 import, 4-2 교체)
 
 확인: 모든 페이지 아래에 링크 2개가 보이고, 누르면 **새 탭**으로 열리면 성공.
 
@@ -447,16 +478,18 @@ GitHub의 `next-portfolio` 저장소 페이지에서 오늘 바꾼 파일(`app/g
 |---|---|---|
 | `text-brand`를 줬는데 색이 안 바뀜 | `@theme`의 이름이 `--color-` 로 시작하지 않음(`--brand`), 또는 오타 | `--color-brand` 처럼 `--color-` + 이름 |
 | 글꼴이 기본 글꼴로 돌아감 | `<html>`에 `className={notoSansKr.variable}`을 안 줌(또는 `.className`과 섞어 씀), 또는 `globals.css`의 `@theme inline { --font-sans: ... }`을 빠뜨림 | Step 2의 `variable` 옵션·`<html>`·`@theme inline` 세 곳 확인 (`<body>`의 `font-sans`는 없어도 글꼴이 적용돼요) |
-| ``You're importing a module that depends on `usePathname` into a React Server Component module.`` | `NavLink.js` 첫 줄에 `'use client'`가 없음 | 맨 첫 줄에 `'use client';` |
+| ``You're importing a module that depends on `usePathname` into a React Server Component module.`` | `NavLink.tsx` 첫 줄에 `'use client'`가 없음 | 맨 첫 줄에 `'use client';` |
 | 모든 페이지에서 Home 메뉴가 켜짐 | 홈도 `startsWith('/')`로 검사 | 홈은 `pathname === '/'` 로 따로 |
+| `error TS2741: Property 'children' is missing in type '{ href: string; }' but required in type 'NavLinkProps'.` | `NavLinkProps` 에 적은 값(`href`, `children`)을 빠뜨리고 씀 | 두 값을 모두 넣기: `<NavLink href="/">Home</NavLink>` |
+| `error TS2741: Property 'children' is missing in type '{ href: string; }' but required in type 'NavLinkProps'.` | `NavLinkProps` 에 적은 값(`href`, `children`)을 빠뜨리고 씀 | 두 값을 모두 넣기: `<NavLink href="/">Home</NavLink>` |
 | `npm run lint`에 `no-img-element` 경고 | `<img>` 사용 | `next/image`의 `Image`로 |
 | `git push` 에서 `rejected ... (fetch first)` | GitHub 쪽에 내 컴퓨터에 없는 커밋이 있음(예: GitHub에서 README를 만듦) | `git pull` 후 다시 `git push` |
 
 ## 오늘의 체크리스트
 - [ ] `@theme`의 `--color-brand`가 `text-brand`/`bg-brand` 클래스가 되는 걸 안다
 - [ ] 대응표를 보고 `<Route path="/projects/:slug">` 가 어떤 폴더가 되는지 말할 수 있다
-- [ ] `useParams()` 대신 `await params`, `to` 대신 `href`를 쓴다
-- [ ] 배포 전에 `npm run build`와 `npm run lint`를 내 컴퓨터에서 통과시킨다
+- [ ] `useParams()` 대신 `await props.params`(+ `PageProps`), `to` 대신 `href`를 쓴다
+- [ ] 배포 전에 `npm run build`와 `npm run lint`를 내 컴퓨터에서 통과시킨다 (build 는 타입 오류도 잡아요) (build 는 타입 오류도 잡아요)
 - [ ] GitHub push → Vercel 자동 배포 흐름을 그림으로 설명할 수 있다
 
 ---

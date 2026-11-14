@@ -9,8 +9,8 @@
 3. 헤더와 푸터(레이아웃)는 그대로 보인다.
 
 ## 힌트
-- 특별한 이름의 파일이 하나 더 있어요: `app/not-found.js`. `page.js`처럼 `export default` 컴포넌트를 하나 만들면 돼요.
+- 특별한 이름의 파일이 하나 더 있어요: `app/not-found.tsx`. `page.tsx`처럼 `export default` 컴포넌트를 하나 만들면 돼요.
 - 링크는 오늘 배운 `Link`를 쓰세요.
 - 공식 문서: https://nextjs.org/docs/app/api-reference/file-conventions/not-found
 
-정답 예시는 `solutions/app/not-found.js`에 있어요. 먼저 스스로 해 본 다음 비교하세요.
+정답 예시는 `solutions/app/not-found.tsx`에 있어요. 먼저 스스로 해 본 다음 비교하세요.

@@ -2,27 +2,32 @@
 
 > 📅 과정 68일차 · [109일 목차](../../README.md)
 
+> 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
 > Day 23에 만든 `next-shop` 은 아직 **한 페이지**짜리예요. 오늘은 진짜 쇼핑몰처럼 **상품 상세 페이지**(`/products/3`), **검색 결과 페이지**(`/search?q=셔츠`), **우리 가게 404**, **불러오는 중 화면**을 붙여요.
-> Figma로 치면 목록 프레임 하나에 상세·검색·빈 화면·로딩 프레임을 더해 **프로토타입 흐름을 완성**하는 날이에요. 새로 배우는 건 주소 뒤 `?q=` 를 읽는 **`searchParams`** 와 **`loading.js`** 두 가지, 나머지는 Day 21~24에서 배운 것의 조합이에요.
+> Figma로 치면 목록 프레임 하나에 상세·검색·빈 화면·로딩 프레임을 더해 **프로토타입 흐름을 완성**하는 날이에요. 새로 배우는 건 주소 뒤 `?q=` 를 읽는 **`searchParams`** 와 **`loading.tsx`** 두 가지, 나머지는 Day 21~24에서 배운 것의 조합이에요.
 
 > ✍️ **오늘의 약속**: 코드는 복사하지 말고 **직접 쳐 보세요.** 오타가 나고 그걸 고치는 과정이 공부입니다.
 > 막히면 `examples/` 폴더의 완성본과 **한 줄씩** 비교해 보세요. 파일 안의 `===== Step 번호. 제목 =====` 주석이 이 문서의 Step과 같아요.
 
+> 📘 처음 보는 타입 표기는 [실무 TypeScript 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요.
+
 ## 오늘의 목표
 - [ ] `[id]` 동적 라우트로 상품 상세 페이지를 만들고, 메타데이터·미리 만들기·404까지 붙일 수 있다.
-- [ ] `<Form action="/search">` 와 `await searchParams` 로 주소에 검색어를 담는 검색 결과 페이지를 만들 수 있다.
-- [ ] `loading.js` 로 불러오는 중 화면을 만들고, 빌드 표에서 미리 만든 페이지(`●`)와 요청마다 만드는 페이지(`ƒ`)를 구분할 수 있다.
+- [ ] `<Form action="/search">` 와 `await props.searchParams` 로 주소에 검색어를 담는 검색 결과 페이지를 만들 수 있다. (Day 22 Step 13과 같은 방법)
+- [ ] `loading.tsx` 로 불러오는 중 화면을 만들고, 빌드 표에서 미리 만든 페이지(`●`)와 요청마다 만드는 페이지(`ƒ`)를 구분할 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
 | 용어 | 쉬운 뜻 |
 |---|---|
 | `[id]` 폴더 / `params` | 아무 값이나 받는 주소 자리 / 그 값 상자. Day 22의 `[slug]` 와 같아요. **Promise라 `await`** |
 | 쿼리 스트링 (Query string) | 주소의 `?` 뒤 부분. `/search?q=셔츠&category=상의` → `q` 는 `셔츠`, `category` 는 `상의` |
-| `searchParams` (서치 파람스) | 페이지가 받는 **쿼리 스트링 상자**. `params` 처럼 **Promise라 `await`** 로 꺼내요 |
+| `searchParams` (서치 파람스) | 페이지가 받는 **쿼리 스트링 상자**. `params` 처럼 **Promise라 `await`** 로 꺼내요. 각 값의 타입은 `string` 또는 `string[]` 또는 `undefined` (Day 22) |
+| `PageProps<'/products/[id]'>` / `PageProps<'/search'>` | 그 주소의 페이지가 받는 `params`·`searchParams` 의 **타입**. Next.js가 자동으로 만들어 줘요 (Day 22) |
 | `next/form` 의 `Form` | 입력값을 주소 뒤 `?이름=값` 으로 붙여 그 주소로 이동하는 폼. 페이지 전체를 새로 받지 않아요 |
 | `name` 속성 | 입력창의 이름. `name="q"` 면 주소에 `?q=입력값` 으로 붙어요 |
 | `defaultValue` | 입력창의 **처음 값**만 정하기. state로 제어하지 않는 입력창(비제어)에 써요 (react.dev) |
-| `loading.js` | 같은 폴더의 페이지가 준비되는 동안 먼저 보여 줄 화면 |
+| `loading.tsx` | 같은 폴더의 페이지가 준비되는 동안 먼저 보여 줄 화면 |
 | 동적 렌더링 (Dynamic, `ƒ`) | 들어올 때마다 그때 만드는 페이지. `searchParams` 를 쓰면 이렇게 돼요 |
 | `String()` | 숫자를 글자로. `String(3)` → `'3'` |
 
@@ -36,19 +41,21 @@
 ```
 next-shop/
 ├─ app/
-│  ├─ layout.js  page.js  globals.css(상품 앱 CSS — 그대로 둬요)
+│  ├─ layout.tsx  page.tsx  globals.css(상품 앱 CSS — 그대로 둬요)
 │  ├─ shop.css            ← Step 1 (오늘 더하는 모양)
-│  ├─ products/[id]/page.js  ← Step 1·3
-│  ├─ not-found.js        ← Step 4
-│  └─ search/page.js  loading.js  ← Step 5·6
-├─ components/  ProductBrowser.js  ProductCard.js  LikeButton.js  SearchForm.js(Step 5)
-├─ data/products.json   lib/products.js(getProducts)  lib/utils.js(formatPrice)
+│  ├─ products/[id]/page.tsx  ← Step 1·3
+│  ├─ not-found.tsx        ← Step 4
+│  └─ search/page.tsx  loading.tsx  ← Step 5·6
+├─ components/  ProductBrowser.tsx  ProductCard.tsx  LikeButton.tsx  WishCount.tsx  SearchForm.tsx(Step 5)
+├─ context/  WishContext.ts  WishProvider.tsx   (Day 23 Step 8 — 찜 목록 Context)
+├─ types.ts  (Product 타입)
+├─ data/products.json   lib/products.ts(getProducts)  lib/utils.ts(formatPrice)
 └─ public/images/       상품 사진 8장
 ```
 
 ### 시작 전 10분 점검 (React·Next 복습을 건너뛴 반이라면 꼭)
 읽기만 하고 답을 말해 보세요. 막히면 옆 자료를 보고 오세요.
-1. `app/products/[id]/page.js` 는 어떤 주소들을 맡을까요? (→ `/products/1`, `/products/abc` … Day 22)
+1. `app/products/[id]/page.tsx` 는 어떤 주소들을 맡을까요? (→ `/products/1`, `/products/abc` … Day 22)
 2. `useState` 를 쓰는 컴포넌트 파일 맨 위에 꼭 필요한 한 줄은? (→ `'use client';` Day 23)
 3. `/products/3` 의 `id` 는 글자일까요, 숫자일까요? (→ 글자 `'3'`. Day 17·22)
 4. 서버 컴포넌트에서 클라이언트 컴포넌트로 함수를 넘길 수 있을까요? (→ 없어요. Day 23)
@@ -64,9 +71,10 @@ Day 22에서 프로젝트 상세를 `[slug]` 로 만들었죠. 상품은 `slug` 
 | | Day 22 프로젝트 상세 | 오늘 상품 상세 |
 |---|---|---|
 | 폴더 | `app/projects/[slug]/` | `app/products/[id]/` |
-| 꺼내기 | `const { slug } = await params;` | `const { id } = await params;` |
+| 받는 값의 타입 | `PageProps<'/projects/[slug]'>` | `PageProps<'/products/[id]'>` |
+| 꺼내기 | `const { slug } = await props.params;` | `const { id } = await props.params;` |
 | 찾기 | `item.slug === slug` (글자끼리) | `item.id === Number(id)` (**숫자로 바꿔서**) |
-| 데이터 | `import { projects }` | `await getProducts()` |
+| 데이터 | `import { projects }` | `await getProducts()` (돌려주는 타입 `Promise<Product[]>`) |
 
 ### ✍️ 따라 치기 — Step 1. 상품 상세 페이지 만들기
 ① `app` 폴더에 `shop.css` 를 만들고 칩니다. (공통 `globals.css` 는 바꾸지 않아요)
@@ -107,15 +115,15 @@ Day 22에서 프로젝트 상세를 `[slug]` 로 만들었죠. 상품은 `slug` 
 .back-link { color: #6e6e73; }
 ```
 
-② `app/layout.js` 의 `import './globals.css';` **바로 아래에**:
+② `app/layout.tsx` 의 `import './globals.css';` **바로 아래에**:
 
-```jsx
+```tsx
 import './shop.css';
 ```
 
-③ `app` 안에 `products` 폴더 → 그 안에 `[id]` 폴더 → `page.js`. 위쪽을 칩니다.
+③ `app` 안에 `products` 폴더 → 그 안에 `[id]` 폴더 → `page.tsx`. 위쪽을 칩니다.
 
-```jsx
+```tsx
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -125,9 +133,9 @@ import { formatPrice } from '@/lib/utils';
 
 **바로 아래에** 페이지 함수 앞부분:
 
-```jsx
-export default async function ProductDetailPage({ params }) {
-  const { id } = await params;
+```tsx
+export default async function ProductDetailPage(props: PageProps<'/products/[id]'>) {
+  const { id } = await props.params;
   const products = await getProducts();
   const product = products.find((item) => item.id === Number(id));
 
@@ -138,7 +146,7 @@ export default async function ProductDetailPage({ params }) {
 
 **바로 아래에** 화면과 마무리:
 
-```jsx
+```tsx
   return (
     <section className="detail">
       <Image className="detail-image" src={product.image} alt={product.name} width={400} height={300} />
@@ -160,7 +168,8 @@ export default async function ProductDetailPage({ params }) {
 | 코드 | 뜻 |
 |---|---|
 | `await getProducts()` | Day 23의 서버 데이터 읽기. 페이지가 서버 컴포넌트라 바로 `await` |
-| `Number(id)` | 주소의 `'3'`(글자) → `3`(숫자). 데이터의 `id` 가 숫자라서요 |
+| `props: PageProps<'/products/[id]'>` | 이 주소 페이지가 받는 값의 타입. 폴더 이름이 `[id]` 라서 `params` 는 `{ id: string }` 예요. **주소의 값은 늘 글자(`string`)** 라는 걸 타입이 알려 줘요 |
+| `Number(id)` | 주소의 `'3'`(글자) → `3`(숫자). 데이터의 `id` 가 숫자라서요. `item.id === id` 로 쓰면 `number` 와 `string` 을 비교한다고 빨간 밑줄이 생겨요 (`TS2367`, Day 17) |
 | `width={400} height={300}` | 상품 사진 원본 크기(400×300). 문자열 주소라 필수 (Day 22) |
 | `height: auto` (CSS) | 너비를 줄여도 비율이 유지되게 |
 
@@ -170,7 +179,7 @@ export default async function ProductDetailPage({ params }) {
 <details>
 <summary>정답 보기</summary>
 
-`404 This page could not be found.` 글자 `'3'` 과 숫자 `3` 은 `===` 로 같지 않아서 `find` 가 `undefined` → `notFound()`. Day 17에서 본 것과 같은 실수예요. 확인했으면 `Number(id)` 로 돌려 두세요.
+`404 This page could not be found.` (그리고 편집기에서는 `item.id === id` 에 `This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.` 빨간 밑줄이 먼저 알려 줘요.) 글자 `'3'` 과 숫자 `3` 은 `===` 로 같지 않아서 `find` 가 `undefined` → `notFound()`. Day 17에서 본 것과 같은 실수예요. 확인했으면 `Number(id)` 로 돌려 두세요.
 </details>
 
 ### ✍️ 따라 치기 — Step 2. 카드에서 상세로 연결하기
@@ -184,9 +193,9 @@ export default async function ProductDetailPage({ params }) {
 }
 ```
 
-② `components/ProductCard.js` 맨 위 `import Image ...` **바로 아래에** `import Link from 'next/link';` 를 추가하고, `<Image ... />` 와 `<div className="product-info"> ... </div>` 를 **`<Link>` 로 감쌉니다.** (하트 `<LikeButton />` 은 감싸지 않아요)
+② `components/ProductCard.tsx` 맨 위 `import Image ...` **바로 아래에** `import Link from 'next/link';` 를 추가하고, `<Image ... />` 와 `<div className="product-info"> ... </div>` 를 **`<Link>` 로 감쌉니다.** (하트 `<LikeButton />` 은 감싸지 않아요)
 
-```jsx
+```tsx
     <li className="product-card">
       <Link className="card-link" href={`/products/${product.id}`}>
         <Image ...(그대로)... />
@@ -194,7 +203,7 @@ export default async function ProductDetailPage({ params }) {
           ...(안쪽 세 줄 그대로)...
         </div>
       </Link>
-      <LikeButton initialLiked={product.liked} />
+      <LikeButton productId={product.id} />
     </li>
 ```
 
@@ -202,19 +211,19 @@ export default async function ProductDetailPage({ params }) {
 목록에서 카드 사진이나 이름을 누르면 상세 페이지로, `← 목록으로` 로 돌아와요. 하트는 눌러도 이동하지 않아요. (링크 안에 버튼을 넣지 않는 이유 — Day 17)
 
 ### ✍️ 따라 치기 — Step 3. 상세 메타데이터와 미리 만들기
-① `app/layout.js` 의 `title: 'MY SHOP',` 한 줄을 아래로 바꿉니다. (Day 22 Step 10)
+① `app/layout.tsx` 의 `title: 'MY SHOP',` 한 줄을 아래로 바꿉니다. (Day 22 Step 10)
 
-```jsx
+```tsx
   title: {
     default: 'MY SHOP',
     template: '%s | MY SHOP',
   },
 ```
 
-② `app/products/[id]/page.js` 의 import 들 **아래**, `export default async function` **위에** 칩니다.
+② `app/products/[id]/page.tsx` 맨 위 import 들에 `import type { Metadata } from 'next';` 를 추가하고, import 들 **아래**, `export default async function` **위에** 칩니다.
 
-```jsx
-export async function generateStaticParams() {
+```tsx
+export async function generateStaticParams(): Promise<{ id: string }[]> {
   const products = await getProducts();
   return products.map((product) => ({
     id: String(product.id),
@@ -224,9 +233,11 @@ export async function generateStaticParams() {
 
 **바로 아래에**:
 
-```jsx
-export async function generateMetadata({ params }) {
-  const { id } = await params;
+```tsx
+export async function generateMetadata(
+  props: PageProps<'/products/[id]'>
+): Promise<Metadata> {
+  const { id } = await props.params;
   const products = await getProducts();
   const product = products.find((item) => item.id === Number(id));
   if (!product) {
@@ -245,7 +256,7 @@ export async function generateMetadata({ params }) {
 ### 한 줄씩 뜯어보기
 | 코드 | 뜻 |
 |---|---|
-| `String(product.id)` | 주소 자리(`params`)의 값은 **늘 글자**라서, 미리 만들 목록도 글자 `'1'` `'2'` … 로 줘요 |
+| `String(product.id)` | 주소 자리(`params`)의 값은 **늘 글자**라서, 미리 만들 목록도 글자 `'1'` `'2'` … 로 줘요. 그래서 돌려주는 타입도 `{ id: string }[]` 예요(Day 22는 `{ slug: string }[]`). `id: product.id` 로 숫자를 그대로 주면 `Type 'number' is not assignable to type 'string'` 빨간 밑줄이 나요 |
 | `generateStaticParams` 가 `async` | 데이터를 `await getProducts()` 로 읽으니까요. Day 22는 import 한 배열이라 `async` 가 없었어요 |
 
 ---
@@ -253,9 +264,9 @@ export async function generateMetadata({ params }) {
 ## 2. 우리 가게 404
 
 ### ✍️ 따라 치기 — Step 4. 우리 가게 404 페이지
-`app/not-found.js` 를 만들고 칩니다. (상품 앱 CSS의 `header` class 를 그대로 써요)
+`app/not-found.tsx` 를 만들고 칩니다. (상품 앱 CSS의 `header` class 를 그대로 써요)
 
-```jsx
+```tsx
 import Link from 'next/link';
 
 export default function NotFound() {
@@ -268,7 +279,7 @@ export default function NotFound() {
 
 **바로 아래에**:
 
-```jsx
+```tsx
       <section className="page">
         <h2>찾으시는 페이지가 없어요</h2>
         <p>주소를 다시 확인하거나 상품 목록에서 골라 보세요.</p>
@@ -280,10 +291,10 @@ export default function NotFound() {
 ```
 
 ### 🔍 결과 확인
-`/products/99`(없는 상품 → `notFound()`)와 `/hello`(없는 주소) **둘 다** 이 화면이 나와요. nextjs.org `not-found.js` 문서: 루트 `app/not-found.js` 는 `notFound()` 를 부른 곳과 **맞는 주소가 없는 모든 URL** 을 함께 맡아요.
+`/products/99`(없는 상품 → `notFound()`)와 `/hello`(없는 주소) **둘 다** 이 화면이 나와요. nextjs.org `not-found.tsx` 문서: 루트 `app/not-found.tsx` 는 `notFound()` 를 부른 곳과 **맞는 주소가 없는 모든 URL** 을 함께 맡아요.
 
 ### 💡 왜 이렇게 쓸까?
-`next-shop` 의 `layout.js` 에는 머리글이 없고 각 화면(`ProductBrowser`)이 머리글을 그려요. 그래서 404 화면에도 머리글을 직접 넣었어요. `next-portfolio` 처럼 머리글이 `layout.js` 에 있으면 404에는 본문만 쓰면 돼요. **화면 틀이 어디에 있는지**에 따라 달라져요.
+`next-shop` 의 `layout.tsx` 에는 머리글이 없고 각 화면(`ProductBrowser`)이 머리글을 그려요. 그래서 404 화면에도 머리글을 직접 넣었어요. `next-portfolio` 처럼 머리글이 `layout.tsx` 에 있으면 404에는 본문만 쓰면 돼요. **화면 틀이 어디에 있는지**에 따라 달라져요.
 
 ---
 
@@ -295,7 +306,7 @@ Day 23 목록의 검색창은 모양만 있거나, 기본 과제를 했다면 **
 ```
 검색창에 "캔버스" → [검색] → 주소 /search?q=캔버스
                                      │
-              app/search/page.js 가 받아요: await searchParams → { q: '캔버스' }
+              app/search/page.tsx 가 받아요: await searchParams → { q: '캔버스' }
                                      │
                          서버에서 거른 결과를 완성해 보내요
 ```
@@ -303,18 +314,25 @@ Day 23 목록의 검색창은 모양만 있거나, 기본 과제를 했다면 **
 | | `params` (Day 22) | `searchParams` (오늘) |
 |---|---|---|
 | 어디 | 주소의 **폴더 자리** `/products/3` | 주소의 **`?` 뒤** `/search?q=셔츠` |
-| 받는 법 | `{ params }` → `await params` | `{ searchParams }` → `await searchParams` |
+| 받는 법 | `props.params` → `await props.params` | `props.searchParams` → `await props.searchParams` |
+| 타입 | `{ id: string }` (늘 글자 하나) | 값마다 `string` 또는 `string[]` 또는 `undefined` (없을 수도, 여러 번일 수도) |
 | 없을 때 | 그 페이지로 오지 않아요 | `?q=` 가 없으면 `q` 가 `undefined` → **기본값**을 줘요 |
 
-nextjs.org `page.js` 문서: `searchParams` 는 Promise라 `async/await` (또는 React `use`)로 꺼내고, 쓰면 그 페이지는 요청이 올 때마다 만들어져요(**dynamic rendering**).
+> 💡 Day 22 Step 13에서 태그 필터(`?tag=`)를 주소에 담았죠? **검색어도 같은 방법**이에요. 검색어·필터·정렬처럼 링크로 공유될 화면 상태는 `useState` 보다 주소에 둬요. 값이 `string | string[] | undefined` 라서 `typeof 값 === 'string'` 으로 글자일 때만 쓰도록 좁히는 것도 같아요.
+
+nextjs.org `page.tsx` 문서: `searchParams` 는 Promise라 `async/await` (또는 React `use`)로 꺼내고, 쓰면 그 페이지는 요청이 올 때마다 만들어져요(**dynamic rendering**).
 
 ### ✍️ 따라 치기 — Step 5. 검색 결과 페이지 — searchParams
-① `components/SearchForm.js` 를 만들고 칩니다.
+① `components/SearchForm.tsx` 를 만들고 칩니다.
 
-```jsx
+```tsx
 import Form from 'next/form';
 
-export default function SearchForm({ defaultValue }) {
+type SearchFormProps = {
+  defaultValue: string;
+};
+
+export default function SearchForm({ defaultValue }: SearchFormProps) {
   return (
     <Form action="/search" className="search-form">
       <input className="search" name="q" type="text" placeholder="상품 이름 검색" defaultValue={defaultValue} />
@@ -326,24 +344,27 @@ export default function SearchForm({ defaultValue }) {
 }
 ```
 
-② `app/search/page.js` 를 만들고 위쪽을 칩니다.
+② `app/search/page.tsx` 를 만들고 위쪽을 칩니다.
 
-```jsx
+```tsx
 import Link from 'next/link';
 import { getProducts } from '@/lib/products';
 import ProductCard from '@/components/ProductCard';
 import SearchForm from '@/components/SearchForm';
 
-export const metadata = {
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
   title: '검색',
 };
 ```
 
 **바로 아래에** 데이터 거르기:
 
-```jsx
-export default async function SearchPage({ searchParams }) {
-  const { q = '' } = await searchParams;
+```tsx
+export default async function SearchPage(props: PageProps<'/search'>) {
+  const { q: rawQ } = await props.searchParams;
+  const q = typeof rawQ === 'string' ? rawQ : '';
   const keyword = q.trim();
 
   const products = await getProducts();
@@ -352,7 +373,7 @@ export default async function SearchPage({ searchParams }) {
 
 **바로 아래에** 머리글:
 
-```jsx
+```tsx
   return (
     <>
       <header className="header">
@@ -365,7 +386,7 @@ export default async function SearchPage({ searchParams }) {
 
 **바로 아래에** 결과와 마무리:
 
-```jsx
+```tsx
       <p className="result-count">
         {keyword === '' ? `전체 ${results.length}개 상품` : `"${keyword}" 검색 결과 ${results.length}개`}
       </p>
@@ -390,9 +411,9 @@ export default async function SearchPage({ searchParams }) {
 .header-link { color: #0071e3; font-size: 14px; }
 ```
 
-④ 목록에서 검색 페이지로 가는 길: `components/ProductBrowser.js` 의 `import { useState } ...` **바로 아래에** `import Link from 'next/link';`, 머리글의 `<input className="search" ... />` **바로 아래에**:
+④ 목록에서 검색 페이지로 가는 길: `components/ProductBrowser.tsx` 의 `import { useState } ...` **바로 아래에** `import Link from 'next/link';`, 머리글의 `<input className="search" ... />` **바로 아래에**:
 
-```jsx
+```tsx
         <Link className="header-link" href="/search">
           🔍 검색 페이지
         </Link>
@@ -414,16 +435,28 @@ export default async function SearchPage({ searchParams }) {
 | `<Form action="/search">` | nextjs.org `Form` 문서: `action` 이 글자 주소면 입력값을 **주소의 쿼리 스트링**으로 붙여 그 주소로 **페이지 전체를 새로 받지 않고** 이동해요 |
 | `name="q"` | 이 입력창의 값이 `?q=...` 로 붙어요. `name` 이 없으면 주소에 안 붙어요 |
 | `defaultValue={defaultValue}` | 처음 보일 글자만 정해요(지금 검색어). 값은 주소가 기억하니 `useState` 가 필요 없어요 → SearchForm 은 서버 컴포넌트 그대로 |
-| `const { q = '' } = await searchParams;` | 꺼내면서 **기본값** `''` (구조 분해 기본값, Day 12 props 기본값과 같은 모양) |
+| `props: PageProps<'/search'>` | 검색 페이지가 받는 값의 타입. `searchParams` 가 들어 있어요 |
+| `const { q: rawQ } = await props.searchParams;` | `q` 를 꺼내 `rawQ` 라는 이름으로 받기(구조 분해에서 이름 바꾸기 `원래이름: 새이름`). 타입은 `string` 또는 `string[]` 또는 `undefined` |
+| `typeof rawQ === 'string' ? rawQ : ''` | 글자일 때만 쓰고, 없거나(`undefined`) 여러 개(`string[]`)면 `''`. 이 줄 덕분에 `q` 는 늘 `string` 이라 `q.trim()` 을 안전하게 써요 (Day 22 Step 13의 좁히기) |
+| `SearchForm` 의 `defaultValue: string` | 서버(검색 페이지) → 입력창으로 넘기는 처음 값. 글자는 넘길 수 있어요 |
 | `ProductCard` 를 서버 페이지에서 | 같은 카드를 클라이언트(ProductBrowser)와 서버(검색 페이지) 양쪽에서 써요. 하트(LikeButton)만 클라이언트 |
 
 ### 💥 일부러 틀려 보기 — searchParams 를 await 없이
-`const { q = '' } = await searchParams;` 에서 `await ` 를 지우고 저장한 뒤 `/search?q=셔츠` 를 열어 보세요. 결과 문구가 `전체 8개 상품` 으로 나오고(검색어를 못 꺼냈어요), 터미널에 이런 오류가 찍혀요.
+`const { q: rawQ } = await props.searchParams;` 에서 `await ` 를 지우고 저장하세요.
+
+**① 먼저 타입 검사가 알려 줘요.** `q` 에 빨간 밑줄이 생기고 `npm run build` 는 이렇게 멈춰요.
+```
+app/search/page.tsx(15,11): error TS2339: Property 'q' does not exist on type 'Promise<Record<string, string | string[] | undefined>>'.
+Failed to type check.
+```
+Day 22의 `params` 때와 같은 뜻이에요. "Promise 안에 들어 있어요. `await` 로 꺼내세요."
+
+**② `npm run dev` 로 `/search?q=셔츠` 를 열면** (dev 는 타입 오류가 있어도 화면을 띄워요) 결과 문구가 `전체 8개 상품` 으로 나오고(검색어를 못 꺼냈어요), 터미널에 이런 오류가 찍혀요.
 
 ```
 Error: Route "/search" used `searchParams.q`. `searchParams` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
 ```
-오류 아래에는 `> 14 |   const { q = '' } = searchParams;` 처럼 **문제의 줄**도 함께 보여 줘요. (줄 번호는 여러분 파일에 따라 달라요)
+오류 아래에는 `> 14 |   const { q: rawQ } = props.searchParams;` 처럼 **문제의 줄**도 함께 보여 줘요. (줄 번호는 여러분 파일에 따라 달라요)
 Day 22의 `params` 오류와 같은 모양이죠? "`searchParams` 는 Promise라서 `await` 로 풀어야 해요." 인터넷의 옛 예제(Next.js 14 이전)는 `await` 없이 쓰니 조심해요. `await` 를 다시 붙여 두세요.
 
 ---
@@ -431,12 +464,12 @@ Day 22의 `params` 오류와 같은 모양이죠? "`searchParams` 는 Promise라
 ## 4. 불러오는 중 화면
 
 ### 개념 이해
-`loading.js` 를 페이지 옆에 두면 Next.js가 페이지를 **Suspense** 로 감싸서, 페이지가 준비되는 동안 그 화면을 **먼저** 보여 줘요. (nextjs.org `loading.js` 문서) Day 16에서 `isLoading` state로 직접 만들던 "불러오는 중..."을 **파일 하나**로 해결하는 거예요. Figma로 치면 화면 사이에 **로딩 프레임**을 끼워 두는 것과 같아요.
+`loading.tsx` 를 페이지 옆에 두면 Next.js가 페이지를 **Suspense** 로 감싸서, 페이지가 준비되는 동안 그 화면을 **먼저** 보여 줘요. (nextjs.org `loading.tsx` 문서) Day 16에서 `isLoading` state로 직접 만들던 "불러오는 중..."을 **파일 하나**로 해결하는 거예요. Figma로 치면 화면 사이에 **로딩 프레임**을 끼워 두는 것과 같아요.
 
-### ✍️ 따라 치기 — Step 6. 불러오는 중 화면 — loading.js
-① `app/search/loading.js` 를 만들고 칩니다.
+### ✍️ 따라 치기 — Step 6. 불러오는 중 화면 — loading.tsx
+① `app/search/loading.tsx` 를 만들고 칩니다.
 
-```jsx
+```tsx
 export default function Loading() {
   return (
     <>
@@ -449,9 +482,9 @@ export default function Loading() {
 }
 ```
 
-② 파일 읽기는 너무 빨라서 로딩 화면이 거의 안 보여요. **잠깐만** 느리게 만들어 확인해요. `app/search/page.js` 의 `const products = await getProducts();` **바로 위에** 한 줄:
+② 파일 읽기는 너무 빨라서 로딩 화면이 거의 안 보여요. **잠깐만** 느리게 만들어 확인해요. `app/search/page.tsx` 의 `const products = await getProducts();` **바로 위에** 한 줄:
 
-```jsx
+```tsx
   await new Promise((resolve) => setTimeout(resolve, 1500)); // 연습용 1.5초 기다리기 — 확인 후 꼭 지우기
 ```
 
@@ -462,7 +495,7 @@ export default function Loading() {
 ### 한 줄씩 뜯어보기
 | 코드 | 뜻 |
 |---|---|
-| `loading.js` 위치 | `app/search/` 안 → `/search` 페이지에만 적용. 루트에 두면 모든 페이지에 적용돼요 |
+| `loading.tsx` 위치 | `app/search/` 안 → `/search` 페이지에만 적용. 루트에 두면 모든 페이지에 적용돼요 |
 | props 없음 | nextjs.org: loading 컴포넌트는 어떤 값도 받지 않아요 |
 | `new Promise((resolve) => setTimeout(resolve, 1500))` | "1.5초 뒤에 끝나는 약속"을 `await` 로 기다리기 (Day 07 `setTimeout` + Promise). 연습용 |
 
@@ -494,7 +527,7 @@ Route (app)
 - `npm run lint` 가 경고 없이 끝나면 통과. `npm run dev` 로 다시 켜 두세요.
 
 ### 🔧 바꿔보기
-- `app/search/loading.js` 를 `app/loading.js`(루트)로 옮겨 보세요. 이제 상세 페이지 등 다른 페이지로 갈 때도 쓰일 수 있어요. 확인했으면 `app/search/` 로 되돌려 두세요.
+- `app/search/loading.tsx` 를 `app/loading.tsx`(루트)로 옮겨 보세요. 이제 상세 페이지 등 다른 페이지로 갈 때도 쓰일 수 있어요. 확인했으면 `app/search/` 로 되돌려 두세요.
 - SearchForm 의 `name="q"` 를 `name="keyword"` 로 바꾸면? (→ 주소가 `?keyword=...` 가 되고 페이지는 `q` 를 찾으니 늘 `전체 8개 상품`. **보내는 이름과 받는 이름**이 같아야 해요) 확인 후 되돌려 두세요.
 
 🎉 `next-shop` 이 목록 → 상세 → 검색 → 404 → 로딩까지 갖춘 쇼핑몰이 됐어요.
@@ -509,17 +542,17 @@ Route (app)
 3. `TODO` 를 **번호 순서대로** 채웁니다.
 
 할 일 요약:
-1. `components/SearchForm.js` — `defaultCategory` props(1-1), 카테고리 `<select name="category">`(1-2)
-2. `app/search/page.js` — `category` 꺼내기·기본값 `'전체'`(2-1), 이름 + 카테고리 함께 거르기(2-2), SearchForm 에 넘기기(2-3)
-3. `app/search/page.js` — 결과 문구 `countText` (`신발 · "캔버스" 검색 결과 1개`)
-4. `app/products/[id]/page.js` — 같은 카테고리 다른 상품 계산(4-1)과 목록(4-2)
+1. `components/SearchForm.tsx` — `defaultCategory` props(1-1, 타입 `SearchFormProps` 에도 더하기), 카테고리 `<select name="category">`(1-2)
+2. `app/search/page.tsx` — `category` 꺼내기·기본값 `'전체'`(2-1, `pickOne` 도우미 함수 사용), 이름 + 카테고리 함께 거르기(2-2), SearchForm 에 넘기기(2-3)
+3. `app/search/page.tsx` — 결과 문구 `countText` (`신발 · "캔버스" 검색 결과 1개`)
+4. `app/products/[id]/page.tsx` — 같은 카테고리 다른 상품 계산(4-1)과 목록(4-2)
 
 **확인 방법**: 검색어 `캔버스` + `신발` → 주소 `/search?q=캔버스&category=신발`, `신발 · "캔버스" 검색 결과 1개`(캔버스 스니커즈). 검색어 없이 `가방` → `가방 · 2개 상품`. `/products/3` 아래에 `같은 하의 상품` 과 코튼 치노 팬츠 카드.
 
 ### 도전 과제 — 정렬과 검색어 탭 제목
 `exercises/challenge.md` 를 읽고 직접 설계해 보세요. (힌트만 있어요!)
 - `sort` 쿼리로 가격 정렬, 주소만으로 같은 결과
-- `generateMetadata({ searchParams })` 로 `"셔츠" 검색 | MY SHOP`
+- `generateMetadata(props: PageProps<'/search'>)` 로 `"셔츠" 검색 | MY SHOP`
 
 정답은 `solutions/` 폴더(`npm install` → `npm run dev`)에 있어요. **먼저 스스로 끝까지 해 본 다음** 비교하세요.
 
@@ -530,22 +563,24 @@ Route (app)
 | 증상 (실제 메시지) | 원인 | 해결 |
 |---|---|---|
 | 모든 상세 페이지가 404 | `item.id === id` (글자 vs 숫자) | `Number(id)` |
-| 검색해도 늘 `전체 8개 상품` + 터미널에 `searchParams` is a Promise … 오류 | `await searchParams` 를 안 함 | `const { q = '' } = await searchParams;` |
-| 검색해도 늘 `전체 8개 상품` (오류 없음) | 입력창에 `name` 이 없거나 `name` 과 꺼내는 이름이 다름 | `name="q"` ↔ `const { q }` |
+| 검색해도 늘 `전체 8개 상품` + 터미널에 `searchParams` is a Promise … 오류 (타입 오류 `Property 'q' does not exist on type 'Promise<...>'`) | `await props.searchParams` 를 안 함 | `const { q: rawQ } = await props.searchParams;` |
+| `error TS2339: Property 'trim' does not exist on type 'string | string[]'.` 같은 빨간 줄 (`searchParams` 값에서) | 주소 값이 글자 하나인지 확인 없이 씀 | `typeof rawQ === 'string' ? rawQ : ''` 로 좁히기 |
+| 검색해도 늘 `전체 8개 상품` (오류 없음) | 입력창에 `name` 이 없거나 `name` 과 꺼내는 이름이 다름 | `name="q"` ↔ `{ q: rawQ }` 의 `q` |
 | `Image with src "/images/denim.jpg" is missing required "width" property.` | 상세 `Image` 에 크기 없음 | `width={400} height={300}` |
-| 상세 탭 제목이 `와이드 데님` 만 (뒤가 없음) | `layout.js` 의 `title` 이 아직 글자 | Step 3 ①의 `{ default, template }` |
+| 상세 탭 제목이 `와이드 데님` 만 (뒤가 없음) | `layout.tsx` 의 `title` 이 아직 글자 | Step 3 ①의 `{ default, template }` |
 | `Module not found: Can't resolve '@/components/Searchform'` | import 이름 대소문자 | 파일 이름과 똑같이 `SearchForm` |
 | 카드 글자에 파란 밑줄 | `<Link>` 기본 모양 | Step 2 ①의 `.card-link` |
 | 검색할 때마다 1.5초씩 느림 | Step 6 연습용 줄을 안 지움 | 그 줄 삭제 |
-| `/search` 를 고쳤는데 `npm run build` 표가 `○` | `searchParams` 를 안 씀(다른 페이지를 고침) | `app/search/page.js` 확인 |
+| `/search` 를 고쳤는데 `npm run build` 표가 `○` | `searchParams` 를 안 씀(다른 페이지를 고침) | `app/search/page.tsx` 확인 |
 
 ## 오늘의 체크리스트
-- [ ] `[id]` 폴더 + `await params` + `Number(id)` + `notFound()` 로 상세 페이지를 만들 수 있다
+- [ ] `[id]` 폴더 + `PageProps` + `await props.params` + `Number(id)` + `notFound()` 로 상세 페이지를 만들 수 있다
 - [ ] `generateStaticParams` 에서 `String()` 이 필요한 이유를 말할 수 있다
-- [ ] 루트 `app/not-found.js` 가 맡는 두 경우를 말할 수 있다
-- [ ] `<Form action="/search">` + `name` 으로 검색어를 주소에 담고, `await searchParams` 로 꺼낼 수 있다
-- [ ] `params` 와 `searchParams` 의 차이(폴더 자리 / `?` 뒤)를 설명할 수 있다
-- [ ] `loading.js` 가 언제 보이는지 말할 수 있다
+- [ ] 루트 `app/not-found.tsx` 가 맡는 두 경우를 말할 수 있다
+- [ ] `<Form action="/search">` + `name` 으로 검색어를 주소에 담고, `await props.searchParams` 로 꺼내 `typeof` 로 글자만 쓰도록 좁힐 수 있다
+- [ ] `params` 와 `searchParams` 의 차이(폴더 자리 / `?` 뒤, 타입은 `string` / `string \| string[] \| undefined`)를 설명할 수 있다
+- [ ] 검색어·필터는 주소에, 한 화면 값은 `useState` 에, 여러 곳이 같이 쓰는 값은 Context 에 둔다는 걸 구분할 수 있다
+- [ ] `loading.tsx` 가 언제 보이는지 말할 수 있다
 - [ ] 빌드 표에서 `●`(미리 만든 상세)와 `ƒ`(검색)를 구분할 수 있다
 
 ---

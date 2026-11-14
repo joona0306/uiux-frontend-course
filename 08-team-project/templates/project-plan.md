@@ -33,19 +33,19 @@ ____ 이(가) ____ 을(를) ____ 할 수 있는 사이트
 ```
 
 ## 5. 데이터
-<!-- 외부 API 없이 data/ 폴더의 JSON 파일을 씁니다. 항목 하나의 모양을 먼저 정해요. -->
-- 파일 이름: `data/____.json`
+<!-- 외부 API 없이 data/ 폴더의 TypeScript 파일(`export const ____: Item[] = [ … ]`)을 씁니다. 항목 하나의 모양을 먼저 정하고, 그 모양을 `types.ts` 의 타입으로 옮겨요. -->
+- 파일 이름: `data/____.ts`
 - 항목 수: ____개 (목록이 비어 보이지 않게 6~12개 권장)
 - 항목 하나의 모양:
 
-```json
+```ts
 {
-  "id": 1,
-  "title": "",
-  "category": "",
-  "summary": "",
-  "description": "",
-  "image": "/images/파일이름.png"
+  id: 1,
+  title: '',
+  category: '',
+  summary: '',
+  description: '',
+  image: '/images/파일이름.png',
 }
 ```
 

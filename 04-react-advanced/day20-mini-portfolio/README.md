@@ -2,11 +2,15 @@
 
 > 📅 과정 61일차 · [109일 목차](../../README.md)
 
+> 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
 > Figma에서 새 파일을 열고 **화면 목록 → 와이어프레임 → 디자인** 순서로 작업하듯, 오늘은 사이트 하나를 **처음부터 혼자** 만들어요.
 > Day 17~19에서 배운 **React Router + Tailwind** 로 Home / About / Projects / 프로젝트 상세 페이지를 가진 포트폴리오 사이트를 완성합니다.
 
 > ✍️ **오늘의 약속**: 오늘은 따라 치기가 아니에요. 가이드의 **목표와 완료 확인**을 보고 먼저 스스로 만들어 보세요.
 > 막히면 각 Step의 **힌트 1 → 힌트 2 → 힌트 3** 순서로 하나씩만 열어 보세요. 그래도 막히면 `examples/` 의 같은 Step 주석이 있는 파일과 비교하세요.
+
+> 📘 처음 보는 TypeScript 표기는 [실무 TypeScript 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요.
 
 ## 오늘의 목표
 - [ ] 만들 사이트의 페이지·주소·컴포넌트를 먼저 설계할 수 있다.
@@ -20,7 +24,9 @@
 | 사이트맵 (Sitemap) | 사이트에 어떤 페이지가 있고 어떻게 이어지는지 그린 **지도** |
 | 와이어프레임 (Wireframe) | 색·사진 없이 **상자와 글자로만** 배치를 잡은 밑그림 |
 | slug (슬러그) | 주소에 쓰는 **영문 이름표**. 예) `/projects/cafe-app` 의 `cafe-app`. 번호보다 읽기 쉬워요 |
-| 정적 데이터 | 서버에서 받아 오지 않고 **파일 안에 적어 둔** 데이터. 오늘은 `projects.js` |
+| 정적 데이터 | 서버에서 받아 오지 않고 **파일 안에 적어 둔** 데이터. 오늘은 `projects.ts` |
+| `Project` 타입 | 프로젝트 하나의 모양(`slug`, `title`, `summary`, `tags`, `thumbnail`, `description`). `src/types.ts` 에 있어요 |
+| `Project[]` | 프로젝트들의 배열. `export const projects: Project[] = [...]` |
 | 미니 프로젝트 | 배운 것을 모아 작은 결과물 하나를 끝까지 만드는 연습 |
 
 ---
@@ -84,18 +90,19 @@ Figma에서 바로 픽셀부터 그리지 않죠? 먼저 **어떤 화면이 필�
 
 > 💡 **두 곳 이상에서 쓰이는 모양 = 컴포넌트.** Figma에서 컴포넌트로 만들 것을 고르는 기준과 같아요.
 
-### ④ 데이터 모양 (`docs/shared/projects.js`)
-```js
-// 읽기만 하세요 — 프로젝트 하나의 모양
-{
-  slug: 'cafe-app',                      // 주소용 영문 이름
-  title: '동네 카페 주문 앱',               // 제목
-  summary: '줄 서지 않고 ...',              // 한 줄 소개 (카드에)
-  tags: ['모바일', 'UX 리서치'],            // 태그 배열
-  thumbnail: '/images/cafe.jpg',          // 사진 주소 (public/images/ 안의 파일)
-  description: '카페 대기 시간을 ...',      // 긴 설명 (상세에)
-}
+### ④ 데이터 모양 (`docs/shared/types.ts` 의 `Project`)
+```ts
+// 읽기만 하세요 — 프로젝트 하나의 모양 (타입)
+export type Project = {
+  slug: string;        // 주소용 영문 이름 'cafe-app'
+  title: string;       // 제목
+  summary: string;     // 한 줄 소개 (카드에)
+  tags: string[];      // 태그 배열 ['모바일', 'UX 리서치']
+  thumbnail: string;   // 사진 주소 '/images/cafe.jpg' (public/images/ 안의 파일)
+  description: string; // 긴 설명 (상세에)
+};
 ```
+데이터 파일 `docs/shared/projects.ts` 는 이 모양으로 3개를 담은 `export const projects: Project[] = [...]` 예요. Figma로 치면 `Project` 타입은 **컴포넌트의 속성 목록**, `projects` 는 그 속성을 채운 **인스턴스 3개**예요.
 
 ### ✍️ 할 일 — 설계 노트 만들기 (15~30분)
 종이나 Figma/FigJam에 아래 세 가지를 그려 보세요. 정답은 없어요.
@@ -103,7 +110,7 @@ Figma에서 바로 픽셀부터 그리지 않죠? 먼저 **어떤 화면이 필�
 2. 각 화면에서 **모바일(세로로 쌓기)** 과 **데스크톱(가로 배치)** 이 어떻게 달라지는지 한 줄씩 메모.
 3. 머리글에 쓸 **내 이름**, Home의 **한 줄 소개**, About의 **스킬 5개 이상**.
 
-> 💡 프로젝트 데이터 3개는 오늘은 **`docs/shared/projects.js` 그대로** 씁니다. Day 24에 이 사이트를 Next.js로 옮길 때도 같은 파일을 쓰기 때문에, **필드 이름(slug, title …)은 바꾸지 마세요.** 이름·소개 글·스킬은 여러분 것으로 쓰세요.
+> 💡 프로젝트 데이터 3개는 오늘은 **`docs/shared/projects.ts` 그대로** 씁니다. Day 24에 이 사이트를 Next.js로 옮길 때도 같은 파일을 쓰기 때문에, **필드 이름(slug, title …)은 바꾸지 마세요.** 이름·소개 글·스킬은 여러분 것으로 쓰세요.
 
 ---
 
@@ -119,7 +126,7 @@ Figma에서 바로 픽셀부터 그리지 않죠? 먼저 **어떤 화면이 필�
    > ⚠️ 이 폴더가 **이미 Git 저장소 안**(예: Day 09에 `git init` 한 `js-practice` 안)이면 안 돼요. 오늘 만들 프로젝트가 자기만의 저장소를 갖도록, 바탕화면이나 `react-basic`처럼 Git 저장소가 아닌 폴더에서 시작하세요.
 
 ```bash
-npm create vite@latest my-portfolio -- --template react
+npm create vite@latest my-portfolio -- --template react-ts
 ```
 
    - 중간에 질문이 나오면: **Which linter to use?** → `Oxlint` (첫 번째, 그냥 Enter), **Install with npm and start now?** → `No` (라이브러리를 더 설치한 뒤 켤 거예요).
@@ -133,13 +140,13 @@ npm install tailwindcss @tailwindcss/vite
 ```
 
 3. VS Code **File → Open Folder…** 로 `my-portfolio` 를 엽니다.
-4. `vite.config.js` 에 Tailwind 플러그인을 넣습니다. (Day 19 Step 1과 똑같아요)
+4. `vite.config.ts` 에 Tailwind 플러그인을 넣습니다. (Day 19 Step 1과 똑같아요)
 5. `src/index.css` 의 내용을 **모두 지우고** `@import "tailwindcss";` 한 줄만 둡니다.
 6. Vite가 만든 예시 화면을 비웁니다.
    - `src/App.css` 파일 지우기
-   - `src/App.jsx` 를 아래처럼 바꾸기
+   - `src/App.tsx` 를 아래처럼 바꾸기
 
-```jsx
+```tsx
 function App() {
   return <h1 className="text-3xl font-bold text-blue-600">My Portfolio</h1>;
 }
@@ -156,7 +163,7 @@ export default App;
 <details>
 <summary>힌트 1 — 화면에 파란 글씨가 아니라 그냥 검은 글씨예요</summary>
 
-Tailwind가 연결 안 된 거예요. ① `vite.config.js` 에 `import tailwindcss from '@tailwindcss/vite'` 와 `plugins: [react(), tailwindcss()]` 가 있는지 ② `src/index.css` 첫 줄이 `@import "tailwindcss";` 인지 ③ `src/main.jsx` 에 `import './index.css'` 가 남아 있는지 확인하세요. 그다음 터미널에서 `Ctrl + C` → `npm run dev`.
+Tailwind가 연결 안 된 거예요. ① `vite.config.ts` 에 `import tailwindcss from '@tailwindcss/vite'` 와 `plugins: [react(), tailwindcss()]` 가 있는지 ② `src/index.css` 첫 줄이 `@import "tailwindcss";` 인지 ③ `src/main.tsx` 에 `import './index.css'` 가 남아 있는지 확인하세요. 그다음 터미널에서 `Ctrl + C` → `npm run dev`.
 </details>
 
 <details>
@@ -166,11 +173,15 @@ Tailwind가 연결 안 된 거예요. ① `vite.config.js` 에 `import tailwindc
 </details>
 
 ### Step 2. 프로젝트 데이터 넣기
-**목표**: `src/data/projects.js` 에 프로젝트 3개가 있고, 화면에서 불러 쓸 수 있다.
+**목표**: `src/types.ts` 에 `Project` 타입이, `src/data/projects.ts` 에 프로젝트 3개가 있고, 화면에서 불러 쓸 수 있다.
 
 **할 일**
-1. `src` 안에 `data` 폴더를 만들고, 강의 자료 **`docs/shared/projects.js` 를 그대로 복사**해 넣어요. (파일 안을 고치지 않아요)
-2. **프로젝트 사진 3장**: `public` 안에 `images` 폴더를 만들고, 강의 자료 `docs/shared/images/` 에서 `cafe.jpg` `travel.jpg` `fitness.jpg` 를 복사해 넣어요. `projects.js` 의 `thumbnail: '/images/cafe.jpg'` 가 이 파일을 가리켜요. (Day 11에서 배운 것처럼 `public` 안의 파일은 주소에서 `public` 을 빼고 `/` 로 시작해요.)
+1. 강의 자료 **`docs/shared/types.ts` 를 `src/types.ts` 로 그대로 복사**해요. 그다음 `src` 안에 `data` 폴더를 만들고 **`docs/shared/projects.ts` 를 복사**해 넣어요. 복사한 `projects.ts` 에서 **딱 한 곳**만 고쳐요: 맨 위 `import type { Project } from './types';` 를 아래처럼. (`types.ts` 는 `src` 에, `projects.ts` 는 `src/data` 에 있으니 한 칸 위 `../` 예요. 데이터 내용과 필드 이름은 고치지 않아요)
+
+```ts
+import type { Project } from '../types.ts';
+```
+2. **프로젝트 사진 3장**: `public` 안에 `images` 폴더를 만들고, 강의 자료 `docs/shared/images/` 에서 `cafe.jpg` `travel.jpg` `fitness.jpg` 를 복사해 넣어요. `projects.ts` 의 `thumbnail: '/images/cafe.jpg'` 가 이 파일을 가리켜요. (Day 11에서 배운 것처럼 `public` 안의 파일은 주소에서 `public` 을 빼고 `/` 로 시작해요.)
 
 ```
 my-portfolio/
@@ -180,48 +191,57 @@ my-portfolio/
 │     ├─ travel.jpg
 │     └─ fitness.jpg
 └─ src/
+   ├─ types.ts         ← docs/shared 에서 그대로 복사
    └─ data/
-      └─ projects.js   ← docs/shared 에서 그대로 복사
+      └─ projects.ts   ← docs/shared 에서 복사 (import 줄만 ../types.ts)
 ```
 
-3. 잘 불러와지는지 `App.jsx` 에서 잠깐 시험해 보세요: `projects` 를 import 해서 `<p>{projects.length}개</p>` 를 그려 보기.
+3. 잘 불러와지는지 `App.tsx` 에서 잠깐 시험해 보세요: `projects` 를 import 해서 `<p>{projects.length}개</p>` 를 그려 보기.
 
 **완료 확인**
 - [ ] 화면에 `3개` 가 보인다 (확인 후 시험 코드는 지워도 돼요)
 - [ ] 주소창에 `http://localhost:5173/images/cafe.jpg` 를 치면 카페 사진이 보인다
 
-#### 💥 일부러 틀려 보기
-시험 코드의 import 줄에서 **중괄호를 빼** 보세요: `import projects from './data/projects.js';`
-화면이 하얗게 되고 Console에 이렇게 나와요.
+#### 💥 일부러 틀려 보기 ① — 중괄호 빼기
+시험 코드의 import 줄에서 **중괄호를 빼** 보세요: `import projects from './data/projects.ts';`
+VS Code가 먼저 빨간 밑줄을 그어요. `npx tsc -b` 로 보면(내 컴퓨터 폴더 경로는 `…` 로 줄였어요):
 
 ```
-Uncaught SyntaxError: The requested module '/src/data/projects.js' does not provide an export named 'default'
+src/App.tsx:1:8 - error TS2613: Module '"…/src/data/projects"' has no default export. Did you mean to use 'import { projects } from "…/src/data/projects"' instead?
 ```
-"이 파일은 `default`(이름 없는 대표)를 내보내지 않았어요"라는 뜻이에요. `projects.js` 는 `export const projects` 로 **이름을 붙여** 내보냈으니 가져올 때도 `{ projects }` 로 이름을 맞춰야 해요. 중괄호를 다시 넣어 두세요. (반대로 컴포넌트 파일은 `export default` 라서 중괄호 없이 가져와요.)
+그대로 저장해 화면을 보면 하얗게 되고 Console에도 `does not provide an export named 'default'` 가 나와요. "이 파일은 `default`(이름 없는 대표)를 내보내지 않았어요"라는 뜻이에요. TS는 고칠 모양(`import { projects }`)까지 알려 주죠. `projects.ts` 는 `export const projects` 로 **이름을 붙여** 내보냈으니 가져올 때도 `{ projects }` 로 이름을 맞춰야 해요. 중괄호를 다시 넣어 두세요. (반대로 컴포넌트 파일은 `export default` 라서 중괄호 없이 가져와요.)
+
+#### 💥 일부러 틀려 보기 ② — 필드 이름 바꾸기
+`src/data/projects.ts` 의 첫 프로젝트에서 `slug:` 를 `slugs:` 로 바꾸고 `npx tsc -b` 를 쳐 보세요.
+
+```
+src/data/projects.ts:7:5 - error TS2561: Object literal may only specify known properties, but 'slugs' does not exist in type 'Project'. Did you mean to write 'slug'?
+```
+`projects: Project[]` 라고 타입을 붙여 두었기 때문에, `Project` 에 없는 이름을 쓰면 바로 잡아 줘요. Day 24에 Next.js로 옮길 때도 이 타입이 "필드 이름을 바꾸지 마세요"를 지켜 줘요. `slug` 로 되돌려 두세요.
 
 <details>
 <summary>힌트 1 — import를 어떻게 쓰죠?</summary>
 
-`projects.js` 는 `export const projects = [...]` 로 **이름을 붙여** 내보내요(Day 07). 가져올 때도 중괄호로 같은 이름을 써요.
+`projects.ts` 는 `export const projects: Project[] = [...]` 로 **이름을 붙여** 내보내요(Day 07). 가져올 때도 중괄호로 같은 이름을 써요.
 </details>
 
 <details>
 <summary>힌트 2 — 코드 뼈대</summary>
 
-```jsx
-import { projects } from './data/projects.js';
+```tsx
+import { projects } from './data/projects.ts';
 ```
-`App.jsx` 는 `src` 안에 있으니 `./data/...`, 나중에 `src/pages/` 안의 파일에서는 한 칸 위로 올라가 `../data/projects.js` 예요.
+`App.tsx` 는 `src` 안에 있으니 `./data/...`, 나중에 `src/pages/` 안의 파일에서는 한 칸 위로 올라가 `../data/projects.ts` 예요.
 </details>
 
 ### Step 3. 라우트와 레이아웃 뼈대 만들기
 **목표**: 5개 주소가 모두 열리고, 모든 페이지 위에 같은 머리글(내 이름 + Home/About/Projects 메뉴)이 보인다.
 
 **할 일**
-1. `main.jsx` 에서 `<App />` 을 `<BrowserRouter>` 로 감싸기 (Day 17 Step 2)
-2. `src/pages/` 에 페이지 5개 만들기: `HomePage.jsx`, `AboutPage.jsx`, `ProjectsPage.jsx`, `ProjectDetailPage.jsx`, `NotFoundPage.jsx`. 처음엔 각각 `<h1>` 제목 하나만.
-3. `src/components/Layout.jsx`: 머리글(이름은 `Link`, 메뉴는 `NavLink`) + `<main>` 안에 `<Outlet />`
-4. `App.jsx`: 주소 표(설계 ②)대로 `<Routes>` 작성. Layout 라우트로 감싸기 (Day 17 Step 6)
+1. `main.tsx` 에서 `<App />` 을 `<BrowserRouter>` 로 감싸기 (Day 17 Step 2)
+2. `src/pages/` 에 페이지 5개 만들기: `HomePage.tsx`, `AboutPage.tsx`, `ProjectsPage.tsx`, `ProjectDetailPage.tsx`, `NotFoundPage.tsx`. 처음엔 각각 `<h1>` 제목 하나만.
+3. `src/components/Layout.tsx`: 머리글(이름은 `Link`, 메뉴는 `NavLink`) + `<main>` 안에 `<Outlet />`
+4. `App.tsx`: 주소 표(설계 ②)대로 `<Routes>` 작성. Layout 라우트로 감싸기 (Day 17 Step 6)
 5. 지금 페이지 메뉴는 굵게: NavLink의 `className` 에 함수 (Day 18 Step 7, Day 19 Step 4·5)
 
 #### 🤔 예상해 보기
@@ -235,13 +255,13 @@ import { projects } from './data/projects.js';
 <details>
 <summary>힌트 1 — 순서</summary>
 
-설치는 이미 했으니 ① main.jsx → ② 페이지 파일 5개(제목만) → ③ Layout → ④ App의 Routes 순서로 하면, 저장할 때마다 오류 없이 하나씩 확인할 수 있어요. Day 17 README의 Step 2·4·6·7을 옆에 열어 두세요.
+설치는 이미 했으니 ① main.tsx → ② 페이지 파일 5개(제목만) → ③ Layout → ④ App의 Routes 순서로 하면, 저장할 때마다 오류 없이 하나씩 확인할 수 있어요. Day 17 README의 Step 2·4·6·7을 옆에 열어 두세요.
 </details>
 
 <details>
-<summary>힌트 2 — App.jsx 뼈대</summary>
+<summary>힌트 2 — App.tsx 뼈대</summary>
 
-```jsx
+```tsx
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
@@ -255,16 +275,16 @@ import { projects } from './data/projects.js';
 <details>
 <summary>힌트 3 — Projects 메뉴가 상세 페이지에서도 굵은 이유</summary>
 
-`NavLink to="/projects"` 는 주소가 `/projects` 로 **시작**하면 active예요(`/projects/cafe-app` 포함). 그래서 따로 할 일이 없어요. 정확히 `/projects` 일 때만 굵게 하고 싶다면 `end` 를 붙이면 돼요. 막히면 `examples/src/components/Layout.jsx`, `examples/src/App.jsx` 와 비교하세요.
+`NavLink to="/projects"` 는 주소가 `/projects` 로 **시작**하면 active예요(`/projects/cafe-app` 포함). 그래서 따로 할 일이 없어요. 정확히 `/projects` 일 때만 굵게 하고 싶다면 `end` 를 붙이면 돼요. 막히면 `examples/src/components/Layout.tsx`, `examples/src/App.tsx` 와 비교하세요.
 </details>
 
 ### Step 4. 프로젝트 목록 페이지 만들기
 **목표**: `/projects` 에 프로젝트 카드 3개가 보이고, 카드를 누르면 `/projects/슬러그` 로 간다.
 
 **할 일**
-1. `src/components/ProjectCard.jsx`: props로 `project` 하나를 받아 `<li>` 카드 하나를 그려요. 썸네일, 제목, 한 줄 소개(`summary`), 태그 배지들.
+1. `src/components/ProjectCard.tsx`: props로 `project` 하나를 받아 `<li>` 카드 하나를 그려요. 썸네일, 제목, 한 줄 소개(`summary`), 태그 배지들.
 2. 카드 전체를 `Link` 로 감싸 `/projects/${project.slug}` 로 연결 (Day 17 Step 10)
-3. `ProjectsPage.jsx`: 제목, 개수, 그리고 `projects.map(...)` 으로 `ProjectCard` 목록 (`key` 는 `project.slug`)
+3. `ProjectsPage.tsx`: 제목, 개수, 그리고 `projects.map(...)` 으로 `ProjectCard` 목록 (`key` 는 `project.slug`)
 4. Tailwind로 꾸미기: 흰 배경 카드, 둥근 모서리, 그림자, hover 효과 (Day 19 Step 3·5)
 
 **완료 확인**
@@ -286,10 +306,15 @@ import { projects } from './data/projects.js';
 <details>
 <summary>힌트 2 — ProjectCard 뼈대</summary>
 
-```jsx
+```tsx
 import { Link } from 'react-router';
+import type { Project } from '../types.ts';
 
-function ProjectCard({ project }) {
+type ProjectCardProps = {
+  project: Project;
+};
+
+function ProjectCard({ project }: ProjectCardProps) {
   return (
     <li className="overflow-hidden rounded-xl bg-white shadow-sm">
       <Link className="block" to={`/projects/${project.slug}`}>
@@ -309,7 +334,7 @@ export default ProjectCard;
 <details>
 <summary>힌트 3 — 완성본</summary>
 
-`examples/src/components/ProjectCard.jsx`, `examples/src/pages/ProjectsPage.jsx` 의 `Step 4` 주석 부분과 비교하세요.
+`examples/src/components/ProjectCard.tsx`, `examples/src/pages/ProjectsPage.tsx` 의 `Step 4` 주석 부분과 비교하세요.
 </details>
 
 ### Step 5. 프로젝트 상세 페이지 만들기
@@ -338,13 +363,13 @@ export default ProjectCard;
 <details>
 <summary>힌트 1 — Day 17과 다른 점</summary>
 
-Day 17의 `id` 는 데이터가 숫자라 `Number(id)` 가 필요했죠. 오늘 `slug` 는 데이터도 글자(`'cafe-app'`)라서 **그대로** `===` 로 비교해요.
+Day 17의 `id` 는 데이터가 숫자라 `Number(id)` 가 필요했죠. 오늘 `slug` 는 데이터도 글자(`'cafe-app'`)라서 **그대로** `===` 로 비교해요. (`slug` 의 타입은 `string | undefined` 지만 `item.slug`(`string`)와 비교하는 건 TS도 괜찮다고 해요. 둘 다 글자일 수 있으니까요. `find` 결과는 `Project | undefined` 라서 `if (!project)` 로 좁히는 건 Day 17과 같아요)
 </details>
 
 <details>
 <summary>힌트 2 — 코드 뼈대</summary>
 
-```jsx
+```tsx
   const { slug } = useParams();
   const project = projects.find((item) => item.slug === slug);
 
@@ -359,7 +384,7 @@ Day 17의 `id` 는 데이터가 숫자라 `Number(id)` 가 필요했죠. 오늘 
 <details>
 <summary>힌트 3 — 완성본</summary>
 
-`examples/src/pages/ProjectDetailPage.jsx` 와 비교하세요.
+`examples/src/pages/ProjectDetailPage.tsx` 와 비교하세요.
 </details>
 
 ### Step 6. Home 페이지 만들기
@@ -384,7 +409,7 @@ Day 17의 `id` 는 데이터가 숫자라 `Number(id)` 가 필요했죠. 오늘 
 <details>
 <summary>힌트 2 — 카드 하나만 있는데 엄청 커요</summary>
 
-`ProjectCard` 는 `<li>` 라서 `<ul>` 안에 넣어요. 그 `ul` 에 `max-w-sm`(최대 384px)처럼 최대 너비를 주면 적당해져요. 완성본은 `examples/src/pages/HomePage.jsx`.
+`ProjectCard` 는 `<li>` 라서 `<ul>` 안에 넣어요. 그 `ul` 에 `max-w-sm`(최대 384px)처럼 최대 너비를 주면 적당해져요. 완성본은 `examples/src/pages/HomePage.tsx`.
 </details>
 
 ### Step 7. About 페이지 만들기
@@ -405,7 +430,7 @@ Day 17의 `id` 는 데이터가 숫자라 `Number(id)` 가 필요했죠. 오늘 
 <details>
 <summary>힌트 1 — 완성본</summary>
 
-`examples/src/pages/AboutPage.jsx` 와 비교하세요. 배지 모양은 Step 4의 태그 배지를 다시 써도 좋아요.
+`examples/src/pages/AboutPage.tsx` 와 비교하세요. 배지 모양은 Step 4의 태그 배지를 다시 써도 좋아요.
 </details>
 
 ### Step 8. 404 페이지와 반응형 다듬기
@@ -432,7 +457,7 @@ Day 17의 `id` 는 데이터가 숫자라 `Number(id)` 가 필요했죠. 오늘 
 <details>
 <summary>힌트 2 — 완성본</summary>
 
-`examples/src/components/Layout.jsx` 와 `examples/src/pages/ProjectsPage.jsx` 의 `Step 8` 주석 부분을 보세요.
+`examples/src/components/Layout.tsx` 와 `examples/src/pages/ProjectsPage.tsx` 의 `Step 8` 주석 부분을 보세요.
 </details>
 
 ---
@@ -443,15 +468,15 @@ Day 17의 `id` 는 데이터가 숫자라 `Number(id)` 가 필요했죠. 오늘 
 위 가이드를 끝까지 하는 것이 오늘의 기본 과제예요. 설치가 잘 안 되면 `exercises/` 폴더(시작 파일)를 복사해 `my-portfolio` 로 이름을 바꾸고 TODO를 순서대로 채우세요.
 
 시작 파일 TODO 요약 (가이드 Step 3~8과 같은 내용):
-1. `main.jsx` — `<BrowserRouter>` 로 감싸기
-2. `components/Layout.jsx` — 머리글(이름, NavLink 메뉴) + `<main>` 안에 `<Outlet />`
-3. `App.jsx` — `import { Routes, Route } from 'react-router';` + Layout 라우트 + 5개 Route
-4. `components/ProjectCard.jsx` — 카드 하나 (사진, 제목, 소개, 태그, 상세 링크, hover)
-5. `pages/ProjectsPage.jsx` — `map` 으로 카드 목록 (반응형)
-6. `pages/ProjectDetailPage.jsx` — `useParams` + `find` + 못 찾을 때 안내
-7. `pages/HomePage.jsx` — 소개 + 버튼 링크 + 대표 프로젝트 카드
-8. `pages/AboutPage.jsx` — 자기소개 + 스킬 배지 + 연락처
-9. `pages/NotFoundPage.jsx` — 404 + 반응형 점검
+1. `main.tsx` — `<BrowserRouter>` 로 감싸기
+2. `components/Layout.tsx` — 머리글(이름, NavLink 메뉴) + `<main>` 안에 `<Outlet />`
+3. `App.tsx` — `import { Routes, Route } from 'react-router';` + Layout 라우트 + 5개 Route
+4. `components/ProjectCard.tsx` — 카드 하나 (사진, 제목, 소개, 태그, 상세 링크, hover)
+5. `pages/ProjectsPage.tsx` — `map` 으로 카드 목록 (반응형)
+6. `pages/ProjectDetailPage.tsx` — `useParams` + `find` + 못 찾을 때 안내
+7. `pages/HomePage.tsx` — 소개 + 버튼 링크 + 대표 프로젝트 카드
+8. `pages/AboutPage.tsx` — 자기소개 + 스킬 배지 + 연락처
+9. `pages/NotFoundPage.tsx` — 404 + 반응형 점검
 
 ### 도전 과제
 `exercises/challenge.md` 에서 하나 이상 골라 보세요. (힌트만 있어요!)
@@ -476,10 +501,11 @@ Day 17의 `id` 는 데이터가 숫자라 `Number(id)` 가 필요했죠. 오늘 
 - [ ] 모든 `<img>` 에 `alt` 가 있다
 
 **코드**
-- [ ] `projects.js` 의 필드 이름을 바꾸지 않았다 (Day 24에서 그대로 씀)
+- [ ] `projects.ts` 의 필드 이름을 바꾸지 않았다 (Day 24에서 그대로 씀). `src/types.ts` 의 `Project` 도 그대로
+- [ ] `ProjectCard` 의 props 에 `type ProjectCardProps = { project: Project }` 를 붙였다
 - [ ] 두 곳 이상에서 쓰는 모양은 컴포넌트로 만들었다 (`ProjectCard`)
 - [ ] Console에 빨간 오류와 `key` 경고가 없다
-- [ ] `npm run build` 가 오류 없이 끝난다 (터미널에서 개발 서버를 `Ctrl + C` 로 멈추고 실행)
+- [ ] `npm run build`(타입 검사 `tsc -b` 포함)와 `npm run lint` 가 오류 없이 끝난다 (새 터미널에서 실행)
 
 ---
 
@@ -487,20 +513,24 @@ Day 17의 `id` 는 데이터가 숫자라 `Number(id)` 가 필요했죠. 오늘 
 
 | 증상 (실제 메시지) | 원인 | 해결 |
 |---|---|---|
-| 화면이 하얗고 Console에 `Uncaught Error: useRoutes() may be used only in the context of a <Router> component.` | `main.jsx` 에서 `<BrowserRouter>` 로 감싸지 않음 | Step 3 할 일 1 |
-| 화면에 오류 창: `Failed to resolve import "../data/projects.js"` | 경로가 틀림 (`pages` 안에서는 `../`) | 파일 위치에서 `..` 개수 세기 |
-| 화면이 하얗고 Console에 `Uncaught SyntaxError: The requested module '/src/data/projects.js' does not provide an export named 'default'` | `import projects from ...` (중괄호 없이) | `import { projects } from ...` |
+| 화면이 하얗고 Console에 `Uncaught Error: useRoutes() may be used only in the context of a <Router> component.` | `main.tsx` 에서 `<BrowserRouter>` 로 감싸지 않음 | Step 3 할 일 1 |
+| 화면에 오류 창: `Failed to resolve import "../data/projects.ts"` | 경로가 틀림 (`pages` 안에서는 `../`) | 파일 위치에서 `..` 개수 세기 |
+| `error TS2613: Module '...' has no default export. Did you mean to use 'import { projects } ...'` (화면에서는 `does not provide an export named 'default'`) | `import projects from ...` (중괄호 없이) | `import { projects } from ...` |
+| `error TS2307: Cannot find module './types' or its corresponding type declarations.` | `projects.ts` 를 `src/data/` 에 복사하고 import 줄을 안 고침 | `from '../types.ts'` (Step 2 할 일 1) |
+| `error TS2339: Property 'name' does not exist on type 'Project'.` | `Project` 에 없는 필드(`name`)를 씀. 프로젝트 제목은 `title` | `project.title` |
+| `error TS2561: ... 'slugs' does not exist in type 'Project'. Did you mean to write 'slug'?` | 데이터 필드 이름을 바꿈 | 원래 이름으로 |
 | 머리글만 보이고 페이지 내용이 없음 | Layout에 `<Outlet />` 이 없음 | `<main>` 안에 `<Outlet />` |
 | 상세 페이지가 늘 `프로젝트를 찾을 수 없어요` | Route는 `:slug` 인데 `const { id } = useParams()` 처럼 다른 이름으로 꺼냄 | Route의 `:이름` 과 꺼내는 이름을 똑같이 |
 | Console에 `Each child in a list should have a unique "key" prop.` | `map` 결과에 `key` 가 없음 | 프로젝트는 `key={project.slug}`, 태그는 `key={tag}` |
 | 카드·상세에 사진이 안 나오고 제목(`alt` 글자)이나 깨진 그림 표시만 보임 | `public/images/` 에 `cafe.jpg` `travel.jpg` `fitness.jpg` 가 없거나 이름이 다름 (`src/images/` 에 넣은 경우 포함) | Step 2 할 일 2. F12 → **Network** 탭에서 그 사진 요청의 응답(Response)이 사진이 아니라 `<!doctype html>` 글자면 파일을 못 찾은 거예요 |
-| Tailwind class가 하나도 안 먹음 | `vite.config.js` 플러그인 또는 `@import "tailwindcss";` 빠짐 | Step 1 힌트 1 |
+| Tailwind class가 하나도 안 먹음 | `vite.config.ts` 플러그인 또는 `@import "tailwindcss";` 빠짐 | Step 1 힌트 1 |
 
 ## 오늘의 체크리스트
 - [ ] 사이트맵·주소 표·컴포넌트 목록을 먼저 만들고 그에 맞춰 구현했다
 - [ ] `npm create vite@latest` 부터 Router·Tailwind 설치까지 혼자 할 수 있다
 - [ ] 목록 → 상세(`/projects/:slug`) 구조를 혼자 만들 수 있다
 - [ ] 컴포넌트(`ProjectCard`)를 두 페이지에서 다시 썼다
+- [ ] `Project` 타입과 `projects: Project[]` 가 무엇을 지켜 주는지 설명할 수 있다
 - [ ] 최종 체크리스트를 통과하고 GitHub에 올렸다
 
 ---
@@ -532,6 +562,6 @@ git push -u origin main
 다음 시간에는 Day 11~20을 **점검**해요(React 점검): 필기 문제와 "고장 난 앱 고치기"로 내가 다시 볼 곳을 찾아요. (점검 회차를 건너뛰는 반은 바로 Next.js로 가요)
 그다음부터는 **Next.js**(넥스트 JS)를 배워요. React로 웹사이트를 만들 때 많이 쓰는 **프레임워크**로, 오늘 React Router로 직접 연결한 "주소 → 페이지"를 **폴더 구조만으로** 만들어 줘요.
 그리고 **Day 24에 오늘 만든 이 포트폴리오 사이트를 Next.js로 옮겨** 인터넷에 배포합니다. 그래서 오늘 이렇게 해 두면 옮기기가 쉬워요.
-- 데이터는 `src/data/projects.js` 한 파일에 (그대로 옮겨 쓸 수 있어요)
+- 데이터는 `src/data/projects.ts` 한 파일에, 타입은 `src/types.ts` 에 (그대로 옮겨 쓸 수 있어요)
 - 페이지는 `src/pages/` 에 페이지마다 한 파일씩 (Next.js에서는 주소마다 폴더 하나가 돼요)
 - 스타일은 Tailwind class로 JSX 안에 (Next.js에서도 class를 그대로 쓸 수 있어요)

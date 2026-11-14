@@ -2,12 +2,16 @@
 
 > 📅 과정 69일차 · [109일 목차](../../README.md)
 
+> 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
 > Figma에서 정해 둔 색·간격·모서리 값을 **코드에서도 같은 이름**으로 쓰면, 디자이너와 개발자가 같은 말을 하게 돼요.
 > 오늘은 F04·F05에서 `my-shop-design` 파일에 만들어 둔 **Variables(변수)** 와 `ProductCard` 를 Dev Mode에서 읽어, W17에서 만든 `tokens.css` 와 **같은 이름**의 CSS 변수와 Tailwind 테마로 옮기고, **Auto Layout** 을 CSS `flex`로 옮겨 봅니다.
 > Figma에서 새로 만드는 것은 없어요. **확인하고 → 읽고 → 코드로 옮기는** 날이에요.
 
 > ✍️ **오늘의 약속**: 코드는 복사하지 말고 **직접 쳐 보세요.** 오타가 나고 그걸 고치는 과정이 공부입니다.
 > 막히면 `examples/` 폴더의 완성본과 **한 줄씩** 비교해 보세요.
+
+> 📘 Day 11부터 React는 **TypeScript**(`.tsx`)로 써요. 처음 보는 타입 표기는 [실무 TypeScript 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요.
 
 ## 오늘의 목표
 - [ ] F05에서 만든 Figma 변수 15개와 텍스트 스타일 4개를 Dev Mode에서 읽고, 같은 이름의 CSS 변수 파일(`tokens.css`)로 옮길 수 있다.
@@ -104,7 +108,7 @@ Day 11에서 한 것처럼 Vite로 React 프로젝트를 만듭니다. VS Code �
 > ⚠️ 이 폴더가 **이미 Git 저장소 안**(예: Day 09에 `git init` 한 `js-practice` 안)이면 안 돼요. 오늘 만들 프로젝트가 자기만의 저장소를 갖도록, 바탕화면이나 `react-basic`처럼 Git 저장소가 아닌 폴더에서 시작하세요.
 
 ```bash
-npm create vite@latest figma-day25 -- --template react
+npm create vite@latest figma-day25 -- --template react-ts
 cd figma-day25
 npm install
 ```
@@ -115,9 +119,9 @@ npm install
 **정리하기** — 기본으로 들어 있는 예제를 비웁니다.
 1. `src/App.css` 파일을 지웁니다(마우스 오른쪽 → Delete).
 2. `src/index.css` 의 내용을 **전부 지워 빈 파일**로 둡니다.
-3. `src/App.jsx` 를 아래처럼 바꿉니다. (아직 `ProductCard`는 없으니 이 줄은 Step 3에서 넣어요.)
+3. `src/App.tsx` 를 아래처럼 바꿉니다. (아직 `ProductCard`는 없으니 이 줄은 Step 3에서 넣어요.)
 
-```jsx
+```tsx
 function App() {
   return <main className="page">준비 완료</main>;
 }
@@ -148,9 +152,9 @@ figma-day25/
 │     └─ shirt.jpg
 └─ src/
    ├─ components/     (지금은 비어 있음)
-   ├─ App.jsx
+   ├─ App.tsx
    ├─ index.css       (지금은 빈 파일)
-   └─ main.jsx
+   └─ main.tsx
 ```
 
 > 💡 `npm run dev` 는 켜 둔 채로 진행해요. 저장(`Ctrl + S`)할 때마다 브라우저가 알아서 바뀝니다. 끄려면 터미널에서 `Ctrl + C`.
@@ -436,7 +440,7 @@ body {
 ```
 
 ### 🔍 결과 확인
-브라우저 배경이 연한 회색(`#f3f4f6`)으로 바뀌고 `준비 완료` 글자 모양이 바뀌면 성공! (`main.jsx` 가 이미 `index.css` 를 불러오고 있어서 따로 연결할 필요가 없어요.)
+브라우저 배경이 연한 회색(`#f3f4f6`)으로 바뀌고 `준비 완료` 글자 모양이 바뀌면 성공! (`main.tsx` 가 이미 `index.css` 를 불러오고 있어서 따로 연결할 필요가 없어요.)
 
 **F12 → Elements** 탭에서 `<html>` 을 클릭하고 오른쪽 **Styles** 에서 `:root` 를 찾아보세요. 만든 변수가 쭉 보여요.
 
@@ -455,11 +459,11 @@ body {
 ## 6. Auto Layout → CSS flex로 카드 옮기기
 
 ### ✍️ 따라 치기 — Step 3. 카드 바깥 틀 — Auto Layout을 flex로
-`src/components/` 에 `ProductCard.jsx` 와 `ProductCard.module.css` 두 파일을 만듭니다. (CSS Modules는 Day 18에서 배웠죠. 파일 이름이 `.module.css` 로 끝나야 해요.)
+`src/components/` 에 `ProductCard.tsx` 와 `ProductCard.module.css` 두 파일을 만듭니다. (CSS Modules는 Day 18에서 배웠죠. 파일 이름이 `.module.css` 로 끝나야 해요.)
 
-`ProductCard.jsx` 에 칩니다.
+`ProductCard.tsx` 에 칩니다.
 
-```jsx
+```tsx
 import styles from './ProductCard.module.css';
 
 // Figma 메인 컴포넌트 "ProductCard"(my-shop-design · Components 페이지)를 그대로 옮긴 컴포넌트
@@ -473,14 +477,14 @@ function ProductCard() {
 
 이어서 파일 **맨 아래**에 한 줄 칩니다.
 
-```jsx
+```tsx
 
 export default ProductCard;
 ```
 
 이제 `<article …>` 과 `</article>` **사이**에 사진을 칩니다.
 
-```jsx
+```tsx
       <img
         className={styles.image}
         src="/images/shirt.jpg"
@@ -517,10 +521,10 @@ export default ProductCard;
 }
 ```
 
-마지막으로 `src/App.jsx` 를 아래처럼 바꿉니다.
+마지막으로 `src/App.tsx` 를 아래처럼 바꿉니다.
 
-```jsx
-import ProductCard from './components/ProductCard.jsx';
+```tsx
+import ProductCard from './components/ProductCard.tsx';
 
 function App() {
   return (
@@ -550,9 +554,9 @@ export default App;
 | `border: 1px solid …` | Stroke. 단, Figma의 Stroke는 보통 자리를 차지하지 않지만 CSS `border` 는 자리를 차지해서, 안쪽이 좌우 1px씩 좁아져요(272 → 270). 눈으로는 거의 차이가 없어요 |
 
 ### ✍️ 따라 치기 — Step 4. 카드 안쪽 글자 — 텍스트 스타일 옮기기
-`ProductCard.jsx` 의 `<img … />` **바로 아래**(`</article>` 위)에 칩니다.
+`ProductCard.tsx` 의 `<img … />` **바로 아래**(`</article>` 위)에 칩니다.
 
-```jsx
+```tsx
       <span className={styles.tag}>상의</span>
       <h2 className={styles.title}>린넨 셔츠</h2>
       <p className={styles.description}>가볍고 시원한 여름용 셔츠예요.</p>
@@ -610,9 +614,9 @@ export default App;
 Figma 텍스트에는 바깥 여백이 없지만, 브라우저는 `<h2>`, `<p>` 에 **기본 여백**을 붙여요. 이걸 없애야 Gap 16만큼만 떨어져서 Figma와 똑같아져요.
 
 ### ✍️ 따라 치기 — Step 5. 가격 줄 — Fill과 Hug 옮기기
-`ProductCard.jsx` 의 `<p …>…</p>` **바로 아래**에 칩니다.
+`ProductCard.tsx` 의 `<p …>…</p>` **바로 아래**에 칩니다.
 
-```jsx
+```tsx
       <div className={styles.footer}>
         <strong className={styles.price}>39,000원</strong>
         <button type="button" className={styles.button}>
@@ -716,9 +720,9 @@ Tailwind 공식 문서의 규칙입니다. 변수 이름 앞부분이 **어떤 �
 npm install tailwindcss @tailwindcss/vite
 ```
 
-`vite.config.js` 를 열어 두 곳을 고칩니다. `import` 줄 하나를 **추가**하고, `plugins` 배열에 `tailwindcss()` 를 **추가**해요.
+`vite.config.ts` 를 열어 두 곳을 고칩니다. `import` 줄 하나를 **추가**하고, `plugins` 배열에 `tailwindcss()` 를 **추가**해요.
 
-```js
+```ts
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite'; // ← 새로 추가
 import { defineConfig } from 'vite';
@@ -764,9 +768,9 @@ export default defineConfig({
 화면은 그대로여야 해요. CSS Modules 카드가 그대로 보이면 성공! (`:root` 변수가 그대로 만들어지고 있다는 뜻이에요.)
 
 ### ✍️ 따라 치기 — Step 8. 같은 카드를 Tailwind로
-`src/components/TailwindCard.jsx` 를 새로 만들어 칩니다. 먼저 바깥 틀이에요.
+`src/components/TailwindCard.tsx` 를 새로 만들어 칩니다. 먼저 바깥 틀이에요.
 
-```jsx
+```tsx
 function TailwindCard() {
   return (
     <article className="flex w-80 flex-col gap-md rounded-lg border border-border bg-surface p-lg">
@@ -779,7 +783,7 @@ export default TailwindCard;
 
 `<article …>` 과 `</article>` **사이**에 사진을 칩니다.
 
-```jsx
+```tsx
       <img
         className="block h-40 w-full rounded-md bg-background object-cover"
         src="/images/shirt.jpg"
@@ -789,7 +793,7 @@ export default TailwindCard;
 
 `<img … />` **바로 아래**(`</article>` 위)에 글자를 칩니다.
 
-```jsx
+```tsx
       <span className="self-start rounded-full bg-primary-subtle px-sm py-xs text-caption font-bold text-primary">
         상의
       </span>
@@ -799,7 +803,7 @@ export default TailwindCard;
 
 방금 친 `<p …>…</p>` **바로 아래**에 가격 줄을 칩니다.
 
-```jsx
+```tsx
       <div className="flex items-center gap-sm">
         <strong className="flex-1 text-title">39,000원</strong>
         <button
@@ -811,14 +815,14 @@ export default TailwindCard;
       </div>
 ```
 
-`src/App.jsx` 에서 두 곳을 추가합니다. 맨 위 `import` 아래에 한 줄, 그리고 첫 번째 `</section>` 아래에 두 번째 `<section>` 을 넣어요.
+`src/App.tsx` 에서 두 곳을 추가합니다. 맨 위 `import` 아래에 한 줄, 그리고 첫 번째 `</section>` 아래에 두 번째 `<section>` 을 넣어요.
 
-```jsx
-import ProductCard from './components/ProductCard.jsx';
-import TailwindCard from './components/TailwindCard.jsx'; // ← 새로 추가
+```tsx
+import ProductCard from './components/ProductCard.tsx';
+import TailwindCard from './components/TailwindCard.tsx'; // ← 새로 추가
 ```
 
-```jsx
+```tsx
         <ProductCard />
       </section>
       <section>                                            {/* ← 여기부터 새로 추가 */}
@@ -846,11 +850,22 @@ import TailwindCard from './components/TailwindCard.jsx'; // ← 새로 추가
 `tokens.css` 의 `--radius-lg: 16px;` 줄에서 `16px` 을 `0px` 로 고쳐 보세요. **두 카드가 동시에** 각진 모서리가 돼요. 토큰 한 곳 → CSS Modules와 Tailwind 모두 바뀌어요. 확인했으면 `16px` 로 되돌려 두세요.
 
 ### 💥 일부러 틀려 보기
-`TailwindCard.jsx` 의 `<button>` 의 `className` 안에 있는 `bg-primary` 를 `bg-primery` 로 틀리게 바꾸고 저장해 보세요. (`bg-primary-subtle` 이 아니라 버튼 쪽이에요.)
+`TailwindCard.tsx` 의 `<button>` 의 `className` 안에 있는 `bg-primary` 를 `bg-primery` 로 틀리게 바꾸고 저장해 보세요. (`bg-primary-subtle` 이 아니라 버튼 쪽이에요.)
 - 버튼 배경이 사라지고, 흰 글자(`text-on-primary`)가 흰 카드 위에 놓여서 **`담기` 글자도 거의 안 보여요.** 그런데 **오류는 하나도 안 나요.** Tailwind는 모르는 클래스 이름을 그냥 무시해요.
 - VS Code 확장 **Tailwind CSS IntelliSense** 를 설치해 두면, 클래스에 마우스를 올렸을 때 실제 CSS가 보여서 이런 오타를 찾기 쉬워요. 맞는 이름에만 CSS가 보여요.
 
 다시 `bg-primary` 로 고쳐 두세요.
+
+### 💥 일부러 틀려 보기 — 타입 오류
+`src/App.tsx` 의 `<TailwindCard />` 를 `<TailwindCard price={39000} />` 로 바꿔 보세요. `price` 아래에 **빨간 물결 밑줄**이 생겨요. 마우스를 올리거나, 새 터미널에서 `npx tsc -b` 를 치면 이렇게 나와요.
+
+```
+src/App.tsx:12:22 - error TS2322: Type '{ price: number; }' is not assignable to type 'IntrinsicAttributes'.
+  Property 'price' does not exist on type 'IntrinsicAttributes'.
+```
+(`파일:줄:칸 - error TS번호: 설명` 모양이에요. 줄·칸 숫자는 내 파일에 따라 달라요. `IntrinsicAttributes` 는 `key` 처럼 어느 컴포넌트에나 붙일 수 있는 기본 속성을 말해요.) 두 번째 줄이 핵심이에요: "**`price` 라는 속성은 이 컴포넌트에 없어요**". 오늘의 카드는 값을 받지 않는 컴포넌트라서, 받지 않는 값을 넘기면 TypeScript가 알려 줘요. 다음 시간(Day 26)에는 카드와 버튼이 값(props)을 받도록 **타입으로 적어 두는** 방법을 배워요. 확인했으면 `<TailwindCard />` 로 되돌려 두세요.
+
+> 💡 `npm run dev` 는 타입 오류가 있어도 화면을 띄워 줘요. 타입 검사는 VS Code와 `npm run build` 가 해요. 오늘 회차 끝에는 `npm run build` 로 오류가 없는지 확인해 보세요.
 
 ---
 
@@ -884,7 +899,7 @@ import TailwindCard from './components/TailwindCard.jsx'; // ← 새로 추가
 4. `.avatar` — Fixed 56×56, 글자 가운데, 줄어들지 않게
 5. `.info` — Vertical + Fill container
 6. `.button` — Hug + 보조 버튼 모양
-7. `src/components/TailwindProfileCard.jsx` — 두 곳의 `className` 채우기
+7. `src/components/TailwindProfileCard.tsx` — 두 곳의 `className` 채우기
 
 > 💡 다 채우면 브라우저에 **똑같은 프로필 카드 두 장**이 보여야 해요. Tailwind 숫자 한 칸은 4px이에요(`w-90` = 360px, `size-14` = 56px).
 
@@ -892,7 +907,7 @@ import TailwindCard from './components/TailwindCard.jsx'; // ← 새로 추가
 힌트만 있어요. 자세한 안내는 `exercises/challenge.md` 를 보세요.
 - Figma: F05에서 만든 `Dark` 모드의 색 값을 변수 창(또는 `Design System` 페이지의 Dark 색 견본)에서 읽어 오세요. `ProfileCard` 인스턴스를 하나 놓고 **Apply variable mode → Dark** 를 주면 어두운 시안도 볼 수 있어요.
 - 코드: `tokens.css` 의 `@theme` **바깥 아래**에 `[data-theme='dark'] { … }` 블록을 만들어 **같은 이름의 색 변수 값만** 바꿔 쓰세요.
-- `App.jsx` 에서 `useState`(Day 13)로 `'light'` / `'dark'` 를 기억하고, 버튼으로 바꾸고, `<main>` 을 감싼 바깥 `<div>` 에 `data-theme={theme}` 를 붙이세요.
+- `App.tsx` 에서 `useState`(Day 13)로 `'light'` / `'dark'` 를 기억하고, 버튼으로 바꾸고, `<main>` 을 감싼 바깥 `<div>` 에 `data-theme={theme}` 를 붙이세요.
 
 정답은 `solutions/` 폴더에 있어요(기본 + 도전이 함께 들어 있어요). **먼저 스스로 끝까지 해 본 다음** 비교하세요.
 
@@ -904,8 +919,8 @@ import TailwindCard from './components/TailwindCard.jsx'; // ← 새로 추가
 |---|---|---|
 | 색·간격이 안 먹는데 **오류가 없음** | `var(--…)` 이름 오타, 또는 `px` 빠짐(`--spacing-lg: 24;`) | F12 → Elements → Styles 에서 그 줄 확인. 철자와 `px` 확인 |
 | Tailwind 클래스가 안 먹는데 **오류가 없음** | 클래스 이름 오타(`bg-primery`), 또는 토큰 이름과 다름 | `tokens.css` 의 `--color-…` 이름과 비교. IntelliSense 확장 사용 |
-| `npm run dev` 가 안 켜지고 터미널에 `error when starting dev server:` … `Cannot find package '@tailwindcss/vite'` | `vite.config.js` 는 고쳤는데 설치를 안 함 | `npm install tailwindcss @tailwindcss/vite` |
-| Step 7 뒤에 카드의 색·간격이 **전부** 사라짐 (`npm run build` 하면 `Unknown at rule: @theme` 경고) | `index.css` 에 `@import 'tailwindcss';` 가 없어서 `@theme` 를 아무도 못 읽음 | Step 6의 `index.css` 첫 줄과 `vite.config.js` 두 곳 다시 확인 |
+| `npm run dev` 가 안 켜지고 터미널에 `error when starting dev server:` … `Cannot find package '@tailwindcss/vite'` | `vite.config.ts` 는 고쳤는데 설치를 안 함 | `npm install tailwindcss @tailwindcss/vite` |
+| Step 7 뒤에 카드의 색·간격이 **전부** 사라짐 (`npm run build` 하면 `Unknown at rule: @theme` 경고) | `index.css` 에 `@import 'tailwindcss';` 가 없어서 `@theme` 를 아무도 못 읽음 | Step 6의 `index.css` 첫 줄과 `vite.config.ts` 두 곳 다시 확인 |
 | 태그가 카드 너비만큼 길게 늘어남 | 세로 flex 자식은 기본으로 stretch | `align-self: flex-start;` (Tailwind `self-start`) |
 | 가격 줄에서 버튼이 가격 옆에 붙음 | 가격에 Fill(`flex: 1`)을 안 줌 | `.price { flex: 1; }` |
 | 제목 위아래가 Figma보다 넓음 | 브라우저 기본 `margin` | `margin: 0;` |
@@ -919,6 +934,7 @@ import TailwindCard from './components/TailwindCard.jsx'; // ← 새로 추가
 - [ ] Hug / Fill / Fixed 를 각각 CSS로 어떻게 쓰는지 말할 수 있다 (특히 세로 flex의 stretch 함정)
 - [ ] `:root` 와 `@theme static` 의 차이를 한 문장으로 설명할 수 있다
 - [ ] Dev Mode의 Inspect 패널에서 값과 토큰 이름을 읽을 수 있다 (Dev Mode 없이 오른쪽 사이드바에서도)
+- [ ] TypeScript 오류 메시지(`파일:줄:칸 - error TS번호: 설명`)에서 어느 파일·어느 줄이 문제인지 찾을 수 있다
 
 ---
 

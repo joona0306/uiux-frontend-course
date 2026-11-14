@@ -6,7 +6,7 @@
 ## 1. 화면 순서 (위 → 아래)
 | 순서 | 레이어 (Figma) | 내용 | 코드에서 |
 |---|---|---|---|
-| 1 | `header` | `MY SHOP` 로고 · 검색창(`상품 이름 검색`) · `장바구니 0` | `components/Header.js` (+ 검색창은 목록과 state를 나눠 써야 해서 목록 컴포넌트 안에 둬도 돼요) |
+| 1 | `header` | `MY SHOP` 로고 · 검색창(`상품 이름 검색`) · `장바구니 0` | `components/Header.tsx` (+ 검색창은 목록과 state를 나눠 써야 해서 목록 컴포넌트 안에 둬도 돼요) |
 | 2 | `filters` | 카테고리 버튼 `전체` `상의` `하의` `신발` `가방` (넘치면 줄바꿈) | 버튼 5개, 고른 것은 채운 모양 |
 | 3 | `result-count` | `8개 상품` (거르면 숫자가 바뀜) | `role="status"` |
 | 4 | `product-list` | ProductCard 8장 | `<ul>` + CSS Grid |
@@ -47,7 +47,7 @@
 | 카드 W | Fill container | 격자 칸을 꽉 채움 (`w-full`) |
 
 ## 5. 데이터와 그림
-- 데이터: `docs/shared/products.json` → 내 프로젝트 `data/products.json` 로 **복사** (바꾸지 않아요)
+- 데이터: `docs/shared/products.json` 의 8개를 내 프로젝트 `data/products.ts` 에 `export const products: Product[] = [ … ];` 로 **그대로 옮겨요**(값은 바꾸지 않아요). `Product` 타입은 `docs/shared/types.ts` 를 프로젝트 맨 위 `types.ts` 로 복사해 `import type { Product } from '@/types'` 로 가져와요. (JSON 파일을 import 하면 `category` 가 그냥 `string` 이 돼서 `Product[]` 에 못 넣어요 — Day 14·23)
 - 그림: `docs/shared/images/` 의 `shirt` `knit` `denim` `chino` `sneakers` `loafer` `crossbag` `tote` (.png) → `public/images/`
 - 코드에서 경로: `/images/shirt.jpg` (앞에 `/`)
 

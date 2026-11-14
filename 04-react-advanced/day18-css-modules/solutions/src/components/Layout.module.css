@@ -25,6 +25,11 @@
   gap: 20px;
 }
 
+.cartCount {
+  color: #1d1d1f;
+  font-size: 15px;
+}
+
 .navLink {
   color: #6e6e73;
   font-size: 15px;

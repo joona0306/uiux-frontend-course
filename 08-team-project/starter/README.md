@@ -18,7 +18,9 @@
 
 ## 기술
 
-Next.js 16 (App Router, JavaScript) · Tailwind CSS 4 · Vercel 배포 · 데이터는 `data/` 폴더의 JSON 파일
+Next.js 16 (App Router, **TypeScript**) · Tailwind CSS 4 · Vercel 배포 · 데이터는 `data/` 폴더의 TypeScript 파일(모양은 `types.ts`)
+
+> 처음 보는 TypeScript 표기는 강의 자료의 `docs/shared/ts-reading.md`(실무 TS 읽기 사전)에서 찾아보세요.
 
 ---
 
@@ -38,7 +40,7 @@ npm run dev
 | 명령 | 하는 일 |
 |---|---|
 | `npm run dev` | 개발 서버 실행. 저장하면 화면이 바로 바뀜 |
-| `npm run build` | 배포용으로 묶어 보기. **PR 올리기 전에 꼭 성공하는지 확인** |
+| `npm run build` | 배포용으로 묶어 보기 + **타입 검사**. **PR 올리기 전에 꼭 성공하는지 확인** (`npm run dev` 는 타입 오류가 있어도 화면이 뜰 수 있어요. 타입 오류는 빌드에서 걸려요) |
 | `npm run lint` | 코드 규칙 검사 |
 
 > 다른 사람이 `package.json` 을 바꾼 PR이 머지되었다면, `git pull` 다음에 `npm install` 을 한 번 더 하세요.
@@ -49,27 +51,39 @@ npm run dev
 
 ```
 app/                  페이지 (폴더 이름 = 주소)
-├─ layout.js          모든 페이지를 감싸는 틀 (헤더 위치)
-├─ page.js            홈  /
+├─ layout.tsx         모든 페이지를 감싸는 틀 (헤더 위치)
+├─ page.tsx           홈  /
 ├─ globals.css        Tailwind 불러오기 + tokens.css 연결
 ├─ tokens.css         디자인 토큰 (@theme static) — 디자인 리드만 수정
 └─ items/
-   ├─ page.js         목록  /items
-   └─ [id]/page.js    상세  /items/1, /items/2 ...
+   ├─ page.tsx        목록  /items
+   └─ [id]/page.tsx   상세  /items/1, /items/2 ...
 components/           여러 페이지에서 같이 쓰는 조각 (주인 1명이 관리)
-├─ Header.js
-├─ Button.js
-└─ Card.js
-data/                 화면에 보여 줄 데이터 (JSON)
-└─ items.json
+├─ Header.tsx
+├─ Button.tsx
+├─ Card.tsx
+├─ CartCount.tsx      헤더의 담은 개수 ('use client') — Context 예시
+└─ AddToCartButton.tsx 상세 페이지의 담기 버튼 ('use client') — Context 예시
+context/              여러 페이지가 함께 쓰는 값 (Context 예시)
+├─ CartContext.ts     값의 모양(CartContextValue) + useCart 훅
+└─ CartProvider.tsx   state 를 가진 Provider ('use client') — app/layout.tsx 에서 {children} 을 감쌈
+data/                 화면에 보여 줄 데이터
+└─ items.ts           예시 데이터 (export const items: Item[])
+types.ts              데이터 한 항목의 모양 (Item) — 다른 파일에서는 import type { Item } from '@/types'
 public/images/        직접 넣는 이미지 파일 → 코드·데이터에서는 "/images/파일이름.png" (public 은 빼고 씀)
 .github/              PR·이슈 양식 (지우지 않기)
+tsconfig.json         TypeScript 설정 (@/ 경로도 여기) — 고치지 않기
+next.config.ts        Next.js 설정 — 고치지 않기
 ```
 
-- **컴포넌트 파일**은 컴포넌트 이름과 같게 **PascalCase**(단어 첫 글자 대문자): `Header.js`, `PlaceCard.js`. `import` 할 때도 대소문자를 똑같이 씁니다.
-- **`app/` 안의 폴더·라우트 파일**은 Next 규칙대로 **영어 소문자와 하이픈(-)**: `app/about-us/page.js`. 폴더 이름이 곧 주소예요.
-- 한 페이지에서만 쓰는 조각은 `components/` 아래에 페이지 이름 폴더를 만들어 둡니다. 예: `components/home/Hero.js`
+- **"이 값은 어디에 둘까"** (Day 15·17·22·23): 서버에서 읽는 데이터 → 서버 컴포넌트 / 공유·북마크할 화면 상태(검색·필터) → 주소(`?category=`) / 한 화면 안의 값(모달 열림, 입력칸) → `useState` / **여러 페이지가 함께 쓰는 브라우저 값**(담은 항목, 찜, 테마) → Context. `context/` 의 `CartProvider` 는 Day 17·23과 같은 모양의 예시이고, 전역 값이 필요 없는 팀은 `context/`, `CartCount`, `AddToCartButton` 과 `layout.tsx`·`Header.tsx`·상세 페이지의 해당 줄을 지워도 돼요. (Zustand 같은 라이브러리는 스타터에 넣지 않았어요.)
+- **파일 확장자**: 화면 코드(JSX)가 있으면 `.tsx`, 없으면 `.ts` (`data/items.ts`, `types.ts`).
+- **컴포넌트 파일**은 컴포넌트 이름과 같게 **PascalCase**(단어 첫 글자 대문자): `Header.tsx`, `PlaceCard.tsx`. `import` 할 때도 대소문자를 똑같이 씁니다.
+- **`app/` 안의 폴더·라우트 파일**은 Next 규칙대로 **영어 소문자와 하이픈(-)**: `app/about-us/page.tsx`. 폴더 이름이 곧 주소예요.
+- 한 페이지에서만 쓰는 조각은 `components/` 아래에 페이지 이름 폴더를 만들어 둡니다. 예: `components/home/Hero.tsx`
 - 예시 페이지 `app/items/` 는 팀 주제에 맞게 **이름을 바꾸거나 지워도 됩니다.** (헤더 메뉴의 주소도 함께 바꾸세요)
+- 데이터 모양을 바꿀 때는 `types.ts` 를 먼저 고치세요. 그러면 고쳐야 할 데이터·페이지에 빨간 줄이 생기고, `npm run build` 도 그 파일과 줄을 알려 줘요.
+- 컴포넌트 props 는 Day 26처럼 함수 바로 위에 `type 이름Props = { … }` 로 적어요. Figma Variant 값은 유니언(`'primary' | 'secondary'`), Text 속성은 `string`, Boolean 속성은 `boolean`.
 
 ## 디자인 토큰
 
