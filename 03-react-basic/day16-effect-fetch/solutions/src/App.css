@@ -1,0 +1,9 @@
+/* Day 16 도전 과제에서 더 쓰는 스타일 — index.css(공통 상품 앱 스타일)는 그대로 두고 여기에만 추가해요. */
+.sort-select {
+  margin-left: auto; /* 버튼 줄 오른쪽 끝으로 */
+  padding: 8px 12px;
+  border: 1px solid #d2d2d7;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 14px;
+}

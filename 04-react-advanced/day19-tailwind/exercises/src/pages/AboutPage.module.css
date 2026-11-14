@@ -1,0 +1,9 @@
+/* Day 18에서 만든 소개 페이지 CSS Module (도전 과제에서 Tailwind로 바꿔 볼 수 있어요) */
+.page {
+  padding: 40px 24px;
+}
+
+.productName {
+  color: crimson;
+  font-weight: 700;
+}

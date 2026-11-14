@@ -1,0 +1,8 @@
+# 강의 자료 저장소: 설치·빌드 결과물은 올리지 않는다
+node_modules/
+dist/
+.next/
+package-lock.json
+AGENTS.md
+.DS_Store
+Thumbs.db

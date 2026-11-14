@@ -1,0 +1,12 @@
+# 운영체제가 만드는 파일
+.DS_Store
+Thumbs.db
+
+# 설치한 패키지 폴더 (React 단원에서 생김)
+node_modules/
+
+# 개인 메모
+memo.txt
+
+# (바꿔보기) 로그 파일 전부
+*.log

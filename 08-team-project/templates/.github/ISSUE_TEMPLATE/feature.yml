@@ -1,0 +1,51 @@
+name: 기능 만들기
+description: 만들 화면이나 기능을 등록합니다. (기능 명세서의 한 줄 = 이슈 하나)
+title: "[기능] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        기능 하나를 **하루~이틀 안에 끝낼 수 있는 크기**로 적어 주세요. 너무 크면 이슈를 나눕니다.
+  - type: textarea
+    id: summary
+    attributes:
+      label: 무엇을 만드나요?
+      description: 사용자 입장에서 한두 문장으로 적어 주세요.
+      placeholder: 예) 사용자가 카테고리 버튼을 누르면 해당 카테고리 카드만 보인다.
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: 우선순위
+      description: 기능 명세서에 적은 우선순위와 같게 고릅니다.
+      options:
+        - "필수 (Must) — 없으면 발표 불가"
+        - "중요 (Should) — 시간이 되면 꼭"
+        - "선택 (Could) — 여유가 있을 때"
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: 화면(페이지) 주소
+      description: 이 기능이 들어갈 페이지 주소를 적어 주세요.
+      placeholder: 예) /places
+  - type: input
+    id: figma
+    attributes:
+      label: Figma 시안 링크
+      description: 해당 프레임을 선택하고 Copy link 로 복사한 주소를 붙여 넣으세요.
+      placeholder: https://www.figma.com/design/...
+  - type: textarea
+    id: done
+    attributes:
+      label: 완료 조건
+      description: 이 조건을 모두 만족하면 "끝"입니다. 리뷰어도 이 목록으로 확인해요.
+      value: |
+        - [ ] 시안과 같은 배치·색·글자 크기로 보인다
+        - [ ] 모바일 폭(375px)에서도 깨지지 않는다
+        - [ ]
+    validations:
+      required: true

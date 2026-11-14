@@ -1,0 +1,63 @@
+/* Day 11 정답 스타일 — 기본 과제 스타일 + 아래쪽에 도전 과제 스타일 */
+body {
+  margin: 0;
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+.my-card {
+  width: 300px;
+  margin: 60px auto 12px;
+  padding: 32px 24px;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e5e5ea;
+}
+
+.card-name { margin: 16px 0 4px; font-size: 22px; }
+
+.card-job { margin: 0; color: #6e6e73; }
+
+.card-career { margin: 12px 0; font-size: 14px; }
+
+.card-email { font-size: 14px; color: #0071e3; text-decoration: none; }
+
+.card-footer { margin: 0; text-align: center; font-size: 12px; color: #6e6e73; }
+
+/* ===== 도전 과제: 포트폴리오 표지 카드 ===== */
+.cover {
+  width: 300px;
+  margin: 40px auto 60px;
+  padding: 48px 24px;
+  text-align: center;
+  background: #1d1d1f;
+  color: #ffffff;
+  border-radius: 16px;
+}
+
+.cover-year { margin: 0; font-size: 14px; color: #a1a1a6; }
+
+.cover-title { margin: 8px 0; font-size: 36px; letter-spacing: 4px; }
+
+.cover-subtitle { margin: 0 0 24px; font-size: 14px; }
+
+.cover-links { display: flex; justify-content: center; gap: 8px; }
+
+.cover-link {
+  padding: 8px 16px;
+  border: 1px solid #ffffff;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 14px;
+  text-decoration: none;
+}

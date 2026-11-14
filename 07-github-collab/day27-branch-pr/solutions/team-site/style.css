@@ -1,0 +1,61 @@
+/* 우리 조 소개 사이트 공통 스타일 — 팀원 모두 이 파일을 함께 써요 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  color: #222;
+  background: #f7f7f8;
+}
+
+.header {
+  padding: 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.header h1 {
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+
+.menu {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  color: #3b5bdb;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+.content {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.profile-card {
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.profile-card h2 {
+  margin: 0 0 4px;
+}
+
+.role {
+  margin: 0 0 12px;
+  color: #666;
+}

@@ -1,0 +1,79 @@
+/* Day 13 에서 쓰는 전체 스타일 — 오늘 주제는 CSS 가 아니라서 통째로 복사해 src/index.css 에 붙여 넣어요. */
+body {
+  margin: 0;
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+
+/* 페이지 전체 — 다크 모드일 때는 .page.dark 가 돼요 */
+.page {
+  min-height: 100vh;
+  padding: 40px 24px;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  transition: background 0.3s, color 0.3s;
+}
+
+.page.dark {
+  background: #1d1d1f;
+  color: #f5f5f7;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.section {
+  max-width: 720px;
+  margin: 24px auto 0;
+  padding: 20px;
+  border-radius: 12px;
+  background: rgba(127, 127, 127, 0.12);
+}
+
+.section h2 { margin: 0 0 12px; font-size: 18px; }
+
+/* 카운터 */
+.counter-number { margin: 0 0 12px; font-size: 48px; font-weight: 700; }
+
+.counter-buttons { display: flex; gap: 8px; }
+
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #0071e3;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-light { background: #e5e5ea; color: #1d1d1f; }
+
+/* 좋아요 버튼 */
+.like-btn {
+  margin-right: 8px;
+  padding: 8px 14px;
+  border: 1px solid #d2d2d7;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1d1d1f;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.like-btn.is-liked { border-color: #ff3b30; color: #ff3b30; }
+
+/* 다크 모드 버튼 */
+.theme-btn {
+  padding: 8px 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}

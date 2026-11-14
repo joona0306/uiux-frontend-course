@@ -1,0 +1,41 @@
+/* 디자인 토큰 — Figma Variables와 Text styles를 CSS 변수로 옮긴 파일 */
+
+/* ===== Step 1. 토큰 파일 만들기 ===== */
+/* ===== Step 7. :root를 @theme로 바꾸기 ===== */
+/* Step 1에서는 첫 줄이 `:root {` 였어요. Step 7에서 `@theme static {` 으로 바꿨어요.
+   @theme 안에 쓴 변수는 Tailwind 클래스(bg-primary, p-lg …)도 만들어 주고, :root 변수로도 출력돼요.
+   기본(@theme)은 쓰인 변수만 출력하고, static 을 붙이면 안 쓰인 변수까지 전부 출력해요.
+   그래서 어디서 var(--…) 로 꺼내 써도 안심이에요. */
+@theme static {
+  /* 색 — Figma: color/... */
+  --color-primary: #2563eb;
+  --color-primary-subtle: #eff6ff;
+  --color-on-primary: #ffffff;
+  --color-text: #111827;
+  --color-text-muted: #6b7280;
+  --color-surface: #ffffff;
+  --color-background: #f3f4f6;
+  --color-border: #e5e7eb;
+
+  /* 간격 — Figma: space/... (단위 px) */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+
+  /* 모서리 — Figma: radius/... */
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* 글꼴 — Figma: Text styles (크기 / 줄 높이) */
+  --font-sans: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --text-title: 20px;
+  --text-title--line-height: 28px;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-label: 14px;
+  --text-label--line-height: 20px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+}

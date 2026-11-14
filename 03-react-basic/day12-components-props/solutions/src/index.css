@@ -1,0 +1,93 @@
+/* Day 12 정답 스타일 — 기본 과제 스타일 + 아래쪽에 도전 과제 스타일 */
+body {
+  margin: 0;
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+/* Button */
+.btn {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid #1d1d1f;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-primary { background: #1d1d1f; color: #ffffff; }
+
+.btn-secondary { background: #ffffff; color: #1d1d1f; }
+
+/* PlanCard */
+.plan-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.plan-card {
+  width: 240px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.plan-name { margin: 0; font-size: 18px; }
+
+.plan-price { margin: 8px 0 16px; font-size: 24px; font-weight: 700; }
+
+.plan-features {
+  min-height: 60px;
+  margin: 0 0 16px;
+  padding-left: 18px;
+  font-size: 14px;
+  color: #6e6e73;
+}
+
+/* ===== 도전 과제: 팀원 소개 카드 ===== */
+.team-title { margin: 40px 0 16px; }
+
+.team-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.profile-card {
+  width: 200px;
+  padding: 24px 16px;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.profile-image {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e5e5ea;
+}
+
+.profile-name { margin: 12px 0 4px; font-size: 16px; }
+
+.profile-job { margin: 4px 0 0; font-size: 14px; color: #6e6e73; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #0071e3;
+  color: #ffffff;
+  font-size: 12px;
+}

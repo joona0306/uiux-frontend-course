@@ -1,0 +1,64 @@
+/* Day 25 기본 과제 정답 — Figma 프레임 "ProfileCard" */
+
+.card {
+  /* TODO 3. Horizontal Auto layout = display: flex (방향 기본값이 row 라서 flex-direction 생략 가능) */
+  display: flex;
+  align-items: center;                   /* 정렬: 세로 가운데 */
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  width: 360px;                          /* Width: Fixed 360 */
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.avatar {
+  /* TODO 4. 안쪽 글자를 가운데 두는 Auto layout — 가로·세로 모두 center */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;                        /* Fixed — 공간이 좁아도 56 을 지켜요 (flex 자식은 기본으로 줄어들 수 있어요) */
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  font-size: var(--text-title);
+  font-weight: 700;
+}
+
+.info {
+  /* TODO 5. Vertical + Fill container(가로 방향 부모 안이라 flex: 1) */
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  flex: 1;
+}
+
+.name {
+  margin: 0;
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+  font-weight: 700;
+}
+
+.job {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+.button {
+  /* TODO 6. Hug 는 width 를 안 쓰면 돼요. 가로 방향 부모 안이라 높이도 늘어나지 않아요(align-items: center 덕분) */
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}

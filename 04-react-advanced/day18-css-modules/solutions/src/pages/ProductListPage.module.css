@@ -1,0 +1,88 @@
+/* ===== Step 6. 목록 페이지에 CSS Modules 적용하기 ===== */
+.toolbar {
+  padding: 16px 24px 0;
+}
+
+.search {
+  width: 240px;
+  padding: 10px 14px;
+  border: 1px solid #d2d2d7;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  padding: 16px 24px 0;
+}
+
+.filterBtn {
+  padding: 8px 16px;
+  border: 1px solid #d2d2d7;
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* 선택된 버튼에만 filterBtn과 "함께" 붙는 class */
+.isActive {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
+
+.resultCount {
+  margin: 12px 24px 0;
+  font-size: 14px;
+  color: #6e6e73;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0;
+  padding: 16px 24px 40px;
+  list-style: none;
+}
+
+.empty {
+  padding: 40px 24px;
+  text-align: center;
+  color: #6e6e73;
+}
+
+/* ===== 도전 과제 — 보기 전환 ===== */
+.listHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 24px 0;
+}
+
+/* listHeader 안에서는 바깥 여백이 필요 없어요. class 2개짜리 선택자라 .resultCount의 margin을 덮어써요 */
+.listHeader .resultCount {
+  margin: 0;
+}
+
+.viewBtn {
+  padding: 6px 12px;
+  border: 1px solid #d2d2d7;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.listView {
+  flex-direction: column;
+}
+
+/* 카드(li)는 ProductCard.module.css의 class라 이름으로 못 불러요 → 태그 선택자.
+   .listView li (class 1 + 태그 1)가 .card (class 1)보다 점수가 높아서 width를 덮어써요. */
+.listView li {
+  width: 100%;
+  max-width: 480px;
+}

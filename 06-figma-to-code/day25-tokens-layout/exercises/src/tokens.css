@@ -1,0 +1,39 @@
+/* Day 25 기본 과제 — 디자인 토큰
+   README "실습 과제"의 Figma 값 표를 보고 TODO 를 채우세요.
+   TODO 줄은 지우지 말고, 그 아래 빈 줄에 쳐요. */
+@theme static {
+  /* 색 — Figma: color/... */
+  --color-primary: #2563eb;
+  --color-on-primary: #ffffff;
+  --color-text: #111827;
+  --color-text-muted: #6b7280;
+  --color-surface: #ffffff;
+  --color-background: #f3f4f6;
+  /* TODO 1. 빠진 색 토큰 두 개를 추가하세요.
+     Figma 이름 color/primary-subtle → CSS 이름 --color-primary-subtle
+     Figma 이름 color/border         → CSS 이름 --color-border  (값은 README 표에서) */
+
+
+  /* 간격 — Figma: space/... */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+
+  /* 모서리 — Figma: radius/... */
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  /* TODO 2. Figma radius/full (9999) 을 --radius-full 로 추가하세요. 단위 px 를 잊지 마세요. */
+
+
+  /* 글꼴 — Figma: Text styles */
+  --font-sans: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --text-title: 20px;
+  --text-title--line-height: 28px;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-label: 14px;
+  --text-label--line-height: 20px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+}

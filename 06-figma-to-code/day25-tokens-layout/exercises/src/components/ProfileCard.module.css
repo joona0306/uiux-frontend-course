@@ -1,0 +1,39 @@
+/* Day 25 기본 과제 — Figma 프레임 "ProfileCard" 를 CSS로 옮기기
+   README 의 Figma 값 표를 보고, 값은 꼭 var(--토큰이름) 으로 쓰세요. (숫자를 직접 쓰는 건 width/height 만) */
+
+.card {
+  /* TODO 3. Auto layout: Horizontal, 정렬 세로 가운데, Gap space/md, Padding space/md, Width Fixed 360
+     + Fill color/surface, Stroke 1 color/border, Corner radius radius/lg */
+}
+
+.avatar {
+  /* TODO 4. Width·Height Fixed 56, 글자를 가로·세로 가운데(안쪽 Auto layout), 줄어들지 않게(flex-shrink: 0)
+     + Fill color/primary-subtle, 글자색 color/primary, Corner radius radius/full */
+  font-size: var(--text-title);
+  font-weight: 700;
+}
+
+.info {
+  /* TODO 5. Auto layout: Vertical, Gap space/xs, Width Fill container */
+}
+
+.name {
+  margin: 0;
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+  font-weight: 700;
+}
+
+.job {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+.button {
+  /* TODO 6. Hug contents, Padding 위아래 space/sm · 좌우 space/md, Corner radius radius/md
+     + Fill color/surface, Stroke 1 color/primary, 글자색 color/primary, Text style Label(굵게) */
+  font-family: inherit;
+  cursor: pointer;
+}

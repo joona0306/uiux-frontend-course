@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>JS Day 06 정답 — 상품 상세</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>린넨 셔츠</h1>
+    <button class="theme-btn" type="button">🌙 다크 모드</button>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h2>수량</h2>
+      <div class="quantity">
+        <button class="qty-btn minus-btn" type="button">−</button>
+        <span class="qty-number">1</span>
+        <button class="qty-btn plus-btn" type="button">+</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="tabs">
+        <button class="tab-btn is-active" type="button">상품 정보</button>
+        <button class="tab-btn" type="button">리뷰</button>
+        <button class="tab-btn" type="button">배송</button>
+      </div>
+      <div class="tab-panel"><p>시원한 린넨 100% 셔츠예요.</p></div>
+      <div class="tab-panel" hidden>
+        <form class="review-form">
+          <input class="review-input" type="text" maxlength="50" placeholder="리뷰를 남겨 주세요 (50자 이내)">
+          <p class="char-count">0/50</p>
+          <button class="submit-btn" type="submit">등록</button>
+        </form>
+        <p class="review-message"></p>
+        <ul class="review-list"></ul>
+      </div>
+      <div class="tab-panel" hidden><p>5만 원 이상 무료 배송, 2~3일 걸려요.</p></div>
+    </section>
+  </main>
+
+  <script src="exercise.js"></script>
+</body>
+</html>

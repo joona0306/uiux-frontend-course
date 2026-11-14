@@ -1,0 +1,34 @@
+<!-- 상품 카드 목록 앱 화면 구조(사양). Day 08과 Day 16이 같은 구조·클래스 이름을 쓴다. -->
+<header class="header">
+  <h1>MY SHOP</h1>
+  <input class="search" type="text" placeholder="상품 이름 검색">
+</header>
+
+<nav class="filters">
+  <button class="filter-btn is-active" type="button">전체</button>
+  <button class="filter-btn" type="button">상의</button>
+  <button class="filter-btn" type="button">하의</button>
+  <button class="filter-btn" type="button">신발</button>
+  <button class="filter-btn" type="button">가방</button>
+</nav>
+
+<!-- Day 08 index.html은 처음 글자를 "불러오는 중..."으로 두고, 데이터를 받은 뒤 "8개 상품"으로 바꾼다 -->
+<p class="result-count">8개 상품</p>
+
+<ul class="product-list">
+  <!-- 상품 1개 = 카드 1개 -->
+  <li class="product-card">
+    <!-- 이미지 경로: JavaScript 단원(Day 05~08)은 images/shirt.png, React·Next 단원은 /images/shirt.png -->
+    <img class="product-image" src="images/shirt.png" alt="린넨 셔츠">
+    <div class="product-info">
+      <span class="product-category">상의</span>
+      <h2 class="product-name">린넨 셔츠</h2>
+      <p class="product-price">39,000원</p>
+    </div>
+    <!-- liked가 false면 ♡, true면 ♥ -->
+    <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+  </li>
+</ul>
+
+<!-- 거른 결과가 0개일 때만 보인다. Day 08은 처음부터 hidden 속성을 붙여 숨겨 두고 JS로 켠다(<p class="empty" hidden>) -->
+<p class="empty">조건에 맞는 상품이 없어요.</p>

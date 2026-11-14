@@ -1,0 +1,74 @@
+/* ===== Step 3. 카드 바깥 틀 — Auto Layout을 flex로 ===== */
+.card {
+  display: flex;                         /* Auto layout 켜기 (Shift + A) */
+  flex-direction: column;                /* 방향: Vertical */
+  gap: var(--spacing-md);                /* Gap: space/md (16) */
+  padding: var(--spacing-lg);            /* Padding: space/lg (24) */
+  width: 320px;                          /* Width: Fixed 320 */
+  background: var(--color-surface);      /* Fill: color/surface */
+  border: 1px solid var(--color-border); /* Stroke: color/border, 1 */
+  border-radius: var(--radius-lg);       /* Corner radius: radius/lg */
+}
+
+.image {
+  display: block;
+  width: 100%;                           /* Width: Fill container */
+  height: 160px;                         /* Height: Fixed 160 */
+  object-fit: cover;                     /* 사진 비율을 지키며 꽉 채우기 */
+  border-radius: var(--radius-md);
+  background: var(--color-background);   /* 사진이 안 뜰 때 보이는 회색 */
+}
+
+/* ===== Step 4. 카드 안쪽 글자 — 텍스트 스타일 옮기기 ===== */
+.tag {
+  align-self: flex-start;                /* Hug — 세로 방향 부모 안에서 옆으로 늘어나지 않게 */
+  padding: var(--spacing-xs) var(--spacing-sm); /* 위아래 4, 좌우 8 */
+  border-radius: var(--radius-full);
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  font-size: var(--text-caption);        /* Text style: Caption */
+  line-height: var(--text-caption--line-height);
+  font-weight: 700;
+}
+
+.title {
+  margin: 0;                             /* 브라우저 기본 여백 없애기 — Figma엔 없던 값 */
+  font-size: var(--text-title);          /* Text style: Title */
+  line-height: var(--text-title--line-height);
+  font-weight: 700;
+}
+
+.description {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-body);           /* Text style: Body */
+  line-height: var(--text-body--line-height);
+}
+
+/* ===== Step 5. 가격 줄 — Fill과 Hug 옮기기 ===== */
+.footer {
+  display: flex;                         /* 방향: Horizontal (flex-direction 기본값 row) */
+  align-items: center;                   /* 정렬: 세로 가운데 */
+  gap: var(--spacing-sm);                /* Gap: space/sm (8) */
+  /* Width: Fill container — 세로 방향 부모(.card) 안의 자식은 기본으로 가로를 꽉 채워요 */
+}
+
+.price {
+  flex: 1;                               /* Width: Fill container — 남는 가로 공간을 모두 차지 */
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+}
+
+.button {
+  /* Width/Height: Hug contents — 아무것도 안 쓰면 글자 크기만큼 */
+  padding: var(--spacing-sm) var(--spacing-md); /* 위아래 8, 좌우 16 */
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: inherit;                  /* 버튼은 글꼴을 물려받지 않아서 직접 지정 */
+  font-size: var(--text-label);          /* Text style: Label */
+  line-height: var(--text-label--line-height);
+  font-weight: 700;
+  cursor: pointer;
+}

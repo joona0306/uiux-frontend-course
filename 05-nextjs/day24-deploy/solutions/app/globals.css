@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* ===== Step 1. 브랜드 색을 테마로 등록하기 ===== */
+/* --color-이름 으로 등록하면 text-이름, bg-이름, border-이름 클래스가 생겨요. */
+@theme {
+  --color-brand: #2563eb;
+  --color-brand-soft: #eff6ff;
+}
+
+/* ===== Step 2. 글꼴을 Tailwind와 연결하기 ===== */
+/* layout.js 에서 만든 글꼴 변수(--font-noto-sans-kr)를 Tailwind 의 기본 글꼴(font-sans)로 */
+@theme inline {
+  --font-sans: var(--font-noto-sans-kr);
+}

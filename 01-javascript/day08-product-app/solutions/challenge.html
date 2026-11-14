@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Day 08 도전 정답 — 정렬·좋아요만 보기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 화면 구조와 클래스 이름은 Day 16(React)과 똑같아요 -->
+  <header class="header">
+    <h1>MY SHOP</h1>
+    <!-- 도전 과제용: 좋아요한 상품 개수 -->
+    <span class="like-total">♥ 0</span>
+    <input class="search" type="text" placeholder="상품 이름 검색">
+  </header>
+
+  <nav class="filters">
+    <button class="filter-btn is-active" type="button">전체</button>
+    <button class="filter-btn" type="button">상의</button>
+    <button class="filter-btn" type="button">하의</button>
+    <button class="filter-btn" type="button">신발</button>
+    <button class="filter-btn" type="button">가방</button>
+  </nav>
+
+  <!-- 도전 과제용: 정렬과 좋아요만 보기 (두 번째 줄) -->
+  <div class="filters">
+    <select class="sort-select search">
+      <option value="default">기본순</option>
+      <option value="low">낮은 가격순</option>
+      <option value="high">높은 가격순</option>
+    </select>
+    <button class="filter-btn liked-only-btn" type="button">♥ 좋아요만</button>
+  </div>
+
+  <p class="result-count">불러오는 중...</p>
+
+  <!-- 카드는 JS 의 render() 가 그려요 -->
+  <ul class="product-list"></ul>
+
+  <!-- 거른 결과가 0개일 때만 보여요 (처음엔 숨김) -->
+  <p class="empty" hidden>조건에 맞는 상품이 없어요.</p>
+
+  <script type="module" src="challenge.js"></script>
+</body>
+</html>

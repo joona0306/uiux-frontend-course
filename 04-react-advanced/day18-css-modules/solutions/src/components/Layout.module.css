@@ -1,0 +1,37 @@
+/* ===== Step 7. NavLink에 CSS Modules 적용하기 ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e5ea;
+}
+
+.logo {
+  margin: 0;
+  font-size: 22px;
+}
+
+/* .logo 안의 a 태그. 태그 이름 선택자는 module에서도 그대로 쓸 수 있어요. */
+.logo a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.navLink {
+  color: #6e6e73;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.active {
+  color: #1d1d1f;
+  font-weight: 700;
+}

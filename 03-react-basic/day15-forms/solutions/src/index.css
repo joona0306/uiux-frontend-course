@@ -1,0 +1,86 @@
+/* Day 15 정답 스타일 — 기본 과제 스타일 + 아래쪽에 도전 과제 스타일 */
+body {
+  margin: 0;
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.page h1 { margin: 0 0 4px; }
+
+.summary { margin: 0 0 20px; color: #6e6e73; font-size: 14px; }
+
+/* 입력 폼 */
+.guest-form { display: flex; flex-direction: column; gap: 8px; }
+
+.guest-input,
+.guest-textarea {
+  padding: 10px 14px;
+  border: 1px solid #d2d2d7;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.guest-textarea { min-height: 80px; resize: vertical; }
+
+.btn {
+  align-self: flex-end;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #0071e3;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* 목록 */
+.guest-list { margin: 20px 0 0; padding: 0; list-style: none; }
+
+.guest-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  padding: 12px 16px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.guest-name { font-size: 14px; }
+
+.guest-message { margin: 4px 0 0; white-space: pre-wrap; }
+
+.delete-btn {
+  border: none;
+  background: none;
+  color: #ff3b30;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* ===== 도전 과제 ===== */
+.char-count { margin: 0; text-align: right; font-size: 12px; color: #6e6e73; }
+
+.char-count.is-over { color: #ff3b30; }
+
+.btn:disabled { background: #d2d2d7; cursor: not-allowed; }
+
+.guest-actions { display: flex; gap: 4px; flex-shrink: 0; }
+
+.like-btn {
+  border: 1px solid #d2d2d7;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #ff3b30;
+  font-size: 13px;
+  cursor: pointer;
+}

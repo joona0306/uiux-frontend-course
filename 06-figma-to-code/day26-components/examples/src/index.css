@@ -1,0 +1,9 @@
+/* ===== Step 1. 토큰과 Tailwind 준비하기 ===== */
+@import 'tailwindcss';
+@import './tokens.css';
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-background);
+  color: var(--color-text);
+}

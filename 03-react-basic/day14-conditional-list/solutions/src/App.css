@@ -1,0 +1,19 @@
+/* Day 14 정답에서 더 쓰는 스타일 — index.css(공통 상품 앱 스타일)는 그대로 두고 여기에만 추가해요. */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e8f2ff;
+  color: #0071e3;
+  font-size: 12px;
+}
+
+/* ===== 도전 과제: 카테고리별 보기 ===== */
+.category-sections {
+  margin-top: 24px;
+  border-top: 1px solid #e5e5ea;
+}
+
+.category-sections-title { margin: 24px 24px 0; font-size: 20px; }
+
+.category-title { margin: 16px 24px 0; font-size: 16px; color: #6e6e73; }

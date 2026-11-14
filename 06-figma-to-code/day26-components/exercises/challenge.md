@@ -1,0 +1,33 @@
+# Day 26 도전 과제 — Boolean 속성과 Instance swap 속성 옮기기
+
+기본 과제를 끝낸 `exercises/` 프로젝트에 이어서 합니다. TODO는 없어요. 힌트를 보고 직접 설계해 보세요.
+
+## ① Boolean 속성 → `showImage` prop
+**Figma**
+- `ProjectCard` 메인 컴포넌트를 선택 → 오른쪽 사이드바 **Properties** 옆 **+** → **Boolean** → 이름 `showImage`, 기본값 `true` → **Create property**.
+- 이미지 레이어를 선택하고, 오른쪽 사이드바에서 레이어 **보이기(눈) 설정 근처의 속성 연결 아이콘**을 눌러 `showImage` 를 연결해 보세요. (아이콘 위치는 Figma 버전에 따라 조금 달라요. 마우스를 올리면 이름이 나와요.) 인스턴스에서 스위치를 끄면 이미지가 사라지면 성공. (Figma 공식 도움말 기준, Boolean 속성은 **레이어 보이기/숨기기**에만 쓸 수 있어요.)
+
+**코드** 힌트
+1. `ProjectCard` 의 props에 `showImage` 를 추가하고 기본값을 `true` 로 하세요. (Figma 기본값과 같게)
+2. `<img … />` 를 `{showImage && ( … )}` 로 감싸세요. (Day 14 조건부 렌더링)
+3. `App.jsx` 에서 `useState(true)` 로 `showImage` 를 만들고, 헤더에 `Button`(secondary, sm)을 놓아 누를 때마다 `true` ↔ `false` 가 바뀌게 하세요. (`!` 는 참/거짓 뒤집기)
+4. 모든 `ProjectCard` 에 `showImage={showImage}` 를 넘기세요.
+
+## ② Instance swap 속성 → `icon` prop
+**Figma**
+- `Button` 안 글자 오른쪽에 작은 아이콘(예: `→` 글자를 컴포넌트로 만든 `Icon/arrow`)을 넣고, **Properties** 옆 **+** → **Instance swap** 으로 `icon` 속성을 만들어 연결해 보세요. 인스턴스에서 다른 아이콘 컴포넌트로 바꿀 수 있으면 성공.
+- 아이콘이 없는 버튼도 있어야 하니, ①처럼 Boolean 속성 `showIcon` 을 함께 쓰는 경우가 많아요.
+
+**코드** 힌트
+1. `Button` 의 props에 `icon` 을 추가하세요. (기본값 없음 → 안 넘기면 `undefined`)
+2. `{children}` 뒤에 `{icon && <span aria-hidden="true">{icon}</span>}` 처럼 **있을 때만** 그리세요. `aria-hidden` 은 화면 낭독기가 화살표를 읽지 않게 하는 속성이에요.
+3. 글자와 아이콘 사이 간격은 버튼 className에 `inline-flex items-center justify-center gap-xs` 를 더해 Auto layout처럼 만드세요.
+4. `ProjectCard` 의 `자세히 보기` 버튼에 `icon="→"` 를 넘겨 보세요.
+
+> 💡 Figma Instance swap은 "안에 든 컴포넌트를 통째로 바꾸기"예요. React에서는 글자뿐 아니라 `icon={<MyIcon />}` 처럼 **컴포넌트 자체**를 prop으로 넘길 수도 있어요. 오늘은 간단히 글자 하나로 해 봅니다.
+
+## 확인
+- 헤더 버튼을 누르면 카드 3장의 이미지가 한꺼번에 사라졌다 나타난다.
+- `자세히 보기 →` 처럼 화살표가 보이고, 다른 버튼에는 화살표가 없다.
+
+정답: `solutions/src/components/ProjectCard.jsx`, `solutions/src/components/Button.jsx`, `solutions/src/App.jsx`

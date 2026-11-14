@@ -1,0 +1,17 @@
+/* Day 18 기본 과제 — 상세 페이지 전용 CSS Module */
+
+/* TODO 1. src/App.css 의 상세 페이지 규칙(.page ~ .back-link)을 여기로 옮기세요.
+   이름은 짧은 camelCase로 바꿔요. 아래 표대로 하면 정답과 같아져요.
+     App.css / index.css      →  이 파일
+     .page                    →  .page
+     .detail                  →  .detail
+     .detail-image            →  .image
+     .detail-info             →  .info
+     .product-category (index.css) → .category
+     .detail-name             →  .name
+     .detail-price            →  .price
+     .detail-like             →  .likeBtn
+     .back-link               →  .backLink
+   그리고 새 class 하나를 더 만드세요.
+     .liked  →  background: #ff3b30; color: #ffffff;   (좋아요한 상태의 버튼) */
+

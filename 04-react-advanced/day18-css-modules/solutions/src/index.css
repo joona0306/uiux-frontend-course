@@ -1,0 +1,11 @@
+/* TODO 6. .product-category까지 옮겨서, 이제 정말 전역 규칙만 남았어요. */
+/* 전역 CSS에는 "앱 전체에 한 번만" 적용할 것만 남겨요.
+   컴포넌트 모양은 각 컴포넌트의 .module.css 로 옮겼어요. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+}

@@ -1,0 +1,6 @@
+/* ===== Step 6. className과 닫는 태그 ===== */
+/* className="box" 가 제대로 붙었는지 눈으로 확인하는 스타일 */
+.box {
+  padding: 20px;
+  border: 2px dashed #aa3bff;
+}

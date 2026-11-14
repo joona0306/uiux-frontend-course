@@ -1,0 +1,10 @@
+/* ===== Step 2. 첫 CSS Module 만들기 ===== */
+/* 이 파일의 class는 AboutPage에서만 쓰여요. 다른 화면의 이름과 겹쳐도 괜찮아요. */
+.page {
+  padding: 40px 24px;
+}
+
+.productName {
+  color: crimson;
+  font-weight: 700;
+}

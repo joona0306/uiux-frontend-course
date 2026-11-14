@@ -1,0 +1,3 @@
+/* ===== Step 2. 기본 스타일 정리하기 ===== */
+/* Tailwind만 불러오고, create-next-app이 넣어 둔 나머지 스타일은 지웠어요. */
+@import "tailwindcss";

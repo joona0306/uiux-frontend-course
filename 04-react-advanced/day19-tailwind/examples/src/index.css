@@ -1,0 +1,14 @@
+/* ===== Step 2. Tailwind 불러오고 첫 클래스 써 보기 ===== */
+/* 이 한 줄이 Tailwind의 모든 유틸리티 클래스와 기본 초기화(Preflight)를 불러와요. 맨 위에 둬요. */
+@import "tailwindcss";
+
+/* 앱 전체에 한 번만 적용할 것 (Day 18과 같음) */
+body {
+  margin: 0;
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+/* 상세 페이지가 아직 이 이름을 써요. 기본 과제에서 상세 페이지를 바꾼 뒤 지워요. */
+.product-category { font-size: 12px; color: #6e6e73; }
