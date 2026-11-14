@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JS 종합 복습 실습 — 장바구니</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+  <header class="header">
+    <h1>MY SHOP</h1>
+    <span class="cart-badge">장바구니 0</span>
+  </header>
+
+  <p class="result-count">불러오는 중...</p>
+
+  <div class="shop-layout">
+    <ul class="product-list"></ul>
+
+    <aside class="cart" aria-label="장바구니">
+      <h2>장바구니</h2>
+      <ul class="cart-list"></ul>
+      <p class="cart-empty">장바구니가 비어 있어요.</p>
+      <p class="cart-total"></p>
+      <button class="clear-btn" type="button">장바구니 비우기</button>
+    </aside>
+  </div>
+
+  <script type="module" src="exercise.js"></script>
+</body>
+</html>

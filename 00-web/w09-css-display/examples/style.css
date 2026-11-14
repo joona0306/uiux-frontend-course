@@ -1,0 +1,147 @@
+/* W09 따라 치기 완성본
+   막혔을 때 내 코드와 한 줄씩 비교하는 용도예요. 복사하지 말고 직접 쳐 보세요!
+   뒤 Step에서 이미 있는 규칙 { } 안에 줄을 더한 곳은, 그 줄 끝에 Step 번호를 적어 두었어요. */
+
+/* ===== Step 1. 배경색 칠하기 ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  color: #111827;
+  background-color: #f3f4f6;
+}
+
+.notice {
+  margin: 0;
+  padding: 8px 24px;
+  text-align: center;
+  color: #2563eb;
+  background-color: #eff6ff;
+}
+
+/* ===== Step 2. 배경 이미지 깔기 ===== */
+.banner {
+  height: 240px;
+  padding: 24px;
+  background-color: #111827; /* 그림을 못 불러올 때 대신 보이는 색 */
+  background-image: url('images/landscape.png');
+  background-repeat: no-repeat;
+  background-size: cover; /* Step 3 — 빈틈없이 덮기(넘치는 부분은 잘림) */
+  background-position: center; /* Step 3 — 가운데를 기준으로 */
+}
+
+/* ===== Step 3. 배경 이미지 꽉 채우기 ===== */
+
+/* (background-size, background-position 두 줄은 위 .banner 안에 더했어요) */
+.banner-title {
+  margin: 0;
+  padding: 8px 16px;
+  font-size: 1.5rem;
+  color: #fff;
+  background-color: rgb(0 0 0 / 50%); /* 반투명 검정 — 사진 위 글자를 읽기 쉽게 */
+}
+
+/* ===== Step 4. inline 요소에 너비 주어 보기 ===== */
+.product-category {
+  width: 80px; /* Step 4에서는 span이 inline이라 이 줄이 무시됐어요 */
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  color: #2563eb;
+  background-color: #eff6ff;
+  display: inline-block; /* Step 5 — 이제 width·위아래 padding이 제대로 먹어요 */
+  text-align: center; /* Step 5 */
+  border-radius: 9999px; /* Step 8 — 양 끝이 반원인 알약 모양 */
+}
+
+/* ===== Step 5. inline-block으로 바꾸기 ===== */
+
+/* (display, text-align 두 줄은 위 .product-category 안에 더했어요) */
+.content {
+  padding: 24px;
+}
+
+.product-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-card {
+  display: inline-block; /* 카드를 옆으로 나란히 (W10에서 flex로 바꿔요) */
+  width: 220px;
+  margin: 0 16px 16px 0;
+  vertical-align: top; /* 카드 윗선을 맞춰요 */
+  background-color: #fff;
+  border-radius: 16px; /* Step 8 */
+  overflow: hidden; /* Step 8 — 사진의 네모 모서리를 카드 곡선에 맞춰 잘라요 */
+  box-shadow: 0 1px 4px rgb(0 0 0 / 8%); /* Step 9 */
+}
+
+.product-info {
+  padding: 16px;
+}
+
+.product-name {
+  margin: 8px 0 4px;
+  font-size: 1rem;
+}
+
+.product-price {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ===== Step 6. display: none으로 숨기기 ===== */
+.empty {
+  display: none; /* 자리까지 통째로 사라져요 */
+}
+
+/* ===== Step 7. overflow로 넘치는 글 다루기 ===== */
+.review {
+  max-width: 480px;
+  height: 120px;
+  padding: 16px;
+  background-color: #fff;
+  overflow: auto; /* 넘칠 때만 스크롤 막대 */
+  border-radius: 8px; /* Step 8 */
+}
+
+.review p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ===== Step 8. border-radius로 모서리 둥글게 ===== */
+
+/* (.product-card, .product-category, .review 안에도 한 줄씩 더했어요) */
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%; /* 정사각형에 50% = 동그라미 */
+  float: left; /* Step 11 — 왼쪽으로 띄우면 글이 오른쪽을 감싸며 흘러요 */
+  margin-right: 16px; /* Step 11 */
+}
+
+/* ===== Step 9. box-shadow로 그림자 넣기 ===== */
+
+/* (.product-card 안에 box-shadow 한 줄을 더했어요) */
+.product-card:hover {
+  box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+}
+
+/* ===== Step 10. object-fit으로 사진 꽉 채우기 ===== */
+.product-image {
+  display: block; /* 사진 아래 작은 틈 없애기 */
+  width: 100%;
+  height: 160px;
+  object-fit: cover; /* 비율을 지키며 상자를 꽉 채우고, 넘치는 부분은 잘라요 */
+}
+
+/* ===== Step 11. 예전 방식 float으로 글 흐르게 하기 ===== */
+
+/* (float, margin-right 두 줄은 위 .avatar 안에 더했어요) */

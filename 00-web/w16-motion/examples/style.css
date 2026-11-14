@@ -1,0 +1,69 @@
+/* W16 따라 치기 완성본 — 막혔을 때 내 코드와 한 줄씩 비교하는 용도예요. */
+
+/* ===== Step 2. transition으로 부드럽게 ===== */
+
+/* Step 2 는 Step 1 규칙 "위에" 쳤어요. 기본 모양(.filter-btn) → 상태(:hover) 순서로 두면 읽기 쉬워요. */
+.filter-btn {
+  transition: border-color 0.2s ease;
+}
+
+/* ===== Step 1. hover로 테두리 색 바꾸기 ===== */
+.filter-btn:hover {
+  border-color: #2563eb;
+}
+
+/* ===== Step 3. transform으로 카드 띄우기 ===== */
+.product-card {
+  transition: transform 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ===== Step 4. scale로 하트 키우기 ===== */
+.like-btn {
+  transition: transform 0.15s ease;
+}
+
+.like-btn:hover {
+  transform: scale(1.15);
+}
+
+.like-btn:active {
+  transform: scale(0.9); /* 누르는 동안 살짝 작아져요 */
+}
+
+/* ===== Step 5. 키보드 포커스 보이기 ===== */
+.search:focus-visible,
+.filter-btn:focus-visible,
+.like-btn:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* ===== Step 6. @keyframes로 반복 애니메이션 ===== */
+@keyframes pulse {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.15);
+  }
+}
+
+.badge {
+  animation: pulse 0.8s ease-in-out infinite alternate;
+}
+
+/* ===== Step 7. 움직임 줄이기 설정 존중하기 ===== */
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    animation: none;
+  }
+
+  .product-card:hover {
+    transform: none;
+  }
+}

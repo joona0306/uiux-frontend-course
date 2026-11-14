@@ -1,0 +1,28 @@
+/* W16 기본 과제 — 작업 모음 페이지에 움직임 붙이기
+   TODO 아래에 직접 쳐서 채워 보세요. 하나 채울 때마다 저장하고 마우스·키보드(Tab)로 확인하세요. */
+
+/* TODO 1. .cta-btn 에 배경색이 0.2초 동안 부드럽게 바뀌는 transition 을 주세요.
+   (아직 바뀌는 게 없어서 겉보기엔 그대로예요. TODO 2 를 하면 효과가 보여요.) */
+
+
+/* TODO 2. .cta-btn 에 마우스를 올리면 배경색이 #1d4ed8 (더 진한 파랑)이 되게 하세요.
+   TODO 1 규칙 "아래에" 써요. (기본 → 상태 순서) */
+
+
+/* TODO 3. .cta-btn 에 키보드 포커스가 오면(Tab) 3px 짜리 #111827 실선 바깥선(outline)을,
+   버튼에서 2px 띄워서 보이게 하세요. 마우스로 클릭할 때는 안 보여야 해요. */
+
+
+/* TODO 4. .work-card 에 마우스를 올리면 6px 위로 0.2초 동안 떠오르게 하세요.
+   규칙 두 개가 필요해요: 기본 상태(transition) + :hover 상태(transform). */
+
+
+/* TODO 5. @keyframes 로 blink 애니메이션을 만들고, .loading-dot 에 붙이세요.
+   - blink: 처음(from) 불투명도 1 → 끝(to) 불투명도 0.2
+   - 0.6초, 무한 반복(infinite), 왔다 갔다(alternate)
+   확인: 점 세 개가 깜빡깜빡해요. */
+
+
+/* TODO 6. 사용자가 "움직임 줄이기"를 켰다면, 점 깜빡임과 카드 떠오르기를 끄세요.
+   확인: F12 → Ctrl + Shift + P → "rendering" 입력 → Show Rendering →
+        "Emulate CSS media feature prefers-reduced-motion" 을 reduce 로. */

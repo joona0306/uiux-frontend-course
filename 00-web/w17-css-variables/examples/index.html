@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W17 CSS 변수 완성본</title>
+  <!-- ===== Step 7. 파일 나누기 ===== -->
+  <!-- 순서가 중요해요: 토큰 → 기본 → 컴포넌트 → 유틸리티 (뒤에 올수록 앞의 것을 덮어쓸 수 있어요) -->
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="utilities.css">
+</head>
+<body>
+  <header class="header">
+    <h1>MY SHOP</h1>
+    <!-- ===== Step 8. 숨김 라벨 유틸리티 ===== -->
+    <label class="visually-hidden" for="search">상품 이름 검색</label>
+    <input id="search" class="search" type="text" placeholder="상품 이름 검색">
+  </header>
+
+  <nav class="filters" aria-label="분류">
+    <button class="filter-btn is-active" type="button">전체</button>
+    <button class="filter-btn" type="button">상의</button>
+    <button class="filter-btn" type="button">하의</button>
+    <button class="filter-btn" type="button">신발</button>
+    <button class="filter-btn" type="button">가방</button>
+  </nav>
+
+  <main class="main">
+    <section class="hero">
+      <picture>
+        <source media="(width >= 768px)" srcset="images/river.png">
+        <img class="hero-image" src="images/landscape.png" alt="강가 풍경 그림" width="300" height="200">
+      </picture>
+      <h2 class="hero-title">이번 주 새로 들어온 옷</h2>
+    </section>
+
+    <p class="result-count">8개 상품</p>
+
+    <ul class="product-list">
+      <li class="product-card">
+        <span class="badge">NEW</span>
+        <img class="product-image" src="images/shirt.png" alt="린넨 셔츠" width="400" height="300">
+        <div class="product-info">
+          <span class="product-category">상의</span>
+          <h2 class="product-name">린넨 셔츠</h2>
+          <p class="product-price">39,000원</p>
+        </div>
+        <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+      </li>
+      <li class="product-card">
+        <img class="product-image" src="images/knit.png" alt="오버핏 니트" width="400" height="300">
+        <div class="product-info">
+          <span class="product-category">상의</span>
+          <h2 class="product-name">오버핏 니트</h2>
+          <p class="product-price">49,000원</p>
+        </div>
+        <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+      </li>
+      <li class="product-card">
+        <img class="product-image" src="images/denim.png" alt="와이드 데님" width="400" height="300">
+        <div class="product-info">
+          <span class="product-category">하의</span>
+          <h2 class="product-name">와이드 데님</h2>
+          <p class="product-price">59,000원</p>
+        </div>
+        <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+      </li>
+      <li class="product-card">
+        <img class="product-image" src="images/chino.png" alt="코튼 치노 팬츠" width="400" height="300">
+        <div class="product-info">
+          <span class="product-category">하의</span>
+          <h2 class="product-name">코튼 치노 팬츠</h2>
+          <p class="product-price">45,000원</p>
+        </div>
+        <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+      </li>
+      <li class="product-card">
+        <img class="product-image" src="images/sneakers.png" alt="캔버스 스니커즈" width="400" height="300">
+        <div class="product-info">
+          <span class="product-category">신발</span>
+          <h2 class="product-name">캔버스 스니커즈</h2>
+          <p class="product-price">59,000원</p>
+        </div>
+        <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+      </li>
+      <li class="product-card">
+        <img class="product-image" src="images/loafer.png" alt="레더 로퍼" width="400" height="300">
+        <div class="product-info">
+          <span class="product-category">신발</span>
+          <h2 class="product-name">레더 로퍼</h2>
+          <p class="product-price">89,000원</p>
+        </div>
+        <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+      </li>
+      <li class="product-card">
+        <img class="product-image" src="images/crossbag.png" alt="미니 크로스백" width="400" height="300">
+        <div class="product-info">
+          <span class="product-category">가방</span>
+          <h2 class="product-name">미니 크로스백</h2>
+          <p class="product-price">35,000원</p>
+        </div>
+        <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+      </li>
+      <li class="product-card">
+        <img class="product-image" src="images/tote.png" alt="캔버스 토트백" width="400" height="300">
+        <div class="product-info">
+          <span class="product-category">가방</span>
+          <h2 class="product-name">캔버스 토트백</h2>
+          <p class="product-price">29,000원</p>
+        </div>
+        <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 MY SHOP</p>
+  </footer>
+</body>
+</html>

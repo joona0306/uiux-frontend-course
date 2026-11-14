@@ -1,0 +1,39 @@
+/* W15 기본 과제 정답 */
+
+/* TODO 1. 사진이 부모보다 넓어지지 않게.
+   height: auto 가 없으면 HTML 의 height 속성(400)이 그대로 남아 사진이 세로로 늘어나요. */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* TODO 2. 동그란 프로필 사진.
+   비율 1/1 로 정사각형 칸을 만들고, 50% 모서리로 동그랗게. cover 라 사진이 찌그러지지 않아요. */
+.avatar {
+  width: 120px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* TODO 3. 작업 사진 16:9 로 통일.
+   원본(600×400 = 3:2)과 비율이 달라도, cover 가 위아래를 조금 잘라 칸을 채워요. */
+.project-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* TODO 4. 화면에 따라 부드럽게 커지는 제목.
+   375px × 6% = 22.5px → 최소 24px 적용 / 1024px × 6% = 61px → 최대 48px 적용.
+   최대(3rem)가 최소(1.5rem)의 2배라, 화면을 200% 확대해도 글자가 충분히 커져요. */
+.intro-title {
+  font-size: clamp(1.5rem, 6vw, 3rem);
+}
+
+/* TODO 5. 18px ÷ 16px = 1.125rem.
+   rem 은 브라우저 글꼴 크기 설정을 따라가서, 글자를 크게 보는 사람에게 함께 커져요. */
+.intro-text {
+  font-size: 1.125rem;
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- W06 기본 과제 정답 — HTML은 exercises 와 같아요. -->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W06 정답 — MY SHOP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>MY SHOP</h1>
+    <label for="search-input">상품 검색</label>
+    <input class="search" type="search" id="search-input" placeholder="상품 이름 검색">
+  </header>
+
+  <main>
+    <nav class="filters" aria-label="상품 종류 고르기">
+      <button class="filter-btn is-active" type="button">전체</button>
+      <button class="filter-btn" type="button">상의</button>
+      <button class="filter-btn" type="button">하의</button>
+      <button class="filter-btn" type="button">신발</button>
+      <button class="filter-btn" type="button">가방</button>
+    </nav>
+
+    <p class="result-count">4개 상품</p>
+
+    <ul class="product-list">
+      <li class="product-card">
+        <span class="product-category">상의</span>
+        <h2 class="product-name">오버핏 니트</h2>
+        <p class="product-price">49,000원</p>
+      </li>
+      <li class="product-card">
+        <span class="product-category">하의</span>
+        <h2 class="product-name">와이드 데님</h2>
+        <p class="product-price">59,000원</p>
+      </li>
+      <li class="product-card">
+        <span class="product-category">신발</span>
+        <h2 class="product-name">레더 로퍼</h2>
+        <p class="product-price">89,000원</p>
+      </li>
+      <li class="product-card">
+        <span class="product-category">가방</span>
+        <h2 class="product-name">캔버스 토트백</h2>
+        <p class="product-price">29,000원</p>
+      </li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>MY SHOP | 고객센터 1234-5678</p>
+  </footer>
+</body>
+</html>

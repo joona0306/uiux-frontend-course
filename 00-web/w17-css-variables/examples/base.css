@@ -1,0 +1,24 @@
+/* ===== Step 7. 파일 나누기 ===== */
+
+/* base.css — 리셋 + 기본 (태그 선택자). tokens.css 다음, components.css 앞에 불러와요. */
+
+/* ========== 리셋: 브라우저 기본값 정리 ========== */
+
+* {
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ========== 기본: 태그 선택자로 쓰는 페이지 전체 모양 ========== */
+
+body {
+  margin: 0;
+  font-family: var(--font-sans); /* Step 5 */
+  background: var(--color-background);
+  color: var(--color-text);
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JS 인터랙션 ② 도전 — 가을 추천</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>MY SHOP 가을 추천</h1>
+  </header>
+
+  <main class="container">
+    <section class="carousel" aria-roledescription="carousel" aria-label="가을 추천 상품">
+      <div class="carousel-controls">
+        <button class="play-btn" type="button">자동 넘김 시작</button>
+        <button class="prev-btn" type="button" aria-label="이전 상품">‹</button>
+        <p class="slide-status">1 / 4</p>
+        <button class="next-btn" type="button" aria-label="다음 상품">›</button>
+      </div>
+      <div class="slides" aria-live="polite">
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="1 / 4">
+          <img src="images/chino.png" alt="코튼 치노 팬츠">
+          <p class="slide-caption">코튼 치노 팬츠 · 45,000원</p>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 4" hidden>
+          <img src="images/loafer.png" alt="레더 로퍼">
+          <p class="slide-caption">레더 로퍼 · 89,000원</p>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="3 / 4" hidden>
+          <img src="images/crossbag.png" alt="미니 크로스백">
+          <p class="slide-caption">미니 크로스백 · 35,000원</p>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="4 / 4" hidden>
+          <img src="images/tote.png" alt="캔버스 토트백">
+          <p class="slide-caption">캔버스 토트백 · 29,000원</p>
+        </div>
+      </div>
+      <!-- 도전 1: 점 버튼. 지금 슬라이드의 점에 aria-current="true" 를 붙여요 -->
+      <div class="dots">
+        <button class="dot-btn" type="button" aria-label="1번 상품 보기" aria-current="true"></button>
+        <button class="dot-btn" type="button" aria-label="2번 상품 보기"></button>
+        <button class="dot-btn" type="button" aria-label="3번 상품 보기"></button>
+        <button class="dot-btn" type="button" aria-label="4번 상품 보기"></button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>사이즈가 고민되나요?</h2>
+      <button class="open-dialog-btn" type="button">사이즈 안내 보기</button>
+    </section>
+  </main>
+
+  <dialog class="product-dialog" aria-labelledby="size-title">
+    <div class="dialog-box">
+      <h2 id="size-title">사이즈 안내 (치노 팬츠)</h2>
+      <table class="size-table">
+        <thead>
+          <tr><th>사이즈</th><th>허리(cm)</th><th>총장(cm)</th></tr>
+        </thead>
+        <tbody>
+        <tr><td>S</td><td>74</td><td>98</td></tr>
+        <tr><td>M</td><td>78</td><td>100</td></tr>
+        <tr><td>L</td><td>82</td><td>102</td></tr>
+        </tbody>
+      </table>
+      <p>두 사이즈 사이라면 큰 쪽을 권해요.</p>
+      <button class="close-dialog-btn" type="button">닫기</button>
+    </div>
+  </dialog>
+
+  <script src="challenge.js"></script>
+</body>
+</html>

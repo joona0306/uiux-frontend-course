@@ -1,0 +1,16 @@
+/* W07 도전 과제 — 나만의 글자 스타일 4종
+   이번엔 TODO가 없어요. README의 표를 보고 규칙을 직접 만들어 보세요.
+
+   1. body 에 글꼴(Noto Sans KR, 대체 sans-serif)과 배경색 #f3f4f6 을 주세요.
+   2. .text-title   : 20px, 줄 높이 28px, Bold,    #111827
+   3. .text-body    : 14px, 줄 높이 20px, Regular, #111827
+   4. .text-label   : 14px, 줄 높이 20px, Bold,    #2563eb
+   5. .text-caption : 12px, 줄 높이 16px, Regular, #6b7280, 글자 간격 2%
+
+   힌트
+   - 글자 크기: px ÷ 16 = rem         예) 20px → 1.25rem
+   - 줄 높이:  줄 높이 ÷ 글자 크기     예) 28 ÷ 20 = 1.4 (단위 없이)
+     나눠서 끝이 안 나는 값은 소수 둘째 자리 정도까지만 써도 충분해요.
+   - 글자 간격: Figma % ÷ 100 = em     예) 2% → 0.02em
+   - Regular = 400, Bold = 700
+   - <h1> 은 원래 굵고 크지만, 클래스로 준 값이 그 위에 덮어써져요. */

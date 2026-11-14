@@ -1,0 +1,39 @@
+/* W13 기본 과제 정답 — 작업 모음 페이지를 grid 로 배치하기 */
+
+/* TODO 1~4. 작업 카드 목록 */
+.work-list {
+  display: grid; /* TODO 1: 그리드 켜기 */
+
+  /* TODO 2 에서는 repeat(3, 1fr) 였어요 — 같은 너비 칸 3개.
+     TODO 4 에서 아래처럼 바꿨어요. 칸이 220px 보다 좁아지려 하면
+     그 줄에 들어갈 칸 수를 줄여서, 창 너비에 맞게 칸 수가 알아서 바뀌어요. */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px; /* TODO 3: 값을 하나만 쓰면 줄 간격·칸 간격이 같아요 */
+}
+
+/* TODO 5. 페이지 영역 지도 — 따옴표 한 쌍이 한 줄, 이름 하나가 한 칸이에요 */
+.page {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-areas:
+    'header header'
+    'profile works'
+    'footer footer';
+}
+
+/* TODO 6. 이름표 붙이기 — grid-area 이름은 지도에 쓴 이름과 글자까지 같아야 해요 */
+.site-header {
+  grid-area: header;
+}
+
+.profile {
+  grid-area: profile;
+}
+
+.works {
+  grid-area: works;
+}
+
+.site-footer {
+  grid-area: footer;
+}

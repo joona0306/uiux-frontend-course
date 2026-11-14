@@ -5,7 +5,7 @@
      Figma space/md       → --spacing-md     → p-md, gap-md, px-md
      Figma radius/lg      → --radius-lg      → rounded-lg
      Figma 텍스트 스타일 Title → --text-title → text-title (크기 + 줄 높이)
-   - 아래 값은 Day 25 실습 값입니다. Day 29에 팀 시안의 값으로 바꾸세요.
+   - 아래 값은 Day 25 실습 값입니다. 팀 시안의 값으로 바꾸세요(R06 E절).
    - 이 파일을 바꾸면 그 클래스를 쓴 모든 화면이 한 번에 바뀝니다.
      그래서 토큰 수정은 "디자인 리드" 1명만, 별도 PR(style/ 브랜치)로 합니다.
    - static: 클래스에서 안 쓴 토큰도 CSS 변수로 남겨서 var(--…) 로도 쓸 수 있게 합니다. */

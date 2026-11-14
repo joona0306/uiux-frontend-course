@@ -2,9 +2,10 @@
 
 > ____ (한 줄 소개 — 기획서 1번을 그대로)
 
-- 배포 주소: https://____.vercel.app  ← Day 34에 채우기
+- 배포 주소: https://____.vercel.app  ← 첫 배포 뒤 채우기 (R06 H절)
 - Figma: ____
 - Projects 보드: ____
+- Notion 팀 공간: ____
 
 ## 팀원
 
@@ -84,6 +85,7 @@ public/images/        직접 넣는 이미지 파일 → 코드·데이터에서
 | ____ | ____ | ____ |
 
 색·간격·모서리·글자 크기는 `bg-[#2563eb]`, `gap-[24px]` 처럼 직접 쓰지 말고 **토큰 클래스**를 씁니다.
+보조 글자색 `text-text-muted` 는 **흰 바탕(`bg-surface`) 위에서만** 써요. 회색 페이지 배경(`bg-background`) 위에서는 대비가 4.39로 기준 4.5에 모자라요(R02). 페이지 바탕의 글자는 `text-text`.
 Figma 값은 **Dev Mode**(`Shift + D`)의 Inspect 패널이나 **디자인 모드 오른쪽 사이드바**에서 읽어요(Day 25).
 
 > ⚠️ 간격 토큰 `xs`·`sm`·`md`·`lg` 때문에 `max-w-xs/sm/md/lg`, `w-md` 같은 너비 클래스도 간격 값(4~24px)이 돼요(`max-w-md` → 16px). 콘텐츠 폭은 `max-w-xl` 이상이나 `max-w-[28rem]` 처럼 쓰세요.
@@ -129,7 +131,7 @@ git push -u origin feature/place-list
 ```
 
 - PR 제목은 커밋 메시지 규칙과 같게, 본문은 양식이 자동으로 채워져요. `Closes #12` 처럼 이슈 번호를 적으면 머지될 때 이슈가 닫힙니다.
-- 오른쪽 **Reviewers** 에 팀원 1명을 지정하고, **Approve** 를 받은 뒤 PR을 올린 사람이 **Merge pull request** → **Confirm merge**. (Day 32에 Vercel 시험에서 팀원 커밋 배포가 막힌 팀은, 그때부터 머지 버튼을 **깃 관리자**가 누릅니다. Day 32 자료 4절)
+- 오른쪽 **Reviewers** 에 팀원 1명을 지정하고, **Approve** 를 받은 뒤 PR을 올린 사람이 **Merge pull request** → **Confirm merge**. (R06 H절 Vercel 시험에서 팀원 커밋 배포가 막힌 팀은 머지 버튼을 **깃 관리자**가 누릅니다)
 - 머지한 뒤 **Delete branch** 로 GitHub 쪽 브랜치를 지우고, 내 컴퓨터에서는 `git switch main` → `git pull` → `git branch -d feature/place-list`.
 
 ## 커밋 메시지 규칙 (Day 27 규칙 그대로)

@@ -1,0 +1,22 @@
+/* W21 작은 실습 — 이번 달 클래스 카드 3개 (모바일 먼저)
+   완성 모습: 모바일 1열, 768px 이상 3열. 카드마다 그림 → 제목 → 날짜 → "신청하기" 버튼(카드 맨 아래).
+   TODO 줄은 지우지 말고, 그 아래에 채우세요. */
+
+/* TODO 1. 토큰 — :root 에 색(primary, on-primary, text, text-muted, surface, background),
+   간격(sm 8px, md 16px, lg 24px), 모서리(lg 16px, full 9999px), 움직임(fast 150ms)을 변수로.
+   그리고 box-sizing, body, img, .container, .classes-title 기본 스타일 (제목 크기는 clamp로 24~32px) */
+
+
+/* TODO 3. 카드 목록 — 모바일 1열 grid, 카드 사이 간격 md, 목록 점 없애기 */
+
+
+/* TODO 4. 카드 안 — .class-card 를 세로 flex 로, 그림은 4:3 비율로 꽉 채우기,
+   "신청하기" 링크는 높이 44px 이상 알약 버튼 모양으로 카드 맨 아래에 (힌트: margin-top: auto) */
+
+
+/* TODO 5. 768px 이상 3열 */
+
+
+/* TODO 6. 마우스를 올리면 카드가 4px 위로(0.15초), 링크에 키보드 포커스 표시,
+   동작 줄이기를 켠 사람에게는 움직임 끄기 */
+

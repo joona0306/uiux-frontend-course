@@ -1,0 +1,133 @@
+/* W10 도전 과제 정답 — Figma 시안을 CSS로 옮기기
+   이 정답은 설정표의 각 레이어 규칙을 겉모양 규칙 안에 합치거나 새로 만들었어요(같은 선택자를 두 번 쓰지 않게).
+   새 규칙을 아래에 따로 만들었어도 화면이 같으면 정답이에요. */
+
+/* ----- 겉모양 스타일 (색·글자·모서리 — exercises 와 같아요) ----- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* .page — Vertical, Gap 24, Padding 24, 정렬 "위쪽 가운데"
+   Vertical 이라 주축이 세로. "위쪽"은 주축 시작이라 생략,
+   "가운데"는 가로(교차축)라 align-items: center
+   → 배너와 카드가 화면 가로 가운데에 놓여요. 대신 stretch 가 아니라서 배너 너비가 내용만큼이 돼요. */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+/* .notice-banner — Horizontal, Gap 16, Padding 16·24, 정렬 "가운데 왼쪽"
+   Horizontal 에서 "왼쪽"은 주축 시작이라 justify-content 기본값 그대로(생략),
+   "가운데"는 세로(교차축)라 align-items: center */
+.notice-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  border-radius: 16px;
+  background-color: #eff6ff;
+}
+
+.notice-icon {
+  padding: 4px 8px;
+  border-radius: 9999px;
+  background-color: #2563eb;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* .notice-text — Vertical, Gap 4. 제목과 설명을 위아래로 */
+.notice-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.notice-desc {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.notice-link {
+  color: #2563eb;
+}
+
+.mini-card {
+  width: 240px;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 8%);
+}
+
+/* .mini-card-body — Vertical, Gap 8, Padding 16 */
+.mini-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+/* .mini-card-actions — Horizontal, Gap 8, 정렬 "가운데 오른쪽"
+   "오른쪽"은 주축(가로)의 끝 → justify-content: flex-end
+   "가운데"는 교차축(세로) → align-items: center */
+.mini-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-card-image {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.product-name {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.product-price {
+  margin: 0;
+  font-weight: 700;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background-color: #fff;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.btn-primary {
+  border-color: #2563eb;
+  background-color: #2563eb;
+  color: #fff;
+}

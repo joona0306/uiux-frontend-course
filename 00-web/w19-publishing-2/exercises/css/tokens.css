@@ -1,0 +1,56 @@
+/* READING ROOM 북카페 — 디자인 토큰 (예시 답안)
+   이름은 Figma 변수 이름을 그대로 옮겨요. color/primary → --color-primary
+   Day 25(69일차)에서 Tailwind @theme 으로 옮길 때도 같은 이름을 써요. */
+
+/* ===== (W18) Step 1. 디자인 토큰 만들기 ===== */
+:root {
+  /* 색 — Figma: color/... */
+  --color-primary: #166534;
+  --color-primary-hover: #14532d;
+  --color-primary-subtle: #f0fdf4;
+  --color-on-primary: #fff;
+  --color-accent: #9a3412;
+  --color-text: #1c1917;
+  --color-text-muted: #57534e;
+  --color-surface: #fff;
+  --color-background: #faf7f2;
+  --color-border: #e7e5e4;
+
+  /* 간격 — Figma: space/... */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 48px;
+  --spacing-2xl: 64px;
+
+  /* 모서리 — Figma: radius/... */
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* 글자 — Figma: Text styles (크기 / 줄 높이) */
+  --font-sans: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --text-display: clamp(1.75rem, 6vw, 2.75rem); /* 28px ~ 44px */
+  --text-display--line-height: 1.25;
+  --text-heading: 1.5rem; /* 24px */
+  --text-heading--line-height: 2rem; /* 32px */
+  --text-title: 1.25rem; /* 20px */
+  --text-title--line-height: 1.75rem; /* 28px */
+  --text-lead: 1rem; /* 16px */
+  --text-lead--line-height: 1.625rem; /* 26px */
+  --text-body: 0.875rem; /* 14px */
+  --text-body--line-height: 1.25rem; /* 20px */
+  --text-label: 0.875rem; /* 14px */
+  --text-label--line-height: 1.25rem; /* 20px */
+  --text-caption: 0.75rem; /* 12px */
+  --text-caption--line-height: 1rem; /* 16px */
+
+  /* 그림자·움직임·화면 폭 */
+  --shadow-card: 0 1px 4px rgb(0 0 0 / 8%);
+  --shadow-card-hover: 0 8px 24px rgb(0 0 0 / 12%);
+  --duration-fast: 150ms;
+  --duration-slow: 400ms;
+  --layout-max: 1120px;
+  --header-height: 64px;
+}

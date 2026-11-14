@@ -1,0 +1,37 @@
+/* W14 기본 과제 정답 — 모바일 우선 반응형
+   순서가 핵심이에요: 미디어쿼리 없는 모바일 기본 → 640 → 768 → 1024 (작은 너비부터 큰 너비로) */
+
+/* TODO 2. 모바일 기본: 1열 */
+.work-list {
+  grid-template-columns: 1fr;
+}
+
+/* TODO 3. 모바일 기본: 머리글 세로로 */
+.site-header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* TODO 4. 640px 이상 = Tailwind sm 과 같은 지점 */
+@media (width >= 640px) {
+  .work-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* TODO 5. 768px 이상 = Tailwind md. 메뉴를 다시 오른쪽으로 */
+@media (width >= 768px) {
+  .site-header {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* TODO 6. 1024px 이상 = Tailwind lg.
+   이 규칙이 640 규칙보다 아래에 있어서, 둘 다 맞는 넓은 화면에서는 이 규칙이 이겨요. */
+@media (width >= 1024px) {
+  .work-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

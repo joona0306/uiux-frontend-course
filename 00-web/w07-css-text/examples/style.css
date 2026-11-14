@@ -1,0 +1,71 @@
+/* W07 따라 치기 완성본
+   막혔을 때 내 코드와 한 줄씩 비교하는 용도예요. 복사하지 말고 직접 쳐 보세요! */
+
+/* ===== Step 1. Noto Sans KR 글꼴 연결하기 ===== */
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  color: #111827; /* Step 6에서 추가 — 기본 글자색 */
+  background-color: #f3f4f6; /* Step 6에서 추가 — 화면 배경색 */
+}
+
+/* ===== Step 2. px로 글자 크기 정하기 ===== */
+.header h1 {
+  font-size: 1.5rem; /* Step 2에서 24px로 쳤다가 Step 3에서 1.5rem으로 바꿨어요 (16 × 1.5 = 24px) */
+  text-align: center; /* Step 11에서 추가 */
+}
+
+/* ===== Step 3. rem으로 글자 크기 정하기 ===== */
+.product-name {
+  font-size: 2rem; /* 16 × 2 = 32px */
+}
+
+/* ===== Step 4. %로 너비 정하기 ===== */
+.product-image {
+  width: 50%; /* 부모(main) 너비의 절반 */
+}
+
+/* ===== Step 5. em 맛보기 ===== */
+.notice {
+  font-size: 0.875rem; /* 16 × 0.875 = 14px */
+}
+
+.notice strong {
+  font-size: 1.25em; /* 부모(.notice) 14px × 1.25 = 17.5px */
+}
+
+/* ===== Step 6. hex로 색 정하기 ===== */
+.product-price {
+  font-size: 1.25rem;
+  color: #2563eb; /* 브랜드 파란색 */
+}
+
+/* ===== Step 7. rgb와 투명도 ===== */
+.sale-badge {
+  color: #2563eb;
+  background-color: rgb(37 99 235 / 10%); /* 같은 파란색을 10%만 보이게 → 아주 연한 파랑 */
+}
+
+/* ===== Step 8. 글자 굵기 font-weight ===== */
+.product-category {
+  font-size: 0.875rem;
+  font-weight: 700; /* bold와 같아요 */
+  color: #6b7280;
+}
+
+/* ===== Step 9. 줄 간격 line-height ===== */
+.detail-desc {
+  line-height: 1.7; /* 단위 없이: 글자 크기의 1.7배 */
+}
+
+/* ===== Step 10. 글자 간격 letter-spacing ===== */
+.collection {
+  font-size: 0.75rem; /* 12px */
+  letter-spacing: 0.1em; /* 글자 크기의 10%만큼 벌리기 (Figma 10%와 같아요) */
+  color: #6b7280;
+}
+
+/* ===== Step 11. 정렬 text-align ===== */
+.sale-badge,
+.notice {
+  text-align: center;
+}

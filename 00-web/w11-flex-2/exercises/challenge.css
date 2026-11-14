@@ -1,0 +1,110 @@
+/* W11 도전 과제 — 포트폴리오 블로그 레이아웃
+   HTML은 완성되어 있어요. 맨 아래 "배치" 부분에 규칙을 직접 설계해 보세요.
+   (TODO 대신 힌트만 있어요.)
+
+   목표 화면
+   ┌─────────────┬──────────────────────────────────┐
+   │ 사이드바     │ 최근 작업                          │
+   │ (Fixed 240) │ [UI] [브랜딩] [포스터] ... ← 넘치면 다음 줄 │
+   │             │ ┌──────┬──────────────────────┐  │
+   │             │ │썸네일 │ 글 제목 / 요약 (Fill)    │  │
+   │             │ │ 120  │                        │  │
+   │             │ └──────┴──────────────────────┘  │
+   └─────────────┴──────────────────────────────────┘
+   화면이 좁아지면(본문이 320px보다 좁아질 때) 본문이 사이드바 아래로 내려가요.
+
+   힌트
+   1. .layout: 가로 배치, 사이 24px, 바깥 여백 24px, 넘치면 다음 줄로.
+      내용이 너무 넓게 퍼지지 않도록 max-width 와 margin: 0 auto 도 써 보세요.
+   2. .sidebar: Fixed 240 → flex 줄임말 세 값.
+      그런데 아주 좁은 화면(240px 사이드바 + 320px 본문이 안 들어갈 때)에서는
+      사이드바도 한 줄을 다 쓰게 하고 싶다면? → flex: 1 1 240px 도 시험해 보세요. 어느 쪽이 마음에 드나요?
+   3. .content: Fill 이지만 시작 크기 320px → flex: 1 1 320px.
+      안쪽(제목·태그·글 목록)은 세로로 쌓고 사이 16px.
+   4. .side-menu: 링크 세 개를 세로로 쌓고 사이 8px.
+   5. .tag-list: 가로, 사이 8px, 넘치면 다음 줄.
+   6. .post-list: 세로, 사이 16px.
+   7. .post: 가로, 사이 16px, 세로 가운데. .post-thumb: Fixed 120 (줄어들지 않게!).
+      .post-text: Fill. 글이 길어서 썸네일을 밀어낸다면 min-width: 0 을 떠올려 보세요.
+   8. 같은 선택자를 아래에 또 써도 되고, 위 겉모양 규칙 안에 합쳐 넣어도 돼요. */
+
+/* ----- 겉모양 스타일 (색·글자·모서리) ----- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+.sidebar {
+  padding: 24px;
+  border-radius: 16px;
+  background-color: #fff;
+}
+
+.profile-name {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.profile-role {
+  margin: 4px 0 16px;
+  color: #6b7280;
+}
+
+.side-menu a {
+  color: #2563eb;
+}
+
+.content-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.tag-list,
+.post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 4px 8px;
+  border-radius: 9999px;
+  background-color: #eff6ff;
+  font-size: 0.875rem;
+  color: #2563eb;
+}
+
+.post {
+  padding: 16px;
+  border-radius: 16px;
+  background-color: #fff;
+}
+
+.post-thumb {
+  display: block;
+  height: 90px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.post-title {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.post-summary {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #6b7280;
+}
+
+/* ----- 배치 (여기부터 직접 설계해 보세요) ----- */

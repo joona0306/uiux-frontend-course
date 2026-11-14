@@ -1,0 +1,75 @@
+/* JS 종합 복습 — 장바구니 미니 앱 추가 스타일 (style.css 는 Day 08 공통 디자인 그대로 두고, 더할 것만 여기에) */
+/* 직접 치지 않고 복사해서 써요 */
+
+.cart-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #1d1d1f;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+/* 좁은 화면: 상품 목록 아래에 장바구니 / 넓은 화면: 오른쪽에 장바구니 */
+.shop-layout { display: grid; }
+
+@media (min-width: 960px) {
+  .shop-layout { grid-template-columns: 1fr 320px; align-items: start; }
+}
+
+.add-btn {
+  margin-top: 10px;
+  padding: 6px 14px;
+  border: 1px solid #1d1d1f;
+  border-radius: 999px;
+  background: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cart {
+  margin: 16px 24px 40px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.cart h2 { margin: 0 0 12px; font-size: 18px; }
+
+.cart-list { margin: 0; padding: 0; list-style: none; }
+
+.cart-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e5e5ea;
+  font-size: 14px;
+}
+
+.remove-btn,
+.plus-btn,
+.clear-btn,
+.dialog-btn {
+  padding: 4px 10px;
+  border: 1px solid #d2d2d7;
+  border-radius: 999px;
+  background: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cart-empty { color: #6e6e73; }
+
+.cart-total { margin: 12px 0; font-weight: 700; line-height: 1.6; }
+
+/* 도전 과제용: 무료 배송 안내, 비우기 확인 dialog */
+.free-shipping-note { margin: 0 0 12px; font-size: 13px; color: #b25000; }
+
+.confirm-dialog { padding: 0; border: none; border-radius: 12px; }
+.confirm-dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+.confirm-box { padding: 24px; }
+.confirm-box p { margin-top: 0; }

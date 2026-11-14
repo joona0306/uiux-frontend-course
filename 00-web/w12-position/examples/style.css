@@ -1,0 +1,45 @@
+/* W12 따라 치기 완성본
+   막혔을 때 내 코드와 한 줄씩 비교하는 용도예요. 복사하지 말고 직접 쳐 보세요!
+   모양(색·크기·모서리)은 base.css 에 있고, 여기에는 위치(position)만 있어요.
+   뒤 Step에서 이미 있는 규칙 { } 안에 줄을 더한 곳은, 그 줄 끝에 Step 번호를 적어 두었어요. */
+
+/* ===== Step 1. relative로 카드 살짝 띄우기 ===== */
+.product-card {
+  position: relative; /* 제자리를 기준으로 옮길 수 있게 + Step 2에서 absolute의 기준 상자가 돼요 */
+}
+
+.product-card:hover {
+  top: -4px; /* 마우스를 올리면 위로 4px — 원래 자리는 그대로 남아요 */
+}
+
+/* ===== Step 2. absolute로 좋아요 버튼 올리기 ===== */
+.like-btn {
+  position: absolute; /* 흐름에서 빠져서, 가장 가까운 position 조상(.product-card) 기준으로 놓여요 */
+  top: 8px;
+  right: 8px;
+}
+
+/* ===== Step 3. NEW 배지 붙이기 ===== */
+.badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+}
+
+/* ===== Step 4. fixed로 맨 위로 버튼 만들기 ===== */
+.top-btn {
+  position: fixed; /* 화면(뷰포트) 기준 — 스크롤해도 같은 자리 */
+  right: 24px;
+  bottom: 24px;
+}
+
+/* ===== Step 5. sticky로 헤더 붙이기 ===== */
+.header {
+  position: sticky; /* 평소엔 제자리, 스크롤하다 top: 0에 닿으면 붙어요 */
+  top: 0; /* 이 줄이 없으면 sticky가 동작하지 않아요 */
+  z-index: 10; /* Step 6 — 스크롤할 때 카드·하트보다 위에 보이게 */
+}
+
+/* ===== Step 6. z-index로 쌓는 순서 정하기 ===== */
+
+/* (z-index 한 줄은 위 .header 안에 더했어요) */

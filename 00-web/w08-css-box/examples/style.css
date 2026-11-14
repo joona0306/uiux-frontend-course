@@ -1,0 +1,77 @@
+/* W08 따라 치기 완성본
+   막혔을 때 내 코드와 한 줄씩 비교하는 용도예요. 복사하지 말고 직접 쳐 보세요!
+   Step 6의 box-sizing 규칙은 관례대로 파일 맨 위에 두었어요. */
+
+/* ===== Step 6. box-sizing: border-box ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* width 안에 padding과 border까지 포함 */
+}
+
+/* 준비하기 — 지난 시간(W07)에 배운 글자 스타일 */
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  color: #111827;
+  background-color: #f3f4f6;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.product-price {
+  font-weight: 700;
+  color: #2563eb;
+  margin: 0; /* Step 5에서 추가 — 위아래 기본 바깥 여백 없애기 */
+}
+
+/* ===== Step 1. 내용 영역 width ===== */
+.product-card {
+  width: 240px;
+  background-color: #fff;
+  border: 1px solid #e5e7eb; /* Step 6에서 추가 */
+  margin-top: 16px; /* Step 7에서 추가 */
+  margin-bottom: 24px; /* Step 7에서 추가 — 위 카드 24px, 아래 카드 16px → 사이는 24px */
+}
+
+.product-image {
+  width: 100%; /* 부모(카드)의 내용 영역을 꽉 채우기 */
+}
+
+/* ===== Step 2. 안쪽 여백 padding ===== */
+.product-info {
+  padding: 16px;
+}
+
+/* ===== Step 3. 테두리 border ===== */
+.product-category {
+  font-size: 0.75rem;
+  color: #2563eb;
+  border: 1px solid #2563eb;
+  padding: 4px 8px; /* Step 5에서 추가 — 위아래 4px, 좌우 8px */
+}
+
+/* ===== Step 4. 바깥 여백 margin ===== */
+.product-name {
+  font-size: 1rem;
+  margin: 8px 0 4px; /* Step 4에서 margin-top / margin-bottom 두 줄로 쳤다가 Step 5에서 한 줄로 줄였어요 */
+}
+
+/* ===== Step 5. 줄여 쓰기 ===== */
+.product-list {
+  margin: 0;
+  padding: 0;
+  list-style: none; /* 목록 앞 점(•) 없애기 */
+}
+
+/* ===== Step 7. margin 상쇄 ===== */
+
+/* (이 Step은 위 .product-card 규칙 안에 margin-top, margin-bottom 두 줄을 추가했어요) */
+
+/* ===== Step 8. max-width와 margin auto로 가운데 두기 ===== */
+.page {
+  max-width: 480px;
+  margin: 0 auto; /* 위아래 0, 좌우 auto → 남는 공간을 양쪽에 똑같이 */
+}

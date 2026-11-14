@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- W06 따라 치기 완성본 — index.html (준비하기에서 한 번에 친 HTML) -->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W06 CSS 선택자</title>
+  <!-- Step 1. 외부 CSS 파일 연결하기 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>MY SHOP</h1>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="#products">전체 상품</a>
+      <a href="#notice">공지사항</a>
+    </nav>
+  </header>
+
+  <main>
+    <p id="event-banner">오늘만 전 상품 무료 배송!</p>
+
+    <section id="products">
+      <h2>오늘의 추천</h2>
+      <nav class="filters" aria-label="상품 종류 고르기">
+        <button class="filter-btn is-active" type="button">전체</button>
+        <button class="filter-btn" type="button">상의</button>
+        <button class="filter-btn" type="button">신발</button>
+      </nav>
+
+      <ul class="product-list">
+        <li class="product-card">
+          <span class="product-category">상의</span>
+          <h3 class="product-name">린넨 셔츠</h3>
+          <p class="product-price">39,000원</p>
+        </li>
+        <li class="product-card">
+          <span class="product-category">신발</span>
+          <h3 class="product-name">캔버스 스니커즈</h3>
+          <p class="product-price">59,000원</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="notice">
+      <h2>공지사항</h2>
+      <p class="notice">12월 1일부터 7일까지 전 상품을 <strong>10%</strong> 할인해요.</p>
+      <p class="notice highlight">할인은 장바구니에서 자동으로 적용돼요.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>MY SHOP | 고객센터 1234-5678</p>
+  </footer>
+</body>
+</html>

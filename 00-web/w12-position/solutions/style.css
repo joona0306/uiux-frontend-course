@@ -1,0 +1,43 @@
+/* W12 기본 과제 정답 예시
+   모양은 base.css, 위치는 여기. */
+
+/* TODO 1~2. sticky 헤더 — 같은 선택자는 한 규칙에 모아요 */
+.header {
+  position: sticky; /* 평소엔 제자리, 스크롤하다 top: 0에 닿으면 붙어요 */
+  top: 0; /* sticky는 오프셋이 없으면 relative처럼 동작해서 붙지 않아요 */
+  z-index: 10; /* TODO 2 — relative 카드·absolute 하트가 HTML에서 더 뒤라 위에 그려지는 걸 막아요 */
+}
+
+/* TODO 3. 기준 상자 — 이 줄이 없으면 하트·배지가 페이지 맨 위 구석으로 날아가요 */
+.product-card {
+  position: relative;
+}
+
+/* TODO 4. 하트 */
+.like-btn {
+  position: absolute; /* 흐름에서 빠져 카드 기준으로 놓여요 (카드 높이도 그만큼 줄어요) */
+  top: 8px;
+  right: 8px;
+}
+
+/* TODO 5. SALE 배지 */
+.badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+}
+
+/* TODO 6. 장바구니 버튼 — 화면(뷰포트) 기준이라 스크롤해도 같은 자리 */
+.cart-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+}
+
+/* TODO 7. 숫자 동그라미 — fixed인 .cart-btn 이 기준 상자예요.
+   음수 오프셋으로 기준 상자 밖으로 살짝 삐져나오게 해서 "모서리에 걸친" 느낌을 내요. */
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+}

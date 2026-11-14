@@ -1,0 +1,141 @@
+/* W14 시작 파일 — W13까지 배운 것으로 만든 MY SHOP 기본 모양이에요.
+   이 파일은 고치지 않아요. 오늘 배우는 코드는 style.css 에 칩니다. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+/* 머리글: 로고와 검색창을 가로로 (W10 flex) */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.search {
+  width: 240px;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+/* 분류 버튼 줄 (W10 flex) */
+.filters {
+  display: flex;
+  gap: 8px;
+  padding: 16px 24px 0;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 9999px;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filter-btn.is-active {
+  border-color: #111827;
+  background: #111827;
+  color: #fff;
+}
+
+.main {
+  padding: 16px 24px 40px;
+}
+
+.result-count {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* 상품 목록: 바둑판 (W13 grid) — 칸 수는 오늘 화면 너비마다 정해요 */
+.product-list {
+  display: grid;
+  gap: 24px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 상품 카드 하나 (W08 박스, W12 position) */
+.product-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.product-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #e5e7eb;
+}
+
+.product-info {
+  padding: 12px 16px 16px;
+}
+
+.product-category {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.product-name {
+  margin: 4px 0 8px;
+  font-size: 16px;
+}
+
+.product-price {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* 하트 버튼: 카드 오른쪽 위에 겹치기 (W12 position: absolute) */
+.like-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 18px;
+  color: #ef4444;
+  cursor: pointer;
+}
+
+.footer {
+  padding: 24px;
+  border-top: 1px solid #e5e7eb;
+  background: #fff;
+  font-size: 14px;
+  color: #6b7280;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}

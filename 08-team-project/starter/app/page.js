@@ -6,7 +6,7 @@ export default function HomePage() {
   return (
     <section className="flex flex-col items-start gap-lg py-lg">
       <h1 className="text-heading font-bold">팀 프로젝트 스타터</h1>
-      <p className="max-w-xl text-body text-text-muted">
+      <p className="max-w-xl text-body text-text">
         이 화면은 자리 표시용입니다. Figma 시안을 보고 팀의 메인 화면으로 바꾸세요.
         아래 버튼을 누르면 목록 페이지 예시로 이동합니다.
       </p>

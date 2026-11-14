@@ -1,5 +1,8 @@
 # Day 01. JavaScript 첫걸음 — 콘솔, 변수, 자료형, 연산자
 
+> 📅 과정 30일차 · [109일 목차](../../README.md)
+
+> W01~W21에서 HTML·CSS로 MY SHOP 화면을 만들고, F01~F08에서 Figma로 시안을 그려 봤죠. 그런데 버튼을 눌러도 아직 **아무 일도** 일어나지 않아요.
 > HTML이 화면의 **뼈대**, CSS가 **옷**이라면, JavaScript는 화면을 **움직이게 하는 근육**이에요.
 > 오늘은 근육을 쓰기 전에, 값을 담아 두는 **상자(변수)** 를 만드는 법부터 배웁니다.
 
@@ -39,7 +42,7 @@ js-day01/
 └─ main.js
 ```
 
-> 💡 앞으로 HTML 파일은 VS Code에서 마우스 오른쪽 버튼 → **Open with Live Server** 로 엽니다.
+> 💡 W01부터 해 온 것처럼, HTML 파일은 VS Code에서 마우스 오른쪽 버튼 → **Open with Live Server** 로 엽니다.
 > (Live Server 확장이 없다면 VS Code 왼쪽 확장 아이콘에서 "Live Server"를 검색해 설치하세요.)
 
 ---

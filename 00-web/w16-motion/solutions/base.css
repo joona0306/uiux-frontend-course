@@ -1,0 +1,101 @@
+/* W16 실습 기본 모양 — 이 파일은 고치지 않아요. TODO 는 exercise.css 에 있어요. */
+
+* {
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.intro {
+  margin-bottom: 40px;
+}
+
+.intro h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem, 6vw, 3rem);
+}
+
+.intro p {
+  margin: 0 0 16px;
+}
+
+.cta-btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  font-size: 1rem;
+  color: #fff;
+  cursor: pointer;
+}
+
+.works h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+
+/* "새 작업 불러오는 중" 글자 + 점 세 개 */
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 16px;
+  font-size: 0.875rem;
+}
+
+.loading-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2563eb;
+}
+
+.work-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (width >= 640px) {
+  .work-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.work-card {
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.work-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.work-card h3 {
+  margin: 12px 16px 16px;
+  font-size: 1rem;
+}

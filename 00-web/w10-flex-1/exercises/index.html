@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W10 실습 — MY SHOP 장바구니</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 이 파일은 고치지 않아도 돼요. style.css 의 TODO만 채우세요. -->
+  <header class="cart-header">
+    <h1>장바구니</h1>
+    <a class="cart-link" href="#">계속 쇼핑하기</a>
+  </header>
+
+  <main class="cart">
+    <ul class="cart-list">
+      <li class="cart-item">
+        <div class="cart-item-main">
+          <img class="cart-item-image" src="images/shirt.png" alt="린넨 셔츠">
+          <div class="cart-item-info">
+            <span class="product-category">상의</span>
+            <h2 class="product-name">린넨 셔츠</h2>
+            <span class="cart-item-qty">수량 1개</span>
+          </div>
+        </div>
+        <p class="product-price">39,000원</p>
+      </li>
+      <li class="cart-item">
+        <div class="cart-item-main">
+          <img class="cart-item-image" src="images/sneakers.png" alt="캔버스 스니커즈">
+          <div class="cart-item-info">
+            <span class="product-category">신발</span>
+            <h2 class="product-name">캔버스 스니커즈</h2>
+            <span class="cart-item-qty">수량 1개</span>
+          </div>
+        </div>
+        <p class="product-price">59,000원</p>
+      </li>
+    </ul>
+
+    <p class="cart-total">합계 <strong>98,000원</strong></p>
+
+    <div class="cart-actions">
+      <button class="btn" type="button">선택 삭제</button>
+      <button class="btn btn-primary" type="button">주문하기</button>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- W05 도전 과제 정답 예시 — shop.html (W04 MY SHOP 페이지에 검색창·카테고리 버튼·좋아요 버튼 추가) -->
+<!-- 클래스 이름(search, filters, filter-btn, is-active, like-btn)은 JS 단원(Day 08)과 React 단원(Day 16)에서 그대로 써요. -->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY SHOP</title>
+</head>
+<body>
+  <header class="header">
+    <h1>MY SHOP</h1>
+
+    <!-- 1. 검색 폼: label 과 입력칸을 for/id 로 연결. 검색창이라 type="search" -->
+    <!--    '검색' 버튼은 폼을 보내는 버튼이라 type="submit" -->
+    <!--    참고: Day 08 앱에서는 검색창을 form 없이 input 만 써요(Enter 로 폼이 보내져 새로고침되는 것을 막으려고). 클래스 이름 search 는 같아요 -->
+    <form>
+      <label for="search-input">상품 검색</label>
+      <input class="search" type="search" id="search-input" name="q" placeholder="상품 이름 검색">
+      <button type="submit">검색</button>
+    </form>
+
+    <!-- 페이지에 nav 가 두 개라서 둘 다 aria-label 로 이름을 붙였어요 -->
+    <nav aria-label="주요 메뉴">
+      <ul>
+        <li><a href="#products">전체 상품</a></li>
+        <li><a href="#notice">공지사항</a></li>
+        <li><a href="#shipping">배송 안내</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="products">
+      <h2>전체 상품</h2>
+
+      <!-- 2. 카테고리 버튼: 폼을 보내지 않고 나중에 JS로 동작을 붙일 버튼이라 type="button" -->
+      <!--    nav 가 두 개라서 aria-label 로 이름을 붙여 낭독기가 구분할 수 있게 했어요 -->
+      <nav class="filters" aria-label="상품 종류 고르기">
+        <button class="filter-btn is-active" type="button">전체</button>
+        <button class="filter-btn" type="button">상의</button>
+        <button class="filter-btn" type="button">하의</button>
+        <button class="filter-btn" type="button">신발</button>
+        <button class="filter-btn" type="button">가방</button>
+      </nav>
+      <p class="result-count">4개 상품</p>
+
+      <ul class="product-list">
+        <li class="product-card">
+          <img class="product-image" src="images/shirt.png" alt="린넨 셔츠" width="400" height="300">
+          <div class="product-info">
+            <span class="product-category">상의</span>
+            <h3 class="product-name">린넨 셔츠</h3>
+            <p class="product-price">39,000원</p>
+          </div>
+          <!-- 3. 기호(♡)만 있는 버튼은 낭독기가 무슨 버튼인지 몰라서 aria-label 로 이름을 붙여요 -->
+          <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+        </li>
+        <li class="product-card">
+          <img class="product-image" src="images/knit.png" alt="오버핏 니트" width="400" height="300">
+          <div class="product-info">
+            <span class="product-category">상의</span>
+            <h3 class="product-name">오버핏 니트</h3>
+            <p class="product-price">49,000원</p>
+          </div>
+          <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+        </li>
+        <li class="product-card">
+          <img class="product-image" src="images/denim.png" alt="와이드 데님" width="400" height="300">
+          <div class="product-info">
+            <span class="product-category">하의</span>
+            <h3 class="product-name">와이드 데님</h3>
+            <p class="product-price">59,000원</p>
+          </div>
+          <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+        </li>
+        <li class="product-card">
+          <img class="product-image" src="images/sneakers.png" alt="캔버스 스니커즈" width="400" height="300">
+          <div class="product-info">
+            <span class="product-category">신발</span>
+            <h3 class="product-name">캔버스 스니커즈</h3>
+            <p class="product-price">59,000원</p>
+          </div>
+          <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+        </li>
+      </ul>
+    </section>
+
+    <article id="notice">
+      <h2>겨울 할인 행사 안내</h2>
+      <p>12월 1일부터 12월 7일까지 전 상품을 <strong>10%</strong> 할인해요.</p>
+      <p>할인은 장바구니에서 자동으로 적용돼요.</p>
+    </article>
+  </main>
+
+  <aside id="shipping">
+    <h2>배송 안내</h2>
+    <p>주문 금액이 <strong>5만 원 이상</strong>이면 배송비가 무료예요.</p>
+  </aside>
+
+  <footer>
+    <p>MY SHOP | 고객센터 1234-5678 | 평일 오전 10시 ~ 오후 6시</p>
+    <p><small>&copy; 2026 MY SHOP</small></p>
+  </footer>
+</body>
+</html>

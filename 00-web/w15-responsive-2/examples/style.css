@@ -1,0 +1,45 @@
+/* W15 따라 치기 완성본 — 막혔을 때 내 코드와 한 줄씩 비교하는 용도예요.
+   Step 7 은 index.html 의 배너(<picture>)에 있어요. */
+
+/* ===== Step 1. 사진이 칸을 넘치지 않게 ===== */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===== Step 2. aspect-ratio로 비율 정하기 ===== */
+
+/* ===== Step 3. object-fit으로 찌그러짐 막기 ===== */
+.product-image {
+  aspect-ratio: 1 / 1; /* Step 2: 정사각형 칸 */
+  object-fit: cover; /* Step 3: 비율을 지키며 칸을 채우고, 넘치는 부분은 잘라요 */
+}
+
+/* ===== Step 4. 글자 크기를 rem으로 ===== */
+.header h1 {
+  font-size: 1.375rem; /* 22px ÷ 16 */
+}
+
+.product-name {
+  font-size: 1rem; /* 16px ÷ 16 */
+}
+
+/* ===== Step 5. vw 맛보기 ===== */
+
+/* ===== Step 6. clamp()로 부드럽게 커지는 제목 ===== */
+.hero-title {
+  /* Step 5 에서는 font-size: 6vw; 였어요.
+     Step 6 에서 "최소 1.5rem(24px), 보통 5vw, 최대 3rem(48px)" 으로 바꿨어요. */
+  font-size: clamp(1.5rem, 5vw, 3rem);
+}
+
+/* ===== Step 7. picture로 화면별 다른 사진 ===== */
+
+/* <picture> 는 index.html 에 있어요. 여기서는 배너 사진 크기만 정해요.
+   width 속성(300) 대신 칸 너비를 꽉 채우고, 너무 높아지면 360px 에서 잘라요. */
+.hero-image {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+}

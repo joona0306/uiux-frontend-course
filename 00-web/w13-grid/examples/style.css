@@ -1,0 +1,57 @@
+/* W13 따라 치기 완성본 — 막혔을 때 내 코드와 한 줄씩 비교하는 용도예요.
+   base.css 는 시작 파일 그대로예요. 오늘 친 코드는 모두 이 파일에 있어요. */
+
+/* ===== Step 1. 그리드 켜기 ===== */
+
+/* ===== Step 2. 줄 간격과 칸 간격 ===== */
+
+/* ===== Step 3. fr로 나누기 ===== */
+
+/* ===== Step 4. repeat로 줄여 쓰기 ===== */
+
+/* ===== Step 5. minmax와 auto-fill로 알아서 채우기 ===== */
+
+/* 이 규칙은 Step 1~5 동안 한 줄씩 바뀌었어요.
+   grid-template-columns 값의 변화:
+   Step 1: 200px 200px 200px
+   Step 3: 1fr 1fr 1fr
+   Step 4: repeat(4, 1fr)
+   Step 5: repeat(auto-fill, minmax(200px, 1fr))  ← 지금 값 */
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px 16px; /* Step 2: 줄 간격 24px, 칸 간격 16px */
+}
+
+/* Step 1: base.css 의 width: 220px 를 없던 일로 — 이제 칸 너비는 그리드가 정해요 */
+.product-card {
+  width: auto;
+}
+
+/* ===== Step 6. 영역 지도 그리기 ===== */
+.layout {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  grid-template-areas:
+    'header header'
+    'filters main'
+    'footer footer';
+}
+
+/* ===== Step 7. 영역에 요소 배치하기 ===== */
+.header {
+  grid-area: header;
+}
+
+.filters {
+  grid-area: filters;
+  flex-direction: column; /* 옆 메뉴니까 버튼을 세로로 (W10 flex) */
+}
+
+.main {
+  grid-area: main;
+}
+
+.footer {
+  grid-area: footer;
+}

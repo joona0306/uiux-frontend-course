@@ -1,0 +1,139 @@
+/* W21 작은 실습 정답 — 이번 달 클래스 카드 3개 (모바일 먼저) */
+
+/* TODO 1. 토큰 — 쓰는 값을 변수로 먼저 (W17) */
+:root {
+  --color-primary: #2563eb;
+  --color-on-primary: #fff;
+  --color-text: #111827;
+  --color-text-muted: #6b7280;
+  --color-surface: #fff;
+  --color-background: #f3f4f6;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --duration-fast: 150ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* padding·border를 넣어도 width가 늘지 않게 (문제 1) */
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  color: var(--color-text);
+  background: var(--color-background);
+  word-break: keep-all;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.classes-title {
+  margin: 0 0 var(--spacing-lg);
+  font-size: clamp(24px, 5vw, 32px); /* 화면 폭 따라 24~32px (W15) */
+}
+
+/* TODO 3. 카드 목록 — 모바일 1열 grid */
+.class-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* TODO 4. 카드 안 — 세로 flex, 링크는 맨 아래로 */
+.class-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* 같은 줄 카드 높이 맞추기 */
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  transition: transform var(--duration-fast) ease;
+}
+
+.class-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.class-body {
+  display: flex;
+  flex: 1; /* 남은 높이를 차지해서 */
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+}
+
+.class-name {
+  margin: 0;
+  font-size: 18px;
+}
+
+.class-meta {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.class-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px; /* 손가락으로 누르기 쉬운 크기 (WCAG 2.5.5 권장 44px) */
+  margin-top: auto; /* 링크를 카드 맨 아래로 밀기 */
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.apply-note {
+  margin: var(--spacing-lg) 0 0;
+  color: var(--color-text); /* 연회색 배경 위라 muted(4.39:1)는 대비 부족 → text 색 */
+}
+
+/* TODO 5. 768px 이상 3열 (모바일 우선이라 width >=) */
+@media (width >= 768px) {
+  .class-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* TODO 6. 마우스 올리면 살짝 위로 + 포커스 표시 + 움직임 줄이기 */
+.class-card:hover {
+  transform: translateY(-4px);
+}
+
+.class-link:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .class-card {
+    transition: none;
+  }
+
+  .class-card:hover {
+    transform: none;
+  }
+}

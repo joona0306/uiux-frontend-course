@@ -1,0 +1,89 @@
+/* W09 도전 과제 정답 예시
+   설계 방법은 여러 가지예요. 요구사항이 다 보이면 정답이에요. */
+
+/* 1. 기본 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  color: #111827;
+  background-color: #f3f4f6;
+}
+
+/* 2. 이벤트 배너 — 배경 그림 + 반투명 바탕 위 흰 글자 */
+.event-banner {
+  margin: 24px;
+  padding: 24px;
+  border-radius: 16px; /* 배경 그림도 이 곡선을 따라 둥글게 칠해져요 */
+  color: #fff;
+  background-color: #111827; /* 그림을 못 불러와도 흰 글자가 보이게 */
+  background-image: url('images/landscape.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.event-title,
+.event-desc {
+  margin: 0 0 8px; /* h1, p는 block이라 반투명 띠가 가로로 길게 깔려요 */
+  padding: 4px 8px;
+  border-radius: 8px;
+  background-color: rgb(0 0 0 / 50%); /* 사진 위 글자 대비 확보 */
+}
+
+.event-title {
+  font-size: 1.5rem;
+}
+
+/* 3. 링크를 버튼처럼 — inline-block이라야 너비·위아래 padding이 자리를 차지해요 */
+.more-link {
+  display: inline-block;
+  width: 140px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  color: #111827;
+  background-color: #fff;
+}
+
+/* 4. 후기 카드 */
+.reviews {
+  padding: 0 24px 24px;
+}
+
+.review-card {
+  max-width: 480px;
+  height: 140px; /* 높이 고정 → 긴 글은 넘쳐요 */
+  margin-bottom: 16px;
+  padding: 16px;
+  overflow: auto; /* 넘칠 때만 카드 안에서 스크롤 */
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 8%);
+}
+
+.review-item {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.review-text {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* 5. 동그란 프로필 + 글 감싸기 */
+.avatar {
+  float: left; /* 예전 방식이지만 "글 감싸기"에는 지금도 알맞아요 */
+  width: 56px;
+  height: 56px;
+  margin-right: 16px;
+  border-radius: 50%; /* 정사각형 + 50% = 원 */
+}

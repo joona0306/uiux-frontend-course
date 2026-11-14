@@ -1,0 +1,53 @@
+/* W06 기본 과제 정답 예시 */
+
+/* TODO 1. 태그 선택자 — body에 준 글자색은 안쪽 글자에 상속돼요(버튼 같은 폼 요소는 빼고) */
+body {
+  background-color: whitesmoke;
+  color: darkslategray;
+}
+
+/* TODO 2. 자손 선택자 — 띄어쓰기는 "~ 안의". 헤더 밖의 h1이 생겨도 영향 없어요 */
+.header h1 {
+  color: navy;
+}
+
+/* TODO 3. 클래스 선택자 — 점(.)을 꼭 붙여요 */
+.product-price {
+  color: tomato;
+  font-weight: bold;
+}
+
+/* TODO 4. 그룹 선택자 — 같은 모양을 두 번 쓰지 않고 쉼표로 묶어요 */
+.product-category,
+.result-count {
+  color: gray;
+}
+
+/* TODO 5. border는 상속되지 않아서 카드 상자에만 테두리가 생겨요 */
+.product-card {
+  border: 2px solid lightgray;
+  background-color: white;
+}
+
+/* TODO 6. 기본 모양 + 마우스를 올렸을 때 모양 */
+.filter-btn {
+  background-color: white;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  background-color: lightblue;
+}
+
+/* TODO 7. :focus-visible — 키보드로 왔을 때만 테두리를 보여 줘요(마우스 클릭 땐 안 보임) */
+.filter-btn:focus-visible {
+  outline: 3px solid orange;
+}
+
+/* TODO 8. .filter-btn.is-active 는 클래스 2개라 점수 0-2-0.
+   .filter-btn:hover 도 0-2-0(클래스 + 가상 클래스)으로 점수가 같지만,
+   이 규칙이 더 아래에 있어서 이겨요. 그래서 "전체" 버튼은 마우스를 올려도 navy 그대로예요. */
+.filter-btn.is-active {
+  background-color: navy;
+  color: white;
+}

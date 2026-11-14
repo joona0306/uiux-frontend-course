@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W11 플렉스 놀이터 2</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- W11 따라 치기 완성본 (Step 1~8). 막혔을 때 한 줄씩 비교하세요. -->
+  <h1>플렉스 놀이터 2 — 아이템 속성</h1>
+
+  <!-- ===== Step 1. 놀이터 준비하기 ===== -->
+  <p>오늘은 부모가 아니라 <strong>아이템(자식)</strong>에 쓰는 속성을 배워요.</p>
+
+  <!-- ===== Step 2. flex-wrap으로 줄바꿈하기 ===== -->
+  <h2>Step 2. flex-wrap</h2>
+  <div class="demo demo-wrap">
+    <div class="box">1</div>
+    <div class="box">2</div>
+    <div class="box">3</div>
+    <div class="box">4</div>
+    <div class="box">5</div>
+    <div class="box">6</div>
+  </div>
+
+  <!-- ===== Step 3. flex-grow로 남는 공간 채우기 ===== -->
+  <h2>Step 3. flex-grow</h2>
+  <div class="demo demo-grow">
+    <div class="box">1</div>
+    <div class="box grow">2 나만 늘어나요</div>
+    <div class="box">3</div>
+  </div>
+
+  <!-- ===== Step 4. flex-shrink로 줄어들지 않게 하기 ===== -->
+  <h2>Step 4. flex-shrink</h2>
+  <div class="demo demo-shrink">
+    <div class="box">1 줄어요</div>
+    <div class="box no-shrink">2 안 줄어요</div>
+    <div class="box">3 줄어요</div>
+  </div>
+
+  <!-- ===== Step 5. flex-basis로 시작 크기 정하기 ===== -->
+  <h2>Step 5. flex-basis</h2>
+  <div class="demo demo-basis">
+    <div class="box">1</div>
+    <div class="box">2</div>
+    <div class="box">3</div>
+  </div>
+
+  <!-- ===== Step 6. flex: 1로 똑같이 나누기 ===== -->
+  <h2>Step 6. flex: 1</h2>
+  <div class="demo demo-equal">
+    <div class="box">1</div>
+    <div class="box">2 글자가 아주 긴 상자</div>
+    <div class="box">3</div>
+  </div>
+
+  <!-- ===== Step 7. align-self로 하나만 따로 정렬하기 ===== -->
+  <h2>Step 7. align-self</h2>
+  <div class="demo demo-self">
+    <div class="box">1</div>
+    <div class="box self-end">2 나만 아래</div>
+    <div class="box">3</div>
+  </div>
+
+  <!-- ===== Step 8. order는 조심해서 쓰기 ===== -->
+  <h2>Step 8. order</h2>
+  <div class="demo demo-order">
+    <a class="box" href="#">1 첫째</a>
+    <a class="box" href="#">2 둘째</a>
+    <a class="box order-first" href="#">3 셋째</a>
+  </div>
+</body>
+</html>

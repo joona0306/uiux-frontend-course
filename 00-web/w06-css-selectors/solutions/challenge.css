@@ -1,0 +1,39 @@
+/* W06 도전 과제 정답 예시
+
+   [1] 예상 정답 — 점수는 (아이디, 클래스, 태그)
+       일반 회원  → gray    li(0-0-1) 하나만 해당돼요
+       실버 회원  → blue    .grade-list .grade(0-2-0) > .grade(0-1-0) > li(0-0-1)
+       VIP 회원   → purple  #vip(1-0-0) 아이디 하나가 클래스 몇 개보다도 세요
+       마지막 문단 → green   p는 목록(.grade-list) 밖이라 .grade(0-1-0)만 해당돼요 */
+
+/* ----- 주어진 규칙 (고치지 마세요) ----- */
+li {
+  color: gray;
+}
+
+.grade {
+  color: green;
+}
+
+#vip {
+  color: purple;
+}
+
+.grade-list .grade {
+  color: blue;
+}
+
+/* ----- 여기 아래에 새 규칙을 더하세요 ----- */
+
+/* [2] 목록 안의 li에 마우스를 올렸을 때. 배경색은 다른 규칙과 겹치지 않아서 바로 보여요 */
+.grade-list li:hover {
+  background-color: lightyellow;
+}
+
+/* [3] .grade-list li.grade 는 클래스 2개 + 태그 1개 = 0-2-1.
+   .grade-list .grade(0-2-0)보다 높아서 "실버 회원"이 orange가 돼요.
+   VIP 회원도 li.grade지만 #vip(1-0-0)이 더 세서 purple 그대로,
+   마지막 문단은 li가 아니라서 해당되지 않아 green 그대로예요. */
+.grade-list li.grade {
+  color: orange;
+}

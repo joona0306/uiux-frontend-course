@@ -1,0 +1,56 @@
+/* W14 도전 과제 정답 — 화면 너비마다 페이지 배치 바꾸기 */
+
+/* ----- 모바일 기본 (미디어쿼리 없음) ----- */
+
+/* 페이지 지도: 한 줄에 이름 하나씩 = 1열로 위에서 아래로 */
+.page {
+  display: grid;
+  grid-template-areas:
+    'header'
+    'profile'
+    'works'
+    'footer';
+}
+
+/* 이름표는 한 번만. 지도가 바뀌어도 이름은 그대로예요 */
+.site-header {
+  grid-area: header;
+}
+
+.profile {
+  grid-area: profile;
+}
+
+.works {
+  grid-area: works;
+}
+
+.site-footer {
+  grid-area: footer;
+}
+
+.work-list {
+  grid-template-columns: 1fr;
+}
+
+/* ----- 640px 이상 ----- */
+@media (width >= 640px) {
+  .work-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ----- 1024px 이상: 지도를 2열로 바꿔요 ----- */
+@media (width >= 1024px) {
+  .page {
+    grid-template-columns: 200px 1fr;
+    grid-template-areas:
+      'header header'
+      'profile works'
+      'footer footer';
+  }
+
+  .work-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

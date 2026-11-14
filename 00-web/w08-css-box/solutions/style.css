@@ -1,0 +1,72 @@
+/* W08 기본 과제 정답 예시 */
+
+/* TODO 1. 상속되지 않는 속성이라 * 로 모든 요소에 걸어요.
+   이제 width 260px = 테두리까지 포함한 화면 너비 260px */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ----- 여기부터 W07 글자 스타일 ----- */
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  color: #111827;
+  background-color: #f3f4f6;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+/* ----- 여기부터 상자 스타일 ----- */
+
+/* TODO 2. 너비가 정해진 블록 상자라 margin 좌우 auto 로 가운데에 와요 */
+.product-card {
+  width: 260px;
+  background-color: #fff;
+  border: 1px solid #e5e7eb; /* 두께 모양 색 — 모양(solid)을 빼면 선이 안 보여요 */
+  margin: 24px auto; /* 값 2개: 위아래 24px / 좌우 auto */
+}
+
+/* TODO 3. 부모(카드) 내용 영역 너비를 꽉 채우고, 높이는 그림 비율대로 */
+.product-image {
+  width: 100%;
+}
+
+/* TODO 4. 글자가 카드 가장자리에 붙지 않게 */
+.product-info {
+  padding: 16px;
+}
+
+.product-category {
+  font-size: 0.75rem;
+  color: #2563eb;
+
+  /* TODO 5. 값 2개: 위아래 4px / 좌우 8px → 작은 태그(칩) 모양 */
+  padding: 4px 8px;
+  border: 1px solid #2563eb;
+}
+
+.product-name {
+  font-size: 1rem;
+
+  /* TODO 6. 값 3개: 위 8px / 좌우 0 / 아래 4px — <h2> 의 큰 기본 margin을 덮어써요 */
+  margin: 8px 0 4px;
+}
+
+.product-price {
+  font-weight: 700;
+  color: #2563eb;
+
+  /* TODO 7. <p> 의 기본 margin 없애기 → 이름 바로 아래 4px 에 붙어요 */
+  margin: 0;
+}
+
+/* TODO 8. <ul> 의 기본 margin·왼쪽 padding(들여쓰기)과 점(•)을 없애요 */
+.product-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

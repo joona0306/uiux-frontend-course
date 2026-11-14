@@ -5,17 +5,17 @@
 ## 목표
 버튼을 누르면 화면 전체가 어두운 색으로 바뀌고, 다시 누르면 밝게 돌아온다. **토큰 이름은 그대로, 값만 바뀐다.**
 
-## 1. Figma (Education 플랜 — 우리 수업 플랜)
-- 변수 창에서 값 칸 제목 오른쪽의 **New variable mode** 를 눌러 모드를 하나 더 만들고, 제목을 더블클릭해 `Dark` 로 바꿉니다. (원래 모드는 `Light` 로)
-- `color/…` 변수마다 Dark 칸에 어두운 값을 넣습니다. 아래 표를 써도 되고, 직접 골라도 됩니다.
-- 프로필 카드 프레임을 선택하고, 오른쪽 사이드바 **Appearance** 영역의 **Apply variable mode** → 컬렉션 위에 마우스를 올려 `Dark` 를 고릅니다.
-- 무료(Starter) 플랜은 모드를 추가할 수 없어요. 파일이 아직 Education 팀에 없다면 이 부분은 건너뛰고 2번 코드만 하세요.
+## 1. Figma — F05의 Dark 모드 값 읽기
+Dark 모드는 F05에서 이미 만들었어요. 새로 만들지 말고 **값을 읽어** 옵니다.
+- `my-shop-design` 파일에서 변수 창을 열고 `Dark` 열의 색 8개를 읽습니다. (`Design System` 페이지의 Dark 색 견본을 Dev Mode로 클릭해 읽어도 돼요.)
+- 기본 과제에서 만든 `ProfileCard` 인스턴스를 하나 놓고, 오른쪽 사이드바 **Appearance** 영역의 **Apply variable mode** → 컬렉션 위에 마우스를 올려 `Dark` 를 고르면 어두운 시안을 볼 수 있어요.
+- 읽은 값이 아래 표(F05 토큰 표)와 같은지 확인하세요. 다르면 Figma 쪽을 표대로 고쳐요. 디자인과 코드가 **같은 값**이어야 해요.
 
-| 토큰 | Light | Dark (예시) |
+| 토큰 | Light | Dark (F05) |
 |---|---|---|
 | `color/primary` | `#2563EB` | `#60A5FA` |
-| `color/primary-subtle` | `#EFF6FF` | `#1E3A8A` |
-| `color/on-primary` | `#FFFFFF` | `#0B1220` |
+| `color/primary-subtle` | `#EFF6FF` | `#172554` |
+| `color/on-primary` | `#FFFFFF` | `#111827` |
 | `color/text` | `#111827` | `#F9FAFB` |
 | `color/text-muted` | `#6B7280` | `#9CA3AF` |
 | `color/surface` | `#FFFFFF` | `#1F2937` |

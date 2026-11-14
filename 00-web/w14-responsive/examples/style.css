@@ -1,0 +1,53 @@
+/* W14 따라 치기 완성본 — 막혔을 때 내 코드와 한 줄씩 비교하는 용도예요.
+   Step 1 은 index.html 의 <head> 안에 있어요(viewport 메타 태그).
+   순서가 중요해요: ① 미디어쿼리 없는 "모바일 기본"을 먼저, ② 그 아래에 작은 너비 → 큰 너비 순서로 @media.
+   브레이크포인트는 Tailwind 기본값과 같아요: sm 640 · md 768 · lg 1024 */
+
+/* ===== Step 2. 모바일 기본은 1열 ===== */
+.product-list {
+  grid-template-columns: 1fr;
+}
+
+/* ===== Step 5. 머리글도 모바일부터 ===== */
+
+/* 모바일: 로고 아래에 검색창, 검색창은 가로로 꽉 */
+.header {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.search {
+  width: auto;
+}
+
+/* ===== Step 6. 분류 버튼 줄 바꿈 ===== */
+.filters {
+  flex-wrap: wrap;
+}
+
+/* ===== Step 3. 640px부터 2열 ===== */
+@media (width >= 640px) {
+  .product-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Step 5 에서 추가: 768px(md) 이상이면 머리글을 한 줄로.
+   640 블록과 1024 블록 "사이"에 둬요 (작은 너비 → 큰 너비 순서) */
+@media (width >= 768px) {
+  .header {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .search {
+    width: 240px;
+  }
+}
+
+/* ===== Step 4. 1024px부터 3열 ===== */
+@media (width >= 1024px) {
+  .product-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

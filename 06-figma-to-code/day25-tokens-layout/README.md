@@ -1,13 +1,16 @@
 # Day 25. Figma → 코드 ① 디자인 토큰과 Auto Layout
 
+> 📅 과정 69일차 · [109일 목차](../../README.md)
+
 > Figma에서 정해 둔 색·간격·모서리 값을 **코드에서도 같은 이름**으로 쓰면, 디자이너와 개발자가 같은 말을 하게 돼요.
-> 오늘은 Figma의 **Variables(변수)** 를 CSS 변수와 Tailwind 테마로 옮기고, **Auto Layout** 을 CSS `flex`로 옮겨 봅니다.
+> 오늘은 F04·F05에서 `my-shop-design` 파일에 만들어 둔 **Variables(변수)** 와 `ProductCard` 를 Dev Mode에서 읽어, W17에서 만든 `tokens.css` 와 **같은 이름**의 CSS 변수와 Tailwind 테마로 옮기고, **Auto Layout** 을 CSS `flex`로 옮겨 봅니다.
+> Figma에서 새로 만드는 것은 없어요. **확인하고 → 읽고 → 코드로 옮기는** 날이에요.
 
 > ✍️ **오늘의 약속**: 코드는 복사하지 말고 **직접 쳐 보세요.** 오타가 나고 그걸 고치는 과정이 공부입니다.
 > 막히면 `examples/` 폴더의 완성본과 **한 줄씩** 비교해 보세요.
 
 ## 오늘의 목표
-- [ ] Figma Variables로 색·간격·모서리 토큰을 만들고, 같은 이름의 CSS 변수 파일(`tokens.css`)로 옮길 수 있다.
+- [ ] F05에서 만든 Figma 변수 15개와 텍스트 스타일 4개를 Dev Mode에서 읽고, 같은 이름의 CSS 변수 파일(`tokens.css`)로 옮길 수 있다.
 - [ ] Auto Layout의 방향·Gap·Padding·정렬·Hug/Fill/Fixed를 CSS `flex` 속성으로 바꿔 쓸 수 있다.
 - [ ] 같은 토큰을 Tailwind `@theme`에 넣어 `bg-primary`, `p-lg` 같은 클래스로 쓸 수 있다.
 
@@ -24,6 +27,7 @@
 | `var()` (바) | CSS 변수를 꺼내 쓰는 함수. `color: var(--color-text);` |
 | `@theme` (앳 테마) | Tailwind 4에서 토큰을 적는 블록. 여기 쓴 변수로 `bg-…`, `p-…` 같은 클래스가 만들어진다 |
 | Dev Mode (데브 모드) | 개발자용 Figma 화면. 수치와 코드를 보여 준다. **유료/교육용 플랜 전용** |
+| 코드 표기 (Code syntax) | F05에서 변수마다 붙여 둔 **코드용 이름**(`var(--color-primary)`). Dev Mode의 코드 보기에 이 이름이 나온다 |
 | Hug / Fill / Fixed | Auto Layout의 크기 규칙. 내용만큼 / 부모를 꽉 채움 / 고정 숫자 |
 | 주축 · 교차축 | flex에서 아이템이 늘어서는 방향(주축)과 그에 수직인 방향(교차축) |
 | `flex-shrink` (플렉스 슈링크) | 공간이 모자랄 때 flex 자식이 줄어들지 정하는 속성. 기본 `1`(줄어듦), `0` 이면 크기를 지킴 → Fixed를 지키려면 `0` |
@@ -32,8 +36,8 @@
 
 ## 준비하기
 
-### A. 오늘의 시안 — "상품 카드"
-오늘은 아래 카드 한 장을 **Figma에서 만들고 → 코드로 옮깁니다.** 데이터는 Day 08부터 써 온 상품 데이터의 첫 번째 상품(린넨 셔츠)이에요.
+### A. 오늘의 시안 — F04·F05의 `ProductCard`
+오늘 옮길 시안은 F04에서 만들고 F05에서 변수와 텍스트 스타일을 연결한 **메인 `ProductCard`**(`my-shop-design` 파일의 `Components` 페이지)예요. 데이터는 Day 08부터 써 온 상품 데이터의 첫 번째 상품(린넨 셔츠)이에요.
 
 ```
 ┌────────────────────────────────┐  ← ProductCard  (Vertical, W 320 Fixed, Padding 24, Gap 16)
@@ -42,37 +46,37 @@
 │ └────────────────────────────┘ │
 │ ( 상의 )                        │  ← tag     (Horizontal, Hug, Padding 4·8, radius/full)
 │ 린넨 셔츠                        │  ← Title 스타일
-│ 가볍고 시원한 여름용 셔츠예요.     │  ← Body 스타일, color/text-muted
+│ 가볍고 시원한 여름용 셔츠예요.     │  ← description (Body 스타일, color/text-muted)
 │ 39,000원                [ 담기 ] │  ← footer  (Horizontal, W Fill, Gap 8, 세로 가운데)
-└────────────────────────────────┘
+└────────────────────────────────┘     [ 담기 ] = Button 인스턴스 (primary · sm)
 ```
 
-**토큰 표 (Figma에 그대로 만들 값)**
+**토큰 표 — F05에서 만든 값** (CSS 이름은 W17 `tokens.css` 와 같아요)
 
-| 종류 | Figma 이름 | 값 | 어디에 |
-|---|---|---|---|
-| Color | `color/primary` | `#2563EB` | 버튼 배경, 태그 글자 |
-| Color | `color/primary-subtle` | `#EFF6FF` | 태그 배경 |
-| Color | `color/on-primary` | `#FFFFFF` | 버튼 글자 |
-| Color | `color/text` | `#111827` | 제목, 가격 |
-| Color | `color/text-muted` | `#6B7280` | 설명 |
-| Color | `color/surface` | `#FFFFFF` | 카드 배경 |
-| Color | `color/background` | `#F3F4F6` | 화면 배경, 사진 자리 |
-| Color | `color/border` | `#E5E7EB` | 카드 테두리 |
-| Number | `space/xs` · `sm` · `md` · `lg` | `4` · `8` · `16` · `24` | Gap, Padding |
-| Number | `radius/md` · `lg` · `full` | `8` · `16` · `9999` | 모서리 |
+| 종류 | Figma 이름 | 값 (Light) | 어디에 | CSS 변수 (W17·오늘) |
+|---|---|---|---|---|
+| Color | `color/primary` | `#2563EB` | 버튼 배경, 태그 글자 | `--color-primary` |
+| Color | `color/primary-subtle` | `#EFF6FF` | 태그 배경 | `--color-primary-subtle` |
+| Color | `color/on-primary` | `#FFFFFF` | 버튼 글자 | `--color-on-primary` |
+| Color | `color/text` | `#111827` | 제목, 가격 | `--color-text` |
+| Color | `color/text-muted` | `#6B7280` | 설명 | `--color-text-muted` |
+| Color | `color/surface` | `#FFFFFF` | 카드 배경 | `--color-surface` |
+| Color | `color/background` | `#F3F4F6` | 화면 배경, 사진 자리 | `--color-background` |
+| Color | `color/border` | `#E5E7EB` | 카드 테두리 | `--color-border` |
+| Number | `space/xs` · `sm` · `md` · `lg` | `4` · `8` · `16` · `24` | Gap, Padding | `--spacing-xs` … `--spacing-lg` |
+| Number | `radius/md` · `lg` · `full` | `8` · `16` · `9999` | 모서리 | `--radius-md` · `--radius-lg` · `--radius-full` |
 
 **텍스트 스타일 표** (글꼴: Noto Sans KR)
 
-| 이름 | 크기 / 줄 높이 | 굵기 | 어디에 |
-|---|---|---|---|
-| Title | 20 / 28 | Bold | 상품 이름, 가격 |
-| Body | 14 / 20 | Regular | 설명 |
-| Label | 14 / 20 | Bold | 버튼 글자 |
-| Caption | 12 / 16 | Bold | 태그 글자 |
+| 이름 | 크기 / 줄 높이 | 굵기 | 어디에 | CSS 변수 |
+|---|---|---|---|---|
+| Title | 20 / 28 | Bold | 상품 이름, 가격 | `--text-title` |
+| Body | 14 / 20 | Regular | 설명 | `--text-body` |
+| Label | 14 / 20 | Bold | 버튼 md 글자 | `--text-label` |
+| Caption | 12 / 16 | Bold | 태그, 버튼 sm 글자 | `--text-caption` |
 
 ### B. 내 Figma 플랜 확인하기 (중요)
-이 수업은 **Figma Education 플랜**(교육용)으로 진행해요. Education 플랜은 교육 인증을 받은 학생·교사에게 Figma **Professional 등급을 무료로** 주는 플랜이에요. 우리 과정의 교육 인증은 **기관이 훈련생 명단을 Figma에 제출해** 처리해요. 여러분이 따로 신청할 것은 없어요. (부트캠프·훈련 과정 학생은 Figma 규칙상 직접 인증할 수 없어요.) 무료 플랜(Starter)과 무엇이 다른지 2026-11-14 기준 Figma 공식 도움말로 확인한 내용입니다.
+이 수업은 **Figma Education 플랜**(교육용)으로 진행해요(F01에서 안내). Education 플랜은 교육 인증을 받은 학생·교사에게 Figma **Professional 등급을 무료로** 주는 플랜이에요. 우리 과정의 교육 인증은 **기관이 훈련생 명단을 Figma에 제출해** 처리해요. 여러분이 따로 신청할 것은 없어요. 무료 플랜(Starter)과 무엇이 다른지 2026-11-14 기준 Figma 공식 도움말로 확인한 내용입니다.
 
 | 기능 | Starter (무료) | **Education** (= Professional 등급) |
 |---|---|---|
@@ -81,16 +85,18 @@
 | Text style, Auto Layout, 컴포넌트, Variants | ✅ 가능 | ✅ 가능 |
 | **Dev Mode** | ❌ 사용 불가 | ✅ **사용 가능** |
 
-> 💡 Figma 플랜은 **팀마다 따로** 적용돼요. 그래서 오늘 파일은 꼭 **Education 플랜 팀 안에** 만듭니다(아래 C). 오늘과 내일(Day 26)은 이 **파일 하나**를 같이 씁니다.
+> 💡 Figma 플랜은 **팀마다 따로** 적용돼요. 그래서 F01부터 `my-shop-design` 파일을 **Education 플랜 팀 안에** 만들었어요. 오늘과 내일(Day 26)도 이 **파일 하나**를 그대로 씁니다.
 
-### C. Figma 파일 만들기
-1. Figma에 로그인한 뒤 홈 화면에서 **Education 플랜 팀**(강사가 안내한 팀)으로 들어가, 그 팀 안에서 새 **Design** 파일을 만듭니다. (버튼 이름은 Figma 화면 버전에 따라 조금 다를 수 있어요.)
-2. 왼쪽 위 파일 이름을 더블클릭해 `figma-to-code` 로 바꿉니다.
-3. 왼쪽 **Pages** 에서 지금 페이지 이름을 더블클릭해 `Day 25` 로 바꿉니다.
-4. **Dev Mode 확인** — 이 파일에서 `Shift + D` 를 눌러 보세요.
+### C. Figma 파일 열기 — `my-shop-design`
+오늘은 새 Figma 파일을 만들지 않아요. F01~F08에서 써 온 파일을 다시 엽니다.
+1. Figma에 로그인한 뒤 홈 화면에서 **Education 플랜 팀**으로 들어가 `my-shop-design` 파일을 엽니다.
+2. 왼쪽 **Pages** 에 `F01 연습` · `F03 와이어프레임` · `Components` · `Design System` · `Screens` · `Prototype` · `F08 AI 실험` 이 보이는지 확인합니다. 오늘은 **`Design System`** 페이지(토큰 견본)와 **`Components`** 페이지(메인 `ProductCard`)를 써요.
+3. **Dev Mode 확인** — 이 파일에서 `Shift + D` 를 눌러 보세요.
    - 화면이 Dev Mode(개발자용 화면)로 바뀌면 준비 끝이에요. 다시 `Shift + D` 로 돌아오세요.
    - Dev Mode로 바뀌지 않거나 업그레이드(유료 결제) 안내가 나오면 **강사에게 알리세요.** 파일이 Education 팀이 아닌 곳에 있거나, 교육 인증이 아직 안 끝났거나 기간이 지난 경우예요.
    - 그동안에도 수업은 따라올 수 있어요. 값 읽기는 4절 **방법 ②**(오른쪽 사이드바)로 하면 돼요.
+
+> 💡 F 단원을 빠져서 변수나 `ProductCard` 가 없다면, 2·3절의 **확인하기 표**가 그대로 완성 기준이에요. 표의 값대로 F05(변수·스타일)와 F04 🎨 Figma 8~9(ProductCard) 방법으로 먼저 채우세요. 시간이 모자라면 오늘은 표의 값만 보고 코드를 쳐도 돼요.
 
 ### D. 코드 프로젝트 만들기
 Day 11에서 한 것처럼 Vite로 React 프로젝트를 만듭니다. VS Code 터미널(**Terminal → New Terminal**)에서 수업 폴더로 이동한 뒤 한 줄씩 칩니다.
@@ -169,7 +175,7 @@ Day 01에서 "변수는 Figma 색상 스타일처럼 **값에 이름을 붙이�
 2. **디자이너와 개발자가 같은 말을 한다** — "파란색 좀 진하게" 대신 "`color/primary`" 라고 말해요.
 3. **값이 제멋대로 늘어나지 않는다** — 간격이 13, 15, 17… 로 흩어지지 않고 4·8·16·24 안에서 고르게 돼요.
 
-오늘 토큰은 이렇게 **세 곳에 같은 이름으로** 살게 됩니다.
+W17에서 CSS 변수 파일(`tokens.css`)을 쳐 봤고, F05에서는 같은 이름의 Figma 변수를 만들었어요. 오늘은 이 둘을 잇고 Tailwind까지 더해서, 토큰이 **세 곳에 같은 이름으로** 살게 합니다.
 
 ```
  Figma Variables          tokens.css (CSS 변수)            Tailwind 클래스
@@ -178,56 +184,42 @@ Day 01에서 "변수는 Figma 색상 스타일처럼 **값에 이름을 붙이�
  radius/lg         →     --radius-lg: 16px;          →    rounded-lg
 ```
 
-이름을 바꾸는 규칙은 하나예요: **Figma의 `/` 를 `-` 로 바꾸고 앞에 `--` 를 붙인다.** 단, Tailwind가 알아보는 이름 규칙(Step 7에서 설명)에 맞추려고 `space/` 는 `--spacing-`, 텍스트 스타일은 `--text-` 로 시작하게 정했어요.
+이름을 바꾸는 규칙은 하나예요: **Figma의 `/` 를 `-` 로 바꾸고 앞에 `--` 를 붙인다.** 단, Tailwind가 알아보는 이름 규칙(Step 7에서 설명)에 맞추려고 `space/` 는 `--spacing-`, 텍스트 스타일은 `--text-` 로 시작하게 정했어요. F05에서 변수마다 붙인 **코드 표기**(`var(--spacing-md)` 등)가 바로 이 규칙으로 만든 이름이에요.
 
 ### 🔧 바꿔보기 (머리로만)
 `color/text-muted` 와 `radius/md` 는 CSS 변수로 어떤 이름이 될까요? → `--color-text-muted`, `--radius-md`
 
 ---
 
-## 2. Figma에서 Variables와 Text styles 만들기
+## 2. Figma에서 토큰 확인하기
 
-이 절은 **Figma에서** 합니다. 코드는 치지 않아요.
+이 절은 **Figma에서** 합니다. 코드는 치지 않아요. 새로 만들지 않고, F05에서 만든 변수와 텍스트 스타일이 오늘 칠 코드와 **이름·값이 같은지** 점검해요. 이름이 한 글자만 달라도 코드에서는 오류 없이 조용히 어긋나니까요(F05 🔧 바꿔보기에서 봤죠?).
 
-### 🎨 Figma 1. 변수 창 열기
+### 🎨 Figma 1. 변수 15개 확인하기
 1. 캔버스 빈 곳을 클릭하거나 `Esc` 를 눌러 **아무것도 선택하지 않은** 상태로 만듭니다.
-2. 왼쪽 탐색 막대에서 **Variables** 를 누릅니다. (Figma 공식 도움말의 현재 방법이에요.)
-   - 화면에 따라 왼쪽에 이 버튼이 없을 수 있어요. 그럴 땐 오른쪽 사이드바에 **Local variables** 영역이 있으면 거기서 **Open variables** 를 눌러 보세요.
-3. 변수 창이 열리면 성공!
-
-### 🎨 Figma 2. 색 변수 만들기
-1. 변수 창에서 **+ Create variable** 를 누르고 종류에서 **Color** 를 고릅니다. (처음 만들면 컬렉션도 함께 생겨요.)
-2. 첫 칸(이름)에 `primary`, 두 번째 칸(값)에 `2563EB` 를 넣고 Enter.
-3. 같은 방법으로 토큰 표의 **Color 8개**를 모두 만듭니다. 이름에는 `color/` 를 빼고 `primary`, `primary-subtle`, `on-primary` … 처럼 씁니다.
-4. 8개를 묶습니다: 첫 변수를 클릭하고 `Shift` 를 누른 채 마지막 변수를 클릭 → 선택한 줄 위에서 마우스 오른쪽 → **New group with selection** → 그룹 이름을 `color` 로 바꿉니다.
-   (그룹 이름은 왼쪽 사이드바에서 더블클릭해 바꿔요. 사이드바가 안 보이면 **Toggle sidebar** 를 누르세요.)
-
-이제 `color` 그룹 안에 `primary` 가 있으니, 앞으로 `color/primary` 라고 부를게요.
-
-### 🎨 Figma 3. 숫자 변수 만들기
-1. **+ Create variable** → **Number** 를 골라 `xs` = `4`, `sm` = `8`, `md` = `16`, `lg` = `24` 를 만들고, Figma 2의 4번처럼 묶어 그룹 이름을 `space` 로 합니다.
-2. 같은 방법으로 `md` = `8`, `lg` = `16`, `full` = `9999` 를 만들어 그룹 이름을 `radius` 로 합니다.
-3. 변수 창을 닫습니다.
+2. 왼쪽 탐색 막대에서 **Variables** 를 눌러 변수 창을 엽니다. (왼쪽에 이 버튼이 없으면 오른쪽 사이드바 **Local variables** 영역의 **Open variables** 를 눌러 보세요. 화면 버전에 따라 다를 수 있어요.)
+3. 아래를 하나씩 확인합니다.
+   - [ ] 그룹 `color` 8개, `space` 4개, `radius` 3개 — 모두 **15개**
+   - [ ] 이름이 준비하기 A 표와 **글자까지** 같다 (특히 `primary-subtle`, `on-primary`, `text-muted`)
+   - [ ] `Light` 열의 값이 준비하기 A 표와 같다 (`Dark` 열은 도전 과제에서 써요)
+   - [ ] 변수 줄에 마우스를 올려 **Edit variable** 을 누르면 **Code syntax** 에 Web 코드 표기(`var(--color-primary)` 등)가 있다
+4. 다르거나 빠진 것이 있으면 그 자리에서 고칩니다(F05 🎨 Figma 2·3·10과 같은 방법). 다 봤으면 변수 창을 닫아요.
 
 > 💡 Figma 숫자에는 단위가 없어요. 화면에서는 px로 쓰이니까 코드로 옮길 때 **`px`를 붙여야** 합니다.
 
-### 🎨 Figma 4. 텍스트 스타일 만들기
-1. 텍스트 도구(`T`)로 캔버스에 `린넨 셔츠` 를 씁니다.
-2. 오른쪽 사이드바 글자 영역에서 글꼴 **Noto Sans KR**, 굵기 **Bold**, 크기 **20**, 줄 높이 **28** 로 맞춥니다.
-3. 글자를 선택한 채로, 글자 영역의 **스타일 아이콘**(보통 점 4개 모양)을 눌러 스타일 창을 열고 **+** 를 누릅니다. 이름 `Title` → **Create style**. (아이콘 모양과 위치는 Figma 화면 버전에 따라 조금 다를 수 있어요. 마우스를 올리면 이름이 나와요.)
-4. 같은 방법으로 Body(14/20 Regular), Label(14/20 Bold), Caption(12/16 Bold) 을 만듭니다. 연습으로 쓴 글자는 지워도 스타일은 남아요.
-
-> 💡 텍스트 스타일 대신 변수로 글자 크기를 저장할 수도 있어요(Number 변수를 Font size에 연결). 오늘은 디자이너에게 익숙한 텍스트 스타일을 씁니다.
+### 🎨 Figma 2. 텍스트 스타일 4개 확인하기
+1. 아무것도 선택하지 않은 상태에서 오른쪽 사이드바의 **Text styles** 영역을 봅니다.
+2. 스타일마다 값을 확인합니다. (스타일 이름 옆 편집 아이콘을 누르면 글꼴·크기·줄 높이가 보여요. 아이콘 위치는 화면 버전에 따라 다를 수 있어요.)
+   - [ ] `Title` 20 / 28 Bold · `Body` 14 / 20 Regular · `Label` 14 / 20 Bold · `Caption` 12 / 16 Bold
+   - [ ] 글꼴이 4개 모두 **Noto Sans KR**
+3. `Design System` 페이지의 `ds-typography`(F06)에도 같은 견본이 있는지 봐 두세요. 코드를 치다 헷갈리면 이 페이지를 펼쳐 놓고 비교하면 돼요.
 
 ### 🔍 결과 확인
-아무것도 선택하지 않았을 때 오른쪽 사이드바에 **Text styles** 영역이 생기고 4개 스타일이 보이면 성공! 변수 창에는 `color`(8개), `space`(4개), `radius`(3개) 그룹이 보여야 해요.
-
-### 🔧 바꿔보기
-변수 창에서 `color/primary` 값을 `7C3AED`(보라)로 바꿔 보세요. 아직 아무 데도 안 썼으니 화면은 그대로예요. 3절에서 카드에 연결한 뒤 다시 바꿔 보면 **카드가 한꺼번에 바뀌는 것**을 볼 수 있어요. 확인했으면 `2563EB` 로 돌려 두세요.
+변수 15개와 스타일 4개가 표와 **모두 같으면** 성공! 이제 이 표가 Figma와 코드 사이의 **약속**이에요.
 
 ---
 
-## 3. Figma에서 Auto Layout으로 카드 만들기
+## 3. Figma에서 ProductCard 구조 점검하기
 
 ### 개념 이해 — Auto Layout은 CSS flex의 디자이너 버전
 Auto Layout 패널의 설정은 거의 1:1로 CSS `flex` 속성이 돼요. 오늘의 핵심 표입니다.
@@ -250,42 +242,35 @@ Auto Layout 패널의 설정은 거의 1:1로 CSS `flex` 속성이 돼요. 오�
 
 > ⚠️ **CSS 세로 flex의 함정**: CSS에서 `flex-direction: column` 부모 안의 자식은 **기본으로 가로를 꽉 채워요**(`align-items: stretch`). 그래서 Figma에서 Hug인 태그(`상의`)는 CSS에서 `align-self: flex-start;` 를 따로 써야 Hug처럼 보여요.
 
-### 🎨 Figma 5. 카드 틀 만들기
-1. 프레임 도구(`F`)로 캔버스에 아무 크기나 사각형을 그리고, 레이어 이름을 더블클릭해 `ProductCard` 로 바꿉니다.
-2. 선택한 채로 `Shift + A` 를 누르면 Auto layout이 켜집니다. (오른쪽 사이드바의 **Add auto layout** 버튼과 같아요.)
-3. 방향을 **Vertical**(↓)로 고릅니다.
-4. **Width** 드롭다운을 **Fixed width** 로 하고 너비에 `320`, **Height** 드롭다운은 **Hug contents** 로 합니다.
-5. **Gap** 칸을 클릭하고 `=` 키를 누르면 변수 고르는 창(Library picker)이 열려요 → `space/md` 를 고릅니다.
-6. **Padding** 은 가로·세로 칸이 따로 있어요. **가로 Padding 칸** 옆 드롭다운 → **Apply variable** → `space/lg`, 이어서 **세로 Padding 칸** 도 똑같이 → `space/lg`. (칸을 클릭하고 `=` 를 눌러도 변수 고르는 창이 열려요.) 두 칸 모두 `space/lg` 가 보여야 해요.
-7. **Fill** 영역의 **Apply styles and variables** 버튼(점 4개 모양)을 눌러 `color/surface` 를 고릅니다.
-8. **Stroke** 를 추가(+)하고 같은 방법으로 `color/border`, 두께 `1` 로 합니다.
-9. **Corner radius** 드롭다운에서 **Apply variable** → `radius/lg`.
+### 🎨 Figma 3. ProductCard 구조 점검하기
+`Components` 페이지에서 **메인** `ProductCard`(Layers 아이콘 ◆)를 선택하고, Layers 패널과 오른쪽 사이드바에서 아래 표와 같은지 확인합니다. 인스턴스(◇)가 아니라 **메인**을 봐야 해요. 화면(`Screens`)의 카드는 F06에서 W를 Fill container로 바꾼 인스턴스라 값이 달라요.
 
-### 🎨 Figma 6. 사진 자리와 글자 넣기
-1. 사각형 도구(`R`)로 `ProductCard` **안에** 사각형을 그리고 이름을 `image` 로 바꿉니다. Width는 **Fill container**, Height는 **Fixed height** `160`, Fill은 `color/background`, 모서리는 `radius/md`.
-2. 텍스트 `상의` 를 쓰고 `Shift + A` 로 감싼 뒤(글자를 감싼 프레임이 생겨요) 이름을 `tag` 로 바꿉니다. 방향 Horizontal, Width·Height **Hug contents**, Padding 위아래 `space/xs`·좌우 `space/sm`, Fill `color/primary-subtle`, 모서리 `radius/full`. 글자는 텍스트 스타일 **Caption**, 색 `color/primary`.
-3. 텍스트 `린넨 셔츠` (스타일 **Title**, 색 `color/text`), `가볍고 시원한 여름용 셔츠예요.` (스타일 **Body**, 색 `color/text-muted`, Width **Fill container**) 를 카드 안에 넣습니다.
+| 레이어 | 확인할 값 (F04·F05에서 만든 값) |
+|---|---|
+| `ProductCard` | Vertical · W **Fixed** 320 · H **Hug** · Padding `space/lg` · Gap `space/md` · Fill `color/surface` · Stroke 1 `color/border` · 모서리 `radius/lg` |
+| └ `image` | W **Fill container** · H **Fixed** 160 · 모서리 `radius/md` · 사진 `shirt.png` |
+| └ `tag` | Horizontal · W·H **Hug** · Padding 위아래 `space/xs`·좌우 `space/sm` · Fill `color/primary-subtle` · 모서리 `radius/full` · 글자 `Caption` + `color/primary` |
+| └ 이름 `린넨 셔츠` | `Title` + `color/text` |
+| └ `description` | `Body` + `color/text-muted` · W **Fill container** |
+| └ `footer` | Horizontal · W **Fill container** · Gap `space/sm` · 세로 가운데 |
+| &nbsp;&nbsp;└ 가격 `39,000원` | `Title` + `color/text` · W **Fill container** |
+| &nbsp;&nbsp;└ `Button` 인스턴스 | primary · **sm** · `label` `담기` → Padding 위아래 `space/xs`·좌우 `space/sm` · 모서리 `radius/md` · Fill `color/primary` · 글자 `Caption` + `color/on-primary` · 투명 Stroke 1 (불투명도 0%) |
 
-### 🎨 Figma 7. 가격 줄 만들기
-1. 텍스트 `39,000원` (Title, `color/text`) 과 버튼용 텍스트 `담기` 를 만듭니다.
-2. `담기` 를 `Shift + A` 로 감싸고 이름을 `button` 으로: Horizontal, **Hug contents**, Padding 위아래 `space/sm`·좌우 `space/md`, Fill `color/primary`, 모서리 `radius/md`. 글자는 **Label**, 색 `color/on-primary`.
-3. `39,000원` 과 `button` 을 함께 선택(`Shift` + 클릭) → `Shift + A` 로 묶고 이름을 `footer` 로: 방향 **Horizontal**, Gap `space/sm`, **Width Fill container**, 정렬 상자에서 **세로 가운데** (왼쪽 가운데 칸 클릭).
-4. `39,000원` 텍스트를 선택해 Width를 **Fill container** 로 합니다. 버튼이 오른쪽 끝으로 밀려나요.
-5. 왼쪽 **Layers** 패널에서 `ProductCard` 안의 순서가 `image → tag → 린넨 셔츠 → 설명 → footer` 인지 확인합니다. (Auto layout은 레이어 순서대로 쌓여요. 순서가 다르면 레이어를 끌어서 바꾸세요.)
+- Layers 패널의 순서가 `image → tag → 이름 → description → footer` 인지 봅니다. (Auto layout은 레이어 순서대로 쌓여요.)
+- 사이드바에 변수 이름 대신 **숫자**만 보이는 칸이 있으면, F05 방법(Apply variable)으로 메인에 연결하세요.
+
+> 💡 F06에서 카드 안 버튼에 **min height 44**(모바일 터치 크기)를 걸었다면, 버튼 높이가 26이 아니라 44로 보여요. 오늘 따라 치기는 F05까지의 카드 모양을 옮기고, 이 값은 Step 5의 🔧 바꿔보기에서 코드로 넣어 봐요.
 
 ### 🔍 결과 확인
-준비하기 A의 그림과 같은 카드가 되면 성공! 설명 글자를 길게 늘려 보세요. 카드 높이가 **저절로** 늘어나면 Hug가 잘 된 거예요.
+Assets 탭에서 `ProductCard` 를 빈 곳에 끌어다 놓고(인스턴스), 오른쪽 사이드바의 `description` 속성 칸에 글자를 길게 써 보세요. 카드 높이가 **저절로** 늘어나면 Hug가 잘 된 거예요.
 
 ### 🤔 예상해 보기
-`footer` 안의 `39,000원` 을 **Hug contents** 로 바꾸면 버튼은 어디로 갈까요? 먼저 예상하고 바꿔 보세요.
+방금 놓은 인스턴스에서 `footer` 안의 `39,000원` 을 선택해 W를 **Hug contents** 로 바꾸면 버튼은 어디로 갈까요? 먼저 예상하고 바꿔 보세요.
 <details>
 <summary>정답 보기</summary>
 
-가격 바로 오른쪽(Gap 8 만큼 떨어져서)으로 붙어요. Fill이던 가격이 남는 공간을 다 차지해서 버튼을 밀어냈던 거예요. 확인했으면 다시 **Fill container** 로 돌려 두세요.
+가격 바로 오른쪽(Gap 8 만큼 떨어져서)으로 붙어요. Fill이던 가격이 남는 공간을 다 차지해서 버튼을 밀어냈던 거예요. 확인했으면 연습한 인스턴스는 지우세요(`Delete`). 메인은 건드리지 않았으니 그대로예요.
 </details>
-
-### 🔧 바꿔보기
-2절 바꿔보기처럼 변수 창에서 `color/primary` 값을 `7C3AED` 로 바꿔 보세요. 버튼 배경과 태그 글자가 **동시에** 보라색이 돼요. 이게 토큰의 힘이에요. 확인했으면 `2563EB` 로 돌려 두세요.
 
 ---
 
@@ -295,12 +280,12 @@ Auto Layout 패널의 설정은 거의 1:1로 CSS `flex` 속성이 돼요. 오�
 
 ### 방법 ① Dev Mode (Education·Professional 이상) — 우리 수업 기본
 1. 위쪽 도구 막대의 **Dev Mode 토글**을 누르거나 `Shift + D` 를 누릅니다. (다시 `Shift + D` 를 누르면 디자인 모드로 돌아와요.)
-2. 캔버스에서 `ProductCard` 를 클릭합니다.
+2. `Components` 페이지에서 메인 `ProductCard` 를 클릭합니다.
 3. 오른쪽 **Inspect** 패널에서 확인할 것:
    - 레이어 속성(크기, Auto layout, 채우기)이 보여요. 처음에는 **Code**(코드) 보기로 나와요.
    - 적용된 **스타일과 변수 이름**(`color/surface`, `space/lg` …)이 보여요.
-   - **Code** 영역에서 CSS 코드를 볼 수 있어요. (버튼 위치와 이름은 Figma 화면 버전에 따라 조금 다를 수 있어요.)
-4. 자식 레이어(`button` 등)도 하나씩 클릭해 값을 읽습니다.
+   - **Code** 영역에서 CSS 코드를 볼 수 있어요. F05에서 코드 표기를 붙여 뒀으니 `background: var(--color-surface);` 처럼 **오늘 칠 이름 그대로** 보일 거예요. (버튼 위치와 이름은 Figma 화면 버전에 따라 조금 다를 수 있어요.)
+4. 자식 레이어(`tag`, `footer` 안의 `Button` 인스턴스 등)도 하나씩 클릭해 값을 읽습니다. 안쪽 레이어는 캔버스에서 잘 안 잡히니 Layers 패널에서 고르거나, `Ctrl`(Mac은 `⌘`) + 클릭으로 바로 고르세요.
 
 > ⚠️ Dev Mode의 CSS를 **그대로 붙여 넣지 마세요.** 프레임마다 `width`, `position` 같은 값이 잔뜩 들어 있고, 토큰 대신 숫자가 들어가 있을 때도 있어요. **값과 토큰 이름을 읽는 용도**로 쓰고, 코드는 오늘 배운 표대로 직접 씁니다.
 
@@ -318,7 +303,7 @@ Dev Mode를 켜지 않아도 **디자인 모드의 오른쪽 사이드바**에 �
 > 💡 **토큰을 연결해 두는 것 자체가 최고의 인수인계**예요. 사이드바에 `16` 대신 `space/md` 가 보이면 코드에도 `var(--spacing-md)` 라고 쓰면 되니까요. 숫자만 보이는 곳은 "토큰을 안 쓴 값" → 디자이너에게 확인할 곳이에요.
 
 ### 🔧 바꿔보기
-`footer` 를 선택하고 사이드바에서 Gap 값을 읽어 보세요. 숫자 `8` 이 보이나요, 아니면 `space/sm` 이 보이나요? 숫자가 보이면 3절 Figma 7을 다시 확인해 변수를 연결하세요. 그다음 `Shift + D` 로 Dev Mode를 켜고 `footer` 를 다시 클릭해 보세요. Inspect 패널에도 **같은 이름**이 보이죠? 두 방법은 같은 정보를 다른 화면에서 보여 주는 거예요.
+`footer` 를 선택하고 사이드바에서 Gap 값을 읽어 보세요. 숫자 `8` 이 보이나요, 아니면 `space/sm` 이 보이나요? 숫자가 보이면 3절 표를 보고 F05 방법으로 메인에 변수를 연결하세요. 그다음 `Shift + D` 로 Dev Mode를 켜고 `footer` 를 다시 클릭해 보세요. Inspect 패널에도 **같은 이름**이 보이죠? 두 방법은 같은 정보를 다른 화면에서 보여 주는 거예요.
 
 ---
 
@@ -327,7 +312,7 @@ Dev Mode를 켜지 않아도 **디자인 모드의 오른쪽 사이드바**에 �
 이제부터 **VS Code에서** 코드를 칩니다.
 
 ### 개념 이해
-CSS 변수는 `--이름: 값;` 으로 만들고 `var(--이름)` 으로 꺼내 써요. `:root` 안에 만들면 페이지 어디서나 쓸 수 있습니다.
+W17에서 배운 그대로예요. CSS 변수는 `--이름: 값;` 으로 만들고 `var(--이름)` 으로 꺼내 써요. `:root` 안에 만들면 페이지 어디서나 쓸 수 있습니다.
 
 ```css
 /* 읽기만 하세요 — 모양 보기 */
@@ -340,7 +325,7 @@ CSS 변수는 `--이름: 값;` 으로 만들고 `var(--이름)` 으로 꺼내 �
 ```
 
 ### ✍️ 따라 치기 — Step 1. 토큰 파일 만들기
-`src` 폴더에 `tokens.css` 파일을 새로 만들고, 아래 네 조각을 차례로 칩니다. 먼저 **색** 부분이에요.
+`src` 폴더에 `tokens.css` 파일을 새로 만들고, 아래 네 조각을 차례로 칩니다. **W17에서 만든 `tokens.css` 와 이름이 똑같아요.** 다른 점은 글자 크기 하나예요. W17은 rem(`1.25rem`)으로, 오늘은 Figma 숫자 그대로 px(`20px`)로 써요(값의 크기는 같아요). 먼저 **색** 부분이에요.
 
 ```css
 :root {
@@ -477,7 +462,7 @@ body {
 ```jsx
 import styles from './ProductCard.module.css';
 
-// Figma 프레임 "ProductCard" 를 그대로 옮긴 컴포넌트
+// Figma 메인 컴포넌트 "ProductCard"(my-shop-design · Components 페이지)를 그대로 옮긴 컴포넌트
 function ProductCard() {
   return (
     <article className={styles.card}>
@@ -503,7 +488,7 @@ export default ProductCard;
       />
 ```
 
-`ProductCard.module.css` 에 칩니다. Figma 5에서 정한 값을 **주석과 1:1로** 맞춰 보세요.
+`ProductCard.module.css` 에 칩니다. 3절 표(🎨 Figma 3)에서 확인한 값을 **주석과 1:1로** 맞춰 보세요.
 
 ```css
 .card {
@@ -665,8 +650,8 @@ Figma 텍스트에는 바깥 여백이 없지만, 브라우저는 `<h2>`, `<p>` 
 
 .button {
   /* Width/Height: Hug contents — 아무것도 안 쓰면 글자 크기만큼 */
-  padding: var(--spacing-sm) var(--spacing-md); /* 위아래 8, 좌우 16 */
-  border: none;
+  padding: var(--spacing-xs) var(--spacing-sm); /* Button sm: 위아래 4, 좌우 8 */
+  border: 1px solid transparent;         /* 투명 Stroke 1 (F04) — 크기 맞추기용 */
   border-radius: var(--radius-md);
   background: var(--color-primary);
   color: var(--color-on-primary);
@@ -676,12 +661,14 @@ Figma 텍스트에는 바깥 여백이 없지만, 브라우저는 `<h2>`, `<p>` 
 
 ```css
   font-family: inherit;                  /* 버튼은 글꼴을 물려받지 않아서 직접 지정 */
-  font-size: var(--text-label);          /* Text style: Label */
-  line-height: var(--text-label--line-height);
+  font-size: var(--text-caption);        /* Text style: Caption (Button sm) */
+  line-height: var(--text-caption--line-height);
   font-weight: 700;
   cursor: pointer;
 }
 ```
+
+> 💡 Figma에서 이 `담기` 는 `Button` 세트의 **인스턴스**(primary · sm)예요. 오늘은 카드 안에 그냥 `<button>` 으로 그리면서 sm 값만 옮기고, 인스턴스를 React 컴포넌트로 옮기는 건 Day 26에서 해요.
 
 ### 🔍 결과 확인
 Figma 카드와 나란히 놓고 비교해 보세요. 가격은 왼쪽, `담기` 버튼은 오른쪽 끝에 붙으면 성공!
@@ -693,11 +680,13 @@ Figma 카드와 나란히 놓고 비교해 보세요. 가격은 왼쪽, `담기`
 | `align-items: center;` | 정렬 상자의 세로 가운데 |
 | `flex: 1;` (`.price`) | Width **Fill container** — 부모와 **같은 방향**의 Fill은 `flex: 1` |
 | (크기 안 씀) `.button` | **Hug contents** |
+| `border: 1px solid transparent;` | 불투명도 0% Stroke 1. CSS `border` 도 크기에 들어가서, 테두리 있는 버튼(secondary)과 크기를 맞춰요 (F04와 같은 생각) |
 | `font-family: inherit;` | 버튼·입력창은 부모 글꼴을 자동으로 물려받지 않아요 |
 
 ### 🔧 바꿔보기
 - `.footer` 에 `justify-content: space-between;` 을 추가하고, `.price` 의 `flex: 1;` 을 지워 보세요. 모양이 같죠? Figma Gap **Auto** 로 만든 것과 같은 결과예요. 확인했으면 되돌려 두세요.
 - `.card` 의 `width: 320px;` 을 `width: 400px;` 으로 고쳐 보세요. 사진·설명·가격 줄이 모두 함께 넓어져요(Fill이니까). 버튼 크기는 그대로예요(Hug니까). 확인했으면 `320px` 로 되돌려 두세요.
+- `.button { }` 안 맨 끝(`cursor: pointer;` 아래)에 `min-height: 44px;` 를 추가해 보세요. F06에서 카드 버튼에 건 **min height 44**(모바일 터치 크기)를 옮긴 거예요. 버튼이 위아래로 커지고, 글자는 버튼 안 세로 가운데에 그대로 있어요(`<button>` 은 원래 내용을 세로 가운데에 놓아요). 확인했으면 이 줄은 지워 두세요. 오늘 완성본(`examples/`)은 F05까지의 카드 모양이에요.
 
 ---
 
@@ -815,7 +804,7 @@ export default TailwindCard;
         <strong className="flex-1 text-title">39,000원</strong>
         <button
           type="button"
-          className="cursor-pointer rounded-md bg-primary px-md py-sm text-label font-bold text-on-primary"
+          className="cursor-pointer rounded-md border border-transparent bg-primary px-sm py-xs text-caption font-bold text-on-primary"
         >
           담기
         </button>
@@ -868,7 +857,7 @@ import TailwindCard from './components/TailwindCard.jsx'; // ← 새로 추가
 ## 실습 과제
 
 ### 기본 과제 — 프로필 카드를 토큰으로 옮기기
-**① Figma에서 먼저 만들기** — 오늘 만든 파일의 `Day 25` 페이지에, 아래 시안을 Auto Layout과 변수로 만듭니다.
+**① Figma에서 먼저 만들기 (복습)** — `my-shop-design` 파일의 `Components` 페이지 빈 곳에, 아래 시안을 Auto Layout과 F05 변수·텍스트 스타일로 만들고 **Create component** 로 컴포넌트 `ProfileCard` 를 만듭니다. F01·F04·F05에서 한 방법 그대로예요.
 
 ```
 ┌──────────────────────────────────────────┐ ← ProfileCard (Horizontal, W 360 Fixed, Padding space/md, Gap space/md, 세로 가운데)
@@ -884,7 +873,7 @@ import TailwindCard from './components/TailwindCard.jsx'; // ← 새로 추가
 | ProfileCard | Horizontal, W Fixed 360, H Hug, Padding `space/md`, Gap `space/md`, 정렬 세로 가운데, Fill `color/surface`, Stroke 1 `color/border`, 모서리 `radius/lg` |
 | avatar | W·H Fixed 56, 안쪽 글자 `민` 가로·세로 가운데, Fill `color/primary-subtle`, 글자 Title·`color/primary`, 모서리 `radius/full` |
 | info | Vertical, Gap `space/xs`, W **Fill container** — 안에 `김민지`(Title), `UI 디자이너`(Body, `color/text-muted`) |
-| button | Hug, Padding 위아래 `space/sm`·좌우 `space/md`, Fill `color/surface`, Stroke 1 `color/primary`, 모서리 `radius/md`, 글자 Label·`color/primary` |
+| button | Hug, Padding 위아래 `space/sm`·좌우 `space/md`, Fill `color/surface`, Stroke 1 `color/primary`, 모서리 `radius/md`, 글자 Label·`color/primary` — F04 `Button` 세트의 **secondary · md** 와 같은 모양이라, Assets에서 `Button` 인스턴스를 놓고 `variant` secondary · `label` `팔로우` 로 바꿔도 돼요 |
 
 **② 코드로 옮기기** — 강의 자료의 `exercises/` 폴더를 VS Code로 열고(**File → Open Folder…**), 터미널에서 `npm install` → `npm run dev`. 파일의 **TODO** 를 순서대로 채우세요. `// TODO` 나 `/* TODO */` 줄은 지우지 말고 그 아래에 칩니다.
 
@@ -901,7 +890,7 @@ import TailwindCard from './components/TailwindCard.jsx'; // ← 새로 추가
 
 ### 도전 과제 — 다크 모드 토큰
 힌트만 있어요. 자세한 안내는 `exercises/challenge.md` 를 보세요.
-- Figma: 변수 창에서 Mode를 하나 더 만들어(`Dark`) 색 변수에 어두운 값을 넣고, 프레임에 모드를 바꿔 적용해 보세요. 우리 수업은 Education 플랜이라 모드를 여러 개 만들 수 있어요. (무료 Starter 플랜은 모드를 추가할 수 없어요. 파일이 아직 Education 팀에 없으면 Figma는 건너뛰고 코드만 하세요.)
+- Figma: F05에서 만든 `Dark` 모드의 색 값을 변수 창(또는 `Design System` 페이지의 Dark 색 견본)에서 읽어 오세요. `ProfileCard` 인스턴스를 하나 놓고 **Apply variable mode → Dark** 를 주면 어두운 시안도 볼 수 있어요.
 - 코드: `tokens.css` 의 `@theme` **바깥 아래**에 `[data-theme='dark'] { … }` 블록을 만들어 **같은 이름의 색 변수 값만** 바꿔 쓰세요.
 - `App.jsx` 에서 `useState`(Day 13)로 `'light'` / `'dark'` 를 기억하고, 버튼으로 바꾸고, `<main>` 을 감싼 바깥 `<div>` 에 `data-theme={theme}` 를 붙이세요.
 
@@ -920,11 +909,12 @@ import TailwindCard from './components/TailwindCard.jsx'; // ← 새로 추가
 | 태그가 카드 너비만큼 길게 늘어남 | 세로 flex 자식은 기본으로 stretch | `align-self: flex-start;` (Tailwind `self-start`) |
 | 가격 줄에서 버튼이 가격 옆에 붙음 | 가격에 Fill(`flex: 1`)을 안 줌 | `.price { flex: 1; }` |
 | 제목 위아래가 Figma보다 넓음 | 브라우저 기본 `margin` | `margin: 0;` |
-| Figma: 변수 창에서 Mode 추가가 안 됨 | 파일이 Education 팀이 아닌 곳(Starter)에 있음. 무료 플랜은 모드를 추가할 수 없음 | 강사에게 확인. 급하면 도전 과제는 코드만 하기 |
+| Figma: Dev Mode 코드에 `var(--color-surface)` 대신 `#FFFFFF` 같은 숫자나 `--space-md` 처럼 다른 이름이 보임 | 그 레이어에 변수를 연결하지 않았거나(숫자), 변수에 코드 표기가 없음(다른 이름) | 3절 표대로 메인 `ProductCard` 에 변수 연결 / 변수 창 **Edit variable** → **Code syntax** 에 `var(--spacing-md)` (F05 🎨 Figma 10) |
+| Figma: `my-shop-design` 에 변수나 `ProductCard` 가 없음 | F04·F05를 못 했거나 다른 파일을 엶 | 파일 이름·팀 확인. 없으면 준비하기 C의 💡대로 표를 보고 채우기 |
 | Figma: `Shift + D` 를 눌러도 Dev Mode로 안 바뀌거나 업그레이드 안내가 나옴 | 파일이 Starter 팀에 있거나, 교육 인증이 안 끝났거나 기간이 지남 | 강사에게 알리고, 그동안 4절 **방법 ②** (오른쪽 사이드바)로 읽기 |
 
 ## 오늘의 체크리스트
-- [ ] Figma Variables로 `color/…`, `space/…`, `radius/…` 를 만들고 레이어에 연결할 수 있다
+- [ ] `my-shop-design` 의 변수 15개·텍스트 스타일 4개가 오늘 `tokens.css` 와 이름·값이 같은지 확인했다
 - [ ] Figma 이름 `space/lg` 를 CSS 이름 `--spacing-lg` 로 바꾸는 규칙을 말할 수 있다
 - [ ] Hug / Fill / Fixed 를 각각 CSS로 어떻게 쓰는지 말할 수 있다 (특히 세로 flex의 stretch 함정)
 - [ ] `:root` 와 `@theme static` 의 차이를 한 문장으로 설명할 수 있다
@@ -957,4 +947,4 @@ git push -u origin main
 
 ## 다음 시간 예고
 오늘은 카드 **한 장**을 옮겼어요. 그런데 버튼이 화면마다 primary/secondary, 큰 것/작은 것, 누를 수 없는 것으로 달라진다면요?
-다음 시간에는 Figma의 **컴포넌트·Variants·Component properties** 를 React의 **컴포넌트·props** 로 옮기고, 모바일·데스크톱 **두 프레임**을 반응형 코드 **하나**로 만듭니다. 오늘 만든 `tokens.css` 와 Figma 파일을 그대로 씁니다.
+다음 시간에는 F04에서 만든 `Button` 세트와 `ProductCard` 의 **Variants·Component properties** 를 React의 **컴포넌트·props** 로 옮기고, F06의 `list-mobile`·`list-desktop` **두 프레임**을 반응형 코드 **하나**로 만듭니다. 오늘 만든 `tokens.css` 와 `my-shop-design` 파일을 그대로 씁니다.

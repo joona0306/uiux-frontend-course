@@ -36,13 +36,13 @@
 }
 
 /* 도전 과제 — 다크 모드 토큰
-   Figma 에서 Dark 모드 열에 넣은 값이에요. 이름은 그대로 두고 "값만" 바꿔요.
+   F05 에서 Figma 변수 Dark 모드 열에 넣은 값이에요. 이름은 그대로 두고 "값만" 바꿔요.
    @theme 는 맨 바깥에만 쓸 수 있어서, 덮어쓰기는 일반 선택자로 써요.
    data-theme="dark" 가 붙은 요소 안쪽에서는 이 값이 이겨요(더 가까운 곳의 변수 값이 쓰여요). */
 [data-theme='dark'] {
   --color-primary: #60a5fa;
-  --color-primary-subtle: #1e3a8a;
-  --color-on-primary: #0b1220;
+  --color-primary-subtle: #172554;
+  --color-on-primary: #111827;
   --color-text: #f9fafb;
   --color-text-muted: #9ca3af;
   --color-surface: #1f2937;

@@ -1,0 +1,34 @@
+/* W06 기본 과제 — MY SHOP에 첫 옷 입히기
+   TODO 아래 빈 줄에 규칙을 직접 쳐서 채워 보세요. 하나 채울 때마다 저장(Ctrl + S)하고 화면을 확인하세요.
+   색 이름은 오늘 배운 영어 색 이름(navy, tomato, gray …)을 쓰면 돼요. */
+
+/* TODO 1. 태그 선택자: body의 배경색을 whitesmoke, 글자색을 darkslategray 로 정하세요.
+   확인: 화면 바탕이 아주 연한 회색이 되고, 버튼을 뺀 글자가 짙은 청회색이 돼요(상속). 버튼 같은 폼 요소는 글자색을 물려받지 않아요. */
+
+
+/* TODO 2. 자손 선택자: .header 안에 있는 h1 만 글자색을 navy 로 정하세요.
+   힌트: 선택자 두 개를 띄어 쓰면 "~ 안의 ~" 예요. */
+
+
+/* TODO 3. 클래스 선택자: .product-price 의 글자색을 tomato, 굵기를 bold 로 정하세요. */
+
+
+/* TODO 4. 그룹 선택자: .product-category 와 .result-count 를 한 규칙으로 묶어 글자색을 gray 로 정하세요.
+   힌트: 선택자 사이에 쉼표(,) */
+
+
+/* TODO 5. .product-card 에 배경색 white, 테두리 2px solid lightgray 를 주세요.
+   확인: 카드에만 테두리가 생기고, 카드 안의 글자들에는 테두리가 생기지 않아요(border는 상속 안 됨). */
+
+
+/* TODO 6. .filter-btn 에 배경색 white, cursor: pointer; 를 주고,
+   그 아래에 새 규칙 .filter-btn:hover 를 만들어 배경색을 lightblue 로 정하세요. */
+
+
+/* TODO 7. .filter-btn:focus-visible 규칙을 만들어 outline 을 3px solid orange 로 정하세요.
+   확인: 마우스로 클릭할 때는 안 보이고, Tab 키로 버튼에 왔을 때 주황 테두리가 보여요. */
+
+
+/* TODO 8. 두 클래스를 붙여 쓴 선택자 .filter-btn.is-active 로 "전체" 버튼만 배경색 navy, 글자색 white 로 정하세요.
+   확인: "전체" 버튼에 마우스를 올려도 lightblue로 바뀌지 않아요. 왜 그런지 한 줄로 적어 보세요(주석으로). */
+

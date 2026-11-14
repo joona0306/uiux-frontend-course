@@ -1,0 +1,86 @@
+/* W13 실습 기본 모양 — 이 파일은 고치지 않아요. TODO 는 exercise.css 에 있어요. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.site-header {
+  padding: 16px 24px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.profile {
+  padding: 24px;
+}
+
+.profile h2,
+.works h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.profile p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.works {
+  padding: 24px;
+}
+
+.work-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work-card {
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.work-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.work-card h3 {
+  margin: 12px 16px 4px;
+  font-size: 16px;
+}
+
+.work-card p {
+  margin: 0 16px 16px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.site-footer {
+  padding: 16px 24px;
+  border-top: 1px solid #e5e7eb;
+  background: #fff;
+  font-size: 13px;
+  color: #6b7280;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}

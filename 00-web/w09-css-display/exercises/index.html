@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W09 실습 — MY SHOP 상품 카드</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HTML은 완성되어 있어요. style.css의 TODO만 채우세요. -->
+  <header class="header">
+    <h1>MY SHOP</h1>
+    <input class="search" type="text" placeholder="상품 이름 검색" aria-label="상품 이름 검색">
+  </header>
+
+  <nav class="filters">
+    <button class="filter-btn is-active" type="button">전체</button>
+    <button class="filter-btn" type="button">상의</button>
+    <button class="filter-btn" type="button">하의</button>
+    <button class="filter-btn" type="button">신발</button>
+    <button class="filter-btn" type="button">가방</button>
+  </nav>
+
+  <main>
+    <p class="result-count">4개 상품</p>
+
+    <ul class="product-list">
+      <li class="product-card">
+        <img class="product-image" src="images/shirt.png" alt="린넨 셔츠">
+        <div class="product-info">
+          <span class="product-category">상의</span>
+          <h2 class="product-name">린넨 셔츠</h2>
+          <p class="product-price">39,000원</p>
+        </div>
+      </li>
+      <li class="product-card">
+        <img class="product-image" src="images/knit.png" alt="오버핏 니트">
+        <div class="product-info">
+          <span class="product-category">상의</span>
+          <h2 class="product-name">오버핏 니트</h2>
+          <p class="product-price">49,000원</p>
+        </div>
+      </li>
+      <li class="product-card">
+        <img class="product-image" src="images/denim.png" alt="와이드 데님">
+        <div class="product-info">
+          <span class="product-category">하의</span>
+          <h2 class="product-name">와이드 데님</h2>
+          <p class="product-price">59,000원</p>
+        </div>
+      </li>
+      <li class="product-card">
+        <img class="product-image" src="images/sneakers.png" alt="캔버스 스니커즈">
+        <div class="product-info">
+          <span class="product-category">신발</span>
+          <h2 class="product-name">캔버스 스니커즈</h2>
+          <p class="product-price">59,000원</p>
+        </div>
+      </li>
+    </ul>
+
+    <p class="empty">조건에 맞는 상품이 없어요.</p>
+  </main>
+</body>
+</html>

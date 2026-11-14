@@ -1,0 +1,49 @@
+/* ===== 디자인 토큰 (Day 25 규칙 그대로) =====
+   Figma 변수 이름의 / 를 - 로 바꾸고 앞에 -- 를 붙입니다.
+   (예외: space/ 는 Tailwind 이름에 맞춰 --spacing-, 텍스트 스타일은 --text- 로 시작)
+     Figma color/primary  → --color-primary  → bg-primary, text-primary, border-primary
+     Figma space/md       → --spacing-md     → p-md, gap-md, px-md
+     Figma radius/lg      → --radius-lg      → rounded-lg
+     Figma 텍스트 스타일 Title → --text-title → text-title (크기 + 줄 높이)
+   - 아래 값은 Day 25 실습 값입니다. 팀 시안의 값으로 바꾸세요(R06 E절).
+   - 이 파일을 바꾸면 그 클래스를 쓴 모든 화면이 한 번에 바뀝니다.
+     그래서 토큰 수정은 "디자인 리드" 1명만, 별도 PR(style/ 브랜치)로 합니다.
+   - static: 클래스에서 안 쓴 토큰도 CSS 변수로 남겨서 var(--…) 로도 쓸 수 있게 합니다. */
+@theme static {
+  /* 색 — Figma: color/... */
+  --color-primary: #2563eb;
+  --color-primary-strong: #1d4ed8; /* 주요 버튼에 마우스를 올렸을 때 (Day 25 표에 없던 추가 예시) */
+  --color-primary-subtle: #eff6ff;
+  --color-on-primary: #ffffff;
+  --color-text: #111827;
+  --color-text-muted: #6b7280; /* 흰 바탕(bg-surface) 위에서만 써요. 회색 페이지 바탕 위에서는 대비 4.39 (R02) */
+  --color-surface: #ffffff;
+  --color-background: #f3f4f6;
+  --color-border: #e5e7eb;
+
+  /* 간격 — Figma: space/... (단위 px) */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+
+  /* 모서리 — Figma: radius/... */
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* 글꼴 — app/layout.js 에서 불러온 Noto Sans KR 을 먼저 씁니다 */
+  --font-sans: var(--font-noto-sans-kr), 'Malgun Gothic', sans-serif;
+
+  /* 텍스트 스타일 — Figma: Text styles (크기 / 줄 높이) */
+  --text-heading: 32px; /* 페이지 제목 (Day 25 표에 없던 추가 예시) */
+  --text-heading--line-height: 40px;
+  --text-title: 20px;
+  --text-title--line-height: 28px;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-label: 14px;
+  --text-label--line-height: 20px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+}

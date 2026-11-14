@@ -1,0 +1,79 @@
+/* W06 따라 치기 완성본 — style.css
+   막혔을 때 내 코드와 한 줄씩 비교하는 용도예요. 복사하지 말고 직접 쳐 보세요! */
+
+/* ===== Step 1. 외부 CSS 파일 연결하기 ===== */
+body {
+  background-color: aliceblue;
+  color: darkslategray; /* Step 8에서 추가 — 자식들에게 상속돼요 */
+}
+
+/* ===== Step 2. 태그 선택자 ===== */
+h1 {
+  color: navy;
+}
+
+p {
+  color: dimgray;
+}
+
+/* ===== Step 3. 클래스 선택자 ===== */
+.product-price {
+  color: tomato; /* p(태그)보다 .product-price(클래스)가 점수가 높아 이겨요 */
+  font-weight: bold;
+}
+
+/* ===== Step 4. 아이디 선택자 ===== */
+#event-banner {
+  background-color: gold;
+  color: black;
+  font-weight: bold;
+}
+
+/* ===== Step 5. 자손 선택자 ===== */
+.site-nav a {
+  color: navy;
+  text-decoration: none; /* 링크 밑줄 없애기 */
+}
+
+/* ===== Step 6. 그룹 선택자 ===== */
+h2,
+h3 {
+  color: teal;
+}
+
+/* ===== Step 7. 마우스와 키보드 상태 — :hover와 :focus-visible ===== */
+.filter-btn {
+  background-color: white;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  background-color: lightblue;
+}
+
+.filter-btn:focus-visible {
+  outline: 3px solid orange; /* 키보드(Tab)로 왔을 때만 보이는 테두리 */
+}
+
+/* ===== Step 8. 상속 ===== */
+
+/* body 규칙(Step 1) 안에 color 한 줄을 추가했어요. 아래는 상속되지 않는 border 예시예요. */
+.product-card {
+  border: 2px solid lightgray; /* 카드에만 생기고, 안의 글자들에는 안 생겨요 */
+  background-color: white;
+}
+
+/* ===== Step 9. 같은 점수면 나중 것이 이긴다 ===== */
+.notice {
+  color: darkgreen;
+}
+
+.highlight {
+  color: crimson; /* .notice와 점수가 같고 더 아래에 있어서 이겨요 */
+}
+
+/* ===== Step 10. 점수가 높으면 이긴다 ===== */
+.filter-btn.is-active {
+  background-color: navy; /* 클래스 2개(0-2-0) > 클래스 1개(0-1-0) */
+  color: white;
+}

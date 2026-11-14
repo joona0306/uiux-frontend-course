@@ -1,0 +1,16 @@
+/* W08 도전 과제 — MY SHOP 쿠폰 상자
+   이번엔 TODO가 없어요. README의 시안 표를 보고 규칙을 직접 만들어 보세요.
+
+   1. 맨 위에 box-sizing: border-box 규칙부터 (없으면 바깥 너비가 360px 이 아니게 돼요)
+   2. body 에 글꼴(Noto Sans KR, 대체 sans-serif), 글자색 #111827, 배경색 #f3f4f6
+   3. .coupon       : 최대 너비 360px, 위아래 바깥 여백 24px·좌우 auto, 안쪽 여백 24px,
+                      테두리 2px 점선(dashed) #2563eb, 배경 #eff6ff
+   4. .coupon-title : 바깥 여백 위 0, 아래 8px (좌우는 0)
+   5. .coupon-desc  : 바깥 여백 위 0, 아래 16px (좌우는 0)
+   6. .coupon-code  : 안쪽 여백 위아래 8px·좌우 16px, 테두리 1px 실선 #2563eb,
+                      배경 #fff, 글자 가운데 정렬, 바깥 여백 0
+
+   힌트
+   - 창을 좁혀도 가로 스크롤이 안 생기려면 width 가 아니라 max-width
+   - 값 3개 margin: 위 / 좌우 / 아래  예) margin: 0 0 8px;
+   - 제목 글자 크기·굵기 같은 글자 스타일은 자유롭게 더해도 좋아요 (W07 복습) */

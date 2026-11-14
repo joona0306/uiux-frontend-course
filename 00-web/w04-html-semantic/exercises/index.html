@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- W04 기본 과제 — div만으로 만든 페이지 고치기 -->
+<!-- 화면은 멀쩡해 보이지만 전부 div 로 만들었고, 접근성 실수가 숨어 있어요. -->
+<!-- TODO 주석은 지우지 말고, 바로 아래 줄을 고치세요. 여는 태그를 바꾸면 짝이 되는 닫는 태그도 꼭 같이 바꾸세요! -->
+<!-- 바꿔야 할 닫는 태그 옆에는 "← TODO 1의 짝" 처럼 표시해 두었어요. -->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY SHOP</title>
+</head>
+<body>
+  <!-- TODO 1. 머리글 구역이에요. div 를 header 로 바꾸세요. (class="header" 는 그대로 두기) -->
+  <div class="header">
+    <h1>MY SHOP</h1>
+
+    <!-- TODO 2. 주요 이동 메뉴예요. div 를 nav 로 바꾸세요. -->
+    <div>
+      <ul>
+        <li><a href="#products">전체 상품</a></li>
+        <li><a href="#shipping">배송 안내</a></li>
+      </ul>
+    </div><!-- ← TODO 2의 짝 -->
+  </div><!-- ← TODO 1의 짝 -->
+
+  <!-- TODO 3. 이 페이지의 핵심 내용 전체예요. div 를 main 으로 바꾸세요. -->
+  <div>
+    <!-- TODO 4. 제목이 있는 주제 덩어리예요. div 를 section 으로 바꾸세요. (id 는 그대로) -->
+    <div id="products">
+      <h2>전체 상품</h2>
+      <p class="result-count">4개 상품</p>
+
+      <!-- TODO 5. 상품 이름이 h4 라서 h2 다음 단계(h3)를 건너뛰었어요. 네 장 모두 h3 으로 고치세요. -->
+      <!-- TODO 6. alt 가 빠진 그림이 두 개 있어요. 찾아서 alt 를 넣으세요. -->
+      <ul class="product-list">
+        <li class="product-card">
+          <img class="product-image" src="images/chino.png" alt="코튼 치노 팬츠" width="400" height="300">
+          <div class="product-info">
+            <span class="product-category">하의</span>
+            <h4 class="product-name">코튼 치노 팬츠</h4>
+            <p class="product-price">45,000원</p>
+          </div>
+        </li>
+        <li class="product-card">
+          <img class="product-image" src="images/loafer.png" width="400" height="300">
+          <div class="product-info">
+            <span class="product-category">신발</span>
+            <h4 class="product-name">레더 로퍼</h4>
+            <p class="product-price">89,000원</p>
+          </div>
+        </li>
+        <li class="product-card">
+          <img class="product-image" src="images/crossbag.png" alt="미니 크로스백" width="400" height="300">
+          <div class="product-info">
+            <span class="product-category">가방</span>
+            <h4 class="product-name">미니 크로스백</h4>
+            <p class="product-price">35,000원</p>
+          </div>
+        </li>
+        <li class="product-card">
+          <img class="product-image" src="images/tote.png" width="400" height="300">
+          <div class="product-info">
+            <span class="product-category">가방</span>
+            <h4 class="product-name">캔버스 토트백</h4>
+            <p class="product-price">29,000원</p>
+          </div>
+        </li>
+      </ul>
+    </div><!-- ← TODO 4의 짝 -->
+  </div><!-- ← TODO 3의 짝 -->
+
+  <aside id="shipping">
+    <h2>배송 안내</h2>
+    <p>주문 금액이 <strong>5만 원 이상</strong>이면 배송비가 무료예요.</p>
+    <!-- TODO 7. 링크 글자 '여기' 만 들어서는 어디로 가는지 몰라요. 링크 글자를 고치세요. -->
+    <!--   예) 문장을 바꿔서 링크 글자가 '도전 과제 안내 보기' 가 되게 -->
+    <p>도전 과제 안내는 <a href="challenge.html">여기</a>를 누르세요.</p>
+  </aside>
+
+  <!-- TODO 8. 바닥글이에요. div 를 footer 로 바꾸세요. -->
+  <div>
+    <p>MY SHOP | 고객센터 1234-5678</p>
+    <p><small>&copy; 2026 MY SHOP</small></p>
+  </div><!-- ← TODO 8의 짝 -->
+
+  <!-- TODO 9. (코드 없음) 다 고쳤으면 https://validator.w3.org/nu/ 에 이 파일을 올려 Error 가 0개인지 확인하세요. -->
+</body>
+</html>

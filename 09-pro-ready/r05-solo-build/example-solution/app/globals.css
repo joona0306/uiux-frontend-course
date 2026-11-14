@@ -1,0 +1,24 @@
+@import 'tailwindcss';
+@import './tokens.css'; /* 디자인 토큰은 tokens.css 에 — 디자인 리드만 수정 */
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+/* 키보드 포커스 표시 (R01) */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 움직임 줄이기 설정 존중 (R02) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

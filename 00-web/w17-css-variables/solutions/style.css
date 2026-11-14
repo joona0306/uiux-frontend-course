@@ -1,0 +1,95 @@
+/* W17 기본 과제 정답 — 숫자 값을 토큰 이름으로 바꾸기
+   TODO 가 없는 규칙(body, .card-image 등)은 과제 범위 밖이라 그대로 두었어요.
+   더 해 보고 싶다면 이것들도 토큰으로 바꿔 보세요. (도전 과제 다크 모드에서 차이가 보여요) */
+
+* {
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* TODO 3. Figma 카드 프레임의 Gap·Padding·Stroke·Radius·Fill 에 연결된 변수와 1:1 */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.card-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #f3f4f6;
+}
+
+/* TODO 4. 값이 두 개인 padding 도 토큰 두 개로: 위아래 xs, 좌우 sm */
+.tag {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-subtle);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.card-title {
+  margin: 0;
+  font-size: 20px;
+}
+
+/* TODO 6. #9ca3af 는 흰 배경과 대비 2.54:1 → 기준(4.5:1) 미달.
+   text-muted(#6b7280)는 4.83:1 이라 통과해요. 연한 글자는 "읽히는 가장 연한 색" 토큰을 써요. */
+.card-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+/* TODO 5. 파란 배경 위 글자는 on-primary — 배경이 바뀌어도 짝이 맞게 이름을 따로 둬요 */
+.card-btn {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-on-primary);
+  cursor: pointer;
+}
+
+.card-btn:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}

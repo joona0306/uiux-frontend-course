@@ -1,6 +1,6 @@
 import styles from './ProductCard.module.css';
 
-// Figma 프레임 "ProductCard" 를 그대로 옮긴 컴포넌트
+// Figma 메인 컴포넌트 "ProductCard"(my-shop-design · Components 페이지)를 그대로 옮긴 컴포넌트
 function ProductCard() {
   return (
     // ===== Step 3. 카드 바깥 틀 — Auto Layout을 flex로 =====
@@ -19,6 +19,7 @@ function ProductCard() {
       {/* ===== Step 5. 가격 줄 — Fill과 Hug 옮기기 ===== */}
       <div className={styles.footer}>
         <strong className={styles.price}>39,000원</strong>
+        {/* Figma 에서는 Button 인스턴스(primary · sm) — 오늘은 sm 값만 옮기고, 컴포넌트로 옮기는 건 Day 26 */}
         <button type="button" className={styles.button}>
           담기
         </button>

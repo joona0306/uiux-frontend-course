@@ -1,0 +1,26 @@
+/* W12 기본 과제 — MY SHOP 위치 잡기 + 장바구니 버튼
+   모양(색·크기·모서리)은 base.css 에 이미 있어요. 여기에는 위치(position)만 칩니다.
+   TODO 주석은 지우지 말고, 그 아래 빈 줄에 치세요. 하나 채울 때마다 저장하고 스크롤해 보세요. */
+
+/* TODO 1. .header 규칙을 만들고, 스크롤해도 화면 맨 위(0px)에 붙게 하세요. (sticky + top) */
+
+
+/* TODO 2. 스크롤하면 카드가 헤더를 덮어요. TODO 1에서 만든 .header { } 안 맨 아래에
+   z-index 를 10으로 더해서 헤더가 위에 보이게 하세요. (새 .header 규칙을 또 만들지 마세요) */
+
+
+/* TODO 3. .product-card 를 하트·배지의 기준 상자로 만드세요. (relative) */
+
+
+/* TODO 4. .like-btn 을 카드의 오른쪽 위 구석에 놓으세요. (absolute, 위 8px, 오른쪽 8px) */
+
+
+/* TODO 5. .badge(SALE) 를 카드의 왼쪽 위 구석에 놓으세요. (absolute, 위 8px, 왼쪽 8px) */
+
+
+/* TODO 6. .cart-btn(장바구니 버튼) 을 화면 오른쪽 아래에 고정하세요. (fixed, 오른쪽 24px, 아래 24px) */
+
+
+/* TODO 7. .cart-count(빨간 숫자) 를 장바구니 버튼의 오른쪽 위 모서리에 걸치게 놓으세요.
+   - absolute, 위 -8px, 오른쪽 -8px
+   힌트: 기준 상자는 .cart-btn 이에요. fixed 도 position이 있어서 기준 상자가 될 수 있어요. */

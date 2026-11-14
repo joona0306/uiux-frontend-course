@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JS 점검 실습 3 — 상품 찾기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>MY SHOP 상품 찾기</h1>
+  </header>
+
+  <main class="container">
+    <form class="search-form" novalidate>
+      <label for="category-select">카테고리</label>
+      <select id="category-select">
+        <option value="전체">전체</option>
+        <option value="상의">상의</option>
+        <option value="하의">하의</option>
+        <option value="신발">신발</option>
+        <option value="가방">가방</option>
+      </select>
+
+      <label for="keyword">상품 이름 (2글자 이상)</label>
+      <input id="keyword" name="keyword" type="text" required minlength="2" aria-describedby="keyword-error">
+      <p class="error" id="keyword-error"></p>
+
+      <button class="search-btn" type="submit">찾기</button>
+    </form>
+
+    <p class="result-count" role="status">불러오는 중...</p>
+    <ul class="result-list"></ul>
+    <p class="empty" hidden>조건에 맞는 상품이 없어요.</p>
+  </main>
+
+  <script type="module" src="task3.js"></script>
+</body>
+</html>

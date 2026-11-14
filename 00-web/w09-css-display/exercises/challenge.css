@@ -1,0 +1,26 @@
+/* W09 도전 과제 — 이벤트 배너와 후기 카드
+   이번엔 TODO가 없어요. 아래 요구사항을 보고 선택자와 값을 직접 정해 보세요.
+   challenge.html 을 Live Server로 열고 확인하세요.
+
+   1. 기본: 모든 요소 border-box, body 바깥 여백 없애기, 글꼴 Noto Sans KR, 바탕 #f3f4f6
+
+   2. .event-banner
+      - 산 그림(images/landscape.png)이 빈틈없이 덮기
+      - 모서리 16px 둥글게, 바깥 여백 24px
+      - 흰 글자가 잘 읽히게: 그림 위에 반투명 바탕을 깔거나, 제목·설명에 반투명 배경을 주기
+        힌트: rgb(0 0 0 / 50%)
+
+   3. .more-link ("후기 더 보기" 링크)
+      - <a>는 inline이라 위아래 padding이 줄 간격을 밀지 못해요 → 버튼처럼 보이게 바꾸기
+      - 흰 배경, 알약 모서리, 밑줄 없애기(text-decoration: none)
+
+   4. .review-card (후기 카드 3개)
+      - 흰 바탕, 모서리 16px, 옅은 그림자, 안쪽 여백 16px, 카드 사이 간격 16px
+      - 높이를 140px로 고정하고, 글이 넘치면 카드 안에서만 스크롤
+
+   5. .avatar
+      - 56px 정사각형을 동그라미로
+      - 왼쪽으로 띄워서 글이 오른쪽을 감싸 흐르게, 글과 사이 16px
+
+   힌트: 오늘 Step 2·3(배경), 5(inline-block), 7(overflow), 8(radius), 9(shadow), 11(float)를 다시 보세요.
+*/

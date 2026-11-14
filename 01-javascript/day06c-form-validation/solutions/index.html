@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JS 폼 검사 실습 — 배송지 입력</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>MY SHOP 주문하기</h1>
+  </header>
+
+  <main class="container">
+    <section class="form-box">
+      <h2>배송지 입력</h2>
+      <form class="address-form" novalidate>
+        <div class="field">
+          <label for="receiver">받는 분 <span class="required-mark">*</span></label>
+          <input id="receiver" name="receiver" type="text" autocomplete="name" required aria-describedby="receiver-error">
+          <p class="error" id="receiver-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="phone">연락처 <span class="required-mark">*</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required pattern="010-[0-9]{4}-[0-9]{4}" placeholder="010-1234-5678" aria-describedby="phone-error">
+          <p class="error" id="phone-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="zipcode">우편번호 <span class="required-mark">*</span></label>
+          <input id="zipcode" name="zipcode" type="text" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}" aria-describedby="zipcode-hint zipcode-error">
+          <p class="hint" id="zipcode-hint">숫자 5자리 (예: 04524)</p>
+          <p class="error" id="zipcode-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="address">주소 <span class="required-mark">*</span></label>
+          <input id="address" name="address" type="text" autocomplete="address-line1" required aria-describedby="address-error">
+          <p class="error" id="address-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="memo">배송 메모 (선택)</label>
+          <textarea id="memo" name="memo" rows="3" maxlength="50" aria-describedby="memo-count"></textarea>
+          <p class="hint" id="memo-count">0/50</p>
+        </div>
+
+        <button class="submit-btn" type="submit">이 주소로 받기</button>
+      </form>
+      <p class="form-result" role="status"></p>
+    </section>
+  </main>
+
+  <script src="exercise.js"></script>
+</body>
+</html>

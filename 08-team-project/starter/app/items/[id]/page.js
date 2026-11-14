@@ -31,7 +31,7 @@ export default async function ItemDetailPage({ params }) {
       />
       <p className="text-caption font-bold text-primary">{item.category}</p>
       <h1 className="text-heading font-bold">{item.title}</h1>
-      <p className="text-body text-text-muted">{item.description}</p>
+      <p className="text-body text-text">{item.description}</p>
       <div>
         <Button href="/items" variant="secondary">
           목록으로

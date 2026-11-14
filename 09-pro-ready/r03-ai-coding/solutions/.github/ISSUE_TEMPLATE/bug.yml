@@ -1,0 +1,67 @@
+name: 버그 알리기
+description: 화면이 깨지거나, 눌러도 동작하지 않거나, 오류가 날 때 등록합니다.
+title: "[버그] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        다른 사람이 **똑같이 따라 하면 똑같이 문제가 보이도록** 적는 것이 핵심이에요.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 어떤 문제가 있나요?
+      description: 기대한 모습과 실제 모습을 나눠 적어 주세요.
+      placeholder: |
+        기대: 카드를 누르면 상세 페이지로 이동한다.
+        실제: 카드를 눌러도 아무 일도 일어나지 않는다.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: 심각도
+      description: 팀장이 나중에 바꿔도 돼요. 기준은 docs/test-scenarios.md 의 버그 우선순위 표.
+      options:
+        - "높음 — 페이지가 안 열림, 오류 화면, 필수 기능이 동작 안 함"
+        - "보통 — 보이긴 하지만 시안과 다름, 모바일에서 깨짐"
+        - "낮음 — 사소한 문구·정렬"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 따라 하는 순서
+      description: 문제가 보일 때까지의 순서를 번호로 적어 주세요.
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: 문제가 보이는 주소
+      placeholder: 예) /places/3 또는 배포 주소 전체
+  - type: dropdown
+    id: where
+    attributes:
+      label: 어디에서 보이나요?
+      multiple: true
+      options:
+        - 내 컴퓨터 (npm run dev)
+        - 배포 사이트 (Vercel)
+        - 모바일 폭 (375px)
+        - PC 폭
+  - type: textarea
+    id: error
+    attributes:
+      label: 오류 메시지
+      description: 콘솔(F12)이나 터미널에 나온 빨간 글씨를 그대로 붙여 넣으세요. 없으면 비워 두세요.
+      render: shell
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: 화면 캡처
+      description: 캡처 이미지를 이 칸에 끌어다 놓으세요.

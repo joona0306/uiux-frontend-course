@@ -1,0 +1,58 @@
+/* W13 도전 과제 기본 모양 — 이 파일은 고치지 않아요. 배치 코드는 challenge.css 에 써요. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.detail {
+  max-width: 880px;
+  margin: 40px auto;
+  padding: 24px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.detail-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.detail-title {
+  margin: 0;
+  font-size: 24px;
+}
+
+.detail-price {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.detail-buy button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  font-size: 15px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.detail-desc h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.detail-desc p {
+  margin: 0;
+  line-height: 1.6;
+}

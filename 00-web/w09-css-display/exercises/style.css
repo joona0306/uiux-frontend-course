@@ -1,0 +1,110 @@
+/* W09 기본 과제 — MY SHOP 상품 카드 꾸미기
+   위쪽 "기본 준비"는 이미 쳐 두었어요. 아래 TODO를 순서대로 채우세요.
+   TODO 주석은 지우지 말고, 그 아래 빈 줄에 규칙을 새로 만들어 치세요.
+   하나 채울 때마다 저장하고 화면을 확인하세요. */
+
+/* ----- 기본 준비 (이미 완성) ----- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  color: #111827;
+  background-color: #f3f4f6;
+}
+
+.header h1 {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+.search {
+  width: 240px;
+  padding: 8px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+}
+
+.filters {
+  padding: 16px 24px 0;
+}
+
+.result-count {
+  margin: 16px 24px 0;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.product-list {
+  margin: 0;
+  padding: 16px 24px 24px;
+  list-style: none;
+}
+
+.product-info {
+  padding: 16px;
+}
+
+.product-name {
+  margin: 8px 0 4px;
+  font-size: 1rem;
+}
+
+.product-price {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ----- 여기부터 TODO ----- */
+
+/* TODO 1. .header 규칙을 만들고 배경 이미지를 빈틈없이 깔아 주세요.
+   - 안쪽 여백: 24px  (이 줄은 그대로 쳐 주세요 — 배경이 보일 공간이에요)
+   - 그림을 못 불러올 때를 대비한 배경색: #111827
+   - 배경 이미지: images/landscape.png
+   - 반복 없음, 빈틈없이 덮기(cover), 가운데 기준(center) */
+
+
+/* TODO 2. .filter-btn 규칙을 만들고 알약 모양 버튼으로 꾸미세요.
+   - 먼저 이 네 줄은 그대로 쳐 주세요:
+       padding: 8px 16px;  margin: 0 4px 8px 0;  font-size: 0.875rem;  cursor: pointer;
+   - 테두리: 1px solid #e5e7eb
+   - 모서리: 9999px
+   - 배경색: #fff */
+
+
+/* TODO 3. 선택된 버튼 .filter-btn.is-active 를 파란 배경(#2563eb), 흰 글자(#fff)로 만드세요.
+   - 테두리 색도 #2563eb 로 맞추세요. (border-color) */
+
+
+/* TODO 4. .product-card 를 옆으로 나란히 놓으세요.
+   - display: inline-block, 너비 220px
+   - 바깥 여백: 0 16px 16px 0
+   - 카드 윗선 맞추기 (vertical-align)
+   - 배경색 #fff */
+
+
+/* TODO 5. .product-card 를 꾸미세요. → 새 규칙을 만들지 말고, TODO 4에서 만든 .product-card { } 안 맨 아래에 이어서 치세요.
+   - 모서리 16px
+   - 사진의 네모 모서리가 카드 밖으로 나오지 않게 자르기
+   - 그림자: 가로 0, 세로 1px, 흐림 4px, 검정 8% */
+
+
+/* TODO 6. .product-image 를 카드에 꽉 채우세요.
+   - 사진 아래 작은 틈 없애기 (display)
+   - 너비 100%, 높이 160px
+   - 비율을 지키며 꽉 채우기 (object-fit) */
+
+
+/* TODO 7. .product-category 를 알약 칩으로 만드세요.
+   - inline-block 으로 바꾸기
+   - 안쪽 여백 4px 8px, 모서리 9999px
+   - 글자 크기 0.75rem, 글자색 #2563eb, 배경색 #eff6ff */
+
+
+/* TODO 8. 상품이 있으니 .empty 문장을 화면에서 숨기세요. (자리까지 없애기) */

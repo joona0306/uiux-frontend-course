@@ -1,0 +1,569 @@
+/* READING ROOM 북카페 — 화면 스타일 (모바일 먼저, 예시 답안)
+   구조·클래스 이름은 MY SHOP 예제와 같고, 바뀐 건 내용과 tokens.css 의 값이에요.
+   색·간격·글자 값은 tokens.css 의 변수만 꺼내 써요.
+   작은 페이지라 파일은 2개로 묶었지만, W17의 순서(tokens → base → components → utilities)는
+   [base] [components] [utilities] 구역 주석으로 그대로 지켜요. (tokens 는 tokens.css) */
+
+/* ===== (W18) Step 10. 기본 스타일 ===== */
+
+/* [base] 모든 요소의 바탕 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  color: var(--color-text);
+  background: var(--color-background);
+  word-break: keep-all; /* 한글을 낱말 단위로 줄바꿈 */
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 모든 구역이 같이 쓰는 틀 — 가운데 정렬 + 양옆 여백 */
+.container {
+  max-width: var(--layout-max);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.section {
+  padding: var(--spacing-xl) 0;
+}
+
+.section-title {
+  margin-bottom: var(--spacing-lg);
+  font-size: var(--text-heading);
+  line-height: var(--text-heading--line-height);
+}
+
+/* [components] 버튼 — 기본 모양 + 종류(primary, outline) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-full);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease; /* ← W20 Step 1 */
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn-outline {
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+/* ===== (W19) Step 1. 헤더 — 모바일 ===== */
+
+/* 위에 붙은 헤더에 제목이 가려지지 않게, 링크로 이동할 때 헤더 높이만큼 띄워요 */
+html {
+  scroll-padding-top: var(--header-height);
+  scroll-behavior: smooth; /* ← W20 Step 5 */
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+}
+
+.logo {
+  font-size: var(--text-title);
+  font-weight: 800;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.menu-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* 모바일에서는 메뉴를 접어 둬요 (is-open 이 붙으면 펼침 — Step 2) */
+.site-nav {
+  display: none;
+  width: 100%;
+}
+
+.nav-list {
+  margin: 0;
+  padding: 0 0 var(--spacing-sm);
+  list-style: none;
+}
+
+.nav-link {
+  display: block;
+  padding: var(--spacing-md) 0;
+  border-top: 1px solid var(--color-border);
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* ===== (W19) Step 2. 열린 메뉴 모양 미리 만들기 ===== */
+
+/* JS가 붙여 줄 "상태 클래스". 오늘은 HTML에 직접 붙였다 떼며 확인해요 */
+.site-nav.is-open {
+  display: block;
+}
+
+/* ===== (W19) Step 3. 히어로 — 모바일 ===== */
+.hero {
+  padding: var(--spacing-xl) 0;
+  background: var(--color-surface);
+}
+
+.hero-inner {
+  display: grid;
+  gap: var(--spacing-lg);
+  align-items: center;
+}
+
+.eyebrow {
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--text-label);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.hero-title {
+  margin-bottom: var(--spacing-md);
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+}
+
+.hero-desc {
+  margin-bottom: var(--spacing-lg);
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  color: var(--color-text-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.hero-image {
+  width: 100%;
+  border-radius: var(--radius-lg);
+}
+
+/* ===== (W19) Step 4. 테마 슬라이드 틀 ===== */
+
+/* 창(viewport) 밖으로 나간 슬라이드는 잘라서 안 보이게 해요 */
+.slider-viewport {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+/* 슬라이드 3장을 가로로 한 줄에 세워요 */
+.slider-track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transition: transform var(--duration-slow) ease; /* ← W20 Step 1: 실제로 움직이는 건 JS 마무리 실습에서 */
+}
+
+/* 한 장이 창 너비를 100% 차지 → 첫 장만 보여요 */
+.slide {
+  flex: 0 0 100%;
+}
+
+.slide-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.slide-caption {
+  padding: var(--spacing-lg);
+}
+
+.slide-title {
+  margin-bottom: var(--spacing-xs);
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+}
+
+.slide-desc {
+  color: var(--color-text-muted);
+}
+
+.slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+.slider-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  font: inherit;
+  cursor: pointer;
+}
+
+.slider-status {
+  min-width: 48px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ===== (W19) Step 5. 상품 카드 목록 ===== */
+.product-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-card {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--duration-fast) ease, box-shadow var(--duration-fast) ease; /* ← W20 Step 1 */
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--color-border);
+}
+
+.product-info {
+  padding: var(--spacing-md);
+}
+
+.product-category {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  color: var(--color-text-muted);
+}
+
+.product-name {
+  margin: var(--spacing-xs) 0 var(--spacing-sm);
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+}
+
+.product-price {
+  font-weight: 700;
+}
+
+/* ===== (W19) Step 6. 혜택과 자주 묻는 질문 ===== */
+.benefit-list {
+  display: grid;
+  gap: var(--spacing-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefit-item {
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.benefit-title {
+  margin-bottom: var(--spacing-xs);
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+  color: var(--color-primary);
+}
+
+.benefit-desc {
+  color: var(--color-text-muted);
+}
+
+.faq-list {
+  display: grid;
+  gap: var(--spacing-sm);
+  max-width: 720px;
+}
+
+.faq-item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.faq-question {
+  padding: var(--spacing-md);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq-answer {
+  padding: 0 var(--spacing-md) var(--spacing-md);
+}
+
+/* ===== (W19) Step 7. 푸터와 모달 ===== */
+.site-footer {
+  padding: var(--spacing-lg) 0;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* dialog 는 열릴 때만 보여요. 오늘은 HTML에 open 을 잠깐 붙여 모양을 확인해요 */
+.modal {
+  width: 90%;
+  max-width: 400px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+}
+
+/* 모달 뒤를 덮는 어두운 막 (showModal 로 열 때만 생겨요) */
+.modal::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+.modal-box {
+  display: grid;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  text-align: center;
+}
+
+.modal-title {
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+}
+
+.coupon-code {
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-subtle);
+  font-size: var(--text-title);
+  font-weight: 800;
+  line-height: var(--text-title--line-height);
+  color: var(--color-primary);
+  letter-spacing: 0.05em;
+}
+
+/* ===== (W19) Step 8. 640px 이상 — 상품 2열 ===== */
+@media (width >= 640px) {
+  .product-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ===== (W19) Step 9. 768px 이상 — 가로로 나란히 ===== */
+@media (width >= 768px) {
+  .hero-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .slide {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+  }
+
+  .benefit-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===== (W19) Step 10. 1024px 이상 — 메뉴 펼치기·상품 4열 ===== */
+@media (width >= 1024px) {
+  .section {
+    padding: var(--spacing-2xl) 0;
+  }
+
+  .menu-btn {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    width: auto;
+  }
+
+  .nav-list {
+    display: flex;
+    gap: var(--spacing-lg);
+    padding: 0;
+  }
+
+  .nav-link {
+    padding: var(--spacing-sm) 0;
+    border-top: none;
+  }
+
+  .product-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ===== 북카페 시안에 맞게 고친 곳 ===== */
+
+/* 768px 이상: 슬라이드 글 왼쪽 2 : 그림 오른쪽 3 */
+@media (width >= 768px) {
+  .slide {
+    grid-template-columns: 2fr 3fr;
+  }
+
+  .slide-caption {
+    order: -1; /* 글 상자를 그림보다 앞(왼쪽)으로 */
+  }
+}
+
+/* 1024px 이상: 질문 2열, 폭 제한 없이 */
+@media (width >= 1024px) {
+  .faq-list {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start; /* 한쪽 질문을 열어도 옆 질문이 같이 늘어나지 않게 */
+    max-width: none;
+  }
+}
+
+
+/* ===== Step 1. 버튼·카드 전환(transition) ===== */
+.btn-primary:hover {
+  border-color: var(--color-primary-hover);
+  background: var(--color-primary-hover);
+}
+
+.btn-outline:hover {
+  background: var(--color-primary-subtle);
+}
+
+.product-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+
+.menu-btn:hover,
+.slider-btn:hover {
+  background: var(--color-background);
+}
+
+.faq-question:hover {
+  color: var(--color-primary);
+}
+
+/* ===== Step 2. 키보드 포커스 표시(:focus-visible) ===== */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ===== Step 3. 첫 화면 등장 애니메이션(@keyframes) ===== */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-text {
+  animation: fade-up var(--duration-slow) ease-out;
+}
+
+/* ===== Step 4. 본문 바로가기 링크 ===== */
+
+/* [utilities] 평소엔 화면 위로 숨어 있다가, Tab 키로 포커스가 오면 내려와요 */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--spacing-md);
+  z-index: 20;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-text);
+  color: var(--color-surface);
+}
+
+.skip-link:focus {
+  top: var(--spacing-sm);
+}
+
+/* ===== Step 5. 부드러운 이동과 움직임 줄이기 ===== */
+
+/* 운영체제에서 "동작 줄이기"를 켠 사람에게는 움직임을 꺼요. 파일 맨 끝에 둬야 이겨요 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-text {
+    animation: none;
+  }
+
+  .btn,
+  .product-card,
+  .slider-track {
+    transition: none;
+  }
+
+  .product-card:hover {
+    transform: none;
+  }
+}

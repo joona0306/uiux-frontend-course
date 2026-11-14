@@ -1,0 +1,129 @@
+/* W10 따라 치기 완성본 — MY SHOP (shop.html용) */
+
+/* 기본 스타일 (W08·W09에서 배운 것) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+/* 버튼·입력창은 기본으로 부모 글꼴을 물려받지 않아서 직접 이어 받게 한다 */
+button,
+input {
+  font-family: inherit;
+}
+
+/* ===== Step 7. MY SHOP 헤더 — 양 끝 정렬 ===== */
+.header {
+  display: flex;
+  justify-content: space-between; /* 로고는 왼쪽 끝, 검색창은 오른쪽 끝 */
+  align-items: center; /* 둘의 세로 가운데를 맞춘다 */
+  padding: 16px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #fff;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.search {
+  width: 240px;
+  padding: 8px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+/* ===== Step 8. MY SHOP 필터 버튼 줄 ===== */
+.filters {
+  display: flex;
+  gap: 8px; /* 버튼 사이 간격을 gap 하나로 정확히 */
+  padding: 16px 24px 0;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 9999px;
+  background-color: #fff;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.filter-btn.is-active {
+  border-color: #2563eb;
+  background-color: #2563eb;
+  color: #fff;
+}
+
+/* ===== Step 9. MY SHOP 상품 카드 — 세로 쌓기와 가격 줄 ===== */
+.product-list {
+  display: flex; /* 카드들을 가로 한 줄로 */
+  gap: 16px;
+  margin: 0;
+  padding: 16px 24px 24px;
+  list-style: none;
+}
+
+.product-card {
+  width: 220px;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 8%);
+}
+
+.product-image {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column; /* 카테고리 → 이름 → 가격 줄을 위에서 아래로 */
+  gap: 4px; /* 제목의 margin 대신 gap으로 간격을 맞춘다 */
+  padding: 16px;
+}
+
+.product-category {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.product-name {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.product-meta {
+  display: flex;
+  justify-content: space-between; /* 가격은 왼쪽, 하트는 오른쪽 */
+  align-items: center;
+}
+
+.product-price {
+  margin: 0;
+  font-weight: 700;
+}
+
+.like-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e5e7eb;
+  border-radius: 9999px;
+  background-color: #fff;
+  font-size: 1.125rem;
+  color: #ef4444;
+  cursor: pointer;
+}

@@ -1,0 +1,91 @@
+/* JS 폼 검사 스타일 — 직접 치지 않고 복사해서 써요 */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+button,
+input,
+textarea { font: inherit; color: inherit; }
+
+:focus-visible { outline: 3px solid #ff9500; outline-offset: 2px; }
+
+.header {
+  padding: 16px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e5ea;
+}
+
+.header h1 { margin: 0; font-size: 20px; }
+
+.container { max-width: 480px; margin: 0 auto; padding: 20px; }
+
+.form-box {
+  padding: 24px 20px;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.form-box h2 { margin: 0 0 16px; font-size: 18px; }
+
+/* ----- 입력칸 한 묶음(라벨 + 입력칸 + 안내 + 오류) ----- */
+.field { margin-bottom: 16px; }
+
+.field > label { display: block; margin-bottom: 6px; font-weight: 700; }
+
+.required-mark { color: #d70015; }
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="password"],
+.field input[type="tel"],
+.field textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #d2d2d7;
+  border-radius: 8px;
+}
+
+.check-label { display: flex; align-items: center; gap: 8px; }
+
+.hint { margin: 6px 0 0; font-size: 13px; color: #6e6e73; }
+
+/* 오류 문구: 비어 있으면 자리를 차지하지 않아요 */
+.error { margin: 6px 0 0; font-size: 13px; font-weight: 700; color: #d70015; }
+.error:empty { display: none; }
+
+/* 2절(HTML 기본 검사): 사용자가 만진 뒤에 틀린 칸 */
+.field input:user-invalid { border-color: #d70015; }
+
+/* 3절부터(JS 검사): JS 가 aria-invalid="true" 를 붙인 칸 */
+.field input[aria-invalid="true"] {
+  border-color: #d70015;
+  background: #fff5f5;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #1d1d1f;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.form-result { margin: 16px 0 0; font-weight: 700; color: #1a7f37; }
+
+/* 도전 과제용: 오류 요약 상자 */
+.error-summary {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: #d70015;
+  font-weight: 700;
+}

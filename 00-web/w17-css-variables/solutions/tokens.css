@@ -1,0 +1,24 @@
+/* W17 기본 과제 정답 — 토큰 파일 (Day 25 와 같은 이름·값) */
+
+:root {
+  /* TODO 1. 색 — Figma: color/... */
+  --color-primary: #2563eb;
+  --color-primary-subtle: #eff6ff;
+  --color-on-primary: #fff;
+  --color-text: #111827;
+  --color-text-muted: #6b7280;
+  --color-surface: #fff;
+  --color-background: #f3f4f6;
+  --color-border: #e5e7eb;
+
+  /* TODO 2. 간격 — Figma: space/... */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+
+  /* TODO 2. 모서리 — Figma: radius/... */
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+}

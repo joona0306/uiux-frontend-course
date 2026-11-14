@@ -1,0 +1,53 @@
+/* W16 기본 과제 정답 */
+
+/* TODO 1. 무엇을(background-color) 얼마 동안(0.2s) 어떤 느낌으로(ease) 바꿀지.
+   transition 은 "바뀌기 전" 기본 상태에 둬요. 그래야 올릴 때·뗄 때 모두 부드러워요. */
+.cta-btn {
+  transition: background-color 0.2s ease;
+}
+
+/* TODO 2. 상태 규칙은 기본 규칙 아래에. 흰 글자와 #1d4ed8 의 대비는 4.5:1 보다 충분히 커요. */
+.cta-btn:hover {
+  background: #1d4ed8;
+}
+
+/* TODO 3. :focus 대신 :focus-visible — 키보드로 왔을 때만 바깥선이 보여요. */
+.cta-btn:focus-visible {
+  outline: 3px solid #111827;
+  outline-offset: 2px;
+}
+
+/* TODO 4. translateY(-6px) = 위로 6px. 음수(-)가 위쪽이에요. */
+.work-card {
+  transition: transform 0.2s ease;
+}
+
+.work-card:hover {
+  transform: translateY(-6px);
+}
+
+/* TODO 5. 장면 두 개(from, to)를 정해 두면 브라우저가 사이를 채워요. Figma Smart animate 와 같은 생각이에요. */
+@keyframes blink {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.2;
+  }
+}
+
+.loading-dot {
+  animation: blink 0.6s ease-in-out infinite alternate;
+}
+
+/* TODO 6. 움직임 때문에 어지러움을 느끼는 사람을 위해, 꼭 필요하지 않은 움직임은 꺼요. */
+@media (prefers-reduced-motion: reduce) {
+  .loading-dot {
+    animation: none;
+  }
+
+  .work-card:hover {
+    transform: none;
+  }
+}

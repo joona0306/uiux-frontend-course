@@ -14,9 +14,11 @@
 4. 모든 `ProjectCard` 에 `showImage={showImage}` 를 넘기세요.
 
 ## ② Instance swap 속성 → `icon` prop
-**Figma**
-- `Button` 안 글자 오른쪽에 작은 아이콘(예: `→` 글자를 컴포넌트로 만든 `Icon/arrow`)을 넣고, **Properties** 옆 **+** → **Instance swap** 으로 `icon` 속성을 만들어 연결해 보세요. 인스턴스에서 다른 아이콘 컴포넌트로 바꿀 수 있으면 성공.
-- 아이콘이 없는 버튼도 있어야 하니, ①처럼 Boolean 속성 `showIcon` 을 함께 쓰는 경우가 많아요.
+**Figma** — F04에서 `Button` 에 이미 Boolean 속성 `showIcon`(기본 false)과 Instance swap 속성 `icon`(기본 `icon/plus`, 선호 `icon/plus`·`icon/heart`)을 만들었어요. 확인하고 아이콘 하나만 보강해요.
+- `Components` 페이지에서 `icon/plus` 를 `Ctrl + D` 로 복제 → 이름 `icon/arrow`, 안의 `glyph` 글자를 `→` 로 바꿉니다(F04 🎨 Figma 1과 같은 방법).
+- `Button` 세트를 선택 → **Properties** 의 `icon` 속성을 눌러 **Preferred instances** 에 `icon/arrow` 를 더합니다.
+- `ProjectCard` 안의 Button 인스턴스에서 `showIcon` 을 켜고 `icon` 을 `icon/arrow` 로 바꿔 보세요. `자세히 보기 →` 처럼 보이면 성공. (F04는 아이콘을 글자 **왼쪽**에 두었어요. 오른쪽에 두고 싶으면 이 인스턴스가 아니라 메인 세트에서 순서를 바꿔야 해요. 코드 정답은 오른쪽에 그려요.)
+- F04 💡 표의 약속대로, Figma의 `showIcon` + `icon` 두 손잡이는 코드에서 prop **하나** `icon` 이 돼요. 넘기면 그리고, 안 넘기면 안 그리니까 `showIcon` prop이 따로 필요 없어요.
 
 **코드** 힌트
 1. `Button` 의 props에 `icon` 을 추가하세요. (기본값 없음 → 안 넘기면 `undefined`)

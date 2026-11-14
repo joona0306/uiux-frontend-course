@@ -1,0 +1,34 @@
+/* W16 도전 과제 정답 — 카드가 차례로 나타나기
+   challenge.html 에서 둘째·셋째 <li> 에 delay-1, delay-2 class 를 더 붙였어요. */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* backwards: 기다리는 동안 from 장면(투명)으로 있다가, 끝나면 애니메이션 효과가 사라져요.
+   그래서 끝난 뒤에는 기본 과제의 .work-card:hover transform 이 그대로 동작해요. */
+.work-card {
+  animation: fade-up 0.5s ease-out backwards;
+}
+
+.delay-1 {
+  animation-delay: 0.1s;
+}
+
+.delay-2 {
+  animation-delay: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card {
+    animation: none;
+  }
+}

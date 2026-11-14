@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JS 인터랙션 ② — 슬라이드·모달</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== Step 1. 페이지 뼈대 만들기 ===== -->
+  <header class="header">
+    <h1>MY SHOP 기획전</h1>
+  </header>
+
+  <main class="container">
+    <!-- ===== Step 2. 슬라이드 HTML 만들기 ===== -->
+    <section class="carousel" aria-roledescription="carousel" aria-label="이번 주 추천 상품">
+      <div class="carousel-controls">
+        <button class="play-btn" type="button">자동 넘김 시작</button>
+        <button class="prev-btn" type="button" aria-label="이전 상품">‹</button>
+        <p class="slide-status">1 / 4</p>
+        <button class="next-btn" type="button" aria-label="다음 상품">›</button>
+      </div>
+      <div class="slides" aria-live="polite">
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="1 / 4">
+          <img src="images/shirt.png" alt="린넨 셔츠">
+          <p class="slide-caption">린넨 셔츠 · 39,000원</p>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 4" hidden>
+          <img src="images/knit.png" alt="오버핏 니트">
+          <p class="slide-caption">오버핏 니트 · 49,000원</p>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="3 / 4" hidden>
+          <img src="images/denim.png" alt="와이드 데님">
+          <p class="slide-caption">와이드 데님 · 59,000원</p>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="4 / 4" hidden>
+          <img src="images/sneakers.png" alt="캔버스 스니커즈">
+          <p class="slide-caption">캔버스 스니커즈 · 59,000원</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Step 7. dialog HTML 만들기 ===== -->
+    <section class="section">
+      <h2>오늘의 상품</h2>
+      <p>린넨 셔츠 · 39,000원</p>
+      <button class="open-dialog-btn" type="button">자세히 보기</button>
+    </section>
+  </main>
+
+  <!-- dialog 는 화면 전체를 덮으니 main 밖에 둬요 -->
+  <dialog class="product-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-box">
+      <h2 id="dialog-title">린넨 셔츠</h2>
+      <img src="images/shirt.png" alt="린넨 셔츠">
+      <p>시원한 린넨 100% 셔츠예요. 39,000원</p>
+      <button class="close-dialog-btn" type="button">닫기</button>
+    </div>
+  </dialog>
+
+  <script src="main.js"></script>
+</body>
+</html>

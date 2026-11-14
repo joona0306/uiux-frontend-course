@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- ===== Step 2. 문서 뼈대와 CSS 연결 ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>READING ROOM 북카페 — 책 한 권과 따뜻한 커피</title>
+  <meta name="description" content="READING ROOM 북카페 11월 북토크 주간. 공간 소개와 추천 메뉴, 멤버십 혜택을 확인하세요.">
+  <!-- 토큰(변수)을 먼저, 그 변수를 쓰는 스타일을 나중에 연결해요 -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== Step 3. 헤더와 메뉴 ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">READING ROOM</a>
+      <!-- 모바일에서만 보이는 메뉴 버튼. 누르는 동작은 JS 마무리 실습(44일차)에서 붙여요 -->
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">메뉴</button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#theme">공간 소개</a></li>
+          <li><a class="nav-link" href="#products">추천 메뉴</a></li>
+          <li><a class="nav-link" href="#benefits">멤버십</a></li>
+          <li><a class="nav-link" href="#faq">자주 묻는 질문</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Step 4. 첫 화면(히어로) ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">11월 북토크 주간</p>
+          <h1 class="hero-title" id="hero-title">책 한 권과 따뜻한 커피</h1>
+          <p class="hero-desc">조용한 2층 열람실에서 읽고 싶은 책을 골라 보세요. 이번 주에는 음료를 1,000원 할인해요.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#products">추천 메뉴 보기</a>
+            <button class="btn btn-outline coupon-btn" type="button">음료 쿠폰 받기</button>
+          </div>
+        </div>
+        <!-- 분위기만 보여 주는 장식 그림이라 alt를 비워 둬요 -->
+        <img class="hero-image" src="images/bookcafe.png" alt="" width="800" height="450">
+      </div>
+    </section>
+
+    <!-- ===== Step 5. 테마 슬라이드 ===== -->
+    <section class="section theme" id="theme" aria-labelledby="theme-title">
+      <div class="container">
+        <h2 class="section-title" id="theme-title">공간 소개</h2>
+        <div class="slider">
+          <div class="slider-viewport">
+            <ul class="slider-track">
+              <li class="slide">
+                <img class="slide-image" src="images/cafe.png" alt="커피잔과 주문 화면이 켜진 휴대폰 그림" width="800" height="450">
+                <div class="slide-caption">
+                  <h3 class="slide-title">미리 주문</h3>
+                  <p class="slide-desc">휴대폰으로 미리 주문하고 기다리지 않고 받아 가요.</p>
+                </div>
+              </li>
+              <li class="slide">
+                <img class="slide-image" src="images/gallery.png" alt="그림 액자가 걸린 작은 전시 벽" width="800" height="450">
+                <div class="slide-caption">
+                  <h3 class="slide-title">작은 전시 벽</h3>
+                  <p class="slide-desc">달마다 동네 작가의 그림을 걸어요.</p>
+                </div>
+              </li>
+              <li class="slide">
+                <img class="slide-image" src="images/river.png" alt="강이 내려다보이는 테라스 풍경" width="800" height="450">
+                <div class="slide-caption">
+                  <h3 class="slide-title">강변 테라스</h3>
+                  <p class="slide-desc">날이 좋으면 밖에서 책을 읽어도 좋아요.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="slider-controls">
+            <button class="slider-btn slider-prev" type="button">← 이전</button>
+            <p class="slider-status" aria-live="polite">1 / 3</p>
+            <button class="slider-btn slider-next" type="button">다음 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Step 6. 추천 상품 ===== -->
+    <!-- 카드 클래스 이름은 MY SHOP 예제와 같게 두었어요 (JS 마무리 실습에서 그대로 쓰려고) -->
+    <section class="section products" id="products" aria-labelledby="products-title">
+      <div class="container">
+        <h2 class="section-title" id="products-title">추천 메뉴</h2>
+        <ul class="product-list">
+          <li class="product-card">
+            <img class="product-image" src="images/work-cafe.png" alt="핸드드립 커피" width="400" height="300">
+            <div class="product-info">
+              <span class="product-category">음료</span>
+              <h3 class="product-name">핸드드립 커피</h3>
+              <p class="product-price">5,500원</p>
+            </div>
+          </li>
+          <li class="product-card">
+            <img class="product-image" src="images/brunch.png" alt="브런치 플레이트" width="400" height="300">
+            <div class="product-info">
+              <span class="product-category">식사</span>
+              <h3 class="product-name">브런치 플레이트</h3>
+              <p class="product-price">12,000원</p>
+            </div>
+          </li>
+          <li class="product-card">
+            <img class="product-image" src="images/market.png" alt="마켓 샌드위치" width="400" height="300">
+            <div class="product-info">
+              <span class="product-category">식사</span>
+              <h3 class="product-name">마켓 샌드위치</h3>
+              <p class="product-price">8,500원</p>
+            </div>
+          </li>
+          <li class="product-card">
+            <img class="product-image" src="images/work-poster.png" alt="책 + 음료 세트" width="400" height="300">
+            <div class="product-info">
+              <span class="product-category">세트</span>
+              <h3 class="product-name">책 + 음료 세트</h3>
+              <p class="product-price">15,000원</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Step 7. 혜택 ===== -->
+    <section class="section benefits" id="benefits" aria-labelledby="benefits-title">
+      <div class="container">
+        <h2 class="section-title" id="benefits-title">멤버십 혜택</h2>
+        <ul class="benefit-list">
+          <li class="benefit-item">
+            <h3 class="benefit-title">도장 10개</h3>
+            <p class="benefit-desc">음료 도장 10개를 모으면 한 잔을 드려요.</p>
+          </li>
+          <li class="benefit-item">
+            <h3 class="benefit-title">북토크 우선 신청</h3>
+            <p class="benefit-desc">매달 열리는 북토크를 먼저 신청할 수 있어요.</p>
+          </li>
+          <li class="benefit-item">
+            <h3 class="benefit-title">책 대여 2권</h3>
+            <p class="benefit-desc">열람실 책을 한 번에 두 권까지 빌려 갈 수 있어요.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Step 8. 자주 묻는 질문 ===== -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">몇 시까지 열어요?</summary>
+            <p class="faq-answer">매일 오전 10시부터 밤 10시까지 열어요.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">음료 쿠폰은 어떻게 써요?</summary>
+            <p class="faq-answer">맨 위 "음료 쿠폰 받기" 버튼을 누르고, 계산할 때 쿠폰 번호를 보여 주세요.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">노트북을 써도 되나요?</summary>
+            <p class="faq-answer">1층에서는 쓸 수 있고, 2층 열람실은 조용히 책만 읽는 곳이에요.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Step 9. 푸터와 쿠폰 모달 ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>READING ROOM은 수업용으로 만든 가상의 북카페예요.</p>
+      <p><small>© 2026 READING ROOM</small></p>
+    </div>
+  </footer>
+
+  <!-- dialog는 처음엔 화면에 안 보여요. 여는 동작은 JS 마무리 실습(44일차)에서 붙여요. -->
+  <dialog class="modal" aria-labelledby="coupon-title">
+    <div class="modal-box">
+      <h2 class="modal-title" id="coupon-title">음료 할인 쿠폰</h2>
+      <p>계산할 때 아래 쿠폰 번호를 보여 주면 음료를 1,000원 할인해 드려요.</p>
+      <p class="coupon-code">READ-1000</p>
+      <button class="btn btn-primary modal-close" type="button">닫기</button>
+    </div>
+  </dialog>
+</body>
+</html>

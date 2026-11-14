@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JS 인터랙션 ① — 메뉴·탭·아코디언</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== Step 1. 페이지 뼈대와 메뉴 버튼 만들기 ===== -->
+  <header class="header">
+    <a class="logo" href="#">MY SHOP</a>
+    <!-- aria-expanded: 메뉴가 열렸는지(true) 닫혔는지(false) / aria-controls: 이 버튼이 여닫는 요소의 id -->
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">메뉴</button>
+    <nav class="site-nav" id="site-menu" aria-label="주 메뉴">
+      <ul class="menu-list">
+        <li><a href="#detail">상품 정보</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#faq-js">FAQ (JS 버전)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ===== Step 5. 탭 HTML에 역할 붙이기 ===== -->
+    <section class="section" id="detail">
+      <h2>린넨 셔츠</h2>
+      <div class="tabs" role="tablist" aria-label="상품 안내">
+        <button class="tab-btn" type="button" role="tab" id="tab-info" aria-selected="true" aria-controls="panel-info">상품 정보</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-review" aria-selected="false" aria-controls="panel-review" tabindex="-1">리뷰</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-delivery" aria-selected="false" aria-controls="panel-delivery" tabindex="-1">배송</button>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-info" aria-labelledby="tab-info" tabindex="0">
+        <p>시원한 린넨 100% 셔츠예요. 39,000원</p>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-review" aria-labelledby="tab-review" tabindex="0" hidden>
+        <p>"여름에 입기 딱 좋아요" ★★★★★</p>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-delivery" aria-labelledby="tab-delivery" tabindex="0" hidden>
+        <p>5만 원 이상 무료 배송, 2~3일 걸려요.</p>
+      </div>
+    </section>
+
+    <!-- ===== Step 9. details로 아코디언 만들기 ===== -->
+    <!-- JS 없이 HTML 만으로 열고 닫혀요. name 이 같으면 한 번에 하나만 열려요 -->
+    <section class="section" id="faq">
+      <h2>자주 묻는 질문</h2>
+      <details class="faq-item" name="faq">
+        <summary>배송은 얼마나 걸려요?</summary>
+        <p>결제 후 2~3일 걸려요.</p>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>교환할 수 있나요?</summary>
+        <p>받은 날부터 7일 안에 교환할 수 있어요.</p>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>사이즈는 어떻게 골라요?</summary>
+        <p>상품 정보 탭의 실측 사이즈를 확인해 주세요.</p>
+      </details>
+    </section>
+
+    <!-- ===== Step 10. JS 아코디언 HTML 만들기 ===== -->
+    <section class="section" id="faq-js">
+      <h2>자주 묻는 질문 (JS 버전)</h2>
+      <div class="accordion">
+        <h3><button class="accordion-btn" type="button" aria-expanded="false" aria-controls="answer-1">배송은 얼마나 걸려요?</button></h3>
+        <div class="accordion-panel" id="answer-1" hidden><p>결제 후 2~3일 걸려요.</p></div>
+        <h3><button class="accordion-btn" type="button" aria-expanded="false" aria-controls="answer-2">교환할 수 있나요?</button></h3>
+        <div class="accordion-panel" id="answer-2" hidden><p>받은 날부터 7일 안에 교환할 수 있어요.</p></div>
+        <h3><button class="accordion-btn" type="button" aria-expanded="false" aria-controls="answer-3">사이즈는 어떻게 골라요?</button></h3>
+        <div class="accordion-panel" id="answer-3" hidden><p>상품 정보 탭의 실측 사이즈를 확인해 주세요.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

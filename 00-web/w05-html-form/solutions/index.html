@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- W05 기본 과제 정답 예시 -->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>회원가입 | MY SHOP</title>
+</head>
+<body>
+  <h1>MY SHOP 회원가입</h1>
+
+  <form>
+    <!-- TODO 1. label 의 for = input 의 id. username 은 "로그인 아이디" 라는 뜻의 autocomplete 값 -->
+    <div>
+      <label for="signup-id">아이디</label>
+      <input type="text" id="signup-id" name="userId" autocomplete="username" required>
+    </div>
+
+    <!-- TODO 2. password 는 글자를 가려 줘요. 새로 만드는 비밀번호라 new-password -->
+    <!--   (주의: 오늘처럼 method 없이 보내면 비밀번호가 주소창에 보여요. 실제 서비스는 method="post" + 서버) -->
+    <div>
+      <label for="signup-password">비밀번호</label>
+      <input type="password" id="signup-password" name="password" autocomplete="new-password" required>
+    </div>
+
+    <!-- TODO 3. email 은 @ 검사 + 휴대폰 이메일 키보드. placeholder 는 이름표가 아니라 '예시' -->
+    <div>
+      <label for="signup-email">이메일</label>
+      <input type="email" id="signup-email" name="email" autocomplete="email" placeholder="예: minji@example.com" required>
+    </div>
+
+    <!-- TODO 4. date 는 달력에서 고르는 칸. 선택 칸이라 required 없음 -->
+    <div>
+      <label for="signup-birth">생년월일 (선택)</label>
+      <input type="date" id="signup-birth" name="birth">
+    </div>
+
+    <!-- TODO 5. 화면 글자는 한국어, 보낼 값(value)은 주소에 넣기 좋은 영어 -->
+    <div>
+      <label for="signup-category">관심 있는 종류</label>
+      <select id="signup-category" name="category">
+        <option value="">선택해 주세요</option>
+        <option value="top">상의</option>
+        <option value="bottom">하의</option>
+        <option value="shoes">신발</option>
+        <option value="bag">가방</option>
+      </select>
+    </div>
+
+    <!-- TODO 6. 여러 개를 켤 수 있으니 checkbox. 칸마다 다른 name 을 줘서 켠 것만 notifyEmail=on 처럼 와요 (끈 체크박스는 아예 안 와요) -->
+    <fieldset>
+      <legend>알림 받기</legend>
+      <input type="checkbox" id="notify-email" name="notifyEmail">
+      <label for="notify-email">이메일</label>
+      <input type="checkbox" id="notify-sms" name="notifySms">
+      <label for="notify-sms">문자</label>
+    </fieldset>
+
+    <!-- TODO 7. 꼭 동의해야 가입되니 required. value 를 안 쓰면 켰을 때 terms=on 으로 와요 -->
+    <div>
+      <input type="checkbox" id="signup-terms" name="terms" required>
+      <label for="signup-terms">이용약관에 동의해요 (필수)</label>
+    </div>
+
+    <!-- TODO 8. 폼 안의 버튼은 항상 type 을 적어요. 보내면 ?userId=…&password=…&email=…&birth=…&category=…&terms=on 처럼 와요 -->
+    <button type="submit">가입하기</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,21 @@
+/* W17 도전 과제 — 토큰 값만 바꿔서 다크 모드 만들기
+   이번엔 TODO 가 없어요. 기본 과제(tokens.css, style.css)를 끝낸 뒤에 해요.
+   challenge.html 은 tokens.css → style.css → challenge.css 순서로 불러와요.
+
+   목표
+   - 사용자가 기기에서 다크 모드를 켜 두었으면, 카드 페이지가 어두운 색으로 보이게.
+   - style.css 는 고치지 않아요. 토큰 "값"만 다시 정해요. 이게 토큰의 힘이에요.
+
+   힌트
+   - 다크 모드인지 묻는 미디어쿼리: @media (prefers-color-scheme: dark) { … }
+   - 그 안에 :root { … } 를 다시 쓰고, 색 토큰을 어두운 값으로 다시 정해요. 이름은 그대로!
+   - F05(Figma Variables)의 Dark 모드와 같은 값을 쓰세요(모두 대비를 재 본 값이에요).
+       background #111827 · surface #1f2937 · border #374151 · text #f9fafb · text-muted #9ca3af
+       primary #60a5fa · primary-subtle #172554 · on-primary #111827
+   - 확인: F12 → Ctrl + Shift + P → rendering → Show Rendering →
+     "Emulate CSS media feature prefers-color-scheme" 을 prefers-color-scheme: dark 로.
+   - 바꾼 뒤 DevTools 로 글자 대비를 다시 재 보세요. 어두운 화면에서도 4.5:1 이상이어야 해요.
+   - 기본 과제에서 토큰으로 안 바꾼 값(예: body 의 배경·글자 색)은 다크 모드에서 안 바뀌어요.
+     어디가 안 바뀌는지 찾아서 고치는 것도 과제예요. */
+
+/* ↓ 여기부터 직접 쓰세요 */

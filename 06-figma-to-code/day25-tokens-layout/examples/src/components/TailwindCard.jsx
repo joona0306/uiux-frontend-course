@@ -18,7 +18,7 @@ function TailwindCard() {
         <strong className="flex-1 text-title">39,000원</strong>
         <button
           type="button"
-          className="cursor-pointer rounded-md bg-primary px-md py-sm text-label font-bold text-on-primary"
+          className="cursor-pointer rounded-md border border-transparent bg-primary px-sm py-xs text-caption font-bold text-on-primary"
         >
           담기
         </button>

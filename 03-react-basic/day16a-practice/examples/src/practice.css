@@ -1,0 +1,43 @@
+/* React 실습(Day 16a)에서 더한 스타일 — 공통 index.css 는 그대로 두고 이 파일에만 써요. */
+
+/* ===== Step 1. 연습용 브랜치와 스타일 파일 만들기 ===== */
+.cart-summary {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px 0;
+  font-size: 14px;
+  color: #6e6e73;
+}
+
+.sort-select {
+  padding: 8px 12px;
+  border: 1px solid #d2d2d7;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 14px;
+}
+
+.price-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-btn {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border: 1px solid #0071e3;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0071e3;
+  font-size: 13px;
+  cursor: pointer;
+}

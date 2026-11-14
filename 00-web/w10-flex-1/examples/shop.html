@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W10 MY SHOP</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
+  <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+  <!-- W10 따라 치기 완성본 (Step 7~9). 클래스 이름은 MY SHOP 기준 구조(docs/shared/product-app-markup.html)와 같아요. -->
+
+  <!-- ===== Step 7. MY SHOP 헤더 — 양 끝 정렬 ===== -->
+  <header class="header">
+    <h1>MY SHOP</h1>
+    <input class="search" type="text" placeholder="상품 이름 검색" aria-label="상품 이름 검색">
+  </header>
+
+  <main>
+    <!-- ===== Step 8. MY SHOP 필터 버튼 줄 ===== -->
+    <nav class="filters">
+      <button class="filter-btn is-active" type="button">전체</button>
+      <button class="filter-btn" type="button">상의</button>
+      <button class="filter-btn" type="button">하의</button>
+      <button class="filter-btn" type="button">신발</button>
+      <button class="filter-btn" type="button">가방</button>
+    </nav>
+
+    <!-- ===== Step 9. MY SHOP 상품 카드 — 세로 쌓기와 가격 줄 ===== -->
+    <ul class="product-list">
+      <li class="product-card">
+        <img class="product-image" src="images/shirt.png" alt="린넨 셔츠">
+        <div class="product-info">
+          <span class="product-category">상의</span>
+          <h2 class="product-name">린넨 셔츠</h2>
+          <div class="product-meta">
+            <p class="product-price">39,000원</p>
+            <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+          </div>
+        </div>
+      </li>
+      <li class="product-card">
+        <img class="product-image" src="images/knit.png" alt="오버핏 니트">
+        <div class="product-info">
+          <span class="product-category">상의</span>
+          <h2 class="product-name">오버핏 니트</h2>
+          <div class="product-meta">
+            <p class="product-price">49,000원</p>
+            <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+          </div>
+        </div>
+      </li>
+      <li class="product-card">
+        <img class="product-image" src="images/denim.png" alt="와이드 데님">
+        <div class="product-info">
+          <span class="product-category">하의</span>
+          <h2 class="product-name">와이드 데님</h2>
+          <div class="product-meta">
+            <p class="product-price">59,000원</p>
+            <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>

@@ -1,0 +1,246 @@
+/* components.css — 화면 조각(컴포넌트)마다. 반응형·움직임 줄이기 규칙도 여기 맨 아래에 둬요. */
+
+/* ===== Step 3. 값을 이름으로 바꾸기 ===== */
+
+/* Step 3 에서 VS Code 바꾸기(Ctrl + H)로 색 값(#2563eb …)을 var(--color-…) 로 모두 바꿨어요.
+   토큰에 없는 #d1d5db 는 가장 가까운 var(--color-border) 로, #ef4444(하트)는 Step 6 에서 다뤄요. */
+
+/* ========== 컴포넌트: 화면 조각마다 ========== */
+
+/* --- 머리글 --- */
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 16px;
+  padding: 16px 24px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.375rem;
+}
+
+.search {
+  padding: 8px 12px;
+  border: 1px solid var(--color-text-muted); /* Step 9: 입력칸 테두리는 3:1 이상 (border 토큰은 1.24:1) */
+  border-radius: var(--radius-md); /* Step 4 */
+  font-size: 15px;
+}
+
+/* --- 분류 버튼 --- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 24px 0;
+}
+
+.filter-btn {
+  padding: var(--spacing-sm) var(--spacing-md); /* Step 4 */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full); /* Step 4 */
+  background: var(--color-surface);
+  font-size: var(--text-label); /* Step 5 */
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--color-primary);
+}
+
+.filter-btn.is-active {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-surface);
+}
+
+/* --- 본문 --- */
+.main {
+  padding: 16px 24px 40px;
+}
+
+/* --- 기획전 배너 --- */
+.hero {
+  margin-bottom: 24px;
+  background: var(--color-surface);
+}
+
+.hero-image {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+}
+
+.hero-title {
+  margin: 0;
+  padding: 16px;
+  font-size: clamp(1.5rem, 5vw, 3rem);
+}
+
+.result-count {
+  margin: 0 0 16px;
+  font-size: var(--text-body); /* Step 5 */
+
+  /* ===== Step 9. 대비 고치기 ===== */
+  color: var(--color-text); /* text-muted 는 회색 배경 위에서 4.39:1 → 기준 4.5:1 미달 */
+}
+
+/* --- 상품 목록과 카드 --- */
+.product-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg) var(--spacing-md); /* Step 4 */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); /* Step 4 */
+  background: var(--color-surface);
+  transition: transform 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: var(--color-background); /* Step 3: 사진 자리 색은 border 가 아니라 background 토큰 */
+}
+
+.product-info {
+  padding: 12px 16px 16px;
+}
+
+.product-category {
+  font-size: var(--text-caption); /* Step 5 */
+  color: var(--color-text-muted);
+}
+
+.product-name {
+  margin: 4px 0 8px;
+  font-size: var(--text-title); /* Step 5 */
+  line-height: var(--text-title--line-height);
+}
+
+.product-price {
+  margin: 0;
+  font-weight: 700;
+}
+
+.like-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-surface);
+  font-size: 18px;
+
+  /* ===== Step 6. 대체값 써 보기 ===== */
+  color: var(--color-like, #ef4444); /* --color-like 는 Step 6 바꿔보기에서 tokens.css 에 더해요 */
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.like-btn:hover {
+  transform: scale(1.15);
+}
+
+.like-btn:active {
+  transform: scale(0.9);
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 4px 8px;
+  border-radius: var(--radius-full); /* Step 4 */
+  background: var(--color-primary); /* Step 1 */
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-on-primary); /* Step 3: 파란 배경 위 글자는 on-primary */
+  animation: pulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.15);
+  }
+}
+
+/* --- 바닥글 --- */
+.footer {
+  padding: 24px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: 14px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* --- 키보드 포커스 표시 (W16) --- */
+.search:focus-visible,
+.filter-btn:focus-visible,
+.like-btn:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* --- 화면 너비별 (W14: sm 640 · md 768 · lg 1024) --- */
+@media (width >= 640px) {
+  .product-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 768px) {
+  .header {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .search {
+    width: 240px;
+  }
+}
+
+@media (width >= 1024px) {
+  .product-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* --- 움직임 줄이기 (W16) --- */
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    animation: none;
+  }
+
+  .product-card:hover {
+    transform: none;
+  }
+}

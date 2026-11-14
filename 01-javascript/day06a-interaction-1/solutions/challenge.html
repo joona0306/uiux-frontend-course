@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JS 인터랙션 ① 도전 — 캔버스 스니커즈</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#">MY SHOP</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">메뉴</button>
+    <nav class="site-nav" id="site-menu" aria-label="주 메뉴">
+      <ul class="menu-list">
+        <li><a href="#detail">상품 안내</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#">장바구니</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="section" id="detail">
+      <h2>캔버스 스니커즈</h2>
+      <div class="tabs" role="tablist" aria-label="상품 안내">
+        <button class="tab-btn" type="button" role="tab" id="tab-info" aria-selected="true" aria-controls="panel-info">상품 정보</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-size" aria-selected="false" aria-controls="panel-size" tabindex="-1">사이즈</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-review" aria-selected="false" aria-controls="panel-review" tabindex="-1">리뷰</button>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-info" aria-labelledby="tab-info" tabindex="0">
+        <p>가볍고 튼튼한 캔버스 소재 스니커즈예요. 59,000원</p>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-size" aria-labelledby="tab-size" tabindex="0" hidden>
+        <p>230~280mm, 5mm 단위로 나와요. 평소 신는 사이즈를 고르세요.</p>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-review" aria-labelledby="tab-review" tabindex="0" hidden>
+        <p>"매일 신어요. 발이 편해요" ★★★★☆</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <h2>자주 묻는 질문</h2>
+      <div class="accordion">
+        <h3><button class="accordion-btn" type="button" aria-expanded="false" aria-controls="answer-1">세탁기에 빨아도 되나요?</button></h3>
+        <div class="accordion-panel" id="answer-1" hidden><p>손빨래를 권해요. 세탁기는 모양이 틀어질 수 있어요.</p></div>
+        <h3><button class="accordion-btn" type="button" aria-expanded="false" aria-controls="answer-2">발볼이 넓은데 맞을까요?</button></h3>
+        <div class="accordion-panel" id="answer-2" hidden><p>발볼이 넓다면 반 사이즈(5mm) 크게 고르세요.</p></div>
+        <h3><button class="accordion-btn" type="button" aria-expanded="false" aria-controls="answer-3">교환 배송비는 얼마예요?</button></h3>
+        <div class="accordion-panel" id="answer-3" hidden><p>사이즈 교환은 왕복 6,000원이에요.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="challenge.js"></script>
+</body>
+</html>

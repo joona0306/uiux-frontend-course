@@ -1,0 +1,49 @@
+/* 디자인 토큰 — Figma Variables·Text styles 와 같은 이름 (Day 25 규칙)
+   이름 바꾸는 규칙: Figma 의 / 를 - 로, 앞에 -- 를 붙여요. (space/ → --spacing-, 텍스트 스타일 → --text-) */
+
+/* ===== Step 1. 첫 CSS 변수 만들기 ===== */
+
+/* ===== Step 2. 색 토큰 채우기 ===== */
+
+/* ===== Step 4. 간격·모서리 토큰 ===== */
+
+/* ===== Step 5. 글자 토큰 ===== */
+:root {
+  /* 색 — Figma: color/... */
+  --color-primary: #2563eb;
+  --color-primary-subtle: #eff6ff;
+  --color-on-primary: #fff;
+  --color-text: #111827;
+  --color-text-muted: #6b7280;
+  --color-surface: #fff;
+  --color-background: #f3f4f6;
+  --color-border: #e5e7eb;
+
+  /* 간격 — Figma: space/... (Step 4) */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+
+  /* 모서리 — Figma: radius/... (Step 4) */
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* 글꼴 — Figma: Text styles 크기 / 줄 높이 (Step 5)
+     Day 25 는 px 로 적었어요(20px). 여기서는 같은 값을 rem 으로 적었어요(20 ÷ 16 = 1.25rem).
+     W15 에서 배운 대로, rem 은 브라우저 글꼴 크기 설정을 따라가요. */
+  --font-sans: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.75rem;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.25rem;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.25rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+
+  /* ===== Step 6 바꿔보기: 프로젝트 토큰 더하기 =====
+     위의 Day 25 기본 토큰은 그대로 두고, 이 프로젝트에만 필요한 값을 같은 이름 규칙으로 더해요. */
+  --color-like: #ef4444;
+}

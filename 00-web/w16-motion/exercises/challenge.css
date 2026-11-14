@@ -1,0 +1,20 @@
+/* W16 도전 과제 — 카드가 차례로 나타나기
+   이번엔 TODO 가 없어요. 페이지를 열 때 작업 카드 세 장이 아래에서 살짝 올라오며
+   하나씩 차례로 나타나게 만들어 보세요. (기본 과제 코드는 이미 들어 있다고 생각하고, 이 파일에만 써요)
+
+   목표
+   - 카드가 투명(opacity 0) + 24px 아래에서 → 불투명(1) + 제자리로 0.5초 동안
+   - 첫째 카드는 바로, 둘째는 0.1초 뒤, 셋째는 0.2초 뒤에 시작
+   - 다 나타난 뒤에도 기본 과제의 hover(위로 6px 떠오르기)가 그대로 동작해야 해요
+   - 움직임 줄이기 설정이면 나타나기 애니메이션 없이 바로 보이게
+
+   힌트
+   - @keyframes fade-up 을 from / to 로 만들어요. (translateY 사용)
+   - 시작을 늦추는 속성: animation-delay. 카드마다 다르게 주려면 challenge.html 의 <li> 에
+     class 를 하나씩 더 붙여도 돼요. 예) class="work-card delay-1"
+   - 시작 전(기다리는 동안) 카드가 미리 보였다가 사라지면 어색해요.
+     animation-fill-mode: backwards 를 쓰면 기다리는 동안에도 첫 장면(from)으로 있어요.
+   - ⚠️ animation-fill-mode 를 forwards 나 both 로 쓰면, 끝난 뒤에도 마지막 장면의 transform 이
+     계속 남아서 hover 의 transform 을 이겨 버려요. 그래서 backwards 예요. */
+
+/* ↓ 여기부터 직접 쓰세요 */

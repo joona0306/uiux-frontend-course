@@ -1,0 +1,55 @@
+/* W15 도전 과제 정답 — 화면마다 다른 사진을 쓰는 커버 배너 */
+
+/* 기본 과제와 같은 사진·글자 규칙 */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.avatar {
+  width: 120px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.project-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.intro-title {
+  font-size: clamp(1.5rem, 6vw, 3rem);
+}
+
+.intro-text {
+  font-size: 1.125rem;
+}
+
+/* 커버 배너: 글자를 사진 위에 겹치려고 기준 상자로 (W12) */
+.cover {
+  position: relative;
+}
+
+/* width 속성(300) 대신 가로로 꽉, 높이는 최대 320px 에서 잘라요 */
+.cover-image {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+/* 사진 왼쪽 아래에 겹친 글자. 어두운 배경을 깔아 어떤 사진 위에서도 읽혀요 */
+.cover-text {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #111827;
+  font-size: clamp(1.25rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: #fff;
+}

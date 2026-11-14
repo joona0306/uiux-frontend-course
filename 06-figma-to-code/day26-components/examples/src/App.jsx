@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import products from './data/products.json';
 import Button from './components/Button.jsx';
-import Card from './components/Card.jsx';
+import ProductCard from './components/ProductCard.jsx';
 
 function App() {
   // ===== Step 9. 담기 버튼 동작 붙이기 =====
@@ -17,9 +17,9 @@ function App() {
     // 바깥 틀(min-h-screen, max-w-6xl …)은 Step 1에서 만들었어요.
     <div className="min-h-screen">
       {/* ===== Step 8. 반응형 격자 — 프레임 두 개를 코드 하나로 ===== */}
-      {/* 모바일 프레임: 세로로 쌓기 / 데스크톱 프레임(md 이상): 가로로, 양 끝 정렬 */}
+      {/* list-mobile 프레임: 세로로 쌓기 / md(768px) 이상(list-tablet·list-desktop): 가로로, 양 끝 정렬 */}
       <header className="flex flex-col gap-xs border-b border-border bg-surface p-md md:flex-row md:items-center md:justify-between md:px-lg">
-        <h1 className="text-title font-bold">오늘의 상품</h1>
+        <h1 className="text-title font-bold">MY SHOP</h1>
         <p className="text-body text-text-muted">장바구니 {cartIds.length}개</p>
       </header>
 
@@ -39,13 +39,13 @@ function App() {
 
         {/* ===== Step 7. 데이터로 카드 여러 장 그리기 ===== */}
         {/* ===== Step 8. 반응형 격자 — 프레임 두 개를 코드 하나로 ===== */}
-        {/* 1열(모바일) → 2열(sm, 640px 이상) → 3열(lg, 1024px 이상) */}
+        {/* 1열(list-mobile) → 2열(sm, 640px 이상) → 3열(lg, 1024px 이상, list-desktop) */}
         <section className="grid grid-cols-1 gap-md sm:grid-cols-2 lg:grid-cols-3 lg:gap-lg">
           {products.map((product) => (
-            <Card
+            <ProductCard
               key={product.id}
-              name={product.name}
               category={product.category}
+              name={product.name}
               price={product.price}
               image={product.image}
               added={cartIds.includes(product.id)}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JS 점검 실습 2 — 인터랙션</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <section class="section">
+      <h2>자주 묻는 질문</h2>
+      <div class="accordion">
+        <h3><button class="accordion-btn" type="button" aria-expanded="false" aria-controls="answer-1">회원가입은 무료인가요?</button></h3>
+        <div class="accordion-panel" id="answer-1" hidden><p>네, 무료예요.</p></div>
+        <h3><button class="accordion-btn" type="button" aria-expanded="false" aria-controls="answer-2">적립금은 언제 쌓여요?</button></h3>
+        <div class="accordion-panel" id="answer-2" hidden><p>구매 확정 다음 날 쌓여요.</p></div>
+        <h3><button class="accordion-btn" type="button" aria-expanded="false" aria-controls="answer-3">해외 배송이 되나요?</button></h3>
+        <div class="accordion-panel" id="answer-3" hidden><p>지금은 국내 배송만 해요.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>공지</h2>
+      <button class="open-dialog-btn" type="button">이번 주 공지 보기</button>
+    </section>
+  </main>
+
+  <dialog class="notice-dialog" aria-labelledby="notice-title">
+    <div class="dialog-box">
+      <h2 id="notice-title">겨울 신상품 입고</h2>
+      <p>11월 20일에 니트 3종이 새로 들어와요.</p>
+      <button class="close-dialog-btn" type="button">닫기</button>
+    </div>
+  </dialog>
+
+  <script src="task2.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- W03 기본 과제 정답 예시 -->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이번 주 추천 상품 | MY SHOP</title>
+</head>
+<body>
+  <h1>이번 주 추천 상품: 오버핏 니트</h1>
+
+  <!-- TODO 1. 상대 경로(이 파일 옆 images 폴더) + 원래 크기 400×300 + 무엇인지 알려 주는 alt -->
+  <img src="images/knit.png" alt="오버핏 니트" width="400" height="300">
+
+  <h2>추천하는 이유</h2>
+  <!-- TODO 2. 이유끼리 순서가 상관없으니 ul -->
+  <ul>
+    <li>넉넉한 품이라 편해요.</li>
+    <li>셔츠 위에 겹쳐 입기 좋아요.</li>
+    <li>49,000원으로 부담이 적어요.</li>
+  </ul>
+
+  <!-- TODO 3. 표 제목은 caption, 열 제목은 th scope="col" -->
+  <table>
+    <caption>오버핏 니트 사이즈표</caption>
+    <thead>
+      <tr>
+        <th scope="col">사이즈</th>
+        <th scope="col">가슴 단면</th>
+        <th scope="col">총장</th>
+      </tr>
+    </thead>
+    <!-- TODO 4. 줄 제목(S, M, L)은 th scope="row". 줄마다 칸 개수(3개)를 똑같이 -->
+    <tbody>
+      <tr>
+        <th scope="row">S</th>
+        <td>55cm</td>
+        <td>66cm</td>
+      </tr>
+      <tr>
+        <th scope="row">M</th>
+        <td>58cm</td>
+        <td>68cm</td>
+      </tr>
+      <tr>
+        <th scope="row">L</th>
+        <td>61cm</td>
+        <td>70cm</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- TODO 5. 같은 폴더 안의 파일이라 이름만 쓰면 돼요(상대 경로) -->
+  <!--   (exercises 폴더 기준 링크예요. 이 정답 파일을 solutions 폴더에서 열면 challenge.html 이 없어서 열리지 않아요) -->
+  <p><a href="challenge.html">도전 과제 안내 보기</a></p>
+
+  <!-- TODO 6. 다른 사이트는 https:// 부터(절대 경로). 새 탭이면 rel 과 안내 글자도 함께 -->
+  <p>
+    <a href="https://developer.mozilla.org/ko/docs/Web/HTML/Reference/Elements/img" target="_blank" rel="noopener noreferrer">MDN 이미지 태그 설명 (새 탭에서 열려요)</a>
+  </p>
+</body>
+</html>

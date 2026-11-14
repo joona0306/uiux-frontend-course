@@ -1,0 +1,78 @@
+/* MY SHOP 가을 기획전 — 화면 스타일 (모바일 먼저)
+   색·간격·글자 값은 tokens.css 의 변수만 꺼내 써요.
+   작은 페이지라 파일은 2개로 묶었지만, W17의 순서(tokens → base → components → utilities)는
+   [base] [components] [utilities] 구역 주석으로 그대로 지켜요. (tokens 는 tokens.css) */
+
+/* ===== Step 10. 기본 스타일 ===== */
+
+/* [base] 모든 요소의 바탕 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  color: var(--color-text);
+  background: var(--color-background);
+  word-break: keep-all; /* 한글을 낱말 단위로 줄바꿈 */
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 모든 구역이 같이 쓰는 틀 — 가운데 정렬 + 양옆 여백 */
+.container {
+  max-width: var(--layout-max);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.section {
+  padding: var(--spacing-xl) 0;
+}
+
+.section-title {
+  margin-bottom: var(--spacing-lg);
+  font-size: var(--text-heading);
+  line-height: var(--text-heading--line-height);
+}
+
+/* [components] 버튼 — 기본 모양 + 종류(primary, outline) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-full);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn-outline {
+  background: var(--color-surface);
+  color: var(--color-primary);
+}

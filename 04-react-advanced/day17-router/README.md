@@ -1,5 +1,7 @@
 # Day 17. React Router — 한 앱 안에 여러 페이지 만들기
 
+> 📅 과정 57일차 · [109일 목차](../../README.md)
+
 > Figma 프로토타입에서 버튼에 "Navigate to → 상세 화면"을 연결하듯, 오늘은 **주소(URL)마다 다른 화면**을 연결합니다.
 > 상품 카드 목록 앱에 **상세 페이지(`/products/3`)**, **소개 페이지**, **404 페이지**를 붙여요.
 
@@ -43,6 +45,7 @@
    - **Day 16을 다 못 끝냈거나 코드가 많이 다르다면**: `my-shop` 의 `src` 폴더를 지우고 강의 자료 `examples/start/src` 폴더를 복사해 넣으세요. `public/products.json` 이나 상품 사진 폴더 `public/images/`(8장)가 없다면 `examples/start/public/` 안의 `products.json` 과 `images` 폴더도 `my-shop/public/` 에 복사해요. 그다음 아래 4번까지 한 뒤 바로 커밋해 두세요: `git add .` → `git commit -m "fix: Day 16 최종본으로 맞추기"` → `git push`
    - `my-shop` 폴더 자체가 없다면(Day 16 결석 등): `examples/start/` 안의 파일과 폴더를 전부 새 `my-shop` 폴더에 복사하고, 저장소 만들기는 Day 16 README의 "오늘 작업 커밋하기" 순서대로 하세요.
 3. VS Code **File → Open Folder…** 로 `my-shop` 폴더를 엽니다.
+   - 지난 시간 **React 실습**(연습용 브랜치 `practice/shop-plus`)을 했다면, 터미널에서 먼저 `git branch` 를 쳐서 `* main` 에 별표가 있는지 확인하세요. `* practice/shop-plus` 라면 `git switch main` 으로 돌아와요. (정렬·장바구니 코드가 보이면 아직 연습용 브랜치에 있는 거예요)
 4. 터미널에서 아래 두 줄을 차례로 칩니다. (`npm install` 은 이미 했다면 건너뛰어도 돼요)
 
 ```bash

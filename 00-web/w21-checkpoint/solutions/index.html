@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY SHOP 이번 달 클래스 — W21 작은 실습 정답</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- TODO 2. 시맨틱 마크업 — main > section > h1 + ul > li > article 구조 -->
+  <main class="container">
+    <section class="classes" aria-labelledby="classes-title">
+      <h1 class="classes-title" id="classes-title">이번 달 스타일링 클래스</h1>
+      <ul class="class-list">
+        <li>
+          <!-- 카드 하나 = 따로 떼어도 뜻이 통하는 덩어리라 article -->
+          <article class="class-card">
+            <img class="class-image" src="images/shirt.png" alt="린넨 셔츠" width="400" height="300">
+            <div class="class-body">
+              <h2 class="class-name">셔츠 한 장으로 세 가지 룩</h2>
+              <p class="class-meta">11월 8일 토요일 · 무료</p>
+              <a class="class-link" href="#apply">신청하기</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="class-card">
+            <img class="class-image" src="images/knit.png" alt="오버핏 니트" width="400" height="300">
+            <div class="class-body">
+              <h2 class="class-name">니트 레이어드 기초</h2>
+              <p class="class-meta">11월 15일 토요일 · 무료</p>
+              <a class="class-link" href="#apply">신청하기</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="class-card">
+            <img class="class-image" src="images/sneakers.png" alt="캔버스 스니커즈" width="400" height="300">
+            <div class="class-body">
+              <h2 class="class-name">운동화 끈 묶는 법 5가지</h2>
+              <p class="class-meta">11월 22일 토요일 · 무료</p>
+              <a class="class-link" href="#apply">신청하기</a>
+            </div>
+          </article>
+        </li>
+      </ul>
+      <p class="apply-note" id="apply">신청은 매장에서 받아요. (수업용 가상 안내)</p>
+    </section>
+  </main>
+</body>
+</html>

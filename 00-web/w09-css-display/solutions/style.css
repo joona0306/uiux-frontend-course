@@ -1,0 +1,125 @@
+/* W09 기본 과제 정답 예시
+   색·여백 값이 조금 달라도, 화면이 같은 모습이면 정답이에요. */
+
+/* ----- 기본 준비 (이미 완성) ----- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  color: #111827;
+  background-color: #f3f4f6;
+}
+
+.header h1 {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+.search {
+  width: 240px;
+  padding: 8px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+}
+
+.filters {
+  padding: 16px 24px 0;
+}
+
+.result-count {
+  margin: 16px 24px 0;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.product-list {
+  margin: 0;
+  padding: 16px 24px 24px;
+  list-style: none;
+}
+
+.product-info {
+  padding: 16px;
+}
+
+.product-name {
+  margin: 8px 0 4px;
+  font-size: 1rem;
+}
+
+.product-price {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ----- TODO 정답 ----- */
+
+/* TODO 1. 배경 이미지 배너 */
+.header {
+  padding: 24px;
+  background-color: #111827; /* 그림이 늦게 와도 흰 글자가 보이게 깔아 두는 안전장치 */
+  background-image: url('images/landscape.png'); /* 경로는 style.css 위치 기준 */
+  background-repeat: no-repeat;
+  background-size: cover; /* 비율을 지키며 빈틈없이 덮기 — 화면 너비가 바뀌어도 빈 곳이 없어요 */
+  background-position: center; /* 잘릴 때 가운데가 남게 */
+}
+
+/* TODO 2. 알약 버튼 */
+.filter-btn {
+  padding: 8px 16px;
+  margin: 0 4px 8px 0;
+  font-size: 0.875rem;
+  cursor: pointer;
+  border: 1px solid #e5e7eb;
+  border-radius: 9999px; /* 버튼 높이보다 훨씬 큰 값 → 양 끝이 반원 */
+  background-color: #fff;
+}
+
+/* TODO 3. 선택된 버튼 — 클래스 2개(0-2-0)라서 .filter-btn(0-1-0)보다 점수가 높아 이겨요 */
+.filter-btn.is-active {
+  border-color: #2563eb;
+  color: #fff;
+  background-color: #2563eb; /* 강조색(primary) — 선택된 상태 */
+}
+
+/* TODO 4~5. 카드 — 같은 선택자는 한 규칙 안에 모아 써요 */
+.product-card {
+  display: inline-block; /* 옆으로 나란히 + width가 먹는 상자 */
+  width: 220px;
+  margin: 0 16px 16px 0;
+  vertical-align: top; /* 글자 기준선이 아니라 윗선에 맞춰 정렬 */
+  background-color: #fff;
+  border-radius: 16px; /* TODO 5 */
+  overflow: hidden; /* TODO 5 — border-radius만으로는 안의 사진이 잘리지 않아요 */
+  box-shadow: 0 1px 4px rgb(0 0 0 / 8%); /* TODO 5 — 가로 세로 흐림 색 */
+}
+
+/* TODO 6. 사진 꽉 채우기 */
+.product-image {
+  display: block; /* img는 inline이라 아래에 생기는 작은 틈을 없애요 */
+  width: 100%;
+  height: 160px; /* 사진 높이를 모두 같게 */
+  object-fit: cover; /* 비율을 지키며 꽉 채우고 넘치는 부분은 잘라요(찌그러지지 않음) */
+}
+
+/* TODO 7. 분류 칩 — span(inline)은 위아래 여백이 줄 간격을 밀지 못해서 inline-block으로 */
+.product-category {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  color: #2563eb;
+  background-color: #eff6ff;
+}
+
+/* TODO 8. 숨기기 — 자리까지 없어져요. 나중에 JS에서 결과 0개일 때만 보이게 바꿔요 */
+.empty {
+  display: none;
+}

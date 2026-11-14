@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- ===== (W18) Step 2. 문서 뼈대와 CSS 연결 ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY SHOP 가을 기획전 — 가볍게 겹쳐 입는 가을</title>
+  <meta name="description" content="MY SHOP 2026 가을 기획전. 셔츠·니트·데님 추천 상품과 쿠폰 혜택을 확인하세요.">
+  <!-- 토큰(변수)을 먼저, 그 변수를 쓰는 스타일을 나중에 연결해요 -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== (W20) Step 4. 본문 바로가기 링크 ===== -->
+  <!-- Tab 키를 처음 누르면 나타나요. 메뉴를 건너뛰고 본문으로 바로 가요 -->
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <!-- ===== (W18) Step 3. 헤더와 메뉴 ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">MY SHOP</a>
+      <!-- 모바일에서만 보이는 메뉴 버튼. 누르는 동작은 JS 마무리 실습(44일차)에서 붙여요 -->
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">메뉴</button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#theme">이번 주 테마</a></li>
+          <li><a class="nav-link" href="#products">추천 상품</a></li>
+          <li><a class="nav-link" href="#benefits">혜택</a></li>
+          <li><a class="nav-link" href="#faq">자주 묻는 질문</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== (W18) Step 4. 첫 화면(히어로) ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">2026 가을 기획전</p>
+          <h1 class="hero-title" id="hero-title">가볍게 겹쳐 입는 가을</h1>
+          <p class="hero-desc">셔츠 위에 니트 한 겹. 이번 주에만 추천 상품을 최대 20% 할인해요.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#products">추천 상품 보기</a>
+            <button class="btn btn-outline coupon-btn" type="button">쿠폰 받기</button>
+          </div>
+        </div>
+        <!-- 분위기만 보여 주는 장식 그림이라 alt를 비워 둬요 -->
+        <img class="hero-image" src="images/market.png" alt="" width="800" height="450">
+      </div>
+    </section>
+
+    <!-- ===== (W18) Step 5. 테마 슬라이드 ===== -->
+    <section class="section theme" id="theme" aria-labelledby="theme-title">
+      <div class="container">
+        <h2 class="section-title" id="theme-title">이번 주 테마</h2>
+        <div class="slider">
+          <div class="slider-viewport">
+            <ul class="slider-track">
+              <li class="slide">
+                <img class="slide-image" src="images/river.png" alt="강변 산책길 그림" width="800" height="450">
+                <div class="slide-caption">
+                  <h3 class="slide-title">주말 강변 산책</h3>
+                  <p class="slide-desc">린넨 셔츠에 니트를 어깨에 걸쳐 보세요.</p>
+                </div>
+              </li>
+              <li class="slide">
+                <img class="slide-image" src="images/gallery.png" alt="전시장 벽에 걸린 그림들" width="800" height="450">
+                <div class="slide-caption">
+                  <h3 class="slide-title">전시회 데이트</h3>
+                  <p class="slide-desc">와이드 데님과 로퍼로 단정하게.</p>
+                </div>
+              </li>
+              <li class="slide">
+                <img class="slide-image" src="images/nightview.png" alt="불이 켜진 도시의 밤 풍경" width="800" height="450">
+                <div class="slide-caption">
+                  <h3 class="slide-title">늦은 저녁 약속</h3>
+                  <p class="slide-desc">쌀쌀한 밤엔 오버핏 니트 한 장이면 충분해요.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="slider-controls">
+            <button class="slider-btn slider-prev" type="button">← 이전</button>
+            <p class="slider-status" aria-live="polite">1 / 3</p>
+            <button class="slider-btn slider-next" type="button">다음 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== (W18) Step 6. 추천 상품 ===== -->
+    <!-- 카드 클래스 이름은 JS Day 05·08 상품 앱과 같아요 -->
+    <section class="section products" id="products" aria-labelledby="products-title">
+      <div class="container">
+        <h2 class="section-title" id="products-title">추천 상품</h2>
+        <ul class="product-list">
+          <li class="product-card">
+            <img class="product-image" src="images/shirt.png" alt="린넨 셔츠" width="400" height="300">
+            <div class="product-info">
+              <span class="product-category">상의</span>
+              <h3 class="product-name">린넨 셔츠</h3>
+              <p class="product-price">39,000원</p>
+            </div>
+          </li>
+          <li class="product-card">
+            <img class="product-image" src="images/knit.png" alt="오버핏 니트" width="400" height="300">
+            <div class="product-info">
+              <span class="product-category">상의</span>
+              <h3 class="product-name">오버핏 니트</h3>
+              <p class="product-price">49,000원</p>
+            </div>
+          </li>
+          <li class="product-card">
+            <img class="product-image" src="images/denim.png" alt="와이드 데님" width="400" height="300">
+            <div class="product-info">
+              <span class="product-category">하의</span>
+              <h3 class="product-name">와이드 데님</h3>
+              <p class="product-price">59,000원</p>
+            </div>
+          </li>
+          <li class="product-card">
+            <img class="product-image" src="images/loafer.png" alt="레더 로퍼" width="400" height="300">
+            <div class="product-info">
+              <span class="product-category">신발</span>
+              <h3 class="product-name">레더 로퍼</h3>
+              <p class="product-price">89,000원</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== (W18) Step 7. 혜택 ===== -->
+    <section class="section benefits" id="benefits" aria-labelledby="benefits-title">
+      <div class="container">
+        <h2 class="section-title" id="benefits-title">기획전 혜택</h2>
+        <ul class="benefit-list">
+          <li class="benefit-item">
+            <h3 class="benefit-title">무료 배송</h3>
+            <p class="benefit-desc">5만 원 이상 사면 배송비가 없어요.</p>
+          </li>
+          <li class="benefit-item">
+            <h3 class="benefit-title">10% 쿠폰</h3>
+            <p class="benefit-desc">첫 구매 고객에게 10% 할인 쿠폰을 드려요.</p>
+          </li>
+          <li class="benefit-item">
+            <h3 class="benefit-title">30일 교환</h3>
+            <p class="benefit-desc">받은 날부터 30일 안에 교환할 수 있어요.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== (W18) Step 8. 자주 묻는 질문 ===== -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">기획전은 언제까지 하나요?</summary>
+            <p class="faq-answer">11월 30일 밤 12시까지예요.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">쿠폰은 어떻게 받나요?</summary>
+            <p class="faq-answer">맨 위 "쿠폰 받기" 버튼을 누르면 쿠폰 번호가 보여요.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">사이즈 교환 배송비는 누가 내나요?</summary>
+            <p class="faq-answer">기획전 상품은 사이즈 교환을 한 번 무료로 해 드려요.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== (W18) Step 9. 푸터와 쿠폰 모달 ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>MY SHOP은 수업용으로 만든 가상의 쇼핑몰이에요.</p>
+      <p><small>© 2026 MY SHOP</small></p>
+    </div>
+  </footer>
+
+  <!-- dialog는 처음엔 화면에 안 보여요. 여는 동작은 JS 마무리 실습(44일차)에서 붙여요. -->
+  <dialog class="modal" aria-labelledby="coupon-title">
+    <div class="modal-box">
+      <h2 class="modal-title" id="coupon-title">가을 기획전 쿠폰</h2>
+      <p>결제할 때 아래 쿠폰 번호를 넣으면 10% 할인돼요.</p>
+      <p class="coupon-code">FALL-LAYER-10</p>
+      <button class="btn btn-primary modal-close" type="button">닫기</button>
+    </div>
+  </dialog>
+
+  <!-- ===== Step 1. 시작 폴더 준비와 스크립트 연결 ===== -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

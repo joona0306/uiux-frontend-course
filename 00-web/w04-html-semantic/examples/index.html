@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- W04 따라 치기 완성본 -->
+<!-- 막혔을 때 내 코드와 한 줄씩 비교하는 용도예요. 복사하지 말고 직접 쳐 보세요! -->
+<!-- 클래스 이름(header, product-list, product-card …)은 JS 단원(Day 05·08)과 React 단원(Day 16)에서도 그대로 써요. -->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY SHOP</title>
+</head>
+<body>
+  <!-- ===== Step 1. 머리글 만들기 ===== -->
+  <header class="header">
+    <h1>MY SHOP</h1>
+
+    <!-- ===== Step 2. 메뉴 만들기 ===== -->
+    <nav>
+      <ul>
+        <li><a href="#products">전체 상품</a></li>
+        <li><a href="#notice">공지사항</a></li>
+        <li><a href="#shipping">배송 안내</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== Step 3. 본문 영역 나누기 ===== -->
+  <main>
+    <section id="products">
+      <h2>전체 상품</h2>
+      <p class="result-count">4개 상품</p>
+
+      <!-- ===== Step 4. 상품 카드 만들기 ===== -->
+      <ul class="product-list">
+        <li class="product-card">
+          <img class="product-image" src="images/shirt.png" alt="린넨 셔츠" width="400" height="300">
+          <div class="product-info">
+            <span class="product-category">상의</span>
+            <h3 class="product-name">린넨 셔츠</h3>
+            <p class="product-price">39,000원</p>
+          </div>
+        </li>
+        <li class="product-card">
+          <img class="product-image" src="images/knit.png" alt="오버핏 니트" width="400" height="300">
+          <div class="product-info">
+            <span class="product-category">상의</span>
+            <h3 class="product-name">오버핏 니트</h3>
+            <p class="product-price">49,000원</p>
+          </div>
+        </li>
+        <li class="product-card">
+          <img class="product-image" src="images/denim.png" alt="와이드 데님" width="400" height="300">
+          <div class="product-info">
+            <span class="product-category">하의</span>
+            <h3 class="product-name">와이드 데님</h3>
+            <p class="product-price">59,000원</p>
+          </div>
+        </li>
+        <li class="product-card">
+          <img class="product-image" src="images/sneakers.png" alt="캔버스 스니커즈" width="400" height="300">
+          <div class="product-info">
+            <span class="product-category">신발</span>
+            <h3 class="product-name">캔버스 스니커즈</h3>
+            <p class="product-price">59,000원</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== Step 5. 따로 읽어도 되는 글 ===== -->
+    <article id="notice">
+      <h2>겨울 할인 행사 안내</h2>
+      <p>12월 1일부터 12월 7일까지 전 상품을 <strong>10%</strong> 할인해요.</p>
+      <p>할인은 장바구니에서 자동으로 적용돼요.</p>
+    </article>
+  </main>
+
+  <!-- ===== Step 6. 곁들이는 정보 ===== -->
+  <aside id="shipping">
+    <h2>배송 안내</h2>
+    <p>주문 금액이 <strong>5만 원 이상</strong>이면 배송비가 무료예요.</p>
+  </aside>
+
+  <!-- ===== Step 7. 바닥글 만들기 ===== -->
+  <footer>
+    <p>MY SHOP | 고객센터 1234-5678 | 평일 오전 10시 ~ 오후 6시</p>
+    <p><small>&copy; 2026 MY SHOP</small></p>
+  </footer>
+</body>
+</html>

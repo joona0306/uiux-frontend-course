@@ -1,0 +1,48 @@
+/* W07 기본 과제 정답 예시 */
+
+/* TODO 1. body 에 준 글꼴·색은 상속되어 페이지 전체 글자에 퍼져요 */
+body {
+  font-family: 'Noto Sans KR', sans-serif; /* 웹 폰트를 못 받으면 고딕 계열로 */
+  color: #111827;
+  background-color: #f3f4f6;
+}
+
+/* TODO 2. 글자 크기는 rem — 사용자가 브라우저 기본 글자 크기를 키우면 함께 커져요 */
+.header h1 {
+  font-size: 1.5rem; /* 24 ÷ 16 = 1.5 */
+  text-align: center;
+}
+
+/* TODO 3. % 는 부모(main) 너비 기준이라 창 너비를 따라 그림도 변해요 */
+.product-image {
+  width: 60%;
+}
+
+/* TODO 4. */
+.product-name {
+  font-size: 1.75rem; /* 28 ÷ 16 = 1.75 */
+}
+
+/* TODO 5. */
+.product-price {
+  font-size: 1.25rem; /* 20 ÷ 16 = 1.25 */
+  font-weight: 700; /* bold 와 같아요 */
+  color: #2563eb;
+}
+
+/* TODO 6. 덜 중요한 정보는 작고 연한 색으로 */
+.product-category {
+  font-size: 0.875rem; /* 14 ÷ 16 = 0.875 */
+  color: #6b7280;
+}
+
+/* TODO 7. 같은 빨강을 글자는 진하게, 배경은 10%만 → 색 수를 늘리지 않고 강조 */
+.sale-badge {
+  color: #ef4444;
+  background-color: rgb(239 68 68 / 10%);
+}
+
+/* TODO 8. 단위 없는 줄 간격 = 자기 글자 크기 × 1.6 */
+.detail-desc {
+  line-height: 1.6;
+}

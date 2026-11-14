@@ -1,5 +1,7 @@
 # Day 19. Tailwind CSS — Figma 속성 값을 class로 바로 쓰기
 
+> 📅 과정 59일차 · [109일 목차](../../README.md)
+
 > Figma 속성 패널에서 `Padding 16`, `Radius 12`, `Fill White` 를 고르듯, 코드에서도 `p-4 rounded-xl bg-white` 처럼 **값을 class 이름으로 바로** 씁니다.
 > 오늘은 **Tailwind CSS**(테일윈드 CSS)로 상품 카드 화면을 다시 만들고, **hover**와 **반응형**까지 붙여요.
 
@@ -521,4 +523,5 @@ git push
 - `package.json` 이 바뀐 것(Tailwind 설치)도 함께 커밋돼요. 다른 컴퓨터에서 `npm install` 하면 Tailwind도 같이 설치돼요.
 
 ## 다음 시간 예고
-React Router, CSS Modules, Tailwind까지 배웠어요. 다음 시간에는 이 모두를 써서 **나만의 포트폴리오 사이트**(Home / About / Projects / 프로젝트 상세)를 **처음부터 혼자** 만들어 봅니다. 따라 치기 대신 **설계 → 단계별 가이드 → 체크리스트** 로 진행해요. 오늘 만든 화면 중 마음에 드는 class 조합을 메모해 두세요!
+React Router, CSS Modules, Tailwind까지 배웠어요. 다음 시간에는 이 세 가지를 **복습**해요(React 복습 ②): 결과 맞히기 문제를 풀고, 작은 카탈로그 앱을 처음부터 만들어 봐요. (복습 회차를 건너뛰는 반은 바로 아래 미니 프로젝트로 가요)
+그다음에는 이 모두를 써서 **나만의 포트폴리오 사이트**(Home / About / Projects / 프로젝트 상세)를 **처음부터 혼자** 만들어 봅니다. 따라 치기 대신 **설계 → 단계별 가이드 → 체크리스트** 로 진행해요. 오늘 만든 화면 중 마음에 드는 class 조합을 메모해 두세요!

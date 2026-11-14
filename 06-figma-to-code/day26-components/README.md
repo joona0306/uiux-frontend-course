@@ -1,7 +1,10 @@
 # Day 26. Figma → 코드 ② 컴포넌트·Variants → React props, 반응형 화면
 
+> 📅 과정 70일차 · [109일 목차](../../README.md)
+
 > Figma의 **컴포넌트 세트**(Variants)와 React의 **컴포넌트 + props** 는 쌍둥이예요.
-> 오늘은 Figma에서 `Button` 을 Variants로 만들고, 같은 속성 이름을 React props로 옮긴 다음, 모바일·데스크톱 두 프레임을 반응형 코드 하나로 만듭니다.
+> 오늘은 F04에서 만든 `Button` 세트와 `ProductCard` 를 `my-shop-design` 파일에서 다시 열어 **같은 속성 이름**을 React props로 옮기고, F06의 `list-mobile`·`list-desktop` 두 프레임을 반응형 코드 하나로 만듭니다.
+> Figma에서는 새로 만들기보다 **확인하고, 필요하면 보강**해요.
 
 > ✍️ **오늘의 약속**: 코드는 복사하지 말고 **직접 쳐 보세요.** 오타가 나고 그걸 고치는 과정이 공부입니다.
 > 막히면 `examples/` 폴더의 완성본과 **한 줄씩** 비교해 보세요.
@@ -9,7 +12,7 @@
 ## 오늘의 목표
 - [ ] Figma 컴포넌트의 Variant·Text 속성을 React props(`variant`, `size`, `disabled`, `children`)로 옮길 수 있다.
 - [ ] props 값에 따라 Tailwind 클래스를 고르는 객체(`variantClasses`)를 만들 수 있다.
-- [ ] Figma의 모바일·데스크톱 프레임 차이를 `sm:`, `md:`, `lg:` 반응형 클래스로 옮길 수 있다.
+- [ ] F06의 `list-mobile`·`list-desktop` 프레임 차이를 `sm:`, `md:`, `lg:` 반응형 클래스로 옮길 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
 | 용어 | 쉬운 뜻 |
@@ -43,19 +46,25 @@
 | Variant 속성 `size` = md / sm | prop `size="md"` / `"sm"` |
 | Variant 속성 `disabled` = false / true | prop `disabled` (참/거짓) → HTML `disabled` 속성 |
 | Text 속성 `label` | `children` (태그 사이의 글자) |
-| Boolean 속성 (레이어 보이기/숨기기) | `{showIcon && …}` 조건부 렌더링 (Day 14) |
-| Instance swap 속성 (안에 든 아이콘 바꾸기) | 요소를 prop으로 넘기기 (도전 과제) |
+| Boolean 속성 `showIcon` (레이어 보이기/숨기기) + Instance swap 속성 `icon` (안에 든 아이콘 바꾸기) | prop **하나** `icon` — 넘기면 그리고, 안 넘기면 안 그림 (`{icon && …}` 조건부 렌더링, Day 14) — 도전 과제. F04 💡 표와 같은 약속 |
+| `ProductCard` 의 Text 속성 `category`·`name`·`description`·`price` | 같은 이름의 props `category`·`name`·`description`·`price` (Step 6) |
 | 속성의 기본값 | 매개변수 기본값 `variant = 'primary'` |
-| 인스턴스 크기 설정 (예: 인스턴스 Width를 Fill container로) | 크기용 prop (예: `fullWidth` → `w-full`) — 실습 과제에서 |
+| 인스턴스 크기 설정 (예: 인스턴스 Width를 Fill container로, F06의 min height 44) | 크기용 prop (예: `fullWidth` → `w-full`) — 실습 과제에서 |
 | 메인 컴포넌트를 고치면 인스턴스 전부 바뀜 | `Button.jsx` 를 고치면 모든 `<Button>` 이 바뀜 |
 
 ### B. 플랜 확인
-오늘 쓰는 **컴포넌트, Variants, Component properties** 는 Figma 공식 도움말 기준 **모든 플랜(무료 Starter 포함)** 에서 됩니다. (라이브러리로 **게시**하는 것은 무료 Starter에서는 안 되고 Professional 등급부터 돼요. 우리 Education 플랜은 Professional 등급이지만, 오늘은 한 파일 안에서만 쓰니 게시는 하지 않아요.) 값은 Day 25처럼 **Dev Mode**(`Shift + D`)의 Inspect 패널에서 읽어요. Dev Mode가 안 되면 Day 25의 "방법 ② 오른쪽 사이드바에서 읽기"를 씁니다.
+F04에서 만든 **컴포넌트, Variants, Component properties** 는 Figma 공식 도움말 기준 **모든 플랜(무료 Starter 포함)** 에서 됩니다. (라이브러리로 **게시**하는 것은 무료 Starter에서는 안 되고 Professional 등급부터 돼요. 우리 Education 플랜은 Professional 등급이지만, 오늘은 한 파일 안에서만 쓰니 게시는 하지 않아요.) 값은 Day 25처럼 **Dev Mode**(`Shift + D`)의 Inspect 패널에서 읽어요. Dev Mode가 안 되면 Day 25의 "방법 ② 오른쪽 사이드바에서 읽기"를 씁니다.
 
-### C. Figma 준비
-1. Day 25에서 만든 `figma-to-code` 파일을 엽니다. (변수와 텍스트 스타일이 이 파일에 있어서 같은 파일을 써야 해요.)
-2. 왼쪽 **Pages** 옆 **+** 로 페이지를 추가하고 이름을 `Day 26` 으로 바꿉니다.
-3. `Day 25` 페이지의 `ProductCard` 를 선택해 복사(`Ctrl + C`)하고 `Day 26` 페이지에 붙여 넣습니다(`Ctrl + V`). 4절에서 써요.
+### C. Figma 준비 — `my-shop-design` 다시 열기
+1. Day 25처럼 `my-shop-design` 파일(Education 팀)을 엽니다. 새 파일이나 새 페이지는 만들지 않아요.
+2. 오늘 쓰는 페이지는 두 개예요.
+
+| 페이지 | 오늘 쓰는 것 | 만든 회차 |
+|---|---|---|
+| `Components` | `Button` 세트(8변형), `ProductCard`, `Tag`, `icon/plus`·`icon/heart` | F04 (변수 연결은 F05) |
+| `Screens` | `list-mobile`(375) · `list-tablet`(768) · `list-desktop`(1280) | F06 |
+
+> 💡 F 단원을 빠져서 컴포넌트나 프레임이 없다면, 2절·4절·6절의 **확인하기 표**가 완성 기준이에요. F04 🎨 Figma 2~9, F06 🎨 Figma 1~4 방법으로 먼저 채우거나, 시간이 모자라면 표만 보고 코드를 쳐도 돼요.
 
 ### D. 코드 프로젝트 만들기
 Day 25와 같은 순서예요. 수업 폴더에서 칩니다.
@@ -132,57 +141,44 @@ export default App;
 | 클래스 | 뜻 |
 |---|---|
 | `mx-auto max-w-6xl` | 가운데 정렬 + 최대 너비 72rem(1152px). 넓은 화면에서 내용이 너무 퍼지지 않게 |
-| `p-md lg:p-lg` | 안쪽 여백 16px, 1024px 이상에서는 24px (8절에서 자세히) |
+| `p-md lg:p-lg` | 안쪽 여백 16px, 1024px 이상에서는 24px (6절에서 자세히) |
 
 ---
 
-## 2. Figma에서 Button 컴포넌트 세트 만들기
+## 2. Figma에서 Button 컴포넌트 세트 확인하기
 
 ### 개념 이해
-Figma에서 버튼을 화면마다 따로 그리면, 색 하나 바꿀 때 전부 찾아다녀야 하죠. 그래서 **컴포넌트**로 만들고 **Variants** 로 모양을 묶어요. 오늘 버튼은 속성 3개, 모두 2가지씩이라 **2 × 2 × 2 = 8가지** 모양이 있어요.
+Figma에서 버튼을 화면마다 따로 그리면, 색 하나 바꿀 때 전부 찾아다녀야 하죠. 그래서 F04에서 **컴포넌트**로 만들고 **Variants** 로 모양을 묶었어요. 버튼은 속성 3개, 모두 2가지씩이라 **2 × 2 × 2 = 8가지** 모양이 있어요.
 
 | variant | size | disabled |
 |---|---|---|
 | primary / secondary | md / sm | false / true |
 
-| 모양 | 값 |
+| 모양 | 값 (F04에서 만들고 F05에서 변수 연결) |
 |---|---|
-| primary | Fill `color/primary`, Stroke 1 `color/primary` **불투명도 0%**(투명 — 높이 맞추기용), 글자 `color/on-primary` |
+| primary | Fill `color/primary`, Stroke 1 `color/primary` **불투명도 0%**(투명 — 크기 맞추기용), 글자 `color/on-primary` |
 | secondary | Fill `color/surface`, Stroke 1 `color/primary` (불투명도 100%), 글자 `color/primary` |
 | md | Padding 위아래 `space/sm`·좌우 `space/md`, 글자 스타일 **Label** |
 | sm | Padding 위아래 `space/xs`·좌우 `space/sm`, 글자 스타일 **Caption** |
 | disabled = true | 레이어 Opacity(불투명도) **40%** |
-| 공통 | Horizontal Auto layout, Hug contents, 모서리 `radius/md` |
+| 공통 | Horizontal Auto layout, Hug contents, Gap `space/xs`, 모서리 `radius/md` |
 
-### 🎨 Figma 1. 첫 번째 버튼을 컴포넌트로
-1. `Day 26` 페이지 빈 곳에 텍스트 `버튼` 을 쓰고 `Shift + A` 로 감쌉니다.
-2. 위 표대로 primary · md 모양을 만듭니다(Fill, Stroke, 글자색, Padding, 글자 스타일 Label, 모서리).
-   > 💡 왜 안 보이는 Stroke를 넣을까요? Figma auto layout은 기본 설정에서 **안쪽(Inside) Stroke 두께도 크기에 넣어 계산해요**(Figma 공식 도움말 "Strokes in layout"). secondary에만 Stroke 1을 주면 secondary가 위아래·좌우로 2px씩 커져요. 그래서 primary에도 같은 두께의 **투명한** Stroke를 줘서 크기를 맞춰요. 코드의 `border-transparent` 와 똑같은 생각이에요(Step 3).
-3. 감싼 프레임을 선택하고 컴포넌트로 만듭니다: 오른쪽 사이드바의 **Create component**, 또는 단축키 `Ctrl + Alt + K` (Mac은 `Option + Command + K`).
-4. 레이어 이름을 `Button/primary/md/false` 로 바꿉니다. (슬래시 `/` 로 나눈 각 칸이 나중에 속성 값이 돼요.)
+### 🎨 Figma 1. Button 세트 확인하기
+`Components` 페이지에서 `Button` 컴포넌트 세트(보라색 점선 상자)를 선택하고 하나씩 확인합니다.
+- [ ] 변형이 **8개**이고, 이름이 `Button/variant/size/disabled` 순서다. 왼쪽 위(기본값)가 `primary / md / false` 다
+- [ ] 오른쪽 사이드바 **Properties** 에 속성 **6개**: `variant`·`size`·`disabled`(Variant), `label`(Text, 기본 `버튼`), `showIcon`(Boolean, 기본 false), `icon`(Instance swap, 기본 `icon/plus`)
+- [ ] primary 변형 4개에 **불투명도 0% Stroke 1** 이 있다 (secondary와 크기가 같다)
+- [ ] Fill·글자색·Padding·모서리 칸에 숫자 대신 **변수 이름**이 보이고, 글자 스타일이 md는 `Label`, sm은 `Caption` 이다
 
-### 🎨 Figma 2. 나머지 7개 만들기
-1. 컴포넌트를 선택하고 `Ctrl + D` 로 복제 → 이름 `Button/secondary/md/false` → 표대로 secondary 모양으로 바꿉니다.
-2. 두 개를 함께 선택해 `Ctrl + D` → 복제된 두 개의 이름 끝을 `…/sm/false` 로 바꾸고, Padding과 글자 스타일을 sm 값으로.
-3. 지금까지 4개를 모두 선택해 `Ctrl + D` → 복제된 4개 이름 끝을 `…/true` 로 바꾸고, 오른쪽 사이드바 **Appearance** 의 Opacity를 `40%` 로.
-4. 8개의 이름이 모두 `Button/○/○/○` 처럼 **슬래시 개수가 같아야** 해요. Layers 패널에서 확인하세요.
+빠지거나 다른 것이 있으면 그 자리에서 보강하세요. 변형·속성은 F04 🎨 Figma 3~7, 변수 연결은 F05 🎨 Figma 4와 같은 방법이에요.
 
-### 🎨 Figma 3. Variants로 묶고 속성 이름 정하기
-1. 8개 컴포넌트를 모두 선택 → 오른쪽 사이드바 **Combine as variants**. 보라색 점선 상자(컴포넌트 세트)로 묶여요.
-2. 컴포넌트 세트를 선택하면 오른쪽 사이드바 **Properties** 에 속성 3개가 보여요. Figma가 붙인 이름(`Variant`, `Property 2`, `Property 3` 등)을 **더블클릭**해서 `variant`, `size`, `disabled` 로 바꾸고 Enter.
-3. 값 이름(`primary`, `md`, `false` …)이 슬래시로 나눈 이름대로 들어갔는지 확인합니다.
-
-### 🎨 Figma 4. Text 속성 label 만들기
-1. 컴포넌트 세트를 선택한 채로 **Properties** 옆 **+** → **Text** 를 고릅니다.
-2. **Create component property** 창에서 이름 `label`, 기본값 `버튼` → **Create property**.
-3. 세트 안의 글자 레이어 8개를 모두 선택합니다. 캔버스에서는 안쪽 레이어가 잘 안 잡히니, 왼쪽 **Layers** 패널에서 첫 글자 레이어를 클릭하고 나머지는 `Ctrl`(Mac은 `⌘`) + 클릭으로 하나씩 더해요.
-4. 오른쪽 사이드바 글자 영역에서 **속성 연결 아이콘**(마우스를 올리면 **Apply variable/property** 같은 이름이 보여요)을 눌러 `label` 을 고릅니다. 연결되면 보라색 이름표(pill)가 보여요. (아이콘 위치와 이름은 Figma 버전에 따라 조금 다를 수 있어요.)
+> 💡 왜 안 보이는 Stroke가 있을까요? Figma auto layout은 기본 설정에서 **안쪽(Inside) Stroke 두께도 크기에 넣어 계산해요**(Figma 공식 도움말 "Strokes in layout"). 그래서 primary에도 투명한 Stroke를 줘서 secondary와 크기를 맞췄어요. 코드의 `border-transparent` 와 똑같은 생각이에요(Step 3).
 
 ### 🔍 결과 확인
-왼쪽 **Assets** 탭에서 `Button` 을 캔버스로 끌어다 놓으세요(이게 **인스턴스**). 인스턴스를 선택하면 오른쪽 사이드바에 `variant`, `size`, `disabled`, `label` 이 나오고, 드롭다운과 글자 칸으로 모양과 글자를 바꿀 수 있으면 성공!
+왼쪽 **Assets** 탭에서 `Button` 을 캔버스 빈 곳으로 끌어다 놓으세요(이게 **인스턴스**). 인스턴스를 선택하면 오른쪽 사이드바에 손잡이 6개가 나오고, 드롭다운과 글자 칸으로 모양과 글자를 바꿀 수 있으면 성공! 오늘 React로 옮길 것은 이 중 `variant`·`size`·`disabled`·`label` 4개예요(`showIcon`·`icon` 은 도전 과제). 확인했으면 인스턴스는 지우세요.
 
 ### 🔧 바꿔보기
-메인 컴포넌트 중 `primary / md / false` 의 모서리를 `radius/lg` 로 바꿔 보세요. 끌어다 놓은 인스턴스 중 같은 모양인 것이 **함께** 바뀌어요. 확인했으면 `radius/md` 로 되돌려 두세요.
+메인 컴포넌트 중 `primary / md / false` 의 모서리를 `radius/lg` 로 바꿔 보세요. `Screens` 페이지의 화면과 `Components` 페이지의 인스턴스 중 같은 모양인 버튼이 **함께** 바뀌어요. 확인했으면 `radius/md` 로 되돌려 두세요.
 
 ---
 
@@ -372,24 +368,38 @@ Figma의 `disabled=true` 는 **모양만** 바꾼 거예요. 코드에서는 모
 
 ---
 
-## 4. Card 컴포넌트에 Button 인스턴스 넣기
+## 4. ProductCard 컴포넌트에 Button 인스턴스 넣기
 
-### 🎨 Figma 5. Card 컴포넌트 만들기
-1. `Day 26` 페이지에 붙여 넣은 `ProductCard` 에서 `button` 프레임을 지웁니다.
-2. 왼쪽 **Assets** 탭에서 `Button` 을 끌어다 `footer` 안 가격 오른쪽에 놓고, 인스턴스 속성을 `variant` primary · `size` sm · `label` `담기` 로 고릅니다.
-3. 설명 글자(`가볍고 시원한…`)는 지웁니다. (상품 데이터에 설명이 없어서 오늘 카드에는 쓰지 않아요.)
-4. `ProductCard` 를 선택 → **Create component**(`Ctrl + Alt + K`) → 이름을 `Card` 로 바꿉니다.
-5. (선택) Figma 4처럼 Text 속성 `name`, `category`, `price` 를 만들어 각 글자 레이어에 연결해 보세요.
+### 🎨 Figma 2. ProductCard 확인하기
+`Components` 페이지에서 메인 `ProductCard` 를 선택하고 오른쪽 사이드바(속성은 **Properties** 영역)에서 확인합니다. 값은 `Shift + D` 로 Dev Mode를 켜서 Inspect 패널로 읽어도 돼요.
+- [ ] `footer` 안 버튼이 `Button` **인스턴스**(◇)이고, 속성이 `variant` primary · `size` **sm** · `label` `담기` 다 (F04 🎨 Figma 8)
+- [ ] Text 속성 4개가 있다: `category`(상의) · `name`(린넨 셔츠) · `description`(가볍고 시원한 여름용 셔츠예요.) · `price`(39,000원) (F04 🎨 Figma 9)
+- [ ] Day 25 3절 표와 같은 Auto layout·변수 값이다
 
-### ✍️ 따라 치기 — Step 6. Card 컴포넌트 — 인스턴스 넣기
-`src/components/Card.jsx` 를 새로 만들어 칩니다. 먼저 바깥 틀과 사진·글자예요(Day 25 `TailwindCard` 와 거의 같아요).
+없으면 F04 🎨 Figma 8~9 방법으로 보강하세요. 그다음 Figma 속성을 React props로 짝지어요.
+
+| Figma `ProductCard` | React `ProductCard` prop | 다른 점 |
+|---|---|---|
+| Text 속성 `category` | `category` | 같음 |
+| Text 속성 `name` | `name` | 같음 |
+| Text 속성 `description` | `description` | `products.json` 에 설명이 없어서 **넘겼을 때만** 그려요 |
+| Text 속성 `price` (`39,000원`, 글자) | `price` (`39000`, 숫자) | 쉼표와 `원` 은 코드가 붙여요 |
+| `image` 의 사진 (Fill 이미지 오버라이드) | `image` (`/images/shirt.png`) | 사진 경로를 넘겨요 |
+| 안의 `Button` 인스턴스 | `<Button size="sm">담기</Button>` | 같음 — 인스턴스 안의 인스턴스 |
+
+> 💡 **이름 맞추기**: Figma 컴포넌트 이름 `ProductCard` = React 파일 `ProductCard.jsx` = 함수 `ProductCard`. 이름이 같으면 디자이너와 "ProductCard 고쳐 주세요"라고 말할 때도, 오늘 끝에 Dev resource 링크를 붙일 때도 헷갈리지 않아요.
+
+> 💡 F06에서 메인 `ProductCard` 안 버튼에 **min height 44**(모바일 터치 크기)를 걸었다면 Dev Mode에 `min-height: 44px` 가 보여요. 이건 Variant가 아니라 그 자리 **인스턴스의 크기 설정**이라, 코드로는 실습 과제의 `fullWidth` 처럼 크기용 prop으로 옮겨요. 오늘 따라 치기에서는 F05까지의 모양(버튼 높이 26)으로 옮깁니다.
+
+### ✍️ 따라 치기 — Step 6. ProductCard 컴포넌트 — 인스턴스 넣기
+`src/components/ProductCard.jsx` 를 새로 만들어 칩니다. Figma 컴포넌트 이름과 **같은 이름**이에요. 먼저 바깥 틀과 사진·글자예요(Day 25 `TailwindCard` 와 거의 같아요).
 
 > ⚠️ 이 Step은 **두 조각을 다 친 뒤에** 저장하세요. 첫 조각만 치고 저장하면 태그가 닫히지 않아 브라우저에 빨간 오류 화면이 나와요. 두 번째 조각까지 치고 저장하면 사라지니 걱정하지 마세요(정상이에요).
 
 ```jsx
 import Button from './Button.jsx';
 
-function Card({ name, category, price, image }) {
+function ProductCard({ category, name, description, price, image }) {
   return (
     <article className="flex flex-col gap-md rounded-lg border border-border bg-surface p-lg">
       <img className="block h-40 w-full rounded-md bg-background object-cover" src={image} alt={name} />
@@ -397,6 +407,7 @@ function Card({ name, category, price, image }) {
         {category}
       </span>
       <h2 className="text-title font-bold">{name}</h2>
+      {description && <p className="text-body text-text-muted">{description}</p>}
 ```
 
 이어서 가격 줄과 닫는 부분을 칩니다.
@@ -410,31 +421,39 @@ function Card({ name, category, price, image }) {
   );
 }
 
-export default Card;
+export default ProductCard;
 ```
 
 `App.jsx` 맨 위 `import Button …` 줄 **아래**에 한 줄 추가합니다.
 
 ```jsx
-import Card from './components/Card.jsx';
+import ProductCard from './components/ProductCard.jsx';
 ```
 
 `App.jsx` 의 버튼 견본 `</section>` **바로 아래**에 추가합니다.
 
 ```jsx
         <section className="grid grid-cols-1 gap-md">
-          <Card name="린넨 셔츠" category="상의" price={39000} image="/images/shirt.png" />
+          <ProductCard
+            category="상의"
+            name="린넨 셔츠"
+            description="가볍고 시원한 여름용 셔츠예요."
+            price={39000}
+            image="/images/shirt.png"
+          />
         </section>
 ```
 
 ### 🔍 결과 확인
-버튼 견본 아래에 카드 한 장이 **화면 너비만큼 넓게** 보이면 성공! (Day 25 카드의 `w-80` 을 뺐기 때문이에요. 이유는 8절에서.)
+버튼 견본 아래에 설명 줄까지 있는 카드 한 장이 **화면 너비만큼 넓게** 보이면 성공! Figma 메인 `ProductCard` 와 같은 구성이에요. (Day 25 카드의 `w-80` 을 뺐기 때문에 넓어요. 이유는 6절에서.)
 
 ### 한 줄씩 뜯어보기
 | 코드 | 뜻 |
 |---|---|
 | `import Button from './Button.jsx';` | 같은 `components` 폴더 안이라 `./` |
-| `<Button size="sm">담기</Button>` | Figma에서 Card 안에 Button **인스턴스**를 넣고 속성을 고른 것 |
+| `<Button size="sm">담기</Button>` | Figma에서 ProductCard 안에 Button **인스턴스**를 넣고 속성을 고른 것 |
+| `{ category, name, description, price, image }` | Figma Text 속성 이름 그대로 props로 받기. 순서도 Figma 레이어 순서(태그 → 이름 → 설명 → 가격)에 맞췄어요 |
+| `{description && <p …>…</p>}` | `description` 을 넘겼을 때만 설명 줄을 그려요 (Day 14 조건부 렌더링). 안 넘기면 `undefined` 라서 아무것도 안 그려요 |
 | `price={39000}` | 숫자는 따옴표 없이 중괄호로 (Day 12) |
 | `price.toLocaleString('ko-KR')` | `39000` → `'39,000'` 처럼 세 자리마다 쉼표를 넣은 글자로 |
 
@@ -452,14 +471,14 @@ import Card from './components/Card.jsx';
 import products from './data/products.json';
 ```
 
-`<section className="grid grid-cols-1 gap-md">` 안의 `<Card name="린넨 셔츠" … />` 한 줄을 **지우고** 아래로 바꿉니다.
+`<section className="grid grid-cols-1 gap-md">` 안의 `<ProductCard category="상의" … />` 전체(`<ProductCard` 부터 `/>` 까지 7줄)를 **지우고** 아래로 바꿉니다.
 
 ```jsx
           {products.map((product) => (
-            <Card
+            <ProductCard
               key={product.id}
-              name={product.name}
               category={product.category}
+              name={product.name}
               price={product.price}
               image={product.image}
             />
@@ -467,7 +486,7 @@ import products from './data/products.json';
 ```
 
 ### 🔍 결과 확인
-카드 8장이 한 줄에 하나씩 쌓이면 성공!
+카드 8장이 한 줄에 하나씩 쌓이면 성공! 이번엔 **설명 줄이 없어요.** `products.json` 에는 `description` 이 없어서 `{description && …}` 이 아무것도 안 그렸기 때문이에요. Figma에서 글자를 비워 둔 것과 달리, 코드에서는 아예 그리지 않아요.
 
 ### 한 줄씩 뜯어보기
 | 코드 | 뜻 |
@@ -481,12 +500,12 @@ import products from './data/products.json';
 ## 6. 반응형 — 프레임 두 개를 코드 하나로
 
 ### 개념 이해
-Figma에서는 **화면 크기마다 프레임을 따로** 그려요. 코드에서는 **파일 하나**에 "이 너비 이상이면 이렇게"를 적어요.
+Figma에서는 **화면 크기마다 프레임을 따로** 그려요(F06의 `list-mobile` · `list-tablet` · `list-desktop`). 코드에서는 **파일 하나**에 "이 너비 이상이면 이렇게"를 적어요.
 
-| Figma | 코드 (Tailwind) |
+| Figma (F06 `Screens` 페이지) | 코드 (Tailwind) |
 |---|---|
-| Mobile 프레임 (375) | 접두사 **없는** 클래스 — 모바일이 기본 |
-| Desktop 프레임 (1280) | `sm:` `md:` `lg:` 접두사 클래스 — 그 너비 **이상**에서만 |
+| `list-mobile` 프레임 (375) | 접두사 **없는** 클래스 — 모바일이 기본 |
+| `list-desktop` 프레임 (1280) | `sm:` `md:` `lg:` 접두사 클래스 — 그 너비 **이상**에서만 |
 | 카드 목록 Grid 1열 → 3열 | `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3` |
 | 헤더 Vertical → Horizontal, 양 끝 정렬 | `flex-col md:flex-row md:justify-between` |
 | 카드 Width **Fill container** | 너비를 안 씀 → 격자 칸을 꽉 채움 |
@@ -525,13 +544,26 @@ Tailwind 기본 브레이크포인트 (공식 문서):
 
 > 💡 `sm:` 을 "작은 화면용"으로 읽으면 헷갈려요. **"sm 너비(640px) 이상부터"** 라고 읽으세요.
 
-### 🎨 Figma 6. 모바일·데스크톱 프레임
-1. 프레임 도구(`F`)로 프레임을 그리고 W `1280` 으로 맞춘 뒤 이름을 `Desktop` 으로. `Shift + A` → Vertical, Padding `space/lg`, Gap `space/lg`, Fill `color/background`.
-2. 안에 헤더 프레임: 텍스트 `오늘의 상품`(Title) 과 `장바구니 0개`(Body, `color/text-muted`) → `Shift + A` → Horizontal, Width Fill container, Gap **Auto**(양 끝 정렬), Fill `color/surface`.
-3. 헤더 아래에 `Card` 인스턴스 3개를 놓고 함께 선택 → `Shift + A` → 방향을 **Grid** 로 고르고, 오른쪽 사이드바의 격자 설정에서 **열(column) 3개**, Gap `space/lg`. 각 카드 인스턴스의 Width를 **Fill container** 로 합니다.
-4. `Desktop` 프레임을 복제(`Ctrl + D`)하고 이름을 `Mobile`, W를 `375` 로. 헤더 방향을 **Vertical** 로, 격자를 **열 1개**, Gap `space/md` 로 바꿉니다.
+### 🎨 Figma 3. `list-mobile`·`list-desktop` 읽기
+F06에서 만든 화면을 Dev Mode로 읽어서, 코드에 옮길 값을 표로 모아요.
+1. `Screens` 페이지로 가서 `Shift + D` 로 Dev Mode를 켭니다.
+2. `list-mobile` 의 `product-list` 를 클릭해 열 수와 간격을 읽고, 프레임 `list-mobile` 자체를 클릭해 Padding을 읽습니다. `header` 를 클릭해 방향을 읽습니다.
+3. `list-desktop` 도 같은 순서로 읽습니다.
+4. 아래 표와 같은지 확인하세요. (값이 다르면 F06 완성 기준표대로 고쳐 두세요.)
 
-> 💡 Auto layout의 Grid 흐름은 비교적 새 기능이에요(공식 도움말에 **베타(open beta)** 로 소개된 적이 있어요). 그래서 화면 이름이나 동작이 조금 다를 수 있어요. 잘 안 되면 카드 목록을 **Vertical**(모바일) / **Horizontal + Wrap**(데스크톱)으로 만들어도 괜찮아요. 코드에서는 둘 다 CSS Grid로 옮깁니다.
+| 읽을 것 | `list-mobile` (375) | `list-desktop` (1280) | 코드 |
+|---|---|---|---|
+| 카드 열 (`product-list`) | 1 | 3 | `grid-cols-1` → `lg:grid-cols-3` |
+| 카드 간격 | `space/md` | `space/lg` | `gap-md` → `lg:gap-lg` |
+| 바깥 Padding | `space/md` | `space/lg` | `p-md` → `lg:p-lg` (Step 1에서 이미 씀) |
+| `header` 방향 | Vertical | Horizontal | `flex-col` → `md:flex-row` |
+| 카드 인스턴스 W | Fill container | Fill container | 너비를 안 씀 |
+
+5. 프레임은 **대표 너비 3개**뿐이에요. 그 사이 너비의 규칙은 `Design System` 페이지 `ds-rules` 에 적어 둔 표를 봐요: **640 이상 2열 · 768 이상 헤더 한 줄 · 1024 이상 3열**. 코드는 프레임이 아니라 이 규칙을 옮겨요. (`list-tablet`(768, 2열 · 헤더 한 줄)이 이 규칙의 중간 모습이에요.)
+
+> 💡 F06 화면의 검색창(`search`)·카테고리 버튼(`filters`)·`8개 상품` 은 오늘 옮기지 않아요. **헤더 배치와 카드 격자**만 옮겨요. (검색·카테고리 동작은 Day 16에서 해 봤어요.)
+
+> 💡 Auto layout의 Grid 흐름은 비교적 새 기능이에요(공식 도움말에 **베타(open beta)** 로 소개된 적이 있어요). F06에서 Grid 대신 **Vertical**(모바일) / **Horizontal + Wrap**(넓은 화면)으로 만들었다면, 카드 줄 수를 세어 열 수를 읽으면 돼요. 코드에서는 둘 다 CSS Grid로 옮깁니다.
 
 ### ✍️ 따라 치기 — Step 8. 반응형 격자 — 프레임 두 개를 코드 하나로
 `App.jsx` 에서 카드 목록 `<section>` 의 `className` 을 고칩니다.
@@ -544,7 +576,7 @@ Tailwind 기본 브레이크포인트 (공식 문서):
 
 ```jsx
       <header className="flex flex-col gap-xs border-b border-border bg-surface p-md md:flex-row md:items-center md:justify-between md:px-lg">
-        <h1 className="text-title font-bold">오늘의 상품</h1>
+        <h1 className="text-title font-bold">MY SHOP</h1>
         <p className="text-body text-text-muted">장바구니 0개</p>
       </header>
 ```
@@ -568,9 +600,9 @@ F12를 열고 위쪽의 **기기 모양 아이콘(Toggle device toolbar)** 을 �
 ### 한 줄씩 뜯어보기
 | 클래스 | 뜻 |
 |---|---|
-| `grid grid-cols-1` | CSS Grid, 1열 (모바일 프레임) |
+| `grid grid-cols-1` | CSS Grid, 1열 (`list-mobile`) |
 | `sm:grid-cols-2` | 640px 이상이면 2열 |
-| `lg:grid-cols-3 lg:gap-lg` | 1024px 이상이면 3열, 간격 24px (데스크톱 프레임) |
+| `lg:grid-cols-3 lg:gap-lg` | 1024px 이상이면 3열, 간격 24px (`list-desktop`) |
 | `flex-col md:flex-row` | 모바일은 세로로 쌓기, 768px 이상은 가로로 |
 | `md:items-center md:justify-between` | 768px 이상에서 세로 가운데 + 양 끝 정렬 (Figma Gap **Auto**) |
 
@@ -582,10 +614,10 @@ F12를 열고 위쪽의 **기기 모양 아이콘(Toggle device toolbar)** 을 �
 ## 7. 버튼에 동작 붙이기
 
 ### ✍️ 따라 치기 — Step 9. 담기 버튼 동작 붙이기
-`Card.jsx` 에서 두 곳을 고칩니다. props에 `added`, `onAdd` 를 추가하고, `Button` 인스턴스의 속성을 상태에 따라 바꿔요.
+`ProductCard.jsx` 에서 두 곳을 고칩니다. props에 `added`, `onAdd` 를 추가하고, `Button` 인스턴스의 속성을 상태에 따라 바꿔요.
 
 ```jsx
-function Card({ name, category, price, image, added, onAdd }) {  // ← added, onAdd 추가
+function ProductCard({ category, name, description, price, image, added, onAdd }) {  // ← added, onAdd 추가
 ```
 
 ```jsx
@@ -618,7 +650,7 @@ import { useState } from 'react';
         <p className="text-body text-text-muted">장바구니 {cartIds.length}개</p>
 ```
 
-`products.map` 안의 `<Card … />` 에 두 줄을 추가합니다(`image={product.image}` 아래).
+`products.map` 안의 `<ProductCard … />` 에 두 줄을 추가합니다(`image={product.image}` 아래).
 
 ```jsx
               added={cartIds.includes(product.id)}
@@ -641,8 +673,8 @@ import { useState } from 'react';
 | `useState([])` | 빈 배열로 시작하는 state (Day 13) |
 | `[...cartIds, id]` | 기존 배열을 펼치고 새 id를 끝에 붙인 **새 배열** (Day 04 전개 연산자) |
 | `cartIds.includes(product.id)` | 배열에 그 값이 있으면 `true` — "이미 담았나?". Day 04 검색에서 쓴 문자열 `includes`(글자가 들어 있나?)의 **배열 버전**이에요 |
-| `variant={added ? 'secondary' : 'primary'}` | 상태에 따라 Variant를 고르기. Figma 프로토타입에서 인터랙션으로 Variant를 바꾸는 것과 같아요 |
-| `onAdd={() => addToCart(product.id)}` | 함수를 prop으로 넘기기. Card는 "눌렸다"고만 알리고, 실제 일은 App이 해요 (Day 15 state 끌어올리기) |
+| `variant={added ? 'secondary' : 'primary'}` | 상태에 따라 Variant를 고르기. F07 프로토타입에서 **Change to** 로 Variant를 바꾼 것과 같아요 |
+| `onAdd={() => addToCart(product.id)}` | 함수를 prop으로 넘기기. ProductCard는 "눌렸다"고만 알리고, 실제 일은 App이 해요 (Day 15 state 끌어올리기) |
 
 ---
 
@@ -651,12 +683,12 @@ import { useState } from 'react';
 ### 기본 과제 — 포트폴리오 프로젝트 카드
 Day 20·24의 포트폴리오 데이터(`projects.js`)로 프로젝트 카드 화면을 만듭니다.
 
-**① Figma에서 먼저**
-- `Button` 컴포넌트 세트의 `variant` 에 값 **`ghost`** 를 추가: 배경 없음, 테두리는 **두께 1은 그대로 두고 불투명도 0%**(primary처럼 — 그래야 다른 버튼과 크기가 같아요), 글자 `color/primary`. (기존 primary 변형 하나를 `Ctrl + D` 로 복제해 고치고, 오른쪽 사이드바에서 그 변형의 `variant` 값을 `ghost` 로 바꾸면 돼요.)
+**① Figma에서 먼저** — `my-shop-design` 파일에서 해요. 있는 것은 확인하고, 없는 것만 더해요.
+- (보강) `Button` 컴포넌트 세트의 `variant` 에 값 **`ghost`** 를 추가: 배경 없음, 테두리는 **두께 1은 그대로 두고 불투명도 0%**(primary처럼 — 그래야 다른 버튼과 크기가 같아요), 글자 `color/primary`. (기존 primary 변형 하나를 `Ctrl + D` 로 복제해 고치고, 오른쪽 사이드바에서 그 변형의 `variant` 값을 `ghost` 로 바꾸면 돼요.)
 - 버튼을 가로로 꽉 채우는 모양은 Variant로 만들지 않아요. 아래 `ProjectCard` 안에 놓은 **Button 인스턴스**를 선택해 Width를 **Fill container** 로 바꿉니다. (인스턴스마다 크기를 바꾸는 건 Variant가 아니라 **인스턴스의 크기 설정**이에요. 코드에서는 이걸 `fullWidth` prop으로 옮겨요.)
-- 새 컴포넌트 세트 **`Tag`**: Variant 속성 `tone` = `primary`(Fill `color/primary-subtle`, 글자 `color/primary`) / `neutral`(Fill `color/background`, 글자 `color/text-muted`). Caption, Padding 4·8, `radius/full`.
-- 컴포넌트 **`ProjectCard`**: 이미지 → 태그 줄(Horizontal + Wrap, Gap `space/xs`) → 제목(Title) → 요약(Body, muted) → 버튼 줄(Horizontal) 안에 `Button` 인스턴스(variant ghost, `label` `자세히 보기`, 인스턴스 Width **Fill container**).
-- 프레임 `Mobile`(375, 1열)과 `Desktop`(1280, 3열).
+- (확인) F04 기본 과제에서 만든 컴포넌트 세트 **`Tag`**: Variant 속성 `tone` = `primary`(Fill `color/primary-subtle`, 글자 `color/primary`) / `neutral`(Fill `color/background`, 글자 `color/text-muted`), Text 속성 `label`, Caption, Padding `space/xs`·`space/sm`, `radius/full` (변수 연결은 F05 기본 과제). 없거나 다르면 이 값대로 보강하세요. `label` 은 Button처럼 코드에서 `children` 이 돼요.
+- (새로) `Components` 페이지에 컴포넌트 **`ProjectCard`**: 이미지 → 태그 줄(Horizontal + Wrap, Gap `space/xs`, 안에 `Tag` 인스턴스) → 제목(Title) → 요약(Body, muted) → 버튼 줄(Horizontal) 안에 `Button` 인스턴스(variant ghost, `label` `자세히 보기`, 인스턴스 Width **Fill container**). 레이어 이름과 값은 `ProductCard` 를 참고하세요.
+- (새로) `Screens` 페이지에 F06과 같은 이름 규칙으로 프레임 `projects-mobile`(375, 1열)과 `projects-desktop`(1280, 3열). F06의 `list-mobile`·`list-desktop` 을 `Ctrl + D` 로 복제해 카드만 `ProjectCard` 인스턴스로 바꿔도 돼요.
 
 **② 코드로** — 강의 자료의 `exercises/` 폴더를 VS Code로 열고 `npm install` → `npm run dev`. (프로젝트 사진 3개는 `public/images/` 에, 데이터는 `src/data/projects.js` 에 이미 들어 있어요.) **TODO** 를 순서대로 채우세요. TODO 주석은 지우지 말고 그 아래(또는 안내된 자리)에 칩니다.
 
@@ -686,23 +718,24 @@ Day 20·24의 포트폴리오 데이터(`projects.js`)로 프로젝트 카드 �
 |---|---|---|
 | 버튼 색이 안 나오고, Elements에서 `class="… undefined …"` 가 보임 | Figma와 다른 값 이름을 넘김(`variant="Primary"`, `"tertiary"`) — 대소문자도 구분 | 객체의 키 이름과 똑같이 |
 | `` `bg-${variant}` `` 로 썼더니 색이 안 나옴 (오류 없음) | Tailwind는 이어 붙인 클래스 이름을 못 찾음 | 클래스 이름을 통째로 적은 객체에서 고르기 |
-| 화면이 하얗게 되고 콘솔에 `Uncaught TypeError: Cannot read properties of undefined (reading 'toLocaleString')` | `<Card>` 에 `price` 를 안 넘김(또는 철자가 다름, `prise`) | `price={product.price}` 확인 |
+| 화면이 하얗게 되고 콘솔에 `Uncaught TypeError: Cannot read properties of undefined (reading 'toLocaleString')` | `<ProductCard>` 에 `price` 를 안 넘김(또는 철자가 다름, `prise`) | `price={product.price}` 확인 |
 | 브라우저에 빨간 오류 화면: `Failed to resolve import "./data/product.json" from "src/App.jsx". Does the file exist?` | 파일 이름·경로 오타 (`products` 의 `s`) | `src/data/products.json` 이 있는지, 철자 확인 |
-| 콘솔 경고 `Each child in a list should have a unique "key" prop.` | `map` 안의 `<Card>` 에 `key` 빠짐 | `key={product.id}` |
+| 콘솔 경고 `Each child in a list should have a unique "key" prop.` | `map` 안의 `<ProductCard>` 에 `key` 빠짐 | `key={product.id}` |
 | `disabled` 인데 흐리게만 보이고 클릭이 됨 | `disabled:opacity-40` 만 쓰고 `disabled={disabled}` 를 버튼에 안 넘김 | Step 5의 `disabled={disabled}` |
 | primary와 secondary 버튼 높이가 2px 다름 | secondary에만 `border` 가 있음 | 공통 `border` + primary는 `border-transparent` |
 | 넓은 화면에서도 카드가 1열 | `sm:grid-cols-2` 의 접두사 오타, 또는 `grid` 를 빠뜨림 | `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3` |
-| Figma: **Combine as variants** 가 안 보임 | 컴포넌트가 아닌 프레임을 선택함 | 각각 **Create component** 를 먼저 |
-| Figma: 속성 값이 이상하게 묶임 | 레이어 이름의 슬래시 개수가 서로 다름 | 모두 `Button/○/○/○` 로 맞추기 |
+| Figma: `ghost` 변형을 세트에 넣었더니 속성 값이 이상하게 묶임 | 레이어 이름의 슬래시 개수가 다른 변형과 다름 | `Button/ghost/md/false` 처럼 슬래시 3개로 맞추기 (F04 💥 일부러 틀려 보기) |
+| Figma: 인스턴스 오른쪽 사이드바에 `label`·`showIcon` 같은 손잡이가 안 보임 | 세트가 아니라 일반 프레임을 놓았거나, 일부 변형의 레이어에 속성을 연결 안 함 | Assets 탭의 `Button` 을 다시 끌어오기. 8변형 모두 연결됐는지 F04 🎨 Figma 5~7로 확인 |
+| Figma: `Screens` 에 `list-mobile` 이 안 보임 | F06 프레임 이름을 바꿨거나 F06을 못 함 | F06 완성 기준표대로 이름 확인(`list-mobile`·`list-tablet`·`list-desktop`). 없으면 6절 표만 보고 진행 |
 | Figma: Inspect 패널에 **Add a dev resource link** 가 안 보임 | Dev Mode가 아니라 디자인 모드임, 또는 파일이 Education 팀이 아닌 곳에 있음 | `Shift + D` 로 Dev Mode 켜기. 그래도 없으면 강사에게 |
 | Dev resource 링크를 눌렀더니 GitHub `404` 화면 | 주소를 잘못 복사함, 또는 저장소가 Private인데 그 브라우저에서 GitHub에 로그인이 안 됐거나 권한이 없는 사람이 엶 | GitHub에서 파일을 다시 열어 주소 복사. 저장소 **Settings** 에서 공개 여부 확인(오늘은 Public) |
 
 ## 오늘의 체크리스트
 - [ ] Figma Variant 속성과 값 이름을 React prop 이름과 값으로 그대로 옮길 수 있다
-- [ ] Text 속성은 `children`, Boolean 속성은 조건부 렌더링이라는 걸 설명할 수 있다
+- [ ] Button의 Text 속성 `label` 은 `children`, ProductCard의 Text 속성은 같은 이름의 props, Boolean 속성은 조건부 렌더링이라는 걸 설명할 수 있다
 - [ ] 클래스 이름을 이어 붙이지 않고 객체에서 고르는 이유를 말할 수 있다
 - [ ] `disabled` 를 모양과 동작 두 곳에 모두 적용할 수 있다
-- [ ] 모바일 먼저 + `sm:`/`md:`/`lg:` 로 Figma 프레임 두 개를 코드 하나로 옮길 수 있다
+- [ ] 모바일 먼저 + `sm:`/`md:`/`lg:` 로 F06의 `list-mobile`·`list-desktop` 프레임을 코드 하나로 옮길 수 있다
 - [ ] Figma 컴포넌트에 Dev resource로 GitHub 코드 링크를 붙일 수 있다 (오늘 작업 커밋하기 끝)
 
 ---
@@ -715,7 +748,7 @@ Day 20·24의 포트폴리오 데이터(`projects.js`)로 프로젝트 카드 �
 ```bash
 git init
 git add .
-git commit -m "feat: Button·Card 컴포넌트와 반응형 상품 목록 구현"
+git commit -m "feat: Button·ProductCard 컴포넌트와 반응형 상품 목록 구현"
 ```
 
 2. GitHub에서 **New repository** 로 `figma-day26` 저장소를 **Public**(공개)으로 만듭니다. 이때 **Add a README file 은 끄고** 만드세요(빈 저장소여야 충돌 없이 올라가요). Public이어야 아래 Figma 링크를 누가 눌러도 코드가 열려요.
@@ -734,15 +767,17 @@ git push -u origin main
 코드가 GitHub에 올라갔으니, 이제 Figma 컴포넌트에 **"이 버튼의 코드는 여기 있어요"** 라는 링크를 붙여 둘 수 있어요. 개발자가 시안에서 버튼을 클릭하면 바로 코드로 갈 수 있게요. Figma는 이것을 **Dev resource**(개발 자료 링크)라고 불러요. (Education·Professional 이상 플랜 기능)
 
 1. GitHub의 `figma-day26` 저장소에서 `src` → `components` → `Button.jsx` 를 열고, 브라우저 주소창의 주소를 **복사**합니다.
-2. Figma에서 `figma-to-code` 파일의 `Day 26` 페이지를 열고 `Shift + D` 로 **Dev Mode**를 켭니다.
+2. Figma에서 `my-shop-design` 파일의 `Components` 페이지를 열고 `Shift + D` 로 **Dev Mode**를 켭니다.
 3. 캔버스에서 `Button` 컴포넌트 세트(보라색 점선 상자)를 클릭합니다.
 4. 오른쪽 **Inspect** 패널에서 **Layer options** → **Add a dev resource link** 를 누르고, 나타난 입력 칸에 주소를 붙여 넣고 `Enter`. (버튼 위치와 이름은 Figma 화면 버전에 따라 조금 다를 수 있어요.)
-5. 확인: 붙인 링크를 클릭하면 GitHub의 `Button.jsx` 가 열려요. 그다음 캔버스의 `Button` **인스턴스**(Card 안의 버튼 등)를 클릭해 같은 링크가 보이는지 확인하세요. Figma 공식 도움말에 따르면 **메인 컴포넌트**에 붙인 링크는 그 인스턴스들이 이어받아요. 인스턴스에서 링크가 안 보이면, 세트 안의 변형(예: `primary / md / false`)을 하나 클릭해 같은 방법으로 붙이고 그 변형의 인스턴스에서 다시 확인하세요.
+5. 확인: 붙인 링크를 클릭하면 GitHub의 `Button.jsx` 가 열려요. 그다음 `Button` **인스턴스**(메인 `ProductCard` 안의 버튼, `Screens` 페이지 카드 안의 버튼 등)를 클릭해 같은 링크가 보이는지 확인하세요. Figma 공식 도움말에 따르면 **메인 컴포넌트**에 붙인 링크는 그 인스턴스들이 이어받아요. 인스턴스에서 링크가 안 보이면, 세트 안의 변형(예: `primary / md / false`)을 하나 클릭해 같은 방법으로 붙이고 그 변형의 인스턴스에서 다시 확인하세요.
+
+6. 같은 방법으로 메인 `ProductCard` 에 GitHub의 `src/components/ProductCard.jsx` 주소를 붙여 보세요. Figma 이름과 파일 이름이 같아서 어느 파일을 붙일지 헷갈리지 않아요.
 
 > 💡 링크를 지우려면 Inspect 패널에서 링크 옆 **Additional options** → **Delete link**.
 
 > 💡 **현업에서는 Code Connect** 라는 기능도 써요. Figma 컴포넌트를 실제 코드와 연결해 두면, Dev Mode에서 버튼을 클릭했을 때 Inspect 패널에 `<Button variant="primary">` 처럼 **이 프로젝트에서 실제로 쓰는 코드**가 보여요. 팀 라이브러리 게시가 필요하고, 실제 코드 조각까지 보이게 하려면 명령줄 도구(CLI) 설정도 필요해서 수업에서는 하지 않고, 같은 생각을 Dev resource로 경험해 봤어요.
 
 ## 다음 시간 예고
-이제 혼자서 Figma 시안을 컴포넌트 단위 코드로 옮길 수 있어요. 그런데 팀 프로젝트에서는 **여러 사람이 같은 저장소**에서 이 컴포넌트들을 나눠 만들어요.
-다음 시간(Day 27)에는 **브랜치, Pull Request, 코드 리뷰, 충돌 해결** 을 배워서, **팀원과 한 저장소에서 나눠 작업하는 법**을 익힙니다. Day 29에는 팀별로 오늘처럼 **디자인 토큰 + 공통 컴포넌트**를 먼저 정의하게 돼요.
+이제 혼자서 F 단원에서 만든 Figma 시안을 컴포넌트 단위 코드로 옮길 수 있어요.
+다음 시간(R01)에는 JS 인터랙션 시간에 만든 모바일 메뉴·모달·슬라이드를 **React 컴포넌트**로 다시 만들고, 키보드·화면 낭독기로도 쓸 수 있게 다듬어요. 팀 리허설(R06)과 프로젝트에서는 Day 27에서 배운 브랜치·PR로 한 저장소를 나눠 쓰면서, 팀별로 오늘처럼 **디자인 토큰 + 공통 컴포넌트**를 먼저 정의하게 돼요.

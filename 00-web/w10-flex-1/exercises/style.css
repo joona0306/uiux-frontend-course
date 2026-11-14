@@ -1,0 +1,127 @@
+/* W10 기본 과제 — MY SHOP 장바구니
+   아래 "기본 스타일"은 이미 되어 있어요. 맨 아래 TODO 1~6을 순서대로 채우세요.
+   TODO 주석은 지우지 말고, 안내한 자리에 직접 쳐 보세요.
+   하나 채울 때마다 저장하고 화면을 확인하세요. */
+
+/* ----- 기본 스타일 (고치지 않아도 돼요) ----- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+button {
+  font-family: inherit;
+}
+
+.cart-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.cart-link {
+  color: #2563eb;
+}
+
+.cart {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.cart-item-image {
+  display: block;
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.product-category,
+.cart-item-qty {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.product-name {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.product-price {
+  margin: 0;
+  font-weight: 700;
+}
+
+.cart-total {
+  margin: 24px 0;
+  text-align: right;
+}
+
+.btn {
+  padding: 8px 24px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background-color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn-primary {
+  border-color: #2563eb;
+  background-color: #2563eb;
+  color: #fff;
+}
+
+/* ----- 여기부터 TODO -----
+   TODO 1~3은 이미 있는 규칙 안 "여기에" 표시 아래에 줄을 추가하고,
+   TODO 4~6은 규칙을 처음부터 새로 만들어요. */
+
+/* TODO 1. 제목(장바구니)은 왼쪽 끝, "계속 쇼핑하기" 링크는 오른쪽 끝에 놓고, 둘의 세로 가운데를 맞추세요.
+   힌트: display, justify-content, align-items 세 줄 */
+.cart-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #fff;
+
+  /* TODO 1 여기에 */
+}
+
+/* TODO 2. 장바구니 상품 줄(li)들을 위에서 아래로 쌓고, 줄 사이를 16px 띄우세요.
+   힌트: Figma로 치면 Vertical, Gap 16 */
+.cart-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  /* TODO 2 여기에 */
+}
+
+/* TODO 3. [그림+정보 묶음]은 왼쪽 끝, 가격은 오른쪽 끝에 놓고, 세로 가운데를 맞추세요.
+   힌트: Figma로 치면 Horizontal, Gap Auto(Between), 정렬 상자 가운데 줄 */
+.cart-item {
+  padding: 16px;
+  border-radius: 16px;
+  background-color: #fff;
+
+  /* TODO 3 여기에 */
+}
+
+/* TODO 4. .cart-item-main 규칙을 새로 만들어
+   그림과 정보 묶음을 가로로 나란히 놓고, 사이 16px, 세로 가운데를 맞추세요. */
+
+
+/* TODO 5. .cart-item-info 규칙을 새로 만들어
+   카테고리 · 상품 이름 · 수량을 위에서 아래로 쌓고, 사이를 4px 띄우세요. */
+
+
+/* TODO 6. .cart-actions 규칙을 새로 만들어
+   버튼 두 개를 오른쪽 끝에 모으고, 버튼 사이를 8px 띄우세요.
+   힌트: 주축(가로)의 "끝"에 모으는 justify-content 값 */

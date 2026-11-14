@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W12 도전 과제</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="challenge.css">
+</head>
+<body>
+  <!-- HTML과 base.css는 완성되어 있어요. challenge.css 를 직접 설계해 보세요. -->
+  <header class="header" id="top">
+    <h1>MY SHOP</h1>
+    <input class="search" type="text" placeholder="상품 이름 검색" aria-label="상품 이름 검색">
+  </header>
+
+  <nav class="filters">
+    <button class="filter-btn is-active" type="button">전체</button>
+    <button class="filter-btn" type="button">상의</button>
+    <button class="filter-btn" type="button">하의</button>
+    <button class="filter-btn" type="button">신발</button>
+    <button class="filter-btn" type="button">가방</button>
+  </nav>
+
+  <main>
+    <p class="result-count">4개 상품</p>
+
+    <ul class="product-list">
+      <li class="product-card">
+        <img class="product-image" src="images/shirt.png" alt="린넨 셔츠">
+        <div class="product-info">
+          <span class="product-category">상의</span>
+          <h2 class="product-name">린넨 셔츠</h2>
+          <p class="product-price">39,000원</p>
+        </div>
+        <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+      </li>
+      <li class="product-card">
+        <img class="product-image" src="images/knit.png" alt="오버핏 니트">
+        <span class="badge">SALE</span>
+        <div class="product-info">
+          <span class="product-category">상의</span>
+          <h2 class="product-name">오버핏 니트</h2>
+          <p class="product-price">49,000원</p>
+        </div>
+        <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+      </li>
+      <li class="product-card">
+        <img class="product-image" src="images/denim.png" alt="와이드 데님">
+        <div class="product-info">
+          <span class="product-category">하의</span>
+          <h2 class="product-name">와이드 데님</h2>
+          <p class="product-price">59,000원</p>
+        </div>
+        <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+      </li>
+      <li class="product-card">
+        <img class="product-image" src="images/chino.png" alt="코튼 치노 팬츠">
+        <div class="product-info">
+          <span class="product-category">하의</span>
+          <h2 class="product-name">코튼 치노 팬츠</h2>
+          <p class="product-price">45,000원</p>
+        </div>
+        <button class="like-btn" type="button" aria-label="좋아요">♡</button>
+      </li>
+    </ul>
+  </main>
+
+  <!-- 쿠폰 팝업: 화면 전체를 덮는 막 + 가운데 쿠폰 상자 -->
+  <div class="overlay">
+    <section class="coupon" aria-labelledby="coupon-title">
+      <h2 class="coupon-title" id="coupon-title">첫 구매 10% 할인 쿠폰</h2>
+      <p class="coupon-code">WELCOME10</p>
+      <p class="coupon-desc">결제할 때 쿠폰 코드를 입력하세요.</p>
+      <button class="close-btn" type="button" aria-label="쿠폰 닫기">✕</button>
+    </section>
+  </div>
+</body>
+</html>

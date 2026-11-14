@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W21 웹 기초 점검 — 정답 확인용 페이지</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <h1>W21 정답 확인용 페이지</h1>
+    <p class="guide">README의 문제를 손으로 먼저 푼 뒤, 이 페이지를 Live Server로 열고 F12 → Elements에서 상자를 골라 크기·색을 확인하세요.</p>
+
+    <!-- ===== 문제 1. 박스 크기 ===== -->
+    <section class="quiz" aria-labelledby="q1">
+      <h2 id="q1">문제 1. 박스 크기</h2>
+      <div class="q1-box">content-box</div>
+      <div class="q1-box q1-border-box">border-box</div>
+    </section>
+
+    <!-- ===== 문제 2. 누가 이길까 (우선순위) ===== -->
+    <section class="quiz" aria-labelledby="q2">
+      <h2 id="q2">문제 2. 누가 이길까 (우선순위)</h2>
+      <p class="q2-text" id="q2-text">이 글자는 무슨 색일까요?</p>
+      <p class="q2-later note">이 글자는요?</p>
+    </section>
+
+    <!-- ===== 문제 3. flex 나누기 ===== -->
+    <section class="quiz" aria-labelledby="q3">
+      <h2 id="q3">문제 3. flex 나누기</h2>
+      <div class="q3-row">
+        <div class="q3-item">A</div>
+        <div class="q3-item">B</div>
+        <div class="q3-item">C</div>
+      </div>
+    </section>
+
+    <!-- ===== 문제 4. grid 칸 ===== -->
+    <section class="quiz" aria-labelledby="q4">
+      <h2 id="q4">문제 4. grid 칸</h2>
+      <div class="q4-grid">
+        <div class="q4-cell">1</div>
+        <div class="q4-cell">2</div>
+        <div class="q4-cell">3</div>
+        <div class="q4-cell">4</div>
+      </div>
+    </section>
+
+    <!-- ===== 문제 5. position 기준 ===== -->
+    <section class="quiz" aria-labelledby="q5">
+      <h2 id="q5">문제 5. position 기준</h2>
+      <div class="q5-card">
+        카드
+        <span class="q5-badge">NEW</span>
+      </div>
+    </section>
+
+    <!-- ===== 문제 6. 모바일 우선 미디어쿼리 ===== -->
+    <section class="quiz" aria-labelledby="q6">
+      <h2 id="q6">문제 6. 모바일 우선 미디어쿼리</h2>
+      <ul class="q6-list">
+        <li>카드</li>
+        <li>카드</li>
+        <li>카드</li>
+        <li>카드</li>
+      </ul>
+    </section>
+
+    <!-- ===== 문제 7. CSS 변수 ===== -->
+    <section class="quiz" aria-labelledby="q7">
+      <h2 id="q7">문제 7. CSS 변수</h2>
+      <div class="q7-card">안쪽 여백은?</div>
+      <div class="q7-other">여기는?</div>
+    </section>
+
+    <!-- ===== 문제 8. clamp와 aspect-ratio ===== -->
+    <section class="quiz" aria-labelledby="q8">
+      <h2 id="q8">문제 8. clamp와 aspect-ratio</h2>
+      <p class="q8-title">clamp 글자</p>
+      <div class="q8-thumb">16 : 9</div>
+    </section>
+
+    <!-- ===== 문제 9. inline 요소의 width ===== -->
+    <section class="quiz" aria-labelledby="q9">
+      <h2 id="q9">문제 9. inline 요소의 width</h2>
+      <p>앞 글자 <span class="q9-tag">태그</span> 뒤 글자</p>
+    </section>
+  </main>
+</body>
+</html>

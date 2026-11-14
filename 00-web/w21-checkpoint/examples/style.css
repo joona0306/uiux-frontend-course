@@ -1,0 +1,148 @@
+/* W21 정답 확인용 — README 문제의 코드가 그대로 들어 있어요 */
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  color: #111827;
+  background: #f3f4f6;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.quiz {
+  margin-bottom: 24px;
+  padding: 16px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* ===== 문제 1. 박스 크기 ===== */
+.q1-box {
+  width: 200px;
+  margin-bottom: 8px;
+  padding: 20px;
+  border: 5px solid #2563eb;
+}
+
+.q1-border-box {
+  box-sizing: border-box;
+}
+
+/* ===== 문제 2. 누가 이길까 (우선순위) ===== */
+#q2-text {
+  color: #2563eb;
+}
+
+.q2-text {
+  color: #dc2626;
+}
+
+p {
+  color: #15803d;
+}
+
+.q2-later {
+  color: #dc2626;
+}
+
+.note {
+  color: #7c3aed;
+}
+
+/* ===== 문제 3. flex 나누기 ===== */
+.q3-row {
+  display: flex;
+  gap: 30px;
+  width: 600px;
+}
+
+.q3-item {
+  flex: 1;
+  background: #eff6ff;
+}
+
+/* ===== 문제 4. grid 칸 ===== */
+.q4-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 640px;
+}
+
+.q4-cell {
+  background: #eff6ff;
+}
+
+/* ===== 문제 5. position 기준 ===== */
+.q5-card {
+  position: relative;
+  width: 200px;
+  height: 120px;
+  background: #eff6ff;
+}
+
+.q5-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #c2410c;
+  color: #fff;
+}
+
+/* ===== 문제 6. 모바일 우선 미디어쿼리 ===== */
+.q6-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+@media (width >= 640px) {
+  .q6-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 1024px) {
+  .q6-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ===== 문제 7. CSS 변수 ===== */
+:root {
+  --gap: 16px;
+}
+
+.q7-card {
+  --gap: 8px;
+
+  padding: var(--gap);
+  background: #eff6ff;
+}
+
+.q7-other {
+  padding: var(--size, 12px);
+  background: #fef3c7;
+}
+
+/* ===== 문제 8. clamp와 aspect-ratio ===== */
+.q8-title {
+  font-size: clamp(16px, 5vw, 32px);
+}
+
+.q8-thumb {
+  width: 320px;
+  aspect-ratio: 16 / 9;
+  background: #eff6ff;
+}
+
+/* ===== 문제 9. inline 요소의 width ===== */
+.q9-tag {
+  width: 100px;
+  background: #fef3c7;
+}

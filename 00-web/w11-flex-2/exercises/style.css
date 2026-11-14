@@ -1,0 +1,207 @@
+/* W11 기본 과제 — MY SHOP 상품 상세
+   위쪽 "기본 스타일"은 이미 되어 있어요. 아래 TODO 1~8을 순서대로 채우세요.
+   TODO 주석은 지우지 말고, 안내한 자리에 직접 쳐 보세요.
+   하나 채울 때마다 저장하고, 브라우저 창 너비도 바꿔 보며 확인하세요. */
+
+/* ----- 기본 스타일 (고치지 않아도 돼요) ----- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+button {
+  font-family: inherit;
+}
+
+.header {
+  padding: 16px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #fff;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.product-category {
+  align-self: flex-start; /* 세로 플렉스 안에서 배지를 글자만큼(Hug) */
+  padding: 4px 8px;
+  border-radius: 9999px;
+  background-color: #eff6ff;
+  font-size: 0.75rem;
+  color: #2563eb;
+}
+
+.detail-name {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.detail-price {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.detail-desc {
+  margin: 0;
+  line-height: 1.6;
+  color: #6b7280;
+}
+
+.option-btn {
+  min-width: 48px;
+  padding: 8px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background-color: #fff;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.option-btn.is-active {
+  border-color: #2563eb;
+  background-color: #2563eb;
+  color: #fff;
+}
+
+.qty-box {
+  padding: 8px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.like-btn {
+  flex-shrink: 0; /* Fixed 48 — 이미 되어 있어요 */
+  width: 48px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background-color: #fff;
+  font-size: 1.25rem;
+  color: #ef4444;
+  cursor: pointer;
+}
+
+.recommend-title {
+  font-size: 1.125rem;
+}
+
+.product-card {
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 8%);
+}
+
+.product-image {
+  display: block;
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+}
+
+.product-name {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.product-price {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ----- 여기부터 TODO -----
+   TODO 1·2·3·5·6·7 은 이미 있는 규칙 안 "여기에" 표시 바로 아래 줄에 속성을 추가하고,
+   TODO 4·8 은 규칙을 처음부터 새로 만들어요. */
+
+/* TODO 1. 상품 그림과 정보 묶음을 가로로 놓고, 사이 24px,
+   자리가 모자라면 정보 묶음이 그림 아래(다음 줄)로 내려가게 하세요.
+   힌트: display, flex-wrap, gap */
+.detail {
+  margin-bottom: 24px;
+  padding: 24px;
+  border-radius: 16px;
+  background-color: #fff;
+
+  /* TODO 1 여기에 */
+}
+
+/* TODO 2. 그림은 Figma로 치면 "Fixed 320" 이에요. 늘어나지도 줄어들지도 않는 320px로 만드세요.
+   힌트: flex 줄임말 세 값 (늘어나기 줄어들기 시작크기) */
+.detail-image {
+  display: block;
+  max-width: 100%; /* 화면이 320px보다 좁을 때만 부모 너비에 맞춰요 */
+  height: 240px;
+  border-radius: 16px;
+  object-fit: cover;
+
+  /* TODO 2 여기에 */
+}
+
+/* TODO 3. 정보 묶음은 "Fill" 이에요. 단, 시작 크기를 280px로 해서
+   남은 자리가 280px보다 좁아지면 그림 아래로 내려가게 하세요.
+   그리고 안쪽 내용(카테고리·이름·가격·설명·사이즈·버튼 줄)을 위에서 아래로 쌓고 사이 16px.
+   힌트: flex: 1 1 ???px; 그리고 display, flex-direction, gap */
+.detail-info {
+  /* TODO 3 여기에 */
+}
+
+/* TODO 4. .option-list 규칙을 새로 만들어
+   사이즈 버튼(S~XXL)을 가로로 놓고, 사이 8px, 넘치면 다음 줄로 넘기세요. */
+
+
+/* TODO 5. 수량 상자 · 장바구니 버튼 · 하트를 가로로 나란히, 사이 8px.
+   (세 아이템의 높이는 기본값 stretch 덕분에 저절로 같아져요.) */
+.detail-actions {
+  margin-top: 8px;
+
+  /* TODO 5 여기에 */
+}
+
+/* TODO 6. 장바구니 버튼만 "Fill" — 남는 가로 공간을 채우게 하세요. */
+.btn-cart {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background-color: #2563eb;
+  font-size: 1rem;
+  color: #fff;
+  cursor: pointer;
+
+  /* TODO 6 여기에 */
+}
+
+/* TODO 7. 추천 상품 카드들을 가로로 놓고, 사이 16px, 넘치면 다음 줄로 넘기세요. */
+.recommend-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  /* TODO 7 여기에 */
+}
+
+/* TODO 8. .recommend-list .product-card 규칙을 새로 만들어
+   카드가 200px에서 시작해서 남는 공간이 있으면 늘어나고, 모자라면 줄어들게 하세요.
+   힌트: flex 줄임말. 첫 번째 값이 0이 아니어야 늘어나요. */

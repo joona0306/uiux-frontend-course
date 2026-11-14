@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- W04 기본 과제 정답 예시 -->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY SHOP</title>
+</head>
+<body>
+  <!-- TODO 1. 머리글 구역 = header. 클래스 이름은 JS·React 단원과 맞추려고 그대로 -->
+  <header class="header">
+    <h1>MY SHOP</h1>
+
+    <!-- TODO 2. 주요 이동 메뉴 = nav -->
+    <nav>
+      <ul>
+        <li><a href="#products">전체 상품</a></li>
+        <li><a href="#shipping">배송 안내</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- TODO 3. 페이지의 핵심 내용 = main (페이지에 하나) -->
+  <main>
+    <!-- TODO 4. 제목(h2)이 있는 주제 덩어리 = section -->
+    <section id="products">
+      <h2>전체 상품</h2>
+      <p class="result-count">4개 상품</p>
+
+      <!-- TODO 5. h2 다음 단계는 h3. 단계를 건너뛰지 않아요 -->
+      <!-- TODO 6. 내용이 있는 그림이니 무엇인지 알려 주는 alt -->
+      <ul class="product-list">
+        <li class="product-card">
+          <img class="product-image" src="images/chino.png" alt="코튼 치노 팬츠" width="400" height="300">
+          <div class="product-info">
+            <span class="product-category">하의</span>
+            <h3 class="product-name">코튼 치노 팬츠</h3>
+            <p class="product-price">45,000원</p>
+          </div>
+        </li>
+        <li class="product-card">
+          <img class="product-image" src="images/loafer.png" alt="레더 로퍼" width="400" height="300">
+          <div class="product-info">
+            <span class="product-category">신발</span>
+            <h3 class="product-name">레더 로퍼</h3>
+            <p class="product-price">89,000원</p>
+          </div>
+        </li>
+        <li class="product-card">
+          <img class="product-image" src="images/crossbag.png" alt="미니 크로스백" width="400" height="300">
+          <div class="product-info">
+            <span class="product-category">가방</span>
+            <h3 class="product-name">미니 크로스백</h3>
+            <p class="product-price">35,000원</p>
+          </div>
+        </li>
+        <li class="product-card">
+          <img class="product-image" src="images/tote.png" alt="캔버스 토트백" width="400" height="300">
+          <div class="product-info">
+            <span class="product-category">가방</span>
+            <h3 class="product-name">캔버스 토트백</h3>
+            <p class="product-price">29,000원</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <aside id="shipping">
+    <h2>배송 안내</h2>
+    <p>주문 금액이 <strong>5만 원 이상</strong>이면 배송비가 무료예요.</p>
+    <!-- TODO 7. 링크 글자만 읽어도 어디로 가는지 알 수 있게 -->
+    <!--   (exercises 폴더 기준 링크예요. solutions 폴더에서 열면 challenge.html 이 없어서 열리지 않아요) -->
+    <p><a href="challenge.html">도전 과제 안내 보기</a></p>
+  </aside>
+
+  <!-- TODO 8. 바닥글 = footer -->
+  <footer>
+    <p>MY SHOP | 고객센터 1234-5678</p>
+    <p><small>&copy; 2026 MY SHOP</small></p>
+  </footer>
+
+  <!-- TODO 9. W3C 검사기(https://validator.w3.org/nu/)에서 Error 0개 -->
+</body>
+</html>

@@ -1,5 +1,7 @@
 # Day 21. Next.js 시작 — 폴더가 곧 주소가 되는 React
 
+> 📅 과정 63일차 · [109일 목차](../../README.md)
+
 > React(Vite)가 **부품 상자**라면, Next.js는 부품 상자에 **페이지 구조·이미지·글꼴·배포 설정까지 갖춘 작업 템플릿**이에요.
 > 오늘은 폴더 하나를 만들 때마다 페이지가 하나씩 생기는 경험을 해 보고, 포트폴리오 사이트의 뼈대(Home / About / Projects)를 세웁니다.
 
@@ -135,7 +137,7 @@ npm run dev
 
 > 💡 개발 서버를 끄려면 터미널을 클릭하고 `Ctrl + C`. 수업 중에는 **켜 둔 채로** 파일을 저장하면 화면이 바로 바뀌어요.
 
-> 📄 처음 켤 때 터미널에 ``✓ Generated AGENTS.md for AI agents. Set `agentRules: false` in next.config to disable.`` 줄이 보이고, 폴더에 **`AGENTS.md`** 파일이 새로 생겨요. 프로젝트를 만들 때 AGENTS.md를 **No**로 골랐어도 Next.js 16.4는 개발 서버가 이 파일을 만들어요. AI 코딩 도구가 읽는 안내 파일이라 **우리 사이트 화면과는 상관없어요.** 지우지 말고 그대로 두세요.
+> 📄 **AI 코딩 도구**(Claude Code, Copilot 에이전트 같은 것) 안에서 `npm run dev` 를 켜면, 터미널에 ``✓ Generated AGENTS.md for AI agents. Set `agentRules: false` in next.config to disable.`` 줄이 보이고 폴더에 **`AGENTS.md`** 파일이 생길 수 있어요. Next.js 16.4는 AI 코딩 도구가 실행했다는 걸 알아챘을 때만 이 파일을 만들어요(공식 문서 `agentRules`). VS Code 터미널에서 직접 켜면 보통은 생기지 않아요. 생겼다면 AI 도구가 읽는 안내 파일이라 **우리 사이트 화면과는 상관없으니** 지우지 말고 그대로 두세요.
 
 ### 폴더 구경하기
 ```
@@ -152,7 +154,7 @@ next-portfolio/
 ├─ package.json          프로젝트 정보와 명령어(dev, build, lint)
 ├─ jsconfig.json         "@/" 줄임 주소 설정
 ├─ eslint.config.mjs     코드 검사 설정
-├─ AGENTS.md             AI 코딩 도구용 안내 (npm run dev가 만듦, 건드리지 않음)
+├─ (AGENTS.md)           AI 코딩 도구 안에서 npm run dev 를 켰을 때만 생기는 안내 파일 (건드리지 않음)
 └─ .gitignore            Git에 올리지 않을 목록
 ```
 Vite 프로젝트에 있던 `index.html`, `src/main.jsx`가 **없죠?** Next.js는 `app/layout.js`가 HTML 뼈대 역할을 하고, 시작 코드는 Next.js가 알아서 만들어요.
@@ -278,7 +280,7 @@ This page could not be found.
 
 ### 💡 왜 이렇게 쓸까?
 - 주소 목록을 코드로 관리하지 않으니 **폴더 구조만 보면 사이트 지도가 보여요.** 디자이너가 IA(정보 구조도)를 보는 느낌이에요.
-- 파일 이름이 **정해져 있어서**(`page.js`, `layout.js`) 누가 만들어도 같은 구조가 돼요. 협업(Day 28~)에서 큰 장점이에요.
+- 파일 이름이 **정해져 있어서**(`page.js`, `layout.js`) 누가 만들어도 같은 구조가 돼요. 협업(R06 팀 리허설·프로젝트 1·2)에서 큰 장점이에요.
 
 ### 🔧 바꿔보기
 - `app/about/page.js`의 `<h1>` 글자를 `About Me`로 바꾸고 저장 → 바로 바뀌는지 확인.

@@ -1,0 +1,117 @@
+/* W11 따라 치기 완성본 — 플렉스 놀이터 2 (index.html용)
+   막혔을 때 내 코드와 한 줄씩 비교하는 용도예요. 복사하지 말고 직접 쳐 보세요! */
+
+/* ===== Step 1. 놀이터 준비하기 ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: 'Noto Sans KR', sans-serif;
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+/* 점선 = 부모(컨테이너) */
+.demo {
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 2px dashed #6b7280;
+  background-color: #fff;
+}
+
+/* 파란 상자 = 자식(아이템) */
+.box {
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #2563eb;
+  color: #fff;
+}
+
+/* ===== Step 2. flex-wrap으로 줄바꿈하기 ===== */
+.demo-wrap {
+  display: flex;
+  flex-wrap: wrap; /* 부모에 쓴다. 자리가 모자라면 다음 줄로 */
+  gap: 8px;
+  max-width: 480px; /* 일부러 좁게: 한 줄에 3개만 들어간다 */
+}
+
+.demo-wrap .box {
+  width: 140px;
+}
+
+/* ===== Step 3. flex-grow로 남는 공간 채우기 ===== */
+.demo-grow {
+  display: flex;
+  gap: 8px;
+}
+
+.grow {
+  flex-grow: 1; /* 아이템에 쓴다. 남는 공간을 이 아이템이 가져간다 */
+}
+
+/* ===== Step 4. flex-shrink로 줄어들지 않게 하기 ===== */
+.demo-shrink {
+  display: flex;
+  gap: 8px;
+  max-width: 480px; /* 일부러 좁게: 세 상자(200px씩)가 다 들어가지 못한다 */
+}
+
+.demo-shrink .box {
+  width: 200px;
+}
+
+.no-shrink {
+  flex-shrink: 0; /* 0 = 절대 줄어들지 않기 (기본값은 1) */
+}
+
+/* ===== Step 5. flex-basis로 시작 크기 정하기 ===== */
+.demo-basis {
+  display: flex;
+  gap: 8px;
+}
+
+.demo-basis .box {
+  flex-basis: 120px; /* 주축 방향의 시작 크기. row 에서는 너비처럼 */
+}
+
+/* ===== Step 6. flex: 1로 똑같이 나누기 ===== */
+.demo-equal {
+  display: flex;
+  gap: 8px;
+}
+
+.demo-equal .box {
+  flex: 1; /* = flex: 1 1 0% → 시작 크기 0에서 똑같이 나눠 가진다 */
+}
+
+/* ===== Step 7. align-self로 하나만 따로 정렬하기 ===== */
+.demo-self {
+  display: flex;
+  align-items: flex-start; /* 모두 위에 */
+  gap: 8px;
+  height: 120px;
+}
+
+.self-end {
+  align-self: flex-end; /* 이 아이템만 아래에 */
+}
+
+/* ===== Step 8. order는 조심해서 쓰기 ===== */
+.demo-order {
+  display: flex;
+  gap: 8px;
+}
+
+.order-first {
+  order: -1; /* 기본값 0 보다 작아서 화면에서는 맨 앞으로. 하지만 Tab 순서는 HTML 순서 그대로! */
+}

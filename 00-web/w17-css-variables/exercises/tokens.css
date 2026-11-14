@@ -1,0 +1,12 @@
+/* W17 기본 과제 — 토큰 파일
+   README 의 "디자인 토큰 표"와 같은 이름·값으로 채우세요. */
+
+/* TODO 1. :root 를 만들고 색 토큰 8개를 넣으세요.
+   --color-primary #2563eb / --color-primary-subtle #eff6ff / --color-on-primary #fff
+   --color-text #111827 / --color-text-muted #6b7280 / --color-surface #fff
+   --color-background #f3f4f6 / --color-border #e5e7eb */
+
+
+/* TODO 2. TODO 1 의 :root 안, 색 토큰 아래에 간격 4개와 모서리 3개를 넣으세요.
+   --spacing-xs 4px / sm 8px / md 16px / lg 24px
+   --radius-md 8px / lg 16px / full 9999px */

@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+@import './tokens.css'; /* 디자인 토큰은 tokens.css 에 — 디자인 리드만 수정 */
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+}

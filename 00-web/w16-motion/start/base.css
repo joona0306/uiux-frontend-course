@@ -1,0 +1,206 @@
+/* W16 시작 파일 — W15까지 배운 것으로 만든 MY SHOP 기본 모양이에요.
+   이 파일은 고치지 않아요. 오늘 배우는 코드는 style.css 에 칩니다. */
+
+* {
+  box-sizing: border-box;
+}
+
+/* 사진은 부모보다 넓어지지 않게 (W15) */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+/* 머리글: 모바일은 세로, 768px 이상은 한 줄 (W14) */
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 16px;
+  padding: 16px 24px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.375rem;
+}
+
+.search {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+/* 분류 버튼 줄 (W10 flex) */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 24px 0;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 9999px;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filter-btn.is-active {
+  border-color: #111827;
+  background: #111827;
+  color: #fff;
+}
+
+.main {
+  padding: 16px 24px 40px;
+}
+
+/* 기획전 배너 (W15 picture · object-fit · clamp) */
+.hero {
+  margin-bottom: 24px;
+  background: #fff;
+}
+
+.hero-image {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+}
+
+.hero-title {
+  margin: 0;
+  padding: 16px;
+  font-size: clamp(1.5rem, 5vw, 3rem);
+}
+
+.result-count {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* 상품 목록: 모바일 1열 → 2열(640) → 3열(1024) (W13 grid, W14 미디어쿼리) */
+.product-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 상품 카드 하나 (W08 박스, W12 position) */
+.product-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #fff;
+}
+
+/* 정사각형 썸네일 (W15 aspect-ratio · object-fit) */
+.product-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #e5e7eb;
+}
+
+.product-info {
+  padding: 12px 16px 16px;
+}
+
+.product-category {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.product-name {
+  margin: 4px 0 8px;
+  font-size: 1rem;
+}
+
+.product-price {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* 하트 버튼: 카드 오른쪽 위에 겹치기 (W12 position: absolute) */
+.like-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 18px;
+  color: #ef4444;
+  cursor: pointer;
+}
+
+/* NEW 배지: 카드 왼쪽 위에 겹치기 (W12) — 오늘 반복 애니메이션을 붙여요 */
+.badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  background: #2563eb;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.footer {
+  padding: 24px;
+  border-top: 1px solid #e5e7eb;
+  background: #fff;
+  font-size: 14px;
+  color: #6b7280;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* ----- 화면 너비별 (W14 모바일 우선: sm 640 · md 768 · lg 1024) ----- */
+@media (width >= 640px) {
+  .product-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 768px) {
+  .header {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .search {
+    width: 240px;
+  }
+}
+
+@media (width >= 1024px) {
+  .product-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

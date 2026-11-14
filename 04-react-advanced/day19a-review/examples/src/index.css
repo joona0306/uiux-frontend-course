@@ -1,0 +1,11 @@
+/* ===== Step 1. 프로젝트 만들고 설치하기 ===== */
+/* Tailwind 전체(유틸리티 클래스 + 기본 초기화 Preflight)를 불러와요. 맨 위에 둬요. */
+@import "tailwindcss";
+
+/* 앱 전체에 한 번만 적용할 것 (Day 18·19와 같음) */
+body {
+  margin: 0;
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
