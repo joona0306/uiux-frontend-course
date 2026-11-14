@@ -43,7 +43,7 @@
 uiux-frontend-course/
 ├─ README.md                  ← 109일 목차
 ├─ CURRICULUM.md              ← 이 요약
-├─ docs/                      ← 109일 설계서, 현재 기수 일정표, 작성가이드, 작성자 공통지시, shared/(공통 데이터·CSS·그림 24장)
+├─ docs/                      ← 109일 설계서, 현재 기수 일정표, 작성가이드, 작성자 공통지시, shared/(공통 데이터·CSS·사진 24장)
 ├─ 00-web/                    ← W01–W21 HTML·CSS (1–21일)
 ├─ 00-figma-ux/               ← F01–F08 Figma·UX (22–29일)
 ├─ 01-javascript/             ← JS (Day 01–08 + 보강 회차, 30–45일)

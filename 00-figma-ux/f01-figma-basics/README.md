@@ -112,7 +112,7 @@
 4. **Text**(글자) 도구 `T` → 캔버스를 한 번 클릭하고 `MY SHOP` 을 칩니다. 다 쓰면 `Esc`.
 
 ### 🎨 Figma 3. 이미지 넣기
-1. 강의 자료 폴더 `docs/shared/images/shirt.png` 를 파일 탐색기에서 찾습니다.
+1. 강의 자료 폴더 `docs/shared/images/shirt.jpg` 를 파일 탐색기에서 찾습니다.
 2. 그 파일을 Figma 캔버스의 `practice` 프레임 위로 **끌어다 놓습니다.** 이미지가 채워진 사각형이 생겨요.
 3. Layers 패널에서 새로 생긴 레이어 이름을 `shirt` 로 바꿉니다.
 
@@ -278,10 +278,33 @@ W10·W11에서 배운 flex를 떠올리며 읽어 보세요. 왼쪽이 Figma 화
 ## 실습 과제
 
 ### 기본 과제 — 상품 카드 하나 더
-`exercises/basic.md` 를 열고 할 일 4개를 차례로 하세요. 오늘 만든 `ProductCard` 를 복제(`Ctrl + D`)해 **와이드 데님**(하의, 59,000원, `denim.png`) 카드를 만들고, 두 카드를 Auto Layout으로 나란히 놓는 과제예요.
+`exercises/basic.md` 를 열고 할 일 4개를 차례로 하세요. 오늘 만든 `ProductCard` 를 복제(`Ctrl + D`)해 **와이드 데님**(하의, 59,000원, `denim.jpg`) 카드를 만들고, 두 카드를 Auto Layout으로 나란히 놓는 과제예요.
 
 ### 도전 과제 — MY SHOP 헤더
 `exercises/challenge.md` — `product-app-markup.html` 의 헤더(로고 + 검색창)와 카테고리 버튼 줄을 Auto Layout으로 만들어 보세요. 힌트만 있어요.
+
+---
+
+## 완성 모습 — 강사 완성본
+
+**실습 과제를 먼저 해 본 뒤** 펼쳐 비교하세요. 강사가 따라 하기·기본 과제를 마친 모습이에요. 숫자는 `examples/completion-criteria.md` 로 확인해요.
+
+![practice 프레임 — 도형·글자·그룹](examples/images/f01-practice.png)
+*practice 프레임 — 도형·글자·그룹*
+
+![기본 과제 product-row — 카드 두 장 (F3F4F6 바탕, Gap 24)](examples/images/f01-product-row.png)
+*기본 과제 product-row — 카드 두 장 (F3F4F6 바탕, Gap 24)*
+
+<details>
+<summary>도전 과제 완성 모습 (도전 과제를 해 본 뒤 열기)</summary>
+
+![도전 과제 page-top — 헤더·카테고리 버튼·상품 수](examples/images/f01-page-top.png)
+
+*도전 과제 page-top — 헤더·카테고리 버튼·상품 수*
+
+</details>
+
+> 🎨 강사 팀의 Figma 파일 **"MY SHOP 완성본 — F01~F07 (강사 예시)"** 에서 직접 열어 볼 수도 있어요(링크는 강사가 알려 줘요). F07까지 끝난 모습이라 오늘 단원보다 **뒤에서 바뀐 부분**(변수 연결 등)이 보일 수 있어요.
 
 ---
 

@@ -1,6 +1,6 @@
 # F01 완성 기준표 (따라 하기를 모두 마친 모습)
 
-Figma 결과물은 파일로 나눠 줄 수 없어서, **완성된 모습을 글과 표로** 적었어요. 내 화면과 한 줄씩 비교하세요. 단계 이름은 README의 🎨 Figma 단계 이름과 같아요.
+완성된 모습을 **그림**(`images/`, README "완성 모습")과 **글·표**(이 문서)로 적었어요. 강사 완성본 Figma 파일도 있어요. 내 화면과 한 줄씩 비교하세요. 단계 이름은 README의 🎨 Figma 단계 이름과 같아요.
 
 ## 파일과 페이지
 - 위치: **Education 팀** 안 (파일 이름 옆에 팀 이름이 보여요)
@@ -25,7 +25,7 @@ ProductCard         (Frame, Auto layout)  ← Figma 7에서 shirt 이미지를 �
 | 레이어 | 설정 |
 |---|---|
 | `ProductCard` | Vertical · W **Fixed** 320 · H **Hug** · Padding 24 · Gap 16 · Fill FFFFFF · Stroke 1 E5E7EB · 모서리 16 |
-| └ `image` | W **Fill container** · H **Fixed** 160 · 모서리 8 · 이미지 `shirt.png` |
+| └ `image` | W **Fill container** · H **Fixed** 160 · 모서리 8 · 이미지 `shirt.jpg` |
 | └ `tag` | Horizontal · W·H **Hug** · Padding 위아래 4 / 좌우 8 · Fill EFF6FF · 모서리 9999 |
 | &nbsp;&nbsp;└ `상의` | 12 · Bold · 2563EB |
 | └ `린넨 셔츠` | Noto Sans KR · 20 / 28 · Bold · 111827 |
@@ -34,8 +34,8 @@ ProductCard         (Frame, Auto layout)  ← Figma 7에서 shirt 이미지를 �
 | &nbsp;&nbsp;└ `button` | Horizontal · **Hug** · Padding 위아래 8 / 좌우 16 · Fill 2563EB · 모서리 8 |
 | &nbsp;&nbsp;&nbsp;&nbsp;└ `담기` | 14 / 20 · Bold · FFFFFF |
 
-## 화면 설명 (스크린숏 대신)
-- 흰 카드, 연회색 테두리, 둥근 모서리. 위에 셔츠 그림이 카드 안쪽 너비를 꽉 채움.
+## 화면 설명 (그림은 README "완성 모습")
+- 흰 카드, 연회색 테두리, 둥근 모서리. 위에 셔츠 사진이 카드 안쪽 너비를 꽉 채움.
 - 그림 아래 왼쪽에 작은 하늘색 알약 모양 `상의`.
 - 그 아래 굵은 `린넨 셔츠`.
 - 맨 아래 줄: 왼쪽 `39,000원`, **오른쪽 끝**에 파란 `담기` 버튼.

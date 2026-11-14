@@ -18,6 +18,21 @@
 > - **수업 전 강사 확인 권장**: 예시 파일에서 Button **컴포넌트 세트**에 Dev resource를 붙였을 때 인스턴스에서도 보이는지 한 번 확인하세요(공식 문서는 "메인 컴포넌트"만 언급). Day 26 README에는 안 보일 때 변형에 붙이는 대안을 적어 두었습니다.
 > - **Tokens Studio(외부 플러그인, 선택 시연)**: 무료 버전으로 토큰을 GitHub 저장소에 JSON 파일 1개로 동기화할 수 있습니다(여러 파일·브랜치는 유료, docs.tokens.studio). 학생이 GitHub 개인 접근 토큰을 다뤄야 하고, 올라간 JSON을 `@theme` 로 바꾸는 일은 따로 해야 해서 학생 실습에는 넣지 않았습니다. 시연한다면 강사 계정·연습 저장소로 하세요.
 
+> 🎨 **Figma 단원 강사 완성본과 시작 파일** (261023_uiux디자인과정 팀, 2026-11-14 제작)
+> | 파일 | 주소 | 쓰는 때 |
+> |---|---|---|
+> | MY SHOP 완성본 — F01~F07 (강사 예시) | https://www.figma.com/design/fDn5JsUtbQLFk7JE6WxAQm | 단원마다 "완성 모습" 시연, 채점 비교. F01~F07 따라 하기·기본·도전 과제 + 실무 보강(Lucide 벡터 아이콘, `primitives` 두 층 토큰, 주석) 포함 |
+> | 시작 파일 — F04용 (F03까지 완성) | https://www.figma.com/design/yHfqwdX5gwzld0dZ2ads1I | F03을 못 끝낸 학생이 복제해서 F04 시작 |
+> | 시작 파일 — F05용 (F04까지 완성) | https://www.figma.com/design/dpMnI7iSJ89L2SVo4JB79D | F04를 못 끝낸 학생 → F05 |
+> | 시작 파일 — F06용 (F05까지 완성) | https://www.figma.com/design/j0d2LCtGV8uOCOFLXrrYx5 | F05를 못 끝낸 학생 → F06 |
+> | 시작 파일 — F07용 (F06까지 완성) | https://www.figma.com/design/6OU0lH2bGQIYMXg3HZOkPu | F06을 못 끝낸 학생 → F07 |
+> - 단원 README의 "완성 모습" 그림(`examples/images/`)은 완성본에서 내보낸 것입니다. 링크는 README에 넣지 않았고 "강사가 알려 줘요"라고만 적었습니다. 학생에게 링크를 줄지는 강사가 정하세요.
+> - 플러그인(Figma MCP)으로 만들어서 **API로 설정할 수 없는 4가지가 빠져 있습니다.** 수업 전에 완성본에서 손으로 마무리하세요(완성본 `Prototype` 페이지의 강사 메모에도 있음): ① `toast-added` 오버레이 위치 "아래 가운데"·Close when clicking outside 켜기·배경 끄기 ② `qty-value` 글자에 변수 `qty` 연결(API는 숫자 변수를 글자에 못 붙임) ③ `Screens` 의 list-mobile·tablet·desktop·detail-mobile 에 Mark as ready for dev ④ Present로 흐름 확인.
+> - 위 표에는 실제 Figma 주소가 있습니다. 강의 저장소를 학생에게 그대로 공유하면 학생 README의 "링크는 강사가 알려 줘요"와 맞지 않게 되니, 공유본에서는 이 표를 빼거나 주소를 지우세요.
+> - F06 Grid: 완성본을 플러그인으로 만들 때 Grid 행이 비율(Flex)로 잡혀 카드가 겹쳐 보였습니다(Hug로 고침). 학생이 화면에서 직접 만들 때도 같은 기본값인지는 확인하지 못했습니다. F06 README에는 "겹치면 행 높이를 Hug로"만 적었습니다.
+> - 학생이 시작 파일을 **복제(Duplicate)할 수 있는 권한**인지는 확인하지 못했습니다. README에는 "Duplicate to your drafts → Move to project → 이름을 `my-shop-design` 으로" 순서로 적었고, 메뉴 이름도 실제 화면에서 확인하지 못했습니다. 첫 사용 전에 학생 계정 하나로 시험해 보세요. 안 되면 강사가 복제해서 학생에게 편집 권한으로 공유하면 됩니다.
+> - Figma 버전 기록(Version history)에서 특정 버전을 복제하는 방법도 있지만(공식 도움말 "View a file's version history"), 플러그인 API로 이름 붙은 버전을 저장할 수 없어서 단원별 시작 파일을 따로 만들었습니다.
+
 | 할 일 | 언제까지 | 메모 |
 |---|---|---|
 | 팀 편성 (3명) | R06 전날(77일차) | 아래 "팀 편성 기준". R06 팀이 프로젝트 1·2로 이어지는 것이 기본 |

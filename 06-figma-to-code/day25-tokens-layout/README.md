@@ -136,7 +136,7 @@ export default App;
 
    인터넷이 안 되면 이 글꼴 대신 컴퓨터의 기본 고딕체로 보여요. 실습에는 문제없어요.
 
-6. 카드에 넣을 상품 사진을 준비합니다. 프로젝트 맨 위의 `public` 폴더 안에 `images` 폴더를 만들고(`public` 폴더가 없으면 `src`와 같은 높이에 먼저 만드세요), 강의 자료 `docs/shared/images/shirt.png` 를 `figma-day25/public/images/shirt.png` 로 **복사**합니다. `public` 안의 파일은 코드에서 `/images/shirt.png` 처럼 `/`로 시작하는 주소로 불러요.
+6. 카드에 넣을 상품 사진을 준비합니다. 프로젝트 맨 위의 `public` 폴더 안에 `images` 폴더를 만들고(`public` 폴더가 없으면 `src`와 같은 높이에 먼저 만드세요), 강의 자료 `docs/shared/images/shirt.jpg` 를 `figma-day25/public/images/shirt.jpg` 로 **복사**합니다. `public` 안의 파일은 코드에서 `/images/shirt.jpg` 처럼 `/`로 시작하는 주소로 불러요.
 7. `npm run dev` 를 치고, 터미널에 나온 `http://localhost:5173/` 을 Ctrl(Mac은 Cmd) + 클릭해서 엽니다. `준비 완료` 가 보이면 성공!
 
 ```
@@ -145,7 +145,7 @@ figma-day25/
 ├─ package.json
 ├─ public/
 │  └─ images/
-│     └─ shirt.png
+│     └─ shirt.jpg
 └─ src/
    ├─ components/     (지금은 비어 있음)
    ├─ App.jsx
@@ -248,7 +248,7 @@ Auto Layout 패널의 설정은 거의 1:1로 CSS `flex` 속성이 돼요. 오�
 | 레이어 | 확인할 값 (F04·F05에서 만든 값) |
 |---|---|
 | `ProductCard` | Vertical · W **Fixed** 320 · H **Hug** · Padding `space/lg` · Gap `space/md` · Fill `color/surface` · Stroke 1 `color/border` · 모서리 `radius/lg` |
-| └ `image` | W **Fill container** · H **Fixed** 160 · 모서리 `radius/md` · 사진 `shirt.png` |
+| └ `image` | W **Fill container** · H **Fixed** 160 · 모서리 `radius/md` · 사진 `shirt.jpg` |
 | └ `tag` | Horizontal · W·H **Hug** · Padding 위아래 `space/xs`·좌우 `space/sm` · Fill `color/primary-subtle` · 모서리 `radius/full` · 글자 `Caption` + `color/primary` |
 | └ 이름 `린넨 셔츠` | `Title` + `color/text` |
 | └ `description` | `Body` + `color/text-muted` · W **Fill container** |
@@ -483,7 +483,7 @@ export default ProductCard;
 ```jsx
       <img
         className={styles.image}
-        src="/images/shirt.png"
+        src="/images/shirt.jpg"
         alt="린넨 셔츠 사진"
       />
 ```
@@ -537,7 +537,7 @@ export default App;
 ```
 
 ### 🔍 결과 확인
-흰 카드 안에 셔츠 사진이 보이면 성공! 사진 대신 `alt` 글자 `린넨 셔츠 사진` 만 보이면 `public/images/shirt.png` 위치와 파일 이름을 확인하세요(준비하기 D의 6번).
+흰 카드 안에 셔츠 사진이 보이면 성공! 사진 대신 `alt` 글자 `린넨 셔츠 사진` 만 보이면 `public/images/shirt.jpg` 위치와 파일 이름을 확인하세요(준비하기 D의 6번).
 
 ### 한 줄씩 뜯어보기
 | 코드 | Figma에서는 |
@@ -782,7 +782,7 @@ export default TailwindCard;
 ```jsx
       <img
         className="block h-40 w-full rounded-md bg-background object-cover"
-        src="/images/shirt.png"
+        src="/images/shirt.jpg"
         alt="린넨 셔츠 사진"
       />
 ```

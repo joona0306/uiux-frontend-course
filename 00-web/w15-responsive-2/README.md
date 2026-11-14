@@ -36,7 +36,7 @@
 
 0. 강의 자료 폴더에서 `00-web/w15-responsive-2/` 를 찾아 두세요. `start/`(시작 파일), `examples/`(완성본), `exercises/`(실습)를 씁니다.
 1. 바탕화면(또는 수업 폴더)에 `web-w15` 폴더를 새로 만듭니다.
-2. 강의 자료 `w15-responsive-2/start/` 폴더 **안의 것 전부**(`index.html`, `base.css`, `style.css`, `images` 폴더)를 복사해 `web-w15` 폴더에 붙여 넣습니다. `images` 에는 상품 사진 8장과 배너 그림 2장(`river.png` 800×450, `landscape.png` 300×200)이 있어요.
+2. 강의 자료 `w15-responsive-2/start/` 폴더 **안의 것 전부**(`index.html`, `base.css`, `style.css`, `images` 폴더)를 복사해 `web-w15` 폴더에 붙여 넣습니다. `images` 에는 상품 사진 8장과 배너 그림 2장(`river.jpg` 800×450, `landscape.jpg` 300×200)이 있어요.
 3. VS Code 메뉴 **File → Open Folder…** 로 `web-w15` 폴더를 엽니다.
 4. `index.html` 위에서 마우스 오른쪽 버튼 → **Open with Live Server**. 그리고 `F12` → 기기 모드(`Ctrl + Shift + M`)를 켜 두세요(W14).
 
@@ -49,7 +49,7 @@ web-w15/
 ```
 
 ### 🔍 결과 확인
-W14에서 만든 반응형 MY SHOP 위에 **기획전 배너**(강가 풍경 그림 + `이번 주 새로 들어온 옷`)가 새로 생겼어요. 기기 모드 **Responsive** 에서 너비를 `375` 로 바꿔 보세요. 배너 그림이 화면보다 넓어서 **오른쪽이 잘리고, 화면을 옆으로 밀 수 있어요(가로 스크롤).** 오늘 첫 번째로 고칠 문제예요.
+W14에서 만든 반응형 MY SHOP 위에 **기획전 배너**(산과 호수 풍경 사진 + `이번 주 새로 들어온 옷`)가 새로 생겼어요. 기기 모드 **Responsive** 에서 너비를 `375` 로 바꿔 보세요. 배너 사진이 화면보다 넓어서 **오른쪽이 잘리고, 화면을 옆으로 밀 수 있어요(가로 스크롤).** 오늘 첫 번째로 고칠 문제예요.
 
 > 💡 `index.html` 의 `<img>` 에는 `width="400" height="300"` 같은 **너비·높이 속성**이 붙어 있어요. 사진 파일의 진짜 크기를 브라우저에게 미리 알려 주는 거예요. 그러면 사진을 내려받기 **전에도** 그 비율만큼 자리를 잡아 둬서, 사진이 늦게 뜰 때 글자가 아래로 덜컥 밀리는 일을 막아 줘요. 앞으로 `<img>` 에는 이 두 속성을 붙이는 습관을 들이세요.
 
@@ -273,7 +273,7 @@ Step 6의 `5vw` 를 `8vw` 로 바꿔 보세요. 같은 너비에서 글자가 �
 ## 5. `<picture>` — 화면마다 다른 사진
 
 ### 개념 이해
-배너 그림(`river.png`, 800×450)은 와이드라서 휴대폰에서는 **아주 납작하고 작게** 보여요. 디자이너는 보통 모바일용 시안에 **다른 구도의 그림**을 따로 줘요. 그걸 HTML로 고르게 하는 태그가 `<picture>` 예요.
+배너 그림(`river.jpg`, 800×450)은 와이드라서 휴대폰에서는 **아주 납작하고 작게** 보여요. 디자이너는 보통 모바일용 시안에 **다른 구도의 그림**을 따로 줘요. 그걸 HTML로 고르게 하는 태그가 `<picture>` 예요.
 
 ```html
 <picture>
@@ -291,8 +291,8 @@ Step 6의 `5vw` 를 `8vw` 로 바꿔 보세요. 같은 너비에서 글자가 �
 ```html
     <section class="hero">
       <picture>
-        <source media="(width >= 768px)" srcset="images/river.png">
-        <img class="hero-image" src="images/landscape.png" alt="강가 풍경 그림" width="300" height="200">
+        <source media="(width >= 768px)" srcset="images/river.jpg">
+        <img class="hero-image" src="images/landscape.jpg" alt="산과 호수 풍경" width="300" height="200">
       </picture>
       <h2 class="hero-title">이번 주 새로 들어온 옷</h2>
 ```
@@ -308,17 +308,17 @@ Step 6의 `5vw` 를 `8vw` 로 바꿔 보세요. 같은 너비에서 글자가 �
 ```
 
 ### 🔍 결과 확인
-- 너비 375: 작은 그림(`landscape.png`, 3:2)이 화면 너비로 보여요.
-- 너비 768 이상: 와이드 그림(`river.png`, 16:9)으로 **바뀌어요.** 1280처럼 넓으면 높이가 360px에서 멈추고, 넘치는 위아래는 `cover` 로 잘려요.
-- 어떤 파일이 쓰였는지 확인: `F12` → **Network** 탭을 연 채로 너비를 375 → 1024로 넓혀 보세요. 768을 넘는 순간 `river.png` 를 새로 내려받는 줄이 생겨요. 너비를 바꿔도 사진이 **안 바뀌면**, 그 너비에서 새로고침(`F5`)해 보세요. 브라우저가 이미 받은 사진을 계속 쓰는 경우가 있어요. Network 탭 위쪽의 **Disable cache** 를 켜 두면 확인이 쉬워요.
+- 너비 375: 작은 그림(`landscape.jpg`, 3:2)이 화면 너비로 보여요.
+- 너비 768 이상: 와이드 그림(`river.jpg`, 16:9)으로 **바뀌어요.** 1280처럼 넓으면 높이가 360px에서 멈추고, 넘치는 위아래는 `cover` 로 잘려요.
+- 어떤 파일이 쓰였는지 확인: `F12` → **Network** 탭을 연 채로 너비를 375 → 1024로 넓혀 보세요. 768을 넘는 순간 `river.jpg` 를 새로 내려받는 줄이 생겨요. 너비를 바꿔도 사진이 **안 바뀌면**, 그 너비에서 새로고침(`F5`)해 보세요. 브라우저가 이미 받은 사진을 계속 쓰는 경우가 있어요. Network 탭 위쪽의 **Disable cache** 를 켜 두면 확인이 쉬워요.
 
 ### 한 줄씩 뜯어보기
 | 코드 | 뜻 |
 |---|---|
 | `<picture>` | 사진 후보들을 묶는 상자 |
 | `<source media="(width >= 768px)"` | 조건: 화면 너비 768px 이상 (W14 미디어쿼리와 같은 모양) |
-| `srcset="images/river.png"` | 조건이 맞을 때 쓸 사진 |
-| `<img … src="images/landscape.png">` | 조건이 안 맞을 때(기본, 모바일) 쓸 사진. **모바일 우선**이에요 |
+| `srcset="images/river.jpg"` | 조건이 맞을 때 쓸 사진 |
+| `<img … src="images/landscape.jpg">` | 조건이 안 맞을 때(기본, 모바일) 쓸 사진. **모바일 우선**이에요 |
 | `.hero-image { width: 100%; }` | `width="300"` 속성 대신 칸 너비에 꽉 차게 |
 | `max-height: 360px;` + `object-fit: cover;` | 너무 높아지면 360px에서 멈추고, 넘치는 부분은 잘라요 |
 
@@ -329,9 +329,9 @@ Step 6의 `5vw` 를 `8vw` 로 바꿔 보세요. 같은 너비에서 글자가 �
 
 ```html
 <img
-  srcset="shirt-400.png 400w, shirt-800.png 800w"
+  srcset="shirt-400.jpg 400w, shirt-800.jpg 800w"
   sizes="(width >= 640px) 50vw, 100vw"
-  src="shirt-800.png"
+  src="shirt-800.jpg"
   alt="린넨 셔츠">
 ```
 - `400w` = "이 파일은 너비 400px 이에요"
@@ -381,7 +381,7 @@ Step 6의 `5vw` 를 `8vw` 로 바꿔 보세요. 같은 너비에서 글자가 �
 
 ### 도전 과제 — 화면마다 다른 사진을 쓰는 커버 배너
 `exercises/challenge.html` 을 Live Server로 열고, 주석 자리에 배너 HTML을, `challenge.css` 에 CSS를 직접 설계해 보세요. (힌트만 있어요!)
-- 768px보다 좁으면 `landscape.png`, 768px 이상이면 `nightview.png` (`<picture>`)
+- 768px보다 좁으면 `landscape.jpg`, 768px 이상이면 `nightview.jpg` (`<picture>`)
 - 사진 높이는 최대 320px
 - 사진 위 왼쪽 아래에 `민지의 작업실` 글자 겹치기 (W12 position), 글자 크기는 `clamp()`
 

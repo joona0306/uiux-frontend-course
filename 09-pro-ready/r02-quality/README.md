@@ -293,7 +293,7 @@ Day 24에서 `npm run lint`를 처음 돌렸죠. Next.js 16부터는 `next lint`
 ### 💥 일부러 틀려 보기 — Step 7. ESLint 경고 읽기
 `app/page.js`의 `<h1 ...>` **바로 아래**에 한 줄을 넣고 저장 → 터미널에서 `npm run lint`.
 ```jsx
-      <img src="/images/river.png" />
+      <img src="/images/river.jpg" />
 ```
 ```
 C:\...\pro-ready\app\page.js

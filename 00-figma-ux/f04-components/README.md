@@ -175,6 +175,18 @@ Button 인스턴스를 놓고 오른쪽 사이드바를 보세요. `variant`·`s
 ```
 Figma에서 이름을 잘 지어 두면 개발자가 그대로 옮겨요.
 
+### 🔧 바꿔보기 (선택) — 현업처럼 진짜 아이콘으로
+오늘은 쉽게 따라 하려고 아이콘을 **글자**(`+`, `♥`)로 만들었어요. 현업에서는 **벡터 아이콘**을 쓰고, 보통 아이콘 라이브러리에서 가져와요. 글자 아이콘은 글꼴에 따라 모양이 바뀌고, 코드로 옮길 때도 SVG 아이콘이 표준이에요.
+1. [lucide.dev](https://lucide.dev) 에서 `plus` 와 `heart` 를 검색해 **SVG** 로 내려받아요. (Lucide는 **ISC 라이선스**예요. 공식 라이선스 페이지 기준으로 무료로 쓸 수 있지만, **저작권·허락 문구를 함께 남겨야** 해요. 프로젝트에서는 README 맨 아래 "사용한 자료"에 `Lucide (ISC License)` 를 적어요.)
+2. SVG 파일을 `Components` 캔버스에 끌어다 놓으면 **벡터**로 들어와요. 크기는 **Scale 도구(`K`)** 로 16 × 16 까지 줄여요. 그냥 W·H만 바꾸면 선 두께(2)는 그대로라 아이콘이 굵어 보여요. 줄인 뒤 **Create component** → 이름 `icon/lucide-plus`, `icon/lucide-heart`.
+3. `plus` 는 선(벡터)이 2개예요. 아이콘 안의 벡터를 모두 선택하고 `Ctrl + E`(Flatten, 하나로 합치기) → 이름 `glyph`. 이렇게 하나로 합쳐야 다음 단계에서 색을 한 번에 바꿀 수 있어요. (메뉴 위치·단축키는 화면 버전에 따라 다를 수 있어요.)
+4. Button 인스턴스를 놓고 `showIcon` 켜기 → `icon` 에서 `icon/lucide-heart` 를 골라요. (`Preferred instances` 에 없으면 목록 아래 검색으로 찾아요.)
+5. 색이 안 바뀌죠? 벡터 아이콘은 **Fill이 아니라 Stroke**(선)로 그려져 있어요. 아이콘 안 `glyph` 를 선택해 **Stroke** 색을 `2563EB` 로 바꿔요.
+
+![벡터 아이콘 예시 — Lucide plus·heart와 하트 아이콘을 넣은 secondary 버튼](examples/images/f04-icons-vector.png)
+
+> 💡 코드에서는 Day 26 도전 과제의 `icon` prop에 같은 SVG를 넘겨요. Lucide는 React용 패키지(`lucide-react`)도 있어서 현업 React 프로젝트에서 자주 써요.
+
 ---
 
 ## 4. ProductCard 컴포넌트와 오버라이드
@@ -200,7 +212,7 @@ Figma에서 이름을 잘 지어 두면 개발자가 그대로 옮겨요.
 ### 🎨 Figma 10. 인스턴스 오버라이드와 초기화
 1. `Components` 페이지 오른쪽 빈 곳에 Assets의 `ProductCard` 를 2번 끌어다 놓아요.
 2. 두 번째 인스턴스의 속성을 `category` `가방`, `name` `캔버스 토트백`, `price` `29,000원` 으로.
-3. 사진도 바꿔요: 인스턴스 안 `image` 를 선택 → **Fill** 의 이미지를 `docs/shared/images/tote.png` 로. (이미지 바꾸기도 오버라이드예요.)
+3. 사진도 바꿔요: 인스턴스 안 `image` 를 선택 → **Fill** 의 이미지를 `docs/shared/images/tote.jpg` 로. (이미지 바꾸기도 오버라이드예요.)
 4. 오른쪽 사이드바 인스턴스 메뉴에서 **Reset all changes** 를 눌러 보세요. 린넨 셔츠로 **되돌아가요.** `Ctrl + Z` 로 다시 토트백으로.
 
 ### 💥 일부러 틀려 보기 — 분리(Detach)하면 연결이 끊겨요
@@ -218,6 +230,25 @@ Figma에서 이름을 잘 지어 두면 개발자가 그대로 옮겨요.
 
 ### 도전 과제
 `exercises/challenge.md` — `filter-btn`(카테고리 버튼)을 `selected` Variant가 있는 컴포넌트로 만들고 버튼 줄을 완성하기.
+
+---
+
+## 완성 모습 — 강사 완성본
+
+**실습 과제를 먼저 해 본 뒤** 펼쳐 비교하세요. 강사가 따라 하기·기본 과제를 마친 모습이에요. 숫자는 `examples/completion-criteria.md` 로 확인해요.
+
+![Button 세트 8변형 (왼쪽 위가 기본값 primary·md·false)](examples/images/f04-button-set.png)
+*Button 세트 8변형 (왼쪽 위가 기본값 primary·md·false)*
+
+![Components 페이지 — 아이콘·Button·Tag·FilterButton(도전)·ProductCard·card-sheet(기본 과제)·벡터 아이콘(선택)](examples/images/f04-components-page.png)
+*Components 페이지 — 아이콘·Button·Tag·FilterButton(도전)·ProductCard·card-sheet(기본 과제)·벡터 아이콘(선택)*
+
+![기본 과제 1 — wf-detail 의 버튼을 Button 인스턴스로](examples/images/f04-wf-detail-button.png)
+*기본 과제 1 — wf-detail 의 버튼을 Button 인스턴스로*
+
+> 🎨 강사 팀의 Figma 파일 **"MY SHOP 완성본 — F01~F07 (강사 예시)"** 에서 직접 열어 볼 수도 있어요(링크는 강사가 알려 줘요). F07까지 끝난 모습이라 오늘 단원보다 **뒤에서 바뀐 부분**(변수 연결 등)이 보일 수 있어요.
+
+> 🧭 **오늘 단원을 다 못 끝냈나요?** 다음 시간(F05)에 뒤처지지 않도록 강사에게 Figma 파일 **"시작 파일 — F05용 (F04까지 완성)"** 링크를 받아 이렇게 복제해요. ① 링크로 파일을 연다 ② 파일 이름 옆 메뉴에서 **Duplicate to your drafts**(내 Drafts로 복제) ③ Drafts에서 복제된 파일을 마우스 오른쪽 → **Move to project** → Education 팀 프로젝트 ④ 파일 이름을 `my-shop-design` 으로 바꾸기. (메뉴 이름은 화면 버전에 따라 다를 수 있어요. 안 되면 강사가 복제해서 공유해 줘요.) 오늘 단원은 **나중에 꼭 다시** 해 보세요.
 
 ---
 

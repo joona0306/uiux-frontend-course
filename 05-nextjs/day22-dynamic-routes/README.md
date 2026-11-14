@@ -23,7 +23,7 @@
 | Promise (프로미스) / `await` | Day 07에서 배운 "나중에 도착하는 값"과 "도착할 때까지 기다리기". Next.js의 `params`는 Promise라서 `await`로 꺼낸다 |
 | `notFound()` | "이런 페이지 없어요(404)" 화면을 보여 주고 멈추는 Next.js 함수 |
 | `next/image` (`Image`) | `<img>`를 대신하는 이미지 컴포넌트. 크기를 줄이고 필요할 때만 불러와 사이트를 빠르게 한다 |
-| `public` 폴더 | 사진 같은 파일을 넣어 두는 폴더. `public/images/cafe.png` 는 주소 `/images/cafe.png` 로 열린다 |
+| `public` 폴더 | 사진 같은 파일을 넣어 두는 폴더. `public/images/cafe.jpg` 는 주소 `/images/cafe.jpg` 로 열린다 |
 | `remotePatterns` (리모트 패턴즈) | 다른 웹사이트의 사진을 `next/image`로 쓸 때 `next.config.mjs`에 적는 **바깥 이미지 주소 허락 목록** (오늘은 참고만) |
 | `next/font` | 구글 글꼴 등을 **내 사이트 파일로 함께 배포**해 주는 기능. 글꼴이 늦게 떠서 글자가 출렁이는 일을 줄인다 |
 | 메타데이터 (Metadata) | 화면에는 안 보이지만 `<head>`에 들어가는 정보. 탭 제목(`title`), 검색 결과 설명(`description`) 등 |
@@ -53,7 +53,7 @@ Day 20 포트폴리오에서 쓴 `projects.js` 데이터를 그대로 씁니다.
   title: '동네 카페 주문 앱',
   summary: '줄 서지 않고 미리 주문하는 모바일 앱 UI',
   tags: ['모바일', 'UX 리서치'],
-  thumbnail: '/images/cafe.png',     // public/images/cafe.png 사진 (Step 6에서 복사)
+  thumbnail: '/images/cafe.jpg',     // public/images/cafe.jpg 사진 (Step 6에서 복사)
   description: '카페 대기 시간을 줄이기 위해 ...',
 }
 ```
@@ -245,23 +245,23 @@ import { notFound } from 'next/navigation';
 | 불러오기 | 필요 없음 | `import Image from 'next/image';` |
 | 크기 | 선택 | `/images/...` 같은 문자열 주소면 `width`, `height` **필수**(원본 비율을 알려 주는 용도) |
 | `alt` | 권장 | **필수** |
-| 내 사진(`public` 폴더) | `/images/cafe.png` 로 그냥 됨 | `/images/cafe.png` 로 그냥 됨. 설정 필요 없음 |
+| 내 사진(`public` 폴더) | `/images/cafe.jpg` 로 그냥 됨 | `/images/cafe.jpg` 로 그냥 됨. 설정 필요 없음 |
 
-**`public` 폴더**: 프로젝트 맨 위의 `public` 폴더에 넣은 파일은 주소 `/`부터 바로 열려요. `public/images/cafe.png` → 주소는 `/images/cafe.png` (`public`은 주소에 쓰지 않아요). `projects.js`의 `thumbnail: '/images/cafe.png'` 가 바로 이 파일을 가리켜요.
+**`public` 폴더**: 프로젝트 맨 위의 `public` 폴더에 넣은 파일은 주소 `/`부터 바로 열려요. `public/images/cafe.jpg` → 주소는 `/images/cafe.jpg` (`public`은 주소에 쓰지 않아요). `projects.js`의 `thumbnail: '/images/cafe.jpg'` 가 바로 이 파일을 가리켜요.
 
 ### ✍️ 따라 치기 — Step 6. next/image로 썸네일 넣기
-1. **사진 복사**: 프로젝트 맨 위의 `public` 폴더 안에 `images` 폴더를 만들고, 강의 자료 `docs/shared/images/` 의 `cafe.png` `travel.png` `fitness.png` 세 파일을 **복사**합니다. (사진은 타이핑 대상이 아니라서 복사해요.)
+1. **사진 복사**: 프로젝트 맨 위의 `public` 폴더 안에 `images` 폴더를 만들고, 강의 자료 `docs/shared/images/` 의 `cafe.jpg` `travel.jpg` `fitness.jpg` 세 파일을 **복사**합니다. (사진은 타이핑 대상이 아니라서 복사해요.)
    ```
    next-portfolio/
    ├─ app/
    ├─ data/
    └─ public/
       └─ images/
-         ├─ cafe.png
-         ├─ fitness.png
-         └─ travel.png
+         ├─ cafe.jpg
+         ├─ fitness.jpg
+         └─ travel.jpg
    ```
-2. 브라우저 주소창에 `localhost:3000/images/cafe.png` 를 쳐 보세요. 카페 그림만 덩그러니 보이면 파일 위치가 맞은 거예요.
+2. 브라우저 주소창에 `localhost:3000/images/cafe.jpg` 를 쳐 보세요. 카페 그림만 덩그러니 보이면 파일 위치가 맞은 거예요.
 3. `[slug]/page.js` 맨 위 import 들 아래에 추가.
 ```jsx
 import Image from 'next/image';
@@ -279,13 +279,13 @@ import Image from 'next/image';
 ### 🔍 결과 확인 — 일부러 난 오류 읽기
 저장하고 `/projects/cafe-app` 을 열면 **빨간 오류 창**(`Runtime Error`)이 떠요. 이번 오류는 일부러 겪어 보는 거예요.
 ```
-Image with src "/images/cafe.png" is missing required "width" property.
+Image with src "/images/cafe.jpg" is missing required "width" property.
 ```
-- `Image with src "/images/cafe.png"` → "`src`가 `/images/cafe.png` 인 `Image`에서 났어요"
+- `Image with src "/images/cafe.jpg"` → "`src`가 `/images/cafe.jpg` 인 `Image`에서 났어요"
 - `is missing required "width" property` → "꼭 필요한(required) `width` 속성(property)이 빠졌어요(missing)"
-- 오류 창 가운데에 `app\projects\[slug]\page.js` 와 `<Image` 줄이 표시돼서 **어디서** 났는지도 알려 줘요. (터미널에도 `⨯ Error: Image with src "/images/cafe.png" is missing required "width" property.` 가 찍혀요.)
+- 오류 창 가운데에 `app\projects\[slug]\page.js` 와 `<Image` 줄이 표시돼서 **어디서** 났는지도 알려 줘요. (터미널에도 `⨯ Error: Image with src "/images/cafe.jpg" is missing required "width" property.` 가 찍혀요.)
 
-`Image`는 사진을 받기 **전에** 자리를 먼저 잡아 두려고 해요. 그래야 사진이 늦게 와도 글자가 밀려나지 않으니까요. 그런데 `/images/cafe.png` 같은 **문자열 주소**만 받으면 사진의 가로·세로 비율을 미리 알 수 없어서, 우리에게 직접 알려 달라고 하는 거예요.
+`Image`는 사진을 받기 **전에** 자리를 먼저 잡아 두려고 해요. 그래야 사진이 늦게 와도 글자가 밀려나지 않으니까요. 그런데 `/images/cafe.jpg` 같은 **문자열 주소**만 받으면 사진의 가로·세로 비율을 미리 알 수 없어서, 우리에게 직접 알려 달라고 하는 거예요.
 
 ### ✍️ 따라 치기 — Step 7. 사진 크기 알려 주기
 Step 6에서 넣은 `<Image` 안, `alt={project.title}` **바로 아래**에 두 줄을 추가합니다.
@@ -310,7 +310,7 @@ Step 6에서 넣은 `<Image` 안, `alt={project.title}` **바로 아래**에 두
 ### 한 줄씩 뜯어보기
 | 코드 | 뜻 |
 |---|---|
-| `src={project.thumbnail}` | `'/images/cafe.png'` → `public/images/cafe.png` 파일 |
+| `src={project.thumbnail}` | `'/images/cafe.jpg'` → `public/images/cafe.jpg` 파일 |
 | `width={600} height={400}` | 원본이 600×400이라는 정보(비율 3:2). 실제 보이는 크기는 `className`의 `w-full`이 정해요 |
 | `width`만 넣고 `height`를 빼면 | 이번엔 `... is missing required "height" property.` 오류. **둘 다** 넣어야 해요 |
 
@@ -548,7 +548,7 @@ export function generateStaticParams() {
 | 상세 페이지 제목이 텅 빔 + 터미널에 ``Route "/projects/[slug]" used `params.slug`. `params` is a Promise and must be unwrapped with `await` ...`` | `await params` 대신 `params`를 바로 씀 | `const { slug } = await params;` 그리고 함수 앞에 `async` |
 | `Cannot read properties of undefined (reading 'title')` | 없는 slug라서 `find` 결과가 `undefined` | `if (!project) { notFound(); }` |
 | 카드를 누르면 404 | 폴더 이름이 `[slug]`가 아님(`slug`, `(slug)`, `{slug}`), 또는 `projects` 폴더 밖에 만듦 | `app/projects/[slug]/page.js` 위치·이름 확인 |
-| `Image with src "/images/cafe.png" is missing required "width" property.` (`"height"`일 수도) | `Image`에 `width`(또는 `height`)를 빠뜨림 | Step 7. 둘 다 숫자로 넣기 (`width={600} height={400}`) |
+| `Image with src "/images/cafe.jpg" is missing required "width" property.` (`"height"`일 수도) | `Image`에 `width`(또는 `height`)를 빠뜨림 | Step 7. 둘 다 숫자로 넣기 (`width={600} height={400}`) |
 | 콘솔에 `Image is missing required "alt" property.` | `Image`에 `alt`가 없음 | `alt={project.title}` 처럼 사진 설명 넣기 |
 | 탭 제목이 `About \| ...` 이 아니라 그냥 `About` | `layout.js`의 `title`이 아직 문자열 | Step 10의 `{ default, template }` 모양으로 |
 
@@ -556,7 +556,7 @@ export function generateStaticParams() {
 - [ ] `[slug]` 폴더 하나가 여러 주소를 맡는 이유를 설명할 수 있다
 - [ ] `const { slug } = await params;` 에서 `await`가 왜 필요한지 말할 수 있다
 - [ ] 없는 slug에서 `notFound()`로 404를 보여 줄 수 있다
-- [ ] `public/images/cafe.png` 사진을 `src="/images/cafe.png"` 로 쓰고, `width`·`height`를 꼭 넣는다 (다른 웹사이트 사진은 `remotePatterns` 허락이 따로 필요하다)
+- [ ] `public/images/cafe.jpg` 사진을 `src="/images/cafe.jpg"` 로 쓰고, `width`·`height`를 꼭 넣는다 (다른 웹사이트 사진은 `remotePatterns` 허락이 따로 필요하다)
 - [ ] `title.template`의 `%s` 자리에 무엇이 들어가는지 안다
 
 ---

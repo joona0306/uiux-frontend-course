@@ -532,7 +532,7 @@ Route (app)
 | 모든 상세 페이지가 404 | `item.id === id` (글자 vs 숫자) | `Number(id)` |
 | 검색해도 늘 `전체 8개 상품` + 터미널에 `searchParams` is a Promise … 오류 | `await searchParams` 를 안 함 | `const { q = '' } = await searchParams;` |
 | 검색해도 늘 `전체 8개 상품` (오류 없음) | 입력창에 `name` 이 없거나 `name` 과 꺼내는 이름이 다름 | `name="q"` ↔ `const { q }` |
-| `Image with src "/images/denim.png" is missing required "width" property.` | 상세 `Image` 에 크기 없음 | `width={400} height={300}` |
+| `Image with src "/images/denim.jpg" is missing required "width" property.` | 상세 `Image` 에 크기 없음 | `width={400} height={300}` |
 | 상세 탭 제목이 `와이드 데님` 만 (뒤가 없음) | `layout.js` 의 `title` 이 아직 글자 | Step 3 ①의 `{ default, template }` |
 | `Module not found: Can't resolve '@/components/Searchform'` | import 이름 대소문자 | 파일 이름과 똑같이 `SearchForm` |
 | 카드 글자에 파란 밑줄 | `<Link>` 기본 모양 | Step 2 ①의 `.card-link` |

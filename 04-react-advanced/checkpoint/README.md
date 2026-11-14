@@ -47,7 +47,7 @@ npm install
 npm run dev
 ```
 
-4. 첫 화면 비우기: `src/App.jsx` 를 먼저 비우고 저장 → `src/App.css` 삭제. `src/index.css` 는 `examples/src/index.css` 를 통째로 복사해 붙여 넣기. `src/components`, `src/data` 폴더를 만들고 `docs/shared/projects.js` 를 `src/data/` 에 **그대로** 복사, `public/images/` 에 `docs/shared/images/` 의 `cafe.png` `travel.png` `fitness.png` 복사.
+4. 첫 화면 비우기: `src/App.jsx` 를 먼저 비우고 저장 → `src/App.css` 삭제. `src/index.css` 는 `examples/src/index.css` 를 통째로 복사해 붙여 넣기. `src/components`, `src/data` 폴더를 만들고 `docs/shared/projects.js` 를 `src/data/` 에 **그대로** 복사, `public/images/` 에 `docs/shared/images/` 의 `cafe.jpg` `travel.jpg` `fitness.jpg` 복사.
 
 ## 오늘 진행 순서
 

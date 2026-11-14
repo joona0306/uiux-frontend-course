@@ -32,7 +32,7 @@
 1. VS Code로 `next-portfolio` 폴더를 열고(**File → Open Folder…**) 터미널에서 `npm run dev`.
 2. GitHub에 `next-portfolio`가 올라가 있는지 확인해요. (Day 21 "오늘 작업 커밋하기"에서 `git push -u origin main`까지 했어야 해요. 아직이면 지금 Day 21 README 맨 아래를 먼저 하세요.)
 3. Day 20 포트폴리오(React + Vite) 프로젝트 폴더 `my-portfolio`가 어디 있는지 확인해 두세요. 3장에서 옮겨 와요. (오늘 작업하는 Next.js 프로젝트는 이름이 다른 `next-portfolio`예요. 두 폴더를 헷갈리지 마세요.)
-4. `next-portfolio/public/images/` 에 Day 22에서 복사한 `cafe.png` `travel.png` `fitness.png` 가 있는지 확인하고, 강의 자료 `docs/shared/images/profile-1.png`(프로필 사진)도 같은 폴더에 **복사**해 두세요. 4장 "일부러 틀려 보기"에서 써요.
+4. `next-portfolio/public/images/` 에 Day 22에서 복사한 `cafe.jpg` `travel.jpg` `fitness.jpg` 가 있는지 확인하고, 강의 자료 `docs/shared/images/profile-1.jpg`(프로필 사진)도 같은 폴더에 **복사**해 두세요. 4장 "일부러 틀려 보기"에서 써요.
 
 ---
 
@@ -299,7 +299,7 @@ export default function NotFound() {
 - [ ] `useParams()`를 쓰던 곳은 `page.js`의 `await params`로 (함수에 `async`)
 - [ ] "프로젝트를 찾을 수 없어요" JSX를 돌려주던 곳은 `notFound();` 한 줄로
 - [ ] `<img>`는 `<Image>`로: `import Image from 'next/image';` 그리고 `width={600} height={400}`(projects.js 사진의 원본 크기) 추가. 사진이 `public/images/` 안의 내 파일(`/images/...`)이면 `next.config.mjs`에 따로 설정할 것은 없어요 (다른 웹사이트 사진만 `remotePatterns` 허락이 필요 — Day 22 참고 상자)
-- [ ] 프로젝트 사진 3장(`cafe.png` `travel.png` `fitness.png`)은 Day 22에 이미 `next-portfolio/public/images/`에 넣었어요. Day 20에서 **내가 따로 추가한** 그림이 있을 때만 그 파일을 `next-portfolio/public/images/`로 복사 (Vite가 만든 `favicon.svg`·`icons.svg`는 옮기지 않아도 돼요)
+- [ ] 프로젝트 사진 3장(`cafe.jpg` `travel.jpg` `fitness.jpg`)은 Day 22에 이미 `next-portfolio/public/images/`에 넣었어요. Day 20에서 **내가 따로 추가한** 그림이 있을 때만 그 파일을 `next-portfolio/public/images/`로 복사 (Vite가 만든 `favicon.svg`·`icons.svg`는 옮기지 않아도 돼요)
 
 > 💡 Day 20을 CSS Modules(Day 18)로 꾸몄다면 `*.module.css` 파일을 컴포넌트 옆에 그대로 복사하고 `import styles from './ProjectCard.module.css';` 처럼 쓰면 Next.js에서도 똑같이 동작해요.
 
@@ -338,7 +338,7 @@ npm run lint
 ### 💥 일부러 틀려 보기 — 린트 경고 읽기
 `app/about/page.js`의 `return (` 안, `<h1>` 위에 아래 한 줄을 넣고 `npm run lint`를 실행해 보세요.
 ```jsx
-      <img src="/images/profile-1.png" alt="프로필 사진" />
+      <img src="/images/profile-1.jpg" alt="프로필 사진" />
 ```
 ```
 C:\...\next-portfolio\app\about\page.js

@@ -36,7 +36,7 @@
 
 0. 강사가 나눠 준 강의 자료 폴더를 열어 두세요. 오늘 자료는 `00-web/w07-css-text/` 안에 있어요. `examples/`(완성본), `exercises/`(실습 파일)를 수업 중에 씁니다.
 1. 바탕화면(또는 수업 폴더)에 `web-w07` 폴더를 새로 만듭니다. 따라 치기는 **여기에서 직접** 합니다.
-2. `web-w07` 안에 `images` 폴더를 만들고, 강의 자료의 `docs/shared/images/shirt.png` 를 복사해 넣습니다. (`00-web/w07-css-text/examples/images/` 에 있는 것을 복사해도 같아요.)
+2. `web-w07` 안에 `images` 폴더를 만들고, 강의 자료의 `docs/shared/images/shirt.jpg` 를 복사해 넣습니다. (`00-web/w07-css-text/examples/images/` 에 있는 것을 복사해도 같아요.)
 3. VS Code 메뉴 **File → Open Folder…** 로 `web-w07` 폴더를 엽니다.
 4. 왼쪽 탐색기에서 **새 파일** 아이콘을 눌러 `index.html`, `style.css` 두 파일을 만듭니다.
 
@@ -45,7 +45,7 @@ web-w07/
 ├─ index.html
 ├─ style.css
 └─ images/
-   └─ shirt.png
+   └─ shirt.jpg
 ```
 
 5. `index.html` 에 아래를 직접 쳐 주세요. 오늘은 HTML보다 CSS가 주인공이라, HTML은 한 번에 치고 시작해요. (`!` + Tab으로 뼈대를 만들었다면 `lang="en"`을 `"ko"`로 바꾸고 `<head>` 안과 `<body>` 안을 아래처럼 채우세요.)
@@ -70,7 +70,7 @@ web-w07/
   </header>
 
   <main>
-    <img class="product-image" src="images/shirt.png" alt="린넨 셔츠">
+    <img class="product-image" src="images/shirt.jpg" alt="린넨 셔츠">
     <p class="collection">SUMMER COLLECTION</p>
     <span class="product-category">상의</span>
     <h2 class="product-name">린넨 셔츠</h2>

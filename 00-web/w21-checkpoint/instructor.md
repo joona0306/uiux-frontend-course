@@ -80,7 +80,7 @@ p.price { color: green; }
 ## C. 실기 (40점, 30분)
 
 **과제**: 아래 조건으로 "매장 안내" 구역 하나를 만들어 `store.html` + `store.css` 로 제출.
-- 제목 1개(h2), 매장 카드 3개(그림 `docs/shared/images/` 의 `cafe.png`·`market.png`·`gallery.png`, 매장 이름, 주소 한 줄)
+- 제목 1개(h2), 매장 카드 3개(그림 `docs/shared/images/` 의 `cafe.jpg`·`market.jpg`·`gallery.jpg`, 매장 이름, 주소 한 줄)
 - 모바일 1열, 768px 이상 3열
 - 색·간격은 CSS 변수(토큰)로
 - 카드에 마우스를 올리면 그림자가 부드럽게 진해지고, 동작 줄이기에서는 끄기

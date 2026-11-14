@@ -54,7 +54,7 @@ next-course/
 | 사이트 안 이동 | `import Link from 'next/link';` → `<Link href="/about">` | `<Link to="/about">` | |
 | 상세 페이지 | `app/projects/[slug]/page.js` + `const { slug } = await params;` | `:slug` + `useParams()` | |
 | 없는 데이터 | `notFound();` → `app/not-found.js` | "찾을 수 없어요" JSX를 return | |
-| 사진 | `<Image src="/images/cafe.png" alt="..." width={600} height={400} />` | `<img>` | |
+| 사진 | `<Image src="/images/cafe.jpg" alt="..." width={600} height={400} />` | `<img>` | |
 | 탭 제목 | `export const metadata = { title: 'About' };` | `index.html` 의 `<title>` | |
 | 데이터 읽기 | 서버 컴포넌트에서 `await` (파일 읽기도 OK) | `useEffect` + `fetch` + 로딩 state | |
 | 클릭·입력 | 그 파일 맨 위에 `'use client';` | 모든 컴포넌트가 원래 브라우저에서 | |
@@ -129,14 +129,14 @@ console.log('B');
 
 ### 🤔 예상해 보기 — 문제 6. Image 크기
 ```jsx
-<Image src="/images/cafe.png" alt="카페 앱" className="w-full" />
+<Image src="/images/cafe.jpg" alt="카페 앱" className="w-full" />
 ```
 저장하면?
 
 <details>
 <summary>정답 보기</summary>
 
-오류: `Image with src "/images/cafe.png" is missing required "width" property.` 문자열 주소면 사진 비율을 미리 알 수 없어 `width={600} height={400}` 를 **둘 다** 알려 줘야 해요. 실제 보이는 크기는 `className` 이 정해요. (Day 22 Step 6·7)
+오류: `Image with src "/images/cafe.jpg" is missing required "width" property.` 문자열 주소면 사진 비율을 미리 알 수 없어 `width={600} height={400}` 를 **둘 다** 알려 줘야 해요. 실제 보이는 크기는 `className` 이 정해요. (Day 22 Step 6·7)
 </details>
 
 ### 🤔 예상해 보기 — 문제 7. 탭 제목
@@ -214,7 +214,7 @@ npx create-next-app@latest next-review --js --tailwind --eslint --app --no-src-d
 @import "tailwindcss";
 ```
 
-④ 재료 복사: 프로젝트 맨 위에 `data` 폴더 → `docs/shared/projects.js` 를 **그대로** 복사. `public` 안에 `images` 폴더 → `docs/shared/images/` 의 `cafe.png` `travel.png` `fitness.png` 복사. 프로젝트 맨 위에 `components` 폴더 만들기.
+④ 재료 복사: 프로젝트 맨 위에 `data` 폴더 → `docs/shared/projects.js` 를 **그대로** 복사. `public` 안에 `images` 폴더 → `docs/shared/images/` 의 `cafe.jpg` `travel.jpg` `fitness.jpg` 복사. 프로젝트 맨 위에 `components` 폴더 만들기.
 
 ### 🔍 결과 확인
 아직 `npm run dev` 는 켜지 않아요. 탐색기에 `app/` `components/` `data/projects.js` `public/images/` 3장이 보이면 OK.

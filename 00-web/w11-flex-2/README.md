@@ -38,7 +38,7 @@
 2. VS Code 메뉴 **File → Open Folder…** 로 `web-w11` 폴더를 엽니다.
 3. 왼쪽 탐색기에서 **새 파일** 아이콘을 눌러 `index.html`, `style.css`, `shop.html`, `shop.css` 네 파일을 만듭니다.
 4. **새 폴더** 아이콘을 눌러 `images` 폴더를 만듭니다.
-5. 윈도우 파일 탐색기(Mac은 Finder)로 강의 자료의 `docs/shared/images/` 를 열고, 상품 그림 **8장**(`shirt.png` `knit.png` `denim.png` `chino.png` `sneakers.png` `loafer.png` `crossbag.png` `tote.png`)을 VS Code의 `images` 폴더 위로 끌어다 놓습니다. (같은 그림이 `00-web/w11-flex-2/examples/images/` 에도 있어요.)
+5. 윈도우 파일 탐색기(Mac은 Finder)로 강의 자료의 `docs/shared/images/` 를 열고, 상품 그림 **8장**(`shirt.jpg` `knit.jpg` `denim.jpg` `chino.jpg` `sneakers.jpg` `loafer.jpg` `crossbag.jpg` `tote.jpg`)을 VS Code의 `images` 폴더 위로 끌어다 놓습니다. (같은 그림이 `00-web/w11-flex-2/examples/images/` 에도 있어요.)
 
 ```
 web-w11/
@@ -671,7 +671,7 @@ input {
 ```html
     <ul class="product-list">
       <li class="product-card">
-        <img class="product-image" src="images/shirt.png" alt="린넨 셔츠">
+        <img class="product-image" src="images/shirt.jpg" alt="린넨 셔츠">
         <div class="product-info">
           <span class="product-category">상의</span>
           <h2 class="product-name">린넨 셔츠</h2>
@@ -693,13 +693,13 @@ input {
 
 | `src` | `alt` · 이름 | 카테고리 | 가격 |
 |---|---|---|---|
-| `images/knit.png` | 오버핏 니트 | 상의 | 49,000원 |
-| `images/denim.png` | 와이드 데님 | 하의 | 59,000원 |
-| `images/chino.png` | 코튼 치노 팬츠 | 하의 | 45,000원 |
-| `images/sneakers.png` | 캔버스 스니커즈 | 신발 | 59,000원 |
-| `images/loafer.png` | 레더 로퍼 | 신발 | 89,000원 |
-| `images/crossbag.png` | 미니 크로스백 | 가방 | 35,000원 |
-| `images/tote.png` | 캔버스 토트백 | 가방 | 29,000원 |
+| `images/knit.jpg` | 오버핏 니트 | 상의 | 49,000원 |
+| `images/denim.jpg` | 와이드 데님 | 하의 | 59,000원 |
+| `images/chino.jpg` | 코튼 치노 팬츠 | 하의 | 45,000원 |
+| `images/sneakers.jpg` | 캔버스 스니커즈 | 신발 | 59,000원 |
+| `images/loafer.jpg` | 레더 로퍼 | 신발 | 89,000원 |
+| `images/crossbag.jpg` | 미니 크로스백 | 가방 | 35,000원 |
+| `images/tote.jpg` | 캔버스 토트백 | 가방 | 29,000원 |
 
 이제 `shop.css` 맨 아래에 이어서 필터와 상품 개수를 칩니다. W10과 거의 같고, **`flex-wrap: wrap;` 한 줄**이 늘었어요.
 

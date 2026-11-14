@@ -10,8 +10,8 @@ export default function HomePage() {
       {/* 고침 ③ <img> → next/image (ESLint no-img-element), alt 추가 (ESLint jsx-a11y/alt-text, Lighthouse image-alt)
           첫 화면의 큰 사진이라 미루지 않고 먼저 받아요 (Lighthouse LCP request discovery) */}
       <Image
-        src="/images/market.png"
-        alt="공원에 천막을 친 플리마켓 풍경"
+        src="/images/market.jpg"
+        alt="천막 아래 가방과 인형을 파는 플리마켓"
         width={800}
         height={450}
         loading="eager"

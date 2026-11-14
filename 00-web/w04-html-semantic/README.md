@@ -35,14 +35,14 @@
 
 0. 강의 자료의 `00-web/w04-html-semantic/` 안에 `examples/`(완성본), `exercises/`(실습 파일)가 있어요.
 1. 바탕화면(또는 수업 폴더)에 **`web-w04`** 폴더를 만들고, 그 안에 **`images`** 폴더를 만듭니다.
-2. 강의 자료의 `00-web/w04-html-semantic/examples/images/` 에서 **`shirt.png`, `knit.png`, `denim.png`, `sneakers.png`** 네 개를 복사해 내 `web-w04/images/` 에 붙여 넣습니다.
+2. 강의 자료의 `00-web/w04-html-semantic/examples/images/` 에서 **`shirt.jpg`, `knit.jpg`, `denim.jpg`, `sneakers.jpg`** 네 개를 복사해 내 `web-w04/images/` 에 붙여 넣습니다.
 3. VS Code **File → Open Folder…** 로 `web-w04` 를 열고, **New File…** 로 `index.html` 을 만듭니다.
 4. 문서 뼈대를 쓰고(`!` + `Tab` 후 `lang="ko"` 로), `<title>` 은 `MY SHOP` 으로 정합니다.
 
 ```
 web-w04/
 ├─ images/
-│  ├─ shirt.png  ├─ knit.png  ├─ denim.png  └─ sneakers.png
+│  ├─ shirt.jpg  ├─ knit.jpg  ├─ denim.jpg  └─ sneakers.jpg
 └─ index.html
 ```
 
@@ -201,7 +201,7 @@ Step 3의 `<p class="result-count">4개 상품</p>` **바로 아래**, `</sectio
 ```html
       <ul class="product-list">
         <li class="product-card">
-          <img class="product-image" src="images/shirt.png" alt="린넨 셔츠" width="400" height="300">
+          <img class="product-image" src="images/shirt.jpg" alt="린넨 셔츠" width="400" height="300">
           <div class="product-info">
             <span class="product-category">상의</span>
             <h3 class="product-name">린넨 셔츠</h3>
@@ -229,9 +229,9 @@ Step 3의 `<p class="result-count">4개 상품</p>` **바로 아래**, `</sectio
 
 | 그림 파일 | 이름 (alt와 product-name) | 종류 | 가격 |
 |---|---|---|---|
-| `images/knit.png` | 오버핏 니트 | 상의 | 49,000원 |
-| `images/denim.png` | 와이드 데님 | 하의 | 59,000원 |
-| `images/sneakers.png` | 캔버스 스니커즈 | 신발 | 59,000원 |
+| `images/knit.jpg` | 오버핏 니트 | 상의 | 49,000원 |
+| `images/denim.jpg` | 와이드 데님 | 하의 | 59,000원 |
+| `images/sneakers.jpg` | 캔버스 스니커즈 | 신발 | 59,000원 |
 
 > 💡 첫 카드를 복사해서 고치고 싶겠지만, 오늘은 **두 번째 카드까지는 직접** 쳐 보세요. 손이 구조를 기억해요.
 > ⏱️ 시간이 부족하면 **카드 두 장**(셔츠·니트)까지만 해도 괜찮아요. 그때는 `4개 상품` 을 `2개 상품` 으로 고쳐 두세요. 나머지는 `examples/` 완성본에 있어요.
@@ -405,7 +405,7 @@ Error: An “img” element must have an “alt” attribute, except under certa
 
 ### 도전 과제 — 상품 상세 페이지를 시맨틱 태그로 설계하기
 `exercises/challenge.html` 의 안내를 읽고 **새 파일** `product-detail.html` 을 만들어 보세요. (힌트만 있어요!)
-- 상품은 **레더 로퍼, 신발, 89,000원**, 그림은 `images/loafer.png` 예요.
+- 상품은 **레더 로퍼, 신발, 89,000원**, 그림은 `images/loafer.jpg` 예요.
 - 머리글과 메뉴는 오늘 만든 것과 같은 모양으로.
 - 본문에는 상품 정보 `section`, 고객 후기 `article` 두 개(후기 하나하나가 따로 읽어도 되는 글).
 - "함께 보면 좋은 상품"(미니 크로스백, 캔버스 토트백)은 어디에 넣을까요? 곁들이는 정보예요.

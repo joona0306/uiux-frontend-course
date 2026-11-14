@@ -6,7 +6,7 @@ function App() {
     <div className="box">
       <h1>안녕, React!</h1>
       <p>오늘은 JSX를 배워요.</p>
-      <img src="/images/landscape.png" alt="풍경 사진" />
+      <img src="/images/landscape.jpg" alt="풍경 사진" />
     </div>
   );
 }

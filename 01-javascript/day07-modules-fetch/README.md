@@ -53,7 +53,7 @@ js-day07/
 └─ images/        ← 폴더째 복사 (상품 사진 8장)
 ```
 
-> 📁 `products.json`의 `"image": "images/shirt.png"`는 Day 05처럼 **`index.html` 위치 기준** 상대 경로예요(`products.json` 위치 기준이 아니에요). `images` 폴더는 `index.html` 바로 옆에 두세요.
+> 📁 `products.json`의 `"image": "images/shirt.jpg"`는 Day 05처럼 **`index.html` 위치 기준** 상대 경로예요(`products.json` 위치 기준이 아니에요). `images` 폴더는 `index.html` 바로 옆에 두세요.
 
 ---
 
@@ -496,7 +496,7 @@ JS 배열에서는 괜찮던 마지막 쉼표가 JSON에서는 오류예요. 쉼
 | 콘솔에 배열 대신 `Promise {<pending>}` | `await`를 빼먹음 | `await fetch(...)`, `await response.json()` |
 | `Uncaught SyntaxError: Unexpected reserved word` (**다른 출력도 전부 사라짐**) | `async`가 없는 함수 안에서 `await` 사용 (모듈에서는 이렇게 나와요) | 함수 앞에 `async` |
 | `.../product.json` `404 (Not Found)` + 우리가 던진 `Error: ...404` | `fetch` 주소의 파일 이름 오타 | 파일 이름 확인 |
-| `GET .../images/shirt.png 404 (Not Found)` (카드는 나오는데 사진 자리에 상품 이름 글자만 보임) | `images` 폴더를 안 복사했거나 `index.html`과 다른 폴더에 둠, 또는 이름 철자가 다름 | `images` 폴더를 `index.html` 바로 옆에, 이름은 `images` 그대로 |
+| `GET .../images/shirt.jpg 404 (Not Found)` (카드는 나오는데 사진 자리에 상품 이름 글자만 보임) | `images` 폴더를 안 복사했거나 `index.html`과 다른 폴더에 둠, 또는 이름 철자가 다름 | `images` 폴더를 `index.html` 바로 옆에, 이름은 `images` 그대로 |
 | `SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid JSON` | 404 안내 HTML을 JSON으로 읽으려 함 (`ok` 확인 없음) | `if (!response.ok)` 먼저 확인 |
 | `SyntaxError: Expected double-quoted property name in JSON ...` / `Unexpected token ']' ... is not valid JSON` | JSON 규칙 위반 (작은따옴표, 마지막 쉼표 등) | 큰따옴표, 마지막 쉼표 지우기 |
 | `SyntaxError: Expected ',' or ']' after array element in JSON at position ...` | JSON 배열에서 항목 사이 **쉼표를 빼먹음** (`} {`) | 항목 사이에 `,` |

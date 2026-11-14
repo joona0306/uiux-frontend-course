@@ -34,7 +34,7 @@
 1. `my-shop-design` 파일(Education 팀)을 엽니다.
 2. **Pages** 옆 **+** → 새 페이지 `Prototype`.
 3. `Screens` 페이지에서 `list-mobile` 과 `detail-mobile`(F06 기본 과제)을 복사해 `Prototype` 페이지에 붙여 넣고, 이름을 `proto-list`, `proto-detail` 로 바꿉니다. (`detail-mobile` 이 없으면 `examples/completion-criteria.md` 의 상세 화면 표대로 먼저 만들어요.)
-4. 장바구니 화면 `proto-cart` 를 만들어요: F03 `wf-cart` 를 복사해 와서, 회색 상자를 실제 부품으로 바꿔요 — 배경 `color/background`, 상품 줄 2개(사진 64 × 64 `shirt.png`·`tote.png`, 이름·가격), 합계 줄 `68,000원`, 맨 아래 `Button`(primary · md · `주문하기` · W Fill · min height 44).
+4. 장바구니 화면 `proto-cart` 를 만들어요: F03 `wf-cart` 를 복사해 와서, 회색 상자를 실제 부품으로 바꿔요 — 배경 `color/background`, 상품 줄 2개(사진 64 × 64 `shirt.jpg`·`tote.jpg`, 이름·가격), 합계 줄 `68,000원`, 맨 아래 `Button`(primary · md · `주문하기` · W Fill · min height 44).
 5. 세 프레임을 왼쪽부터 `proto-list` → `proto-detail` → `proto-cart` 순서로 나란히 둡니다.
 
 > 💡 원본(`Screens`)이 아니라 **복사본**에 연결해요. 연결선이 많아져도 원본 화면은 깨끗하게 남아요.
@@ -191,6 +191,28 @@ Smart animate는 **이름(과 레이어 구조)이 같은 레이어**를 짝지�
 
 ---
 
+## 6. 팀에 넘기기 — 댓글·주석·Ready for dev
+
+현업에서는 시안을 메신저로 "다 됐어요" 하고 끝내지 않아요. **Figma 파일 안에** 의견과 설명을 남기고, 개발해도 되는 화면에 **표시**를 해요. 프로젝트 1·2에서 자주 쓰는 방법이라 오늘 한 번씩 해 봐요. (아래 플랜·좌석 조건은 2026-11 Figma 공식 도움말 기준이에요.)
+
+| 기능 | 무엇에 쓰나 | 우리 플랜 | 여는 방법 |
+|---|---|---|---|
+| 댓글 (Comments) | 시안 위 특정 위치에 의견 남기기·답하기 | 모든 플랜 | 도구 막대 **Comment** 또는 `C` |
+| 주석 (Annotations) | 레이어에 개발용 설명 붙이기 (예: "min height 44, 누르면 알림") | Education 가능, **Full 좌석 + 편집 권한** 필요 | 도구 막대 **Annotation** 또는 `Shift + T` |
+| Ready for dev | "이 화면은 개발해도 돼요" 표시. 개발자는 Dev Mode 왼쪽 **Ready for dev** 목록에서 모아 봐요 | Education 가능, Full 또는 Dev 좌석 | 프레임·섹션 선택 → 이름표 옆 **Mark as ready for dev** |
+
+### 🎨 Figma 8. 댓글 하나, 주석 둘, 표시 하나
+1. 7단계에서 짝꿍에게 받은 프로토타입 링크(또는 짝꿍 파일)를 열고 `C` 를 눌러, 짝꿍의 `proto-detail` 에서 헷갈렸던 곳을 클릭해 댓글을 하나 남겨요. 예: "뒤로 가기 글자가 작아 보여요 — U2도 여기서 머뭇거림". (테스트 기록처럼 **근거**를 붙이면 좋은 댓글이에요.)
+2. 내 파일 `Screens` 의 `detail-mobile` 에서 `back-bar` 를 선택 → `Shift + T` → `누르는 영역 min height 44. 누르면 이전 화면(Back).` 라고 적어요.
+3. 같은 화면의 `장바구니 담기` 버튼에도 주석: `W Fill container · min height 44. 누르면 담기 알림이 아래 가운데에 뜸.`
+4. `list-mobile` 프레임을 선택하고 이름표 옆 **Mark as ready for dev** 를 눌러요. `Shift + D` 로 Dev Mode를 켜서 왼쪽 **Ready for dev** 목록에 보이는지 확인해요.
+
+> 💡 표시한 화면을 나중에 고치면 Dev Mode에서 "바뀜(Changed)" 상태로 보여요(공식 도움말). 개발자가 고친 걸 놓치지 않게 해 주는 장치예요.
+>
+> 💡 **팀 라이브러리 게시**(Assets → Libraries 아이콘 → Publish)도 Education 플랜에서 돼요. 컴포넌트를 다른 파일에서 가져다 쓰게 해 주는 기능인데, 우리 팀 프로젝트는 **팀 Figma 파일 하나** 안에서 컴포넌트를 함께 쓰니 게시하지 않아도 돼요(Day 26에서도 게시는 하지 않아요). 회사에서는 디자인 시스템 파일을 게시해 여러 서비스 파일이 함께 써요.
+
+---
+
 ## 실습 과제
 
 ### 기본 과제
@@ -198,6 +220,19 @@ Smart animate는 **이름(과 레이어 구조)이 같은 레이어**를 짝지�
 
 ### 도전 과제
 `exercises/challenge.md` — 장바구니의 상품 수량 `−` `+` 를 Variables와 **Set variable** 액션으로 실제로 바뀌게 만들기.
+
+---
+
+## 완성 모습 — 강사 완성본
+
+**실습 과제를 먼저 해 본 뒤** 펼쳐 비교하세요. 강사가 따라 하기·기본 과제를 마친 모습이에요. 숫자는 `examples/completion-criteria.md` 로 확인해요.
+
+![proto-list · proto-detail · proto-cart · toast-added (장바구니의 − 1 + 는 도전 과제). 연결선은 Figma의 Prototype 탭에서 보여요](examples/images/f07-prototype-page.png)
+*proto-list · proto-detail · proto-cart · toast-added (장바구니의 − 1 + 는 도전 과제). 연결선은 Figma의 Prototype 탭에서 보여요*
+
+> 🎨 강사 팀의 Figma 파일 **"MY SHOP 완성본 — F01~F07 (강사 예시)"** 에서 직접 열어 볼 수도 있어요(링크는 강사가 알려 줘요). F07까지 끝난 모습이라 오늘 단원보다 **뒤에서 바뀐 부분**(변수 연결 등)이 보일 수 있어요.
+
+> 🧭 F08은 F06의 `list-mobile` 화면을 써요. F07을 다 못 끝냈어도 강사에게 **"시작 파일 — F07용 (F06까지 완성)"** 을 받아 위와 같은 방법으로 복제하면 F08을 할 수 있어요.
 
 ---
 
@@ -219,6 +254,7 @@ Smart animate는 **이름(과 레이어 구조)이 같은 레이어**를 짝지�
 - [ ] 목록이 세로로 스크롤된다
 - [ ] 프로토타입 링크를 공유했다
 - [ ] 5명 사용성 테스트 기록과 문제 목록이 있고, 1개를 고쳤다
+- [ ] 짝꿍 파일에 근거 있는 댓글 1개, 내 파일에 주석 2개, `list-mobile` 에 Ready for dev 표시를 했다
 
 ## 다음 시간 예고
 F08에서는 **AI 도구**를 디자인 작업에 써 봐요. 리서치 질문지 초안, 카피 문구, 화면 피드백, Figma 안의 AI 기능, 이미지 생성까지요. 단, 규칙이 있어요: **무엇을 맡겼고 무엇을 내가 확인했는지** 기록하고, 저작권·초상권·개인정보를 지킵니다. 오늘 테스트 기록표는 F08에서 AI에게 요약을 맡겨 보고 **내가 검증하는** 재료로 써요.

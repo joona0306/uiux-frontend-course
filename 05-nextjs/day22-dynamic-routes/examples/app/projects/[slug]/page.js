@@ -5,7 +5,7 @@ import { projects } from '@/data/projects';
 // ===== Step 5. 없는 slug는 404로 =====
 import { notFound } from 'next/navigation';
 // ===== Step 6. next/image로 썸네일 넣기 =====
-// 사진 파일은 public/images/ 에 있어요. 주소는 public 을 뺀 '/images/cafe.png' 처럼 써요.
+// 사진 파일은 public/images/ 에 있어요. 주소는 public 을 뺀 '/images/cafe.jpg' 처럼 써요.
 import Image from 'next/image';
 // ===== Step 7. 사진 크기 알려 주기 =====
 // 아래 <Image> 의 width={600} height={400} 이 Step 7 이에요. (사진 원본 크기 600×400)

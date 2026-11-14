@@ -22,7 +22,7 @@ body {
   border-radius: 16px; /* 배경 그림도 이 곡선을 따라 둥글게 칠해져요 */
   color: #fff;
   background-color: #111827; /* 그림을 못 불러와도 흰 글자가 보이게 */
-  background-image: url('images/landscape.png');
+  background-image: url('images/landscape.jpg');
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;

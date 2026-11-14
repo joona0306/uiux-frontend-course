@@ -6,7 +6,7 @@ function App() {
   const job = 'UI/UX 디자이너';
   const career = 2;
   const email = 'minji@example.com';
-  const imageUrl = '/images/profile-1.png';
+  const imageUrl = '/images/profile-1.jpg';
 
   return (
     <div className="profile-card">

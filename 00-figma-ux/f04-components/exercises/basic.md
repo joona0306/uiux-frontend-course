@@ -11,19 +11,19 @@
 
   | 이름 | 카테고리 | 가격 | 사진 |
   |---|---|---|---|
-  | 린넨 셔츠 | 상의 | 39,000원 | shirt.png |
-  | 오버핏 니트 | 상의 | 49,000원 | knit.png |
-  | 와이드 데님 | 하의 | 59,000원 | denim.png |
-  | 코튼 치노 팬츠 | 하의 | 45,000원 | chino.png |
-  | 캔버스 스니커즈 | 신발 | 59,000원 | sneakers.png |
-  | 레더 로퍼 | 신발 | 89,000원 | loafer.png |
-  | 미니 크로스백 | 가방 | 35,000원 | crossbag.png |
-  | 캔버스 토트백 | 가방 | 29,000원 | tote.png |
+  | 린넨 셔츠 | 상의 | 39,000원 | shirt.jpg |
+  | 오버핏 니트 | 상의 | 49,000원 | knit.jpg |
+  | 와이드 데님 | 하의 | 59,000원 | denim.jpg |
+  | 코튼 치노 팬츠 | 하의 | 45,000원 | chino.jpg |
+  | 캔버스 스니커즈 | 신발 | 59,000원 | sneakers.jpg |
+  | 레더 로퍼 | 신발 | 89,000원 | loafer.jpg |
+  | 미니 크로스백 | 가방 | 35,000원 | crossbag.jpg |
+  | 캔버스 토트백 | 가방 | 29,000원 | tote.jpg |
 
 - [ ] **할 일 3. `Tag` 컴포넌트 세트**
   `ProductCard` 안의 태그를 컴포넌트로 따로 만들어 봐요. Variant 속성 `tone`:
   - `primary`: Fill `EFF6FF`, 글자 `2563EB`
-  - `neutral`: Fill `F3F4F6`, 글자 `6B7280`
+  - `neutral`: Fill `F3F4F6`, 글자 `111827` (회색 바탕 위 회색 글자 `6B7280` 은 대비 4.39라 기준 4.5에 모자라요 — W17 Step 9와 같은 규칙)
   공통: Horizontal · Hug · Padding 4·8 · 모서리 9999 · 글자 12/16 Bold. Text 속성 `label`(기본 `상의`)도 연결하세요.
   레이어 이름: `Tag/primary`, `Tag/neutral` → Combine as variants → 속성 이름 `tone`.
 

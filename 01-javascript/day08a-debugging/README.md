@@ -230,7 +230,7 @@ Day 07에서 `catch`가 두 사람을 챙긴다고 했죠. **사용자**에게�
 ### Network 패널 보기
 1. F12 → **Network** 탭을 엽니다.
 2. **새로고침(F5)** 합니다. Network는 **열려 있는 동안의 요청만** 기록해서, 열고 나서 새로고침해야 보여요(Chrome 공식 문서).
-3. 줄마다 파일 하나예요: `index.html`, `style.css`, `main.js`, `card.js`, `utils.js`, `products.json`, `shirt.png` …
+3. 줄마다 파일 하나예요: `index.html`, `style.css`, `main.js`, `card.js`, `utils.js`, `products.json`, `shirt.jpg` …
 4. **Status** 칸이 모두 `200`(성공)인지 보세요. (`304`가 보이면 "바뀐 게 없어서 저장해 둔 것을 썼다"는 뜻이라 괜찮아요.)
 5. `products.json` 줄을 누르고 **Preview** 탭을 보면 받은 데이터가 펼쳐져 보여요. **Response** 탭은 받은 글자 그대로예요.
 

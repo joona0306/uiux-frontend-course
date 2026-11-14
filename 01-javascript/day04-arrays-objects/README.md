@@ -161,7 +161,7 @@ Figma에서 레이어를 선택하면 오른쪽 속성 패널에 `W: 400`, `H: 3
 | 상품 이름 | `name: '린넨 셔츠'` |
 | 분류 | `category: '상의'` |
 | 가격 | `price: 39000` |
-| 사진 주소 | `image: 'images/shirt.png'` |
+| 사진 주소 | `image: 'images/shirt.jpg'` |
 | 좋아요 눌렀나 | `liked: false` |
 
 배열은 **번호**로 꺼내고(`[0]`), 객체는 **이름**으로 꺼내요(`.price`).
@@ -175,7 +175,7 @@ const shirt = {
   name: '린넨 셔츠',
   category: '상의',
   price: 39000,
-  image: 'images/shirt.png',
+  image: 'images/shirt.jpg',
   liked: false
 };
 ```
@@ -245,14 +245,14 @@ console.log('바꾼 후:', shirt.liked);
 
 ```js
 const products = [
-  { id: 1, name: '린넨 셔츠', category: '상의', price: 39000, image: 'images/shirt.png', liked: false },
-  { id: 2, name: '오버핏 니트', category: '상의', price: 49000, image: 'images/knit.png', liked: false },
-  { id: 3, name: '와이드 데님', category: '하의', price: 59000, image: 'images/denim.png', liked: false },
-  { id: 4, name: '코튼 치노 팬츠', category: '하의', price: 45000, image: 'images/chino.png', liked: false },
-  { id: 5, name: '캔버스 스니커즈', category: '신발', price: 59000, image: 'images/sneakers.png', liked: false },
-  { id: 6, name: '레더 로퍼', category: '신발', price: 89000, image: 'images/loafer.png', liked: false },
-  { id: 7, name: '미니 크로스백', category: '가방', price: 35000, image: 'images/crossbag.png', liked: false },
-  { id: 8, name: '캔버스 토트백', category: '가방', price: 29000, image: 'images/tote.png', liked: false }
+  { id: 1, name: '린넨 셔츠', category: '상의', price: 39000, image: 'images/shirt.jpg', liked: false },
+  { id: 2, name: '오버핏 니트', category: '상의', price: 49000, image: 'images/knit.jpg', liked: false },
+  { id: 3, name: '와이드 데님', category: '하의', price: 59000, image: 'images/denim.jpg', liked: false },
+  { id: 4, name: '코튼 치노 팬츠', category: '하의', price: 45000, image: 'images/chino.jpg', liked: false },
+  { id: 5, name: '캔버스 스니커즈', category: '신발', price: 59000, image: 'images/sneakers.jpg', liked: false },
+  { id: 6, name: '레더 로퍼', category: '신발', price: 89000, image: 'images/loafer.jpg', liked: false },
+  { id: 7, name: '미니 크로스백', category: '가방', price: 35000, image: 'images/crossbag.jpg', liked: false },
+  { id: 8, name: '캔버스 토트백', category: '가방', price: 29000, image: 'images/tote.jpg', liked: false }
 ];
 ```
 

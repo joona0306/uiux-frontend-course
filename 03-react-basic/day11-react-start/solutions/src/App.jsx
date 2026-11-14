@@ -7,7 +7,7 @@ function App() {
   const myJob = 'UI/UX 디자이너';
   const careerYears = 2; // 계산에 쓸 숫자라 따옴표 없이
   const myEmail = 'minji@example.com';
-  const photoUrl = '/images/profile-1.png';
+  const photoUrl = '/images/profile-1.jpg';
 
   // 도전 과제 1. 관련된 정보는 객체 하나로 묶으면 한눈에 보여요.
   const cover = {

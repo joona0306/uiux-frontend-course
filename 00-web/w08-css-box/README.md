@@ -36,7 +36,7 @@
 
 0. 오늘 자료는 강의 자료 폴더의 `00-web/w08-css-box/` 안에 있어요. `examples/`(완성본), `exercises/`(실습 파일)를 수업 중에 씁니다.
 1. 바탕화면(또는 수업 폴더)에 `web-w08` 폴더를 새로 만듭니다.
-2. `web-w08` 안에 `images` 폴더를 만들고, 강의 자료의 `docs/shared/images/` 에서 `shirt.png`, `sneakers.png` 두 장을 복사해 넣습니다. (`00-web/w08-css-box/examples/images/` 에 있는 것을 복사해도 같아요.)
+2. `web-w08` 안에 `images` 폴더를 만들고, 강의 자료의 `docs/shared/images/` 에서 `shirt.jpg`, `sneakers.jpg` 두 장을 복사해 넣습니다. (`00-web/w08-css-box/examples/images/` 에 있는 것을 복사해도 같아요.)
 3. VS Code 메뉴 **File → Open Folder…** 로 `web-w08` 폴더를 엽니다.
 4. 왼쪽 탐색기에서 **새 파일** 아이콘을 눌러 `index.html`, `style.css` 두 파일을 만듭니다.
 
@@ -45,8 +45,8 @@ web-w08/
 ├─ index.html
 ├─ style.css
 └─ images/
-   ├─ shirt.png
-   └─ sneakers.png
+   ├─ shirt.jpg
+   └─ sneakers.jpg
 ```
 
 5. `index.html` 을 직접 쳐 주세요. 먼저 `<head>` 까지입니다. (W07에서 배운 웹 폰트 줄이 들어 있어요.)
@@ -79,7 +79,7 @@ web-w08/
 
 ```html
       <li class="product-card">
-        <img class="product-image" src="images/shirt.png" alt="린넨 셔츠">
+        <img class="product-image" src="images/shirt.jpg" alt="린넨 셔츠">
         <div class="product-info">
           <span class="product-category">상의</span>
           <h2 class="product-name">린넨 셔츠</h2>
@@ -92,7 +92,7 @@ web-w08/
 
 ```html
       <li class="product-card">
-        <img class="product-image" src="images/sneakers.png" alt="캔버스 스니커즈">
+        <img class="product-image" src="images/sneakers.jpg" alt="캔버스 스니커즈">
         <div class="product-info">
           <span class="product-category">신발</span>
           <h2 class="product-name">캔버스 스니커즈</h2>

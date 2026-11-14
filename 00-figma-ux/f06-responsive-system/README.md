@@ -77,10 +77,12 @@ Figma 프레임은 **너비 하나**만 보여 줘요. 그래서 각 구간의 *
 3. 안에 순서대로 만들어요. (F03 `wf-mobile` 과 **같은 순서**예요.)
    - `header`: Vertical, W **Fill container**, Gap `space/sm`, Padding `space/md`, Fill `color/surface`, 모서리 `radius/lg`
      - `header-top`: Horizontal, W Fill, Gap **Auto** — 글자 `MY SHOP`(Title) / `장바구니 0`(Body, `color/text-muted`)
-     - `search`: Horizontal, W **Fill container**, Padding `space/sm`·`space/md`, Stroke `color/border`, 모서리 `radius/md` — 글자 `상품 이름 검색`(Body, `color/text-muted`)
+     - `search`: Horizontal, W **Fill container**, Padding `space/sm`·`space/md`, Stroke `color/text-muted`, 모서리 `radius/md` — 글자 `상품 이름 검색`(Body, `color/text-muted`)
    - `filters`: Horizontal, **Wrap**, Gap `space/sm` — F04 도전 과제의 `FilterButton` 인스턴스 5개 (없으면 `Button` 인스턴스 secondary·sm 5개)
-   - `result-count`: `8개 상품` (Body, `color/text-muted`)
+   - `result-count`: `8개 상품` (Body, `color/text`)
    - `product-list`: 아래 Figma 2에서
+
+   > 💡 W17 Step 9에서 잰 대비 규칙 그대로예요. `text-muted` 는 **흰 바탕(`surface`) 위에서만** 써요(4.83). 회색 화면 바탕(`background`) 위의 `8개 상품` 은 4.39라 모자라서 `text` 로 해요. 검색창 테두리는 입력칸 기준 3:1을 넘도록 `border`(1.24) 대신 `text-muted`(4.83)로 해요. F01에서는 모양 연습이라 연한 테두리(`E5E7EB`)를 썼지만, 실제 화면 시안부터는 이 규칙을 지켜요.
 
 ### 🎨 Figma 2. Grid로 카드 목록
 1. Assets에서 `ProductCard` 인스턴스를 **8개** 끌어다 놓고, F04 기본 과제처럼 8개 상품으로 바꿔요. (F04 `card-sheet` 의 카드 8개를 복사해 와도 돼요.)
@@ -88,6 +90,7 @@ Figma 프레임은 **너비 하나**만 보여 줘요. 그래서 각 구간의 *
 3. 격자 설정에서 **열(column) 1개**, 간격(Gap) `space/md`. (Grid 설정 칸의 이름과 위치는 화면 버전에 따라 다를 수 있어요.)
 4. 8개 카드 인스턴스의 W를 모두 **Fill container** 로. F01에서 카드가 W **Fixed** 320이었죠? 반응형 화면에서는 고정 너비가 맞지 않아요. 칸 너비를 **채우게** 바꿔요.
 5. `product-list` 를 `list-mobile` 안 맨 아래로 넣고 W **Fill container**.
+6. 카드끼리 **겹쳐 보이거나 납작하게 눌려 있으면** 격자 설정에서 행(row) 높이를 **Hug**(내용만큼)로 바꾸세요. (Grid 설정 칸의 이름은 버전에 따라 다를 수 있어요.)
 
 > 💡 Grid 흐름이 잘 안 되면(메뉴에 없거나 동작이 다르면), 모바일은 **Vertical**, 태블릿·데스크톱은 **Horizontal + Wrap** 으로 만들고 카드 W를 계산해서 넣어도 돼요(F03 와이어프레임 방식). 코드에서는 어느 쪽이든 CSS Grid로 옮겨요.
 
@@ -189,6 +192,40 @@ sm = 4 + 16 + 4 + 2 = **26**, md = 8 + 20 + 8 + 2 = **38**. 둘 다 **44보다 �
 
 ### 도전 과제
 `exercises/challenge.md` — 같은 MY SHOP 목록을 **앱 화면**(iOS 기본 화면 크기)으로 만들고, 아래 탭 바의 탭을 48 이상으로 설계하기.
+
+---
+
+## 완성 모습 — 강사 완성본
+
+**실습 과제를 먼저 해 본 뒤** 펼쳐 비교하세요. 강사가 따라 하기·기본 과제를 마친 모습이에요. 숫자는 `examples/completion-criteria.md` 로 확인해요.
+
+![list-mobile (375 × 812, 위쪽만 보임 — 나머지는 프레임 밖으로 잘림)](examples/images/f06-list-mobile.png)
+*list-mobile (375 × 812, 위쪽만 보임 — 나머지는 프레임 밖으로 잘림)*
+
+![list-desktop (1280 × 900, 3열)](examples/images/f06-list-desktop.png)
+*list-desktop (1280 × 900, 3열)*
+
+![Screens 페이지 전체 — 위: mobile·tablet·desktop·list-700·detail-mobile·app-list(도전), 아래: Dark 3장](examples/images/f06-screens-all.png)
+*Screens 페이지 전체 — 위: mobile·tablet·desktop·list-700·detail-mobile·app-list(도전), 아래: Dark 3장*
+
+![Design System 페이지의 design-system — 섹션 5개](examples/images/f06-design-system.png)
+*Design System 페이지의 design-system — 섹션 5개*
+
+![기본 과제 3 — detail-mobile](examples/images/f06-detail-mobile.png)
+*기본 과제 3 — detail-mobile*
+
+<details>
+<summary>도전 과제 완성 모습 (도전 과제를 해 본 뒤 열기)</summary>
+
+![도전 과제 — app-list (iPhone 16, 탭 바 48 이상, 카드 2열)](examples/images/f06-app-list.png)
+
+*도전 과제 — app-list (iPhone 16, 탭 바 48 이상, 카드 2열)*
+
+</details>
+
+> 🎨 강사 팀의 Figma 파일 **"MY SHOP 완성본 — F01~F07 (강사 예시)"** 에서 직접 열어 볼 수도 있어요(링크는 강사가 알려 줘요). F07까지 끝난 모습이라 오늘 단원보다 **뒤에서 바뀐 부분**(변수 연결 등)이 보일 수 있어요.
+
+> 🧭 **오늘 단원을 다 못 끝냈나요?** 다음 시간(F07)에 뒤처지지 않도록 강사에게 Figma 파일 **"시작 파일 — F07용 (F06까지 완성)"** 링크를 받아 이렇게 복제해요. ① 링크로 파일을 연다 ② 파일 이름 옆 메뉴에서 **Duplicate to your drafts**(내 Drafts로 복제) ③ Drafts에서 복제된 파일을 마우스 오른쪽 → **Move to project** → Education 팀 프로젝트 ④ 파일 이름을 `my-shop-design` 으로 바꾸기. (메뉴 이름은 화면 버전에 따라 다를 수 있어요. 안 되면 강사가 복제해서 공유해 줘요.) 오늘 단원은 **나중에 꼭 다시** 해 보세요.
 
 ---
 

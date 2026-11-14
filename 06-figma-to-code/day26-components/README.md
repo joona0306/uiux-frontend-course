@@ -84,12 +84,12 @@ VS Code **File → Open Folder…** 로 `figma-day26` 을 열고 정리합니다
 3. `index.html` 을 Day 25 준비하기 D-5처럼 고칩니다(`lang="ko"`, 글꼴 세 줄, 제목 `Day 26 컴포넌트`).
 4. `src/components/` 폴더와 `src/data/` 폴더를 새로 만듭니다.
 5. 강의 자료 `docs/shared/products.json` 을 `src/data/` 폴더에 **복사**합니다(Day 14·16에서 쓴 그 상품 데이터, 내용은 바꾸지 않아요).
-6. 상품 사진을 넣습니다. 프로젝트 맨 위의 `public` 폴더 안에 `images` 폴더를 만들고(`public` 폴더가 없으면 `src`와 같은 높이에 먼저 만드세요), 강의 자료 `docs/shared/images/` 의 상품 사진 8개(`shirt.png` `knit.png` `denim.png` `chino.png` `sneakers.png` `loafer.png` `crossbag.png` `tote.png`)를 **복사**합니다. `products.json` 의 `image` 값 `/images/shirt.png` 가 바로 이 파일을 가리켜요.
+6. 상품 사진을 넣습니다. 프로젝트 맨 위의 `public` 폴더 안에 `images` 폴더를 만들고(`public` 폴더가 없으면 `src`와 같은 높이에 먼저 만드세요), 강의 자료 `docs/shared/images/` 의 상품 사진 8개(`shirt.jpg` `knit.jpg` `denim.jpg` `chino.jpg` `sneakers.jpg` `loafer.jpg` `crossbag.jpg` `tote.jpg`)를 **복사**합니다. `products.json` 의 `image` 값 `/images/shirt.jpg` 가 바로 이 파일을 가리켜요.
 
 ```
 figma-day26/
 ├─ public/
-│  └─ images/          ← 상품 사진 8장 (shirt.png ... tote.png)
+│  └─ images/          ← 상품 사진 8장 (shirt.jpg ... tote.jpg)
 └─ src/
    ├─ components/      ← 오늘 만들 컴포넌트
    ├─ data/
@@ -384,7 +384,7 @@ Figma의 `disabled=true` 는 **모양만** 바꾼 거예요. 코드에서는 모
 | Text 속성 `name` | `name` | 같음 |
 | Text 속성 `description` | `description` | `products.json` 에 설명이 없어서 **넘겼을 때만** 그려요 |
 | Text 속성 `price` (`39,000원`, 글자) | `price` (`39000`, 숫자) | 쉼표와 `원` 은 코드가 붙여요 |
-| `image` 의 사진 (Fill 이미지 오버라이드) | `image` (`/images/shirt.png`) | 사진 경로를 넘겨요 |
+| `image` 의 사진 (Fill 이미지 오버라이드) | `image` (`/images/shirt.jpg`) | 사진 경로를 넘겨요 |
 | 안의 `Button` 인스턴스 | `<Button size="sm">담기</Button>` | 같음 — 인스턴스 안의 인스턴스 |
 
 > 💡 **이름 맞추기**: Figma 컴포넌트 이름 `ProductCard` = React 파일 `ProductCard.jsx` = 함수 `ProductCard`. 이름이 같으면 디자이너와 "ProductCard 고쳐 주세요"라고 말할 때도, 오늘 끝에 Dev resource 링크를 붙일 때도 헷갈리지 않아요.
@@ -439,7 +439,7 @@ import ProductCard from './components/ProductCard.jsx';
             name="린넨 셔츠"
             description="가볍고 시원한 여름용 셔츠예요."
             price={39000}
-            image="/images/shirt.png"
+            image="/images/shirt.jpg"
           />
         </section>
 ```
@@ -686,7 +686,7 @@ Day 20·24의 포트폴리오 데이터(`projects.js`)로 프로젝트 카드 �
 **① Figma에서 먼저** — `my-shop-design` 파일에서 해요. 있는 것은 확인하고, 없는 것만 더해요.
 - (보강) `Button` 컴포넌트 세트의 `variant` 에 값 **`ghost`** 를 추가: 배경 없음, 테두리는 **두께 1은 그대로 두고 불투명도 0%**(primary처럼 — 그래야 다른 버튼과 크기가 같아요), 글자 `color/primary`. (기존 primary 변형 하나를 `Ctrl + D` 로 복제해 고치고, 오른쪽 사이드바에서 그 변형의 `variant` 값을 `ghost` 로 바꾸면 돼요.)
 - 버튼을 가로로 꽉 채우는 모양은 Variant로 만들지 않아요. 아래 `ProjectCard` 안에 놓은 **Button 인스턴스**를 선택해 Width를 **Fill container** 로 바꿉니다. (인스턴스마다 크기를 바꾸는 건 Variant가 아니라 **인스턴스의 크기 설정**이에요. 코드에서는 이걸 `fullWidth` prop으로 옮겨요.)
-- (확인) F04 기본 과제에서 만든 컴포넌트 세트 **`Tag`**: Variant 속성 `tone` = `primary`(Fill `color/primary-subtle`, 글자 `color/primary`) / `neutral`(Fill `color/background`, 글자 `color/text-muted`), Text 속성 `label`, Caption, Padding `space/xs`·`space/sm`, `radius/full` (변수 연결은 F05 기본 과제). 없거나 다르면 이 값대로 보강하세요. `label` 은 Button처럼 코드에서 `children` 이 돼요.
+- (확인) F04 기본 과제에서 만든 컴포넌트 세트 **`Tag`**: Variant 속성 `tone` = `primary`(Fill `color/primary-subtle`, 글자 `color/primary`) / `neutral`(Fill `color/background`, 글자 `color/text` — 회색 바탕 위 `text-muted` 는 대비 4.39라 W17 규칙대로 `text`), Text 속성 `label`, Caption, Padding `space/xs`·`space/sm`, `radius/full` (변수 연결은 F05 기본 과제). 없거나 다르면 이 값대로 보강하세요. `label` 은 Button처럼 코드에서 `children` 이 돼요.
 - (새로) `Components` 페이지에 컴포넌트 **`ProjectCard`**: 이미지 → 태그 줄(Horizontal + Wrap, Gap `space/xs`, 안에 `Tag` 인스턴스) → 제목(Title) → 요약(Body, muted) → 버튼 줄(Horizontal) 안에 `Button` 인스턴스(variant ghost, `label` `자세히 보기`, 인스턴스 Width **Fill container**). 레이어 이름과 값은 `ProductCard` 를 참고하세요.
 - (새로) `Screens` 페이지에 F06과 같은 이름 규칙으로 프레임 `projects-mobile`(375, 1열)과 `projects-desktop`(1280, 3열). F06의 `list-mobile`·`list-desktop` 을 `Ctrl + D` 로 복제해 카드만 `ProjectCard` 인스턴스로 바꿔도 돼요.
 

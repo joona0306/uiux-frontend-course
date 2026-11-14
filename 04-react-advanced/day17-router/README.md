@@ -58,7 +58,7 @@ npm run dev
 ```
 my-shop/
 ├─ public/
-│  ├─ images/                상품 사진 8장 (shirt.png 등, Day 16에 복사)
+│  ├─ images/                상품 사진 8장 (shirt.jpg 등, Day 16에 복사)
 │  └─ products.json          상품 데이터 8개
 ├─ src/
 │  ├─ components/ProductCard.jsx
@@ -746,7 +746,7 @@ import { formatPrice } from '../utils.js';
 - `♡ 좋아요` 를 누르면 `♥ 좋아요 취소` 로 바뀌고, `← 목록으로` 로 돌아가면 **와이드 데님 카드에도 ♥** 가 보여요. 상품 데이터가 App 한 곳에 있으니까요.
 - `/products/99` → `상품을 찾을 수 없어요` / `99번 상품은 없어요.`
 
-> 💡 상세 주소 `/products/3` 에서도 사진이 잘 나오는 건, 데이터의 사진 주소가 `/images/denim.png` 처럼 **`/` 로 시작**하기 때문이에요. `/` 로 시작하는 주소는 지금 페이지 주소와 상관없이 항상 사이트 맨 위(`public` 폴더)에서 찾아요. 만약 `images/denim.png` 처럼 `/` 없이 썼다면 브라우저가 `/products/images/denim.png` 를 찾아서 상세 페이지에서만 사진이 깨져요.
+> 💡 상세 주소 `/products/3` 에서도 사진이 잘 나오는 건, 데이터의 사진 주소가 `/images/denim.jpg` 처럼 **`/` 로 시작**하기 때문이에요. `/` 로 시작하는 주소는 지금 페이지 주소와 상관없이 항상 사이트 맨 위(`public` 폴더)에서 찾아요. 만약 `images/denim.jpg` 처럼 `/` 없이 썼다면 브라우저가 `/products/images/denim.jpg` 를 찾아서 상세 페이지에서만 사진이 깨져요.
 
 ### 한 줄씩 뜯어보기
 | 코드 | 뜻 |

@@ -49,14 +49,14 @@ npm run dev
    - `src/App.jsx` 를 열어 내용을 **먼저 전부 지우고 저장** → 그다음 `src/App.css` 삭제 (순서가 바뀌면 App.jsx 가 지워진 App.css 를 찾느라 오류 창이 떠요. App.jsx 를 비운 동안 화면이 하얗게 되는 건 정상이에요. App.jsx 는 Step 1에서 새로 써요)
    - `src/index.css` 는 내용을 모두 지우고 `docs/shared/product-app.css` 내용을 **통째로 복사해 붙여 넣기**
    - `docs/shared/products.json` 을 **`public` 폴더 안에 복사** → `public/products.json`
-   - **상품 사진 8장**: `public` 안에 `images` 폴더를 만들고, `docs/shared/images/` 에서 `shirt.png` `knit.png` `denim.png` `chino.png` `sneakers.png` `loafer.png` `crossbag.png` `tote.png` 8개를 복사 → `public/images/` (Day 14와 같아요)
+   - **상품 사진 8장**: `public` 안에 `images` 폴더를 만들고, `docs/shared/images/` 에서 `shirt.jpg` `knit.jpg` `denim.jpg` `chino.jpg` `sneakers.jpg` `loafer.jpg` `crossbag.jpg` `tote.jpg` 8개를 복사 → `public/images/` (Day 14와 같아요)
    - `src/components` 폴더 만들기
    - `index.html` 의 `<title>my-shop</title>` 을 `<title>MY SHOP</title>` 으로, `lang="en"` 을 `lang="ko"` 로 바꾸기
 
 ```
 my-shop/
 ├─ public/
-│  ├─ images/           ← 상품 사진 8장 (주소: /images/shirt.png 등)
+│  ├─ images/           ← 상품 사진 8장 (주소: /images/shirt.jpg 등)
 │  └─ products.json     ← fetch 로 불러올 데이터 (주소: /products.json)
 ├─ src/
 │  ├─ components/
@@ -68,7 +68,7 @@ my-shop/
 └─ index.html
 ```
 
-4. 주소창에 `http://localhost:5173/products.json` 을 직접 쳐 보세요. 상품 8개의 JSON 글자가 그대로 보이면 준비 끝! (`http://localhost:5173/images/shirt.png` 를 치면 셔츠 사진도 보여요.) `public` 안의 파일은 이렇게 **사이트 맨 앞 주소(`/`)** 로 열려요. (vite.dev 공식 문서: public 폴더의 파일은 `/` 경로로 서비스되고, 코드에서도 `/products.json` 처럼 `/` 로 시작하는 주소로 써요.)
+4. 주소창에 `http://localhost:5173/products.json` 을 직접 쳐 보세요. 상품 8개의 JSON 글자가 그대로 보이면 준비 끝! (`http://localhost:5173/images/shirt.jpg` 를 치면 셔츠 사진도 보여요.) `public` 안의 파일은 이렇게 **사이트 맨 앞 주소(`/`)** 로 열려요. (vite.dev 공식 문서: public 폴더의 파일은 `/` 경로로 서비스되고, 코드에서도 `/products.json` 처럼 `/` 로 시작하는 주소로 써요.)
 
 ---
 
@@ -649,7 +649,7 @@ Day 08 `01-javascript/day08-product-app/examples/main.js` (또는 내 `js-practi
 | 증상 (실제 메시지) | 원인 | 해결 |
 |---|---|---|
 | 화면에 `상품을 불러오지 못했어요...`, 콘솔: `SyntaxError: Unexpected token '<', "<!doctype "... is not valid JSON` | fetch 주소 오타, 또는 `products.json` 이 `public` 이 아닌 곳에 있음 | `public/products.json` 위치와 `fetch('/products.json')` 철자 확인 |
-| 카드에 사진이 안 나오고 상품 이름(`alt` 글자)이나 깨진 그림 표시만 보임. F12 → **Network** 탭에서 그 사진 이름을 눌러 응답(Response)을 보면 사진 대신 `<!doctype html>` 글자 (없는 파일이라 Vite가 `index.html` 을 대신 보냄) | 사진이 `public/images/` 가 아닌 곳에 있거나, 파일 이름이 다름 | `public/images/` 안에 `docs/shared/images/` 의 8개 파일이 **같은 이름**(`shirt.png` 등)으로 있는지 확인 |
+| 카드에 사진이 안 나오고 상품 이름(`alt` 글자)이나 깨진 그림 표시만 보임. F12 → **Network** 탭에서 그 사진 이름을 눌러 응답(Response)을 보면 사진 대신 `<!doctype html>` 글자 (없는 파일이라 Vite가 `index.html` 을 대신 보냄) | 사진이 `public/images/` 가 아닌 곳에 있거나, 파일 이름이 다름 | `public/images/` 안에 `docs/shared/images/` 의 8개 파일이 **같은 이름**(`shirt.jpg` 등)으로 있는지 확인 |
 | 콘솔에 로그가 두 번, Network에 요청이 두 번 | 개발 모드의 StrictMode 검사 (정상) | 그대로 두세요. 배포하면 한 번이에요 |
 | 요청이 끝없이 반복되고 화면이 버벅임 | `useEffect` 의 `[]` 를 빠뜨렸거나, fetch 를 이펙트 밖(컴포넌트 함수 안)에서 함 | `useEffect(() => {...}, [])` 안에서만 fetch |
 | 콘솔: `useEffect must not return anything besides a function, which is used for clean-up. It looks like you wrote useEffect(async () => ...) or returned a Promise. ...` | `useEffect(async () => {...})` 처럼 이펙트 함수 자체를 async 로 만듦 | 이펙트 **안에** async 함수를 만들고 불러요 |

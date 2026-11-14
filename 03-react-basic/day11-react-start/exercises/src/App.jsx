@@ -8,7 +8,7 @@ function App() {
   //   - myJob       : 희망 직무 (문자열)
   //   - careerYears : 경력 연수 (숫자, 따옴표 없이)
   //   - myEmail     : 이메일 주소 (문자열, 가짜 주소도 괜찮아요)
-  //   - photoUrl    : '/images/profile-1.png'
+  //   - photoUrl    : '/images/profile-1.jpg'
 
 
   return (

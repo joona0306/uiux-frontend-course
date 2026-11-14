@@ -7,7 +7,7 @@ function ProductCard() {
     <article className={styles.card}>
       <img
         className={styles.image}
-        src="/images/shirt.png"
+        src="/images/shirt.jpg"
         alt="린넨 셔츠 사진"
       />
 

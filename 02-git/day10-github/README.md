@@ -59,7 +59,7 @@ js-practice/
    ├─ main.js
    ├─ utils.js
    ├─ style.css
-   ├─ images/          ← 상품 사진 8장 (shirt.png 등)
+   ├─ images/          ← 상품 사진 8장 (shirt.jpg 등)
    └─ data/
       └─ products.json
 ```
@@ -493,7 +493,7 @@ https://아이디.github.io/js-practice/js-day08/   ← Day 08 앱 (js-day08/ind
 |---|---|
 | 앱 주소에서 404 (페이지 없음) | ① 폴더 이름 오타(`js-day08`) ② 그 폴더 안에 `index.html` 이 있는지 ③ 파일 이름 **대소문자**(`Index.html` ✗) ④ 10분 기다렸는지 |
 | 화면은 나오는데 상품 카드가 안 보임 | F12 → Console 의 빨간 글씨 확인. ① `data/products.json` 이 커밋·push 되었는지(GitHub 파일 목록에서 확인) ② `fetch` 경로가 `/data/products.json` 처럼 **`/`로 시작**하면 Pages 주소(`/js-practice/...`)에서 못 찾아요. Day 08 완성본처럼 `./data/products.json` (**상대 경로**)이어야 해요 |
-| 카드는 나오는데 사진 자리에 상품 이름 글자만 보임 (Console에 `images/shirt.png` `404`) | `js-day08/images` 폴더가 커밋·push 되었는지 GitHub 파일 목록에서 확인. 폴더·파일 이름 **대소문자**도 똑같아야 해요 |
+| 카드는 나오는데 사진 자리에 상품 이름 글자만 보임 (Console에 `images/shirt.jpg` `404`) | `js-day08/images` 폴더가 커밋·push 되었는지 GitHub 파일 목록에서 확인. 폴더·파일 이름 **대소문자**도 똑같아야 해요 |
 | CSS가 안 먹음 | `<link href="...">` 경로도 위와 같이 상대 경로인지 확인 |
 
 > 💡 GitHub Pages 사이트는 **저장소가 공개라 누구나 볼 수 있어요.** 개인 정보(전화번호, 주소, 비밀번호)는 절대 넣지 마세요.

@@ -24,7 +24,7 @@ const shirt = {
   name: '린넨 셔츠',
   category: '상의',
   price: 39000,
-  image: 'images/shirt.png',
+  image: 'images/shirt.jpg',
   liked: false
 };
 
@@ -39,14 +39,14 @@ console.log('바꾼 후:', shirt.liked);   // 바꾼 후: true
 // ===== Step 5. 상품 목록 데이터 만들기 =====
 // docs/shared/products-js.json 과 같은 데이터예요. (필드 이름 그대로)
 const products = [
-  { id: 1, name: '린넨 셔츠', category: '상의', price: 39000, image: 'images/shirt.png', liked: false },
-  { id: 2, name: '오버핏 니트', category: '상의', price: 49000, image: 'images/knit.png', liked: false },
-  { id: 3, name: '와이드 데님', category: '하의', price: 59000, image: 'images/denim.png', liked: false },
-  { id: 4, name: '코튼 치노 팬츠', category: '하의', price: 45000, image: 'images/chino.png', liked: false },
-  { id: 5, name: '캔버스 스니커즈', category: '신발', price: 59000, image: 'images/sneakers.png', liked: false },
-  { id: 6, name: '레더 로퍼', category: '신발', price: 89000, image: 'images/loafer.png', liked: false },
-  { id: 7, name: '미니 크로스백', category: '가방', price: 35000, image: 'images/crossbag.png', liked: false },
-  { id: 8, name: '캔버스 토트백', category: '가방', price: 29000, image: 'images/tote.png', liked: false }
+  { id: 1, name: '린넨 셔츠', category: '상의', price: 39000, image: 'images/shirt.jpg', liked: false },
+  { id: 2, name: '오버핏 니트', category: '상의', price: 49000, image: 'images/knit.jpg', liked: false },
+  { id: 3, name: '와이드 데님', category: '하의', price: 59000, image: 'images/denim.jpg', liked: false },
+  { id: 4, name: '코튼 치노 팬츠', category: '하의', price: 45000, image: 'images/chino.jpg', liked: false },
+  { id: 5, name: '캔버스 스니커즈', category: '신발', price: 59000, image: 'images/sneakers.jpg', liked: false },
+  { id: 6, name: '레더 로퍼', category: '신발', price: 89000, image: 'images/loafer.jpg', liked: false },
+  { id: 7, name: '미니 크로스백', category: '가방', price: 35000, image: 'images/crossbag.jpg', liked: false },
+  { id: 8, name: '캔버스 토트백', category: '가방', price: 29000, image: 'images/tote.jpg', liked: false }
 ];
 
 console.log(products.length);   // 8

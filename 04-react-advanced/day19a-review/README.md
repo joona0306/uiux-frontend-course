@@ -268,7 +268,7 @@ body {
 
 ⑤ 재료 복사 (타이핑 대상이 아니라서 복사해요)
    - `src/data/` 폴더를 만들고 `docs/shared/products.json` 을 **그대로** 복사
-   - `public/images/` 폴더를 만들고 `docs/shared/images/` 의 상품 사진 8장(`shirt` `knit` `denim` `chino` `sneakers` `loafer` `crossbag` `tote` `.png`) 복사
+   - `public/images/` 폴더를 만들고 `docs/shared/images/` 의 상품 사진 8장(`shirt` `knit` `denim` `chino` `sneakers` `loafer` `crossbag` `tote` `.jpg`) 복사
    - `src/utils.js` 를 만들고 아래 한 줄을 칩니다. (Day 16과 같아요)
 
      ```js

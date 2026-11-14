@@ -36,7 +36,7 @@
 
 1. `js-day06b` 폴더를 만들고 VS Code로 엽니다 (**File → Open Folder…**).
 2. 강의 자료 `day06b-interaction-2/examples/`에서 **`style.css`와 `images` 폴더를 통째로 복사**해 붙여 넣습니다.
-   - `images` 폴더: 상품 사진 4장(`shirt.png`, `knit.png`, `denim.png`, `sneakers.png`). 폴더 **이름도 위치도 그대로** `index.html` 바로 옆에 두세요.
+   - `images` 폴더: 상품 사진 4장(`shirt.jpg`, `knit.jpg`, `denim.jpg`, `sneakers.jpg`). 폴더 **이름도 위치도 그대로** `index.html` 바로 옆에 두세요.
 3. `index.html`, `main.js` 두 파일을 새로 만듭니다.
 
 ```
@@ -120,11 +120,11 @@ js-day06b/
 ```html
       <div class="slides" aria-live="polite">
         <div class="slide" role="group" aria-roledescription="slide" aria-label="1 / 4">
-          <img src="images/shirt.png" alt="린넨 셔츠">
+          <img src="images/shirt.jpg" alt="린넨 셔츠">
           <p class="slide-caption">린넨 셔츠 · 39,000원</p>
         </div>
         <div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 4" hidden>
-          <img src="images/knit.png" alt="오버핏 니트">
+          <img src="images/knit.jpg" alt="오버핏 니트">
           <p class="slide-caption">오버핏 니트 · 49,000원</p>
         </div>
 ```
@@ -133,11 +133,11 @@ js-day06b/
 
 ```html
         <div class="slide" role="group" aria-roledescription="slide" aria-label="3 / 4" hidden>
-          <img src="images/denim.png" alt="와이드 데님">
+          <img src="images/denim.jpg" alt="와이드 데님">
           <p class="slide-caption">와이드 데님 · 59,000원</p>
         </div>
         <div class="slide" role="group" aria-roledescription="slide" aria-label="4 / 4" hidden>
-          <img src="images/sneakers.png" alt="캔버스 스니커즈">
+          <img src="images/sneakers.jpg" alt="캔버스 스니커즈">
           <p class="slide-caption">캔버스 스니커즈 · 59,000원</p>
         </div>
       </div>
@@ -262,7 +262,7 @@ carousel.addEventListener('keydown', (event) => {
 | `carousel.addEventListener('keydown', ...)` | 버튼마다 달지 않고 **바깥 상자 하나**에 달았어요. 안쪽 버튼에서 일어난 키 입력이 바깥까지 **올라오기** 때문이에요 (Day 06 모달 배경 클릭에서 본 것과 같은 원리) |
 
 ### 🔧 바꿔보기
-- `index.html`에 슬라이드를 한 장 더 넣어 보세요. 마지막 `slide` 아래에 `<div class="slide" role="group" aria-roledescription="slide" aria-label="5 / 5" hidden><img src="images/shirt.png" alt="린넨 셔츠"><p class="slide-caption">앙코르! 린넨 셔츠</p></div>`. (기존 `aria-label`의 `/ 4`와 상태 글자 `1 / 4`는 그대로라 어긋나지만 연습이니 괜찮아요.) JS는 그대로인데 `›`를 누르면 `5 / 5`까지 갔다가 처음으로 돌아와요. `slides.length`가 알아서 5가 되니까요. 확인했으면 지워 두세요.
+- `index.html`에 슬라이드를 한 장 더 넣어 보세요. 마지막 `slide` 아래에 `<div class="slide" role="group" aria-roledescription="slide" aria-label="5 / 5" hidden><img src="images/shirt.jpg" alt="린넨 셔츠"><p class="slide-caption">앙코르! 린넨 셔츠</p></div>`. (기존 `aria-label`의 `/ 4`와 상태 글자 `1 / 4`는 그대로라 어긋나지만 연습이니 괜찮아요.) JS는 그대로인데 `›`를 누르면 `5 / 5`까지 갔다가 처음으로 돌아와요. `slides.length`가 알아서 5가 되니까요. 확인했으면 지워 두세요.
 
 ---
 
@@ -377,7 +377,7 @@ Day 06에서는 `<div class="modal">`에 `is-open` 클래스를 붙였다 떼며
   <dialog class="product-dialog" aria-labelledby="dialog-title">
     <div class="dialog-box">
       <h2 id="dialog-title">린넨 셔츠</h2>
-      <img src="images/shirt.png" alt="린넨 셔츠">
+      <img src="images/shirt.jpg" alt="린넨 셔츠">
       <p>시원한 린넨 100% 셔츠예요. 39,000원</p>
       <button class="close-dialog-btn" type="button">닫기</button>
     </div>

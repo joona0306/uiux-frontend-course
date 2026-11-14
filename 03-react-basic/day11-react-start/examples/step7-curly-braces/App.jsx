@@ -12,7 +12,7 @@ function App() {
       <p>이번 Step까지 배우면 {ruleCount + 1}개</p>
       <p>{`${userName}님의 React 첫날`}</p>
       {/* JSX 안의 주석은 이렇게 중괄호와 함께 써요 */}
-      <img src="/images/landscape.png" alt="풍경 사진" />
+      <img src="/images/landscape.jpg" alt="풍경 사진" />
     </div>
   );
 }

@@ -46,15 +46,15 @@ js-day08/
 ├─ utils.js            ← 직접 침 (formatPrice 한 줄)
 ├─ style.css           ← 복사
 ├─ images/             ← 폴더째 복사 (index.html 바로 옆!)
-│  ├─ shirt.png
+│  ├─ shirt.jpg
 │  └─ ... (모두 8장)
 └─ data/
    └─ products.json    ← 복사
 ```
 
-> 📁 `images` 폴더는 `data` 폴더 **안이 아니라** `index.html` 바로 옆이에요. `products.json`이 `data` 안에 있어도, 사진 주소 `images/shirt.png`는 **HTML 페이지(`index.html`) 위치 기준**으로 찾거든요(Day 05·07과 같아요).
+> 📁 `images` 폴더는 `data` 폴더 **안이 아니라** `index.html` 바로 옆이에요. `products.json`이 `data` 안에 있어도, 사진 주소 `images/shirt.jpg`는 **HTML 페이지(`index.html`) 위치 기준**으로 찾거든요(Day 05·07과 같아요).
 
-> 📌 경로는 모두 **상대 경로**(`style.css`, `main.js`, `./data/products.json`, `images/shirt.png`)로 써요. `/style.css`처럼 `/`로 시작하는 경로는 쓰지 않아요. Day 10에 이 앱을 GitHub Pages에 올릴 때, `/`로 시작하는 경로는 엉뚱한 곳을 가리켜서 화면이 깨지거든요.
+> 📌 경로는 모두 **상대 경로**(`style.css`, `main.js`, `./data/products.json`, `images/shirt.jpg`)로 써요. `/style.css`처럼 `/`로 시작하는 경로는 쓰지 않아요. Day 10에 이 앱을 GitHub Pages에 올릴 때, `/`로 시작하는 경로는 엉뚱한 곳을 가리켜서 화면이 깨지거든요.
 
 `utils.js`에는 Day 07에서 만든 그 한 줄을 칩니다.
 
@@ -527,7 +527,7 @@ function toggleLike(id) {
 | 누를 때마다 카드가 계속 늘어남 | `render()`에서 `productList.innerHTML = '';`로 비우지 않음 | 그리기 전에 비우기 |
 | 카드는 걸러지는데 검은 버튼이 안 옮겨감 | `render()`에 버튼 `classList.toggle('is-active', ...)`가 없음 | Step 8 두 번째 코드 |
 | `.../data/products.json` `404 (Not Found)` | `data` 폴더를 안 만들었거나 `products.json`이 다른 곳에 있음 | `js-day08/data/products.json` 위치 확인 |
-| `GET .../images/shirt.png 404 (Not Found)` (카드는 나오는데 사진 자리에 상품 이름 글자만 보임) | `images` 폴더를 안 복사했거나 `data` 폴더 안 등 다른 곳에 둠, 또는 이름 철자가 다름 | `js-day08/images/shirt.png` 위치 확인 (`index.html` 바로 옆) |
+| `GET .../images/shirt.jpg 404 (Not Found)` (카드는 나오는데 사진 자리에 상품 이름 글자만 보임) | `images` 폴더를 안 복사했거나 `data` 폴더 안 등 다른 곳에 둠, 또는 이름 철자가 다름 | `js-day08/images/shirt.jpg` 위치 확인 (`index.html` 바로 옆) |
 | `TypeError: Cannot read properties of undefined (reading 'includes')` (처음 화면에선 `상품을 불러오지 못했어요...` + `catch`가 찍은 오류, 검색할 때는 `Uncaught TypeError`) | `product.name`을 `product.title` 등 없는 이름으로 씀 | `products.json`의 필드 이름(`id`, `name`, `category`, `price`, `image`, `liked`) 확인 |
 | `Access to script at 'file:///...' ... CORS policy` | 더블클릭으로 엶 | Live Server |
 

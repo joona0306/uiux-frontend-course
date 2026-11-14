@@ -58,7 +58,7 @@
 0. 강의 자료 폴더에서 `00-web/w18-publishing-1/` 을 열어 두세요. `examples/`(완성본), `exercises/`(내 페이지 과제), `solutions/`(예시 답안)이 있어요.
 1. 바탕화면(또는 수업 폴더)에 `my-shop-season` 폴더를 만들고, 그 안에 `css` 폴더와 `images` 폴더를 만듭니다.
 2. 강의 자료 `docs/shared/images/` 에서 아래 8장을 `my-shop-season/images/` 에 복사합니다.
-   `market.png` `river.png` `gallery.png` `nightview.png` `shirt.png` `knit.png` `denim.png` `loafer.png`
+   `market.jpg` `river.jpg` `gallery.jpg` `nightview.jpg` `shirt.jpg` `knit.jpg` `denim.jpg` `loafer.jpg`
 3. VS Code 메뉴 **File → Open Folder…** 로 `my-shop-season` 폴더를 엽니다.
 4. 새 파일 세 개를 만듭니다: `index.html`, `css/tokens.css`, `css/style.css`
 
@@ -420,7 +420,7 @@ Figma에서 `color/primary` 변수를 만들어 두면, 그 변수를 쓴 레이
           </div>
         </div>
         <!-- 분위기만 보여 주는 장식 그림이라 alt를 비워 둬요 -->
-        <img class="hero-image" src="images/market.png" alt="" width="800" height="450">
+        <img class="hero-image" src="images/market.jpg" alt="" width="800" height="450">
       </div>
     </section>
 ```
@@ -458,7 +458,7 @@ Figma에서 `color/primary` 변수를 만들어 두면, 그 변수를 쓴 레이
 
 ```html
               <li class="slide">
-                <img class="slide-image" src="images/river.png" alt="강변 산책길 그림" width="800" height="450">
+                <img class="slide-image" src="images/river.jpg" alt="강변 나무 산책길" width="800" height="450">
                 <div class="slide-caption">
                   <h3 class="slide-title">주말 강변 산책</h3>
                   <p class="slide-desc">린넨 셔츠에 니트를 어깨에 걸쳐 보세요.</p>
@@ -470,8 +470,8 @@ Figma에서 `color/primary` 변수를 만들어 두면, 그 변수를 쓴 레이
 
 | 장 | `src` | `alt` | 제목 | 설명 |
 |---|---|---|---|---|
-| 2 | `images/gallery.png` | 전시장 벽에 걸린 그림들 | 전시회 데이트 | 와이드 데님과 로퍼로 단정하게. |
-| 3 | `images/nightview.png` | 불이 켜진 도시의 밤 풍경 | 늦은 저녁 약속 | 쌀쌀한 밤엔 오버핏 니트 한 장이면 충분해요. |
+| 2 | `images/gallery.jpg` | 전시장 벽에 걸린 그림들 | 전시회 데이트 | 와이드 데님과 로퍼로 단정하게. |
+| 3 | `images/nightview.jpg` | 불이 켜진 도시의 밤 풍경 | 늦은 저녁 약속 | 쌀쌀한 밤엔 오버핏 니트 한 장이면 충분해요. |
 
 세 번째 `</li>` 아래에 닫는 태그와 버튼 줄을 칩니다.
 
@@ -514,7 +514,7 @@ Figma에서 `color/primary` 변수를 만들어 두면, 그 변수를 쓴 레이
 
 ```html
           <li class="product-card">
-            <img class="product-image" src="images/shirt.png" alt="린넨 셔츠" width="400" height="300">
+            <img class="product-image" src="images/shirt.jpg" alt="린넨 셔츠" width="400" height="300">
             <div class="product-info">
               <span class="product-category">상의</span>
               <h3 class="product-name">린넨 셔츠</h3>
@@ -527,9 +527,9 @@ Figma에서 `color/primary` 변수를 만들어 두면, 그 변수를 쓴 레이
 
 | 카드 | 그림 | 분류 | 이름 | 가격 |
 |---|---|---|---|---|
-| 2 | `images/knit.png` | 상의 | 오버핏 니트 | 49,000원 |
-| 3 | `images/denim.png` | 하의 | 와이드 데님 | 59,000원 |
-| 4 | `images/loafer.png` | 신발 | 레더 로퍼 | 89,000원 |
+| 2 | `images/knit.jpg` | 상의 | 오버핏 니트 | 49,000원 |
+| 3 | `images/denim.jpg` | 하의 | 와이드 데님 | 59,000원 |
+| 4 | `images/loafer.jpg` | 신발 | 레더 로퍼 | 89,000원 |
 
 마지막 `</li>` 아래에 닫습니다.
 
@@ -822,7 +822,7 @@ img {
 | 증상 | 원인 | 해결 |
 |---|---|---|
 | 스타일이 하나도 안 먹음 | `href="css/style.css"` 경로 오타, 또는 파일이 `css` 폴더 밖에 있음 | 폴더 구조를 "준비하기" 그림과 비교. F12 → Console에 `404 (Not Found)` 가 있는지 확인 |
-| 그림이 깨진 아이콘으로 나옴 | 그림을 `images/` 에 복사 안 함, 또는 파일 이름 오타(대소문자 포함) | `src="images/market.png"` 와 실제 파일 이름을 한 글자씩 비교 |
+| 그림이 깨진 아이콘으로 나옴 | 그림을 `images/` 에 복사 안 함, 또는 파일 이름 오타(대소문자 포함) | `src="images/market.jpg"` 와 실제 파일 이름을 한 글자씩 비교 |
 | 버튼 색·여백 하나만 안 나옴 (오류 없음) | `var(--...)` 이름 오타 | `tokens.css` 의 이름과 한 글자씩 비교. F12 → Elements → Styles 에서 그 줄 확인 |
 | 모달 내용이 화면 맨 아래 보임 | `<dialog>` 에 `open` 을 붙인 채로 둠 | `open` 지우기 |
 | 메뉴 링크를 눌러도 이동 안 함 | `href="#theme"` 과 `id="theme"` 의 글자가 다름 | 둘을 똑같이 (`#` 은 href 에만) |

@@ -6,7 +6,7 @@ function TailwindCard() {
     <article className="flex w-80 flex-col gap-md rounded-lg border border-border bg-surface p-lg">
       <img
         className="block h-40 w-full rounded-md bg-background object-cover"
-        src="/images/shirt.png"
+        src="/images/shirt.jpg"
         alt="린넨 셔츠 사진"
       />
       <span className="self-start rounded-full bg-primary-subtle px-sm py-xs text-caption font-bold text-primary">

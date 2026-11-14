@@ -15,7 +15,7 @@
 - [ ] **할 일 3. 상세 화면 모바일 시안**
   F03의 `wf-detail` 을 시안으로 바꾼 `detail-mobile`(375 × 812)을 `Screens` 에 만드세요. F07에서 바로 써요.
   - 위에 `back-bar`: Horizontal, Gap `space/sm` — `←`(Title) + `상품 상세`(Body). **높이 44 이상**(누르는 곳이니까요).
-  - `image`: W Fill · H 280 · 모서리 `radius/lg` · `shirt.png`
+  - `image`: W Fill · H 280 · 모서리 `radius/lg` · `shirt.jpg`
   - `Tag`(primary, `상의`) · `린넨 셔츠`(Title) · `39,000원`(Title)
   - 맨 아래 `Button`: primary · md · `label` `장바구니 담기` · W **Fill container** · min height 44
 

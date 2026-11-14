@@ -33,3 +33,10 @@
 - [ ] 모드 이름이 `Light` / `Dark`
 - [ ] 텍스트 스타일 이름이 `Title`·`Body`·`Label`·`Caption` (첫 글자 대문자)
 - [ ] Dev Mode에서 코드 표기가 보인다
+
+## 도전 과제 2 (선택) 기준 — 토큰 두 층
+- `primitives` 컬렉션이 `tokens` 와 **따로** 있다.
+- `color/primary` 의 값이 숫자가 아니라 별칭: Light → `blue/600`, Dark → `blue/400`. `color/primary-subtle`: Light → `blue/50`, Dark → `blue/950`.
+- 별칭으로 바꾼 뒤 화면 모양이 **그대로**다.
+- 기본 색을 바꾸면 쓰임 이름을 쓰는 곳이 모두 따라 바뀌는 것을 확인했다.
+- 강사 완성본 파일에는 9개 색 모두 별칭으로 연결된 `primitives`(15개, Tailwind 팔레트 이름)가 있어요. 이 파일은 F07까지 끝난 모습이라 도전 과제 2까지 포함돼 있어요.

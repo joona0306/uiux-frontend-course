@@ -24,7 +24,7 @@
 | `<a>` (앵커, anchor) | 링크 태그. 누르면 다른 곳으로 이동 |
 | `href` (에이치레프) | 링크가 **어디로 가는지** 적는 속성 |
 | 경로 (Path) | 파일이 있는 위치를 적는 방법 |
-| 상대 경로 | **지금 파일 기준**으로 찾아가는 길. `images/shirt.png`, `about.html` |
+| 상대 경로 | **지금 파일 기준**으로 찾아가는 길. `images/shirt.jpg`, `about.html` |
 | 절대 경로 | **처음부터 끝까지** 다 적은 주소. `https://…` 로 시작 |
 | `target="_blank"` | 링크를 **새 탭**에서 열기 |
 | `rel` (렐, relationship) | 링크한 페이지와의 관계 설정. 새 탭 링크에 `noopener noreferrer` 를 붙인다 |
@@ -40,7 +40,7 @@
 
 0. 강의 자료의 `00-web/w03-html-media/` 안에 `examples/`(완성본), `exercises/`(실습 파일)가 있어요.
 1. 바탕화면(또는 수업 폴더)에 **`web-w03`** 폴더를 만들고, 그 안에 **`images`** 폴더를 하나 더 만듭니다.
-2. 강의 자료의 `00-web/w03-html-media/examples/images/` 폴더에서 **`shirt.png`** 를 복사해 내 `web-w03/images/` 폴더에 붙여 넣습니다. (Windows 파일 탐색기 또는 Mac Finder에서 복사·붙여넣기)
+2. 강의 자료의 `00-web/w03-html-media/examples/images/` 폴더에서 **`shirt.jpg`** 를 복사해 내 `web-w03/images/` 폴더에 붙여 넣습니다. (Windows 파일 탐색기 또는 Mac Finder에서 복사·붙여넣기)
 3. VS Code 메뉴 **File → Open Folder…** 로 `web-w03` 폴더를 엽니다.
 4. 왼쪽 탐색기에서 **New File…** 로 `index.html` 을 만듭니다. (`about.html` 은 Step 5에서 만들어요.)
 5. `index.html` 에 W02에서 배운 **문서 뼈대**를 쓰고(`!` + `Tab` 후 `lang="ko"` 로 고쳐도 돼요), `<title>` 은 `MY SHOP 상품 안내` 로 정합니다.
@@ -48,7 +48,7 @@
 ```
 web-w03/
 ├─ images/
-│  └─ shirt.png
+│  └─ shirt.jpg
 └─ index.html
 ```
 
@@ -61,49 +61,49 @@ web-w03/
 
 | 속성 | 뜻 | 예 |
 |---|---|---|
-| `src` | 파일 위치 | `images/shirt.png` |
+| `src` | 파일 위치 | `images/shirt.jpg` |
 | `alt` | 그림 설명 (꼭!) | `린넨 셔츠` |
 | `width` | 가로 px (단위 없이 숫자만) | `400` |
 | `height` | 세로 px | `300` |
 
-`images/shirt.png` 는 "**지금 이 HTML 파일이 있는 폴더**에서 → `images` 폴더로 들어가서 → `shirt.png`" 라는 뜻이에요. 이렇게 지금 파일을 기준으로 길을 적는 것을 **상대 경로**라고 해요.
+`images/shirt.jpg` 는 "**지금 이 HTML 파일이 있는 폴더**에서 → `images` 폴더로 들어가서 → `shirt.jpg`" 라는 뜻이에요. 이렇게 지금 파일을 기준으로 길을 적는 것을 **상대 경로**라고 해요.
 
 ### ✍️ 따라 치기 — Step 1. 이미지 넣기
 `index.html` 의 `<body>` 와 `</body>` 사이에 칩니다. (앞으로 따로 말이 없으면 `</body>` **바로 위**에 이어서 칩니다.)
 
 ```html
   <h1>MY SHOP 상품 안내</h1>
-  <img src="images/shirt.png" alt="린넨 셔츠" width="400" height="300">
+  <img src="images/shirt.jpg" alt="린넨 셔츠" width="400" height="300">
 ```
 
 ### 🔍 결과 확인
-Live Server로 열면 제목 아래에 **하늘색 배경에 베이지색 셔츠 그림**이 가로 400, 세로 300 크기로 보여요.
+Live Server로 열면 제목 아래에 **연한 회색 바탕 위 줄무늬 린넨 셔츠 사진**이 가로 400, 세로 300 크기로 보여요.
 
 ### 한 줄씩 뜯어보기
 | 코드 | 뜻 |
 |---|---|
 | `<img …>` | 이미지. 닫는 태그(`</img>`)가 **없어요** |
-| `src="images/shirt.png"` | images 폴더 안의 shirt.png |
+| `src="images/shirt.jpg"` | images 폴더 안의 shirt.jpg |
 | `alt="린넨 셔츠"` | 그림을 못 보는 사람에게 "린넨 셔츠"라고 알려 줌 |
 | `width="400" height="300"` | 원래 그림 크기(400×300)를 그대로 적음. 브라우저가 그림을 받기 **전에** 자리를 미리 잡아 둬서, 글자가 나중에 밀려 내려가는 덜컹거림이 줄어요 |
 
 ### 💥 일부러 틀려 보기
-`src="images/shirt.png"` 를 `src="images/shrit.png"` 로 (r과 i 순서를 바꿔서) 고치고 저장해 보세요.
+`src="images/shirt.jpg"` 를 `src="images/shrit.jpg"` 로 (r과 i 순서를 바꿔서) 고치고 저장해 보세요.
 - 화면: 셔츠 그림 대신 **깨진 그림 아이콘**과 `린넨 셔츠` 글자(alt)가 보여요. alt가 있으면 그림이 깨져도 무엇이었는지 알 수 있죠.
 - `F12` → **Console** 탭: 빨간 글씨로 아래와 비슷한 메시지가 보여요.
   ```
   Failed to load resource: the server responded with a status of 404 (Not Found)
   ```
-  "파일을 불러오지 못했어요. 서버가 **404(그런 파일 없음)** 라고 답했어요" 라는 뜻이에요. 메시지 오른쪽의 `shrit.png` 를 보면 어떤 파일을 못 찾았는지 알 수 있어요.
+  "파일을 불러오지 못했어요. 서버가 **404(그런 파일 없음)** 라고 답했어요" 라는 뜻이에요. 메시지 오른쪽의 `shrit.jpg` 를 보면 어떤 파일을 못 찾았는지 알 수 있어요.
 
-확인했으면 `shirt.png` 로 고쳐 두세요.
+확인했으면 `shirt.jpg` 로 고쳐 두세요.
 
 ### 🔧 바꿔보기
 - Step 1의 `width="400" height="300"` 을 `width="200" height="150"` 으로 고쳐 보세요. 예상 결과: 그림이 **절반 크기**로, 비율은 그대로 보여요.
 - 이번엔 `width="200"` 은 두고 `height="300"` 으로만 바꿔 보세요. 예상 결과: 그림이 **세로로 길쭉하게 찌그러져요.** 가로·세로를 바꿀 땐 비율을 맞춰야 해요(크기 조절은 W15에서 CSS로 더 편하게 해요). 확인했으면 `width="400" height="300"` 으로 돌려 두세요.
 
 ### 💡 alt는 어떻게 쓸까?
-- 그림이 **전하는 내용**을 짧게: `alt="린넨 셔츠"` (O) / `alt="이미지"`, `alt="shirt.png"` (X)
+- 그림이 **전하는 내용**을 짧게: `alt="린넨 셔츠"` (O) / `alt="이미지"`, `alt="shirt.jpg"` (X)
 - "~의 사진"은 붙이지 않아도 돼요. 낭독기가 이미 "이미지"라고 알려 줘요.
 - 꾸미기만 하는 그림(구분선 장식 등)은 `alt=""` 처럼 **비워 두면** 낭독기가 건너뛰어요. alt 속성 자체를 빼먹는 것과는 달라요.
 
@@ -279,7 +279,7 @@ Step 3의 `</thead>` 바로 아래, `</table>` 바로 위에 칩니다. 먼저 �
 | 가는 곳 | 경로 종류 | `href` 예 | 뜻 |
 |---|---|---|---|
 | 같은 폴더의 다른 파일 | 상대 경로 | `about.html` | 지금 파일 옆의 about.html |
-| 아래 폴더의 파일 | 상대 경로 | `images/shirt.png` | images 폴더 안의 shirt.png |
+| 아래 폴더의 파일 | 상대 경로 | `images/shirt.jpg` | images 폴더 안의 shirt.jpg |
 | 위 폴더의 파일 | 상대 경로 | `../index.html` | `../` = **한 칸 위 폴더**로 올라가서 index.html |
 | 다른 사이트 | 절대 경로 | `https://developer.mozilla.org/ko/` | 주소 전체 |
 
@@ -321,7 +321,7 @@ Step 3의 `</thead>` 바로 아래, `</table>` 바로 위에 칩니다. 먼저 �
 <details>
 <summary>정답 보기</summary>
 
-`src="../images/shirt.png"` — `pages` 폴더에서 **한 칸 위(`../`)** 로 올라가야 `images` 폴더가 보이니까요. 상대 경로는 언제나 "**지금 이 HTML 파일이 있는 곳**"에서 출발해요.
+`src="../images/shirt.jpg"` — `pages` 폴더에서 **한 칸 위(`../`)** 로 올라가야 `images` 폴더가 보이니까요. 상대 경로는 언제나 "**지금 이 HTML 파일이 있는 곳**"에서 출발해요.
 </details>
 
 ### ✍️ 따라 치기 — Step 6. 다른 사이트로 링크하기
@@ -360,7 +360,7 @@ Step 5의 `href="about.html"` 을 `href="About.html"` (첫 글자 대문자)로 
 ### 🔧 바꿔보기 — 그림을 링크로
 Step 1의 `<img …>` 줄을 `<a href="about.html">` 와 `</a>` 로 **감싸** 보세요.
 ```html
-  <a href="about.html"><img src="images/shirt.png" alt="린넨 셔츠" width="400" height="300"></a>
+  <a href="about.html"><img src="images/shirt.jpg" alt="린넨 셔츠" width="400" height="300"></a>
 ```
 예상 결과: 셔츠 그림을 눌러도 브랜드 소개 페이지로 가요. 이때 낭독기는 그림의 `alt` 를 링크 글자로 읽어요. 그래서 그림 링크에서 **alt가 더 중요**해요. 확인했으면 원래대로(`<a>` 없이) 돌려 두세요.
 
@@ -373,7 +373,7 @@ Step 1의 `<img …>` 줄을 `<a href="about.html">` 와 `</a>` 로 **감싸** �
 `<!-- TODO … -->` 줄은 지우지 말고, **그 아래 빈 줄에** 코드를 치세요.
 
 할 일 요약:
-1. 오버핏 니트 이미지 넣기 (`images/knit.png`, 400×300, alt 포함)
+1. 오버핏 니트 이미지 넣기 (`images/knit.jpg`, 400×300, alt 포함)
 2. 추천 이유 세 가지를 순서 없는 목록으로
 3. 니트 사이즈표의 머리(`caption`, `thead`, `th scope="col"`) 만들기
 4. 사이즈표의 내용(`tbody`, `th scope="row"`) 세 줄 채우기
@@ -382,7 +382,7 @@ Step 1의 `<img …>` 줄을 `<a href="about.html">` 와 `</a>` 로 **감싸** �
 
 ### 도전 과제 — 스니커즈 상세 페이지
 `exercises/challenge.html` 의 안내를 읽고 **새 파일** `sneakers.html` 을 만들어 보세요. (힌트만 있어요!)
-- `images/sneakers.png` 그림을 넣되, **그림을 누르면 그림 파일만 크게 열리게** 해 보세요. (힌트: `<a href="그림 파일 경로">` 로 `<img>` 감싸기)
+- `images/sneakers.jpg` 그림을 넣되, **그림을 누르면 그림 파일만 크게 열리게** 해 보세요. (힌트: `<a href="그림 파일 경로">` 로 `<img>` 감싸기)
 - 사이즈 고르는 순서(사이즈 확인 → 장바구니 → 결제)는 알맞은 목록으로.
 - 색상별 남은 수량을 표로. (예: 화이트 5개, 블랙 2개, 베이지 0개) 표 제목과 `scope` 를 잊지 마세요.
 - 맨 아래에 `index.html` 로 돌아가는 링크.
@@ -405,7 +405,7 @@ Step 1의 `<img …>` 줄을 `<a href="about.html">` 와 `</a>` 로 **감싸** �
 
 ## 오늘의 체크리스트
 - [ ] `<img>` 에 `src`, `alt`, `width`, `height` 네 가지를 쓴다
-- [ ] 상대 경로(`images/shirt.png`, `about.html`, `../`)와 절대 경로(`https://…`)의 차이를 말할 수 있다
+- [ ] 상대 경로(`images/shirt.jpg`, `about.html`, `../`)와 절대 경로(`https://…`)의 차이를 말할 수 있다
 - [ ] 새 탭 링크에 `target="_blank" rel="noopener noreferrer"` 를 붙이고, 글자로도 알려 준다
 - [ ] 링크 글자를 "여기" 대신 **어디로 가는지** 알 수 있게 쓴다
 - [ ] 순서가 있으면 `ol`, 없으면 `ul`, 항목은 `li`

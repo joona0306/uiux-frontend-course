@@ -38,7 +38,7 @@
 ## 4. ProductCard (F04·F06 컴포넌트 = Day 26 Card)
 | Figma 레이어·속성 | 값 | 코드 prop |
 |---|---|---|
-| image | 400×300 상품 그림 (`/images/shirt.png` …) | `product.image`, `alt` = 상품 이름 |
+| image | 400×300 상품 그림 (`/images/shirt.jpg` …) | `product.image`, `alt` = 상품 이름 |
 | category (Tag) | `상의` 등, 연한 파랑 알약 | `product.category` |
 | name | Title | `product.name` |
 | price | Body, `39,000원` | `product.price.toLocaleString() + '원'` |
@@ -49,7 +49,7 @@
 ## 5. 데이터와 그림
 - 데이터: `docs/shared/products.json` → 내 프로젝트 `data/products.json` 로 **복사** (바꾸지 않아요)
 - 그림: `docs/shared/images/` 의 `shirt` `knit` `denim` `chino` `sneakers` `loafer` `crossbag` `tote` (.png) → `public/images/`
-- 코드에서 경로: `/images/shirt.png` (앞에 `/`)
+- 코드에서 경로: `/images/shirt.jpg` (앞에 `/`)
 
 ## 6. 동작 (Day 16 상품 앱과 같은 사양)
 - 검색: 상품 이름에 입력한 글자가 **포함**되면 보여요 (`includes`)

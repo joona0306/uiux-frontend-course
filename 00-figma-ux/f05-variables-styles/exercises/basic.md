@@ -16,7 +16,7 @@
 - [ ] **할 일 2. `Tag` 에 변수 연결**
   F04 기본 과제에서 만든 `Tag` 세트(`tone` = primary / neutral)에 변수를 연결하세요.
   - primary: Fill `color/primary-subtle`, 글자 `color/primary`
-  - neutral: Fill `color/background`, 글자 `color/text-muted`
+  - neutral: Fill `color/background`, 글자 `color/text` (회색 바탕 위라서 `text-muted` 가 아니라 `text` — W17에서 잰 대비 4.39 기억나죠?)
   - 공통: Padding `space/xs`·`space/sm`, 모서리 `radius/full`, 글자 스타일 `Caption`
 
 - [ ] **할 일 3. 색 견본 8개**

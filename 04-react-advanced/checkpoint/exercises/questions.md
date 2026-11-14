@@ -12,7 +12,7 @@
 function Card() {
   return (
     <div class="card">
-      <img src="/images/shirt.png" alt="린넨 셔츠">
+      <img src="/images/shirt.jpg" alt="린넨 셔츠">
     </div>
   );
 }

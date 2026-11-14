@@ -103,7 +103,7 @@ export default function RootLayout({ children }) {
   );
 }
 ```
-5. **사진**: 프로젝트 맨 위의 `public` 폴더 안에 `images` 폴더를 만들고, 강의 자료 `docs/shared/images/` 의 상품 사진 8개(`shirt.png` `knit.png` `denim.png` `chino.png` `sneakers.png` `loafer.png` `crossbag.png` `tote.png`)를 **복사**합니다. `products.json`의 `"image": "/images/shirt.png"` 가 바로 `public/images/shirt.png` 파일이에요. 내 `public` 폴더의 사진이라서 `next.config.mjs`는 **고치지 않아요.** (Day 22 참고 상자처럼 다른 웹사이트 사진을 쓸 때만 설정이 필요해요.)
+5. **사진**: 프로젝트 맨 위의 `public` 폴더 안에 `images` 폴더를 만들고, 강의 자료 `docs/shared/images/` 의 상품 사진 8개(`shirt.jpg` `knit.jpg` `denim.jpg` `chino.jpg` `sneakers.jpg` `loafer.jpg` `crossbag.jpg` `tote.jpg`)를 **복사**합니다. `products.json`의 `"image": "/images/shirt.jpg"` 가 바로 `public/images/shirt.jpg` 파일이에요. 내 `public` 폴더의 사진이라서 `next.config.mjs`는 **고치지 않아요.** (Day 22 참고 상자처럼 다른 웹사이트 사진을 쓸 때만 설정이 필요해요.)
 
 ### 🔍 결과 확인
 아직 **화면으로 확인할 것은 없어요.** 재료(데이터·CSS·사진)만 넣은 단계예요. 지금 `npm run dev`를 켜면 `app/page.js`가 create-next-app이 만든 그대로라 지운 `page.module.css`를 찾다가 `Module not found: Can't resolve './page.module.css'` 오류가 나요. Step 3에서 `page.js`를 새로 쓰면 사라지니 걱정 마세요.

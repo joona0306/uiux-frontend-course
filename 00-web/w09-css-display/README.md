@@ -17,7 +17,7 @@
 | 용어 | 쉬운 뜻 |
 |---|---|
 | 배경 (background) | 상자 안쪽(내용 + padding)에 까는 색이나 그림. Figma의 **Fill** |
-| `url('…')` (유알엘) | CSS 안에서 파일 위치를 적는 방법. `url('images/landscape.png')` |
+| `url('…')` (유알엘) | CSS 안에서 파일 위치를 적는 방법. `url('images/landscape.jpg')` |
 | `cover` (커버) | "그림 비율은 지키면서 상자를 **빈틈없이 덮어라**. 넘치는 부분은 잘려도 돼" |
 | display (디스플레이) | 요소가 **어떤 방식으로 놓일지**(줄을 바꿀지, 옆에 붙을지, 아예 숨을지) 정하는 속성 |
 | block (블록) | 한 줄을 **통째로 차지**하는 상자. 앞뒤로 줄이 바뀐다. 예: `<p>`, `<h1>`, `<div>`, `<li>` |
@@ -37,15 +37,15 @@
 
 0. 강사가 나눠 준 강의 자료 폴더를 열어 두세요. 오늘 자료는 `00-web/w09-css-display/` 안에 있어요.
 1. 바탕화면(또는 수업 폴더)에 `web-w09` 폴더를 새로 만듭니다. 따라 치기는 **여기에서 직접** 합니다.
-2. `web-w09` 안에 `images` 폴더를 만들고, 강의 자료의 `00-web/w09-css-display/examples/images/` 안 그림 5장(`landscape.png`, `shirt.png`, `knit.png`, `denim.png`, `profile-1.png`)을 복사해 넣습니다. (같은 그림이 강의 자료 `docs/shared/images/` 에도 있어요.)
+2. `web-w09` 안에 `images` 폴더를 만들고, 강의 자료의 `00-web/w09-css-display/examples/images/` 안 그림 5장(`landscape.jpg`, `shirt.jpg`, `knit.jpg`, `denim.jpg`, `profile-1.jpg`)을 복사해 넣습니다. (같은 그림이 강의 자료 `docs/shared/images/` 에도 있어요.)
 3. VS Code 메뉴 **File → Open Folder…** 로 `web-w09` 폴더를 엽니다.
 4. 왼쪽 탐색기에서 **새 파일** 아이콘을 눌러 `index.html`, `style.css` 두 파일을 만듭니다.
 
 ```
 web-w09/
 ├─ images/
-│  ├─ landscape.png  shirt.png  knit.png
-│  └─ denim.png  profile-1.png
+│  ├─ landscape.jpg  shirt.jpg  knit.jpg
+│  └─ denim.jpg  profile-1.jpg
 ├─ index.html
 └─ style.css
 ```
@@ -78,12 +78,12 @@ web-w09/
     <h2>오늘의 추천</h2>
 ```
 
-`<h2>오늘의 추천</h2>` 아래에 상품 목록을 칩니다. 카드 하나를 먼저 치고, 그 `<li>`를 두 번 더 쳐서 니트(`knit.png`, 오버핏 니트, 상의, 49,000원)와 데님(`denim.png`, 와이드 데님, 하의, 59,000원)을 만드세요.
+`<h2>오늘의 추천</h2>` 아래에 상품 목록을 칩니다. 카드 하나를 먼저 치고, 그 `<li>`를 두 번 더 쳐서 니트(`knit.jpg`, 오버핏 니트, 상의, 49,000원)와 데님(`denim.jpg`, 와이드 데님, 하의, 59,000원)을 만드세요.
 
 ```html
     <ul class="product-list">
       <li class="product-card">
-        <img class="product-image" src="images/shirt.png" alt="린넨 셔츠">
+        <img class="product-image" src="images/shirt.jpg" alt="린넨 셔츠">
         <div class="product-info">
           <span class="product-category">상의</span>
           <h3 class="product-name">린넨 셔츠</h3>
@@ -105,7 +105,7 @@ web-w09/
 ```html
     <h2>구매 후기</h2>
     <div class="review">
-      <img class="avatar" src="images/profile-1.png" alt="후기 작성자 민지">
+      <img class="avatar" src="images/profile-1.jpg" alt="후기 작성자 민지">
       <p>린넨 셔츠를 샀어요. 얇고 시원해서 한여름에도 답답하지 않아요. 세탁기에 돌려도 모양이 잘 안 변하고, 구김도 생각보다 적어요. 색이 사진과 거의 같아서 좋았어요. 사이즈는 평소대로 M을 골랐는데 살짝 넉넉한 느낌이에요. 다음에는 다른 색도 사 보려고요. 배송도 이틀 만에 와서 여행 가기 전에 받을 수 있었어요.</p>
     </div>
   </main>
@@ -128,7 +128,7 @@ web-w09/
 | Figma | CSS |
 |---|---|
 | Fill → 단색 | `background-color: #eff6ff;` |
-| Fill → Image | `background-image: url('images/landscape.png');` |
+| Fill → Image | `background-image: url('images/landscape.jpg');` |
 | Image의 **Fill** 모드 (꽉 채우기) | `background-size: cover;` |
 | Image의 **Fit** 모드 (다 보이게) | `background-size: contain;` |
 
@@ -185,26 +185,26 @@ body {
   height: 240px;
   padding: 24px;
   background-color: #111827; /* 그림을 못 불러올 때 대신 보이는 색 */
-  background-image: url('images/landscape.png');
+  background-image: url('images/landscape.jpg');
   background-repeat: no-repeat;
 }
 ```
 
 ### 🔍 결과 확인
-- 공지 띠 아래에 높이 240px짜리 **진한 남색 띠**가 생기고, 그 **왼쪽 위 구석**에 산 그림(가로 300px × 세로 200px)이 **원래 크기 그대로 딱 한 장** 놓여요.
+- 공지 띠 아래에 높이 240px짜리 **진한 남색 띠**가 생기고, 그 **왼쪽 위 구석**에 산 사진(가로 300px × 세로 200px)이 **원래 크기 그대로 딱 한 장** 놓여요.
 - 그림이 없는 오른쪽은 `background-color`의 남색이 보여요.
 - 제목 `여름 여행 준비 세일`은 진한 글자라 잘 안 보여요. Step 3에서 고칩니다.
 
 ### 한 줄씩 뜯어보기
 | 코드 | 뜻 |
 |---|---|
-| `background-image: url('images/landscape.png');` | 배경에 그림 깔기. 경로는 **CSS 파일 위치 기준**이에요 (지금은 `style.css`와 `images/`가 같은 폴더) |
+| `background-image: url('images/landscape.jpg');` | 배경에 그림 깔기. 경로는 **CSS 파일 위치 기준**이에요 (지금은 `style.css`와 `images/`가 같은 폴더) |
 | `url('…')` | 따옴표 안에 파일 경로를 적어요 |
 | `background-repeat: no-repeat;` | 그림을 **한 번만** 그려요. 이 줄이 없으면 바둑판처럼 반복돼요 |
 | `background-color` 를 같이 쓰는 이유 | 그림이 늦게 오거나 없을 때도 글자가 보일 바탕을 깔아 두는 **안전장치** |
 
 ### 🔧 바꿔보기
-- Step 2의 `background-repeat: no-repeat;` 줄 맨 앞에 `/*`, 맨 뒤에 `*/` 를 붙여 **주석 처리**하고 저장해 보세요. 어떻게 될까요? → 산 그림이 **가로로 여러 장 반복**되어 띠를 채워요. 확인했으면 주석 기호를 지워 되돌리세요.
+- Step 2의 `background-repeat: no-repeat;` 줄 맨 앞에 `/*`, 맨 뒤에 `*/` 를 붙여 **주석 처리**하고 저장해 보세요. 어떻게 될까요? → 산 사진이 **가로로 여러 장 반복**되어 띠를 채워요. 확인했으면 주석 기호를 지워 되돌리세요.
 
 ### ✍️ 따라 치기 — Step 3. 배경 이미지 꽉 채우기
 **Step 2에서 만든 `.banner { }` 안**, `background-repeat: no-repeat;` 줄 **바로 아래에** 두 줄을 넣습니다.
@@ -229,7 +229,7 @@ body {
 ```
 
 ### 🤔 예상해 보기
-산 그림은 가로:세로가 3:2인데, 배너는 아주 넓고 낮아요(예: 가로 1100px × 세로 240px). `cover`로 덮으면 그림의 **어느 부분이 잘릴까요?** 먼저 적어 보세요.
+산 사진은 가로:세로가 3:2인데, 배너는 아주 넓고 낮아요(예: 가로 1100px × 세로 240px). `cover`로 덮으면 그림의 **어느 부분이 잘릴까요?** 먼저 적어 보세요.
 
 <details>
 <summary>정답 보기</summary>
@@ -238,8 +238,8 @@ body {
 </details>
 
 ### 🔍 결과 확인
-- 산 그림이 커져서 배너를 **빈틈없이** 덮어요. 남색 바탕은 더 이상 보이지 않아요.
-- 배너 위쪽에 **가로로 긴 반투명 검은 띠**가 생기고, 그 안에 **흰 글자** `여름 여행 준비 세일` 이 보여요. 띠 뒤로 산 그림이 비쳐 보여요.
+- 산 사진이 커져서 배너를 **빈틈없이** 덮어요. 남색 바탕은 더 이상 보이지 않아요.
+- 배너 위쪽에 **가로로 긴 반투명 검은 띠**가 생기고, 그 안에 **흰 글자** `여름 여행 준비 세일` 이 보여요. 띠 뒤로 산 사진이 비쳐 보여요.
 - 브라우저 창 너비를 바꿔 보세요. 그림이 늘 배너를 꽉 채운 채로 **잘리는 부분만** 달라져요.
 
 ### 한 줄씩 뜯어보기
@@ -251,7 +251,7 @@ body {
 | `rgb(0 0 0 / 50%)` | W07에서 배운 투명도 있는 색. 검정을 50%만 칠해서 뒤가 비쳐요 |
 
 ### 🔧 바꿔보기
-- Step 3에서 넣은 `background-size: cover;` 의 `cover`를 `contain`으로 바꿔 보세요. → 산 그림 **전체**가 보이도록 작아지고, 좌우에 빈 곳이 생겨요(`no-repeat`라서 빈 곳은 남색). 확인했으면 `cover`로 되돌리세요.
+- Step 3에서 넣은 `background-size: cover;` 의 `cover`를 `contain`으로 바꿔 보세요. → 산 사진 **전체**가 보이도록 작아지고, 좌우에 빈 곳이 생겨요(`no-repeat`라서 빈 곳은 남색). 확인했으면 `cover`로 되돌리세요.
 - `background-position: center;` 의 `center`를 `top`으로 바꿔 보세요. → 그림의 **윗부분(해 쪽)** 이 보여요. 되돌려 두세요.
 
 ### 💡 왜 이렇게 쓸까?
@@ -659,7 +659,7 @@ Step 8의 `.avatar { }` 안, `border-radius: 50%;` 줄 **바로 아래에** 두 
 `/* TODO … */` 는 주석(메모)이에요. 지우지 말고, **그 아래 빈 줄에** 코드를 치세요. HTML은 이미 완성되어 있어서 고치지 않아도 돼요.
 
 할 일 요약:
-1. `.header`에 배경 이미지(`images/landscape.png`)를 깔고, 빈틈없이 덮게 하기(`cover`, `center`, 반복 없음)
+1. `.header`에 배경 이미지(`images/landscape.jpg`)를 깔고, 빈틈없이 덮게 하기(`cover`, `center`, 반복 없음)
 2. `.filter-btn` 을 알약 모양 버튼으로 (모서리 `9999px`, 흰 배경, 회색 테두리)
 3. `.filter-btn.is-active` 를 파란 배경(`#2563eb`) · 흰 글자로
 4. `.product-card` 를 inline-block으로 나란히 놓기 (너비 220px, 윗선 맞추기)
@@ -668,11 +668,11 @@ Step 8의 `.avatar { }` 안, `border-radius: 50%;` 줄 **바로 아래에** 두 
 7. `.product-category` 를 inline-block 알약 칩으로
 8. `.empty` 숨기기
 
-완성하면: 산 그림 배너 위에 `MY SHOP` 제목과 검색창, 그 아래 알약 버튼 5개(`전체`만 파란색), `4개 상품` 문구, 둥근 카드 4장이 옆으로 나란히(창 너비에 따라 줄바꿈), `조건에 맞는 상품이 없어요.` 는 안 보여요.
+완성하면: 산 사진 배너 위에 `MY SHOP` 제목과 검색창, 그 아래 알약 버튼 5개(`전체`만 파란색), `4개 상품` 문구, 둥근 카드 4장이 옆으로 나란히(창 너비에 따라 줄바꿈), `조건에 맞는 상품이 없어요.` 는 안 보여요.
 
 ### 도전 과제 — 이벤트 배너와 후기 카드
 `exercises/challenge.html` 을 열어 보세요. HTML은 완성되어 있고, `challenge.css` 는 **힌트만** 있어요. 아래 모습이 되게 직접 설계해 보세요.
-- 배너: 산 그림이 꽉 차고, 그 위 글자가 잘 읽히게(반투명 바탕 또는 진한 바탕색). 배너 모서리는 둥글게, 사진 모서리도 함께 둥글게.
+- 배너: 산 사진이 꽉 차고, 그 위 글자가 잘 읽히게(반투명 바탕 또는 진한 바탕색). 배너 모서리는 둥글게, 사진 모서리도 함께 둥글게.
 - 후기 카드 3개: 흰 바탕, 둥근 모서리, 옅은 그림자. 동그란 프로필 사진 옆으로 글이 흐르게(float).
 - 후기 글이 길면 카드 높이는 그대로 두고 카드 **안에서만** 스크롤.
 - "더 보기" 링크(`<a>`)를 inline-block 버튼처럼(너비·위아래 여백이 먹게).

@@ -37,14 +37,14 @@
 2. VS Code 메뉴 **File → Open Folder…** 로 `web-w10` 폴더를 엽니다.
 3. 왼쪽 탐색기에서 **새 파일** 아이콘을 눌러 `index.html`, `style.css`, `shop.html`, `shop.css` 네 파일을 만듭니다.
 4. 탐색기에서 **새 폴더** 아이콘을 눌러 `images` 폴더를 만듭니다.
-5. 윈도우 파일 탐색기(Mac은 Finder)로 강의 자료의 `docs/shared/images/` 폴더를 열고, `shirt.png`, `knit.png`, `denim.png` 세 파일을 VS Code의 `images` 폴더 위로 끌어다 놓습니다. (같은 그림이 `00-web/w10-flex-1/examples/images/` 에도 있어요.)
+5. 윈도우 파일 탐색기(Mac은 Finder)로 강의 자료의 `docs/shared/images/` 폴더를 열고, `shirt.jpg`, `knit.jpg`, `denim.jpg` 세 파일을 VS Code의 `images` 폴더 위로 끌어다 놓습니다. (같은 그림이 `00-web/w10-flex-1/examples/images/` 에도 있어요.)
 
 ```
 web-w10/
 ├─ images/
-│  ├─ shirt.png
-│  ├─ knit.png
-│  └─ denim.png
+│  ├─ shirt.jpg
+│  ├─ knit.jpg
+│  └─ denim.jpg
 ├─ index.html   ← 1~2절 플렉스 놀이터
 ├─ style.css
 ├─ shop.html    ← 3절 MY SHOP
@@ -675,7 +675,7 @@ input {
 ```html
     <ul class="product-list">
       <li class="product-card">
-        <img class="product-image" src="images/shirt.png" alt="린넨 셔츠">
+        <img class="product-image" src="images/shirt.jpg" alt="린넨 셔츠">
         <div class="product-info">
           <span class="product-category">상의</span>
           <h2 class="product-name">린넨 셔츠</h2>
@@ -697,8 +697,8 @@ input {
 
 | 이미지 `src` | `alt` · 상품 이름 | 카테고리 | 가격 |
 |---|---|---|---|
-| `images/knit.png` | 오버핏 니트 | 상의 | 49,000원 |
-| `images/denim.png` | 와이드 데님 | 하의 | 59,000원 |
+| `images/knit.jpg` | 오버핏 니트 | 상의 | 49,000원 |
+| `images/denim.jpg` | 와이드 데님 | 하의 | 59,000원 |
 
 이제 `shop.css` 맨 아래에 이어서 목록과 카드 겉모양을 칩니다.
 
@@ -867,7 +867,7 @@ CSS는 틀려도 빨간 오류 메시지가 나오지 않아요. **"화면이 �
 | `justify-content` 를 바꿔도 변화가 없음 | ① 남는 공간이 없음(아이템이 꽉 참) ② `column` 인데 컨테이너 높이가 내용만큼 | 방향과 남는 공간 확인, DevTools `flex` 배지로 오버레이 켜 보기 |
 | 아이템이 위아래(또는 좌우)로 쭉 늘어남 | `align-items` 기본 동작 `stretch` | 원하는 값(`center`, `flex-start`)을 직접 쓰기 |
 | 버튼·입력창 글꼴만 다르게 보임 | 폼 요소는 기본으로 부모 글꼴을 물려받지 않음 | `button, input { font-family: inherit; }` |
-| 그림이 안 보이고 깨진 아이콘만 | `images` 폴더나 파일 이름 오타, 그림을 복사 안 함 | `준비하기` 5번 다시 확인, `src="images/shirt.png"` 철자 |
+| 그림이 안 보이고 깨진 아이콘만 | `images` 폴더나 파일 이름 오타, 그림을 복사 안 함 | `준비하기` 5번 다시 확인, `src="images/shirt.jpg"` 철자 |
 
 ## 오늘의 체크리스트
 - [ ] `display: flex` 는 **부모**에 쓴다는 것을 설명할 수 있다

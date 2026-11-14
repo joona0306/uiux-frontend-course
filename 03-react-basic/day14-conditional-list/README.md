@@ -48,14 +48,14 @@ npm run dev
    - `src/index.css` 는 내용을 모두 지우고, `docs/shared/product-app.css` 의 내용을 **통째로 복사해 붙여 넣기**
    - `src` 안에 `data` 폴더를 만들고, `docs/shared/products.json` 파일을 그 안에 **복사**하기 → `src/data/products.json`
    - `src/components` 폴더 만들기
-   - **상품 사진 8장**: `public` 안에 `images` 폴더를 만들고, 강의 자료 `docs/shared/images/` 에서 `shirt.png` `knit.png` `denim.png` `chino.png` `sneakers.png` `loafer.png` `crossbag.png` `tote.png` 8개를 복사 → `public/images/`
+   - **상품 사진 8장**: `public` 안에 `images` 폴더를 만들고, 강의 자료 `docs/shared/images/` 에서 `shirt.jpg` `knit.jpg` `denim.jpg` `chino.jpg` `sneakers.jpg` `loafer.jpg` `crossbag.jpg` `tote.jpg` 8개를 복사 → `public/images/`
 
 ```
 day14-list/
 ├─ public/
 │  └─ images/           ← docs/shared/images 에서 상품 사진 8장 복사
-│     ├─ shirt.png
-│     ├─ knit.png
+│     ├─ shirt.jpg
+│     ├─ knit.jpg
 │     └─ ... (8개)
 └─ src/
    ├─ components/       ← Step 6에서 ProductCard.jsx
@@ -67,17 +67,17 @@ day14-list/
    └─ utils.js          ← Step 6에서 만들어요
 ```
 
-`src/data/products.json` 을 열어 보세요. Day 08에서 본 그 데이터예요. 딱 하나, 사진 주소만 앞에 `/` 가 붙었어요(Day 08 `images/shirt.png` → 오늘 `/images/shirt.png`). (**읽기만 하세요.**)
+`src/data/products.json` 을 열어 보세요. Day 08에서 본 그 데이터예요. 딱 하나, 사진 주소만 앞에 `/` 가 붙었어요(Day 08 `images/shirt.jpg` → 오늘 `/images/shirt.jpg`). (**읽기만 하세요.**)
 
 ```json
 [
-  { "id": 1, "name": "린넨 셔츠", "category": "상의", "price": 39000, "image": "/images/shirt.png", "liked": false },
+  { "id": 1, "name": "린넨 셔츠", "category": "상의", "price": 39000, "image": "/images/shirt.jpg", "liked": false },
   { "id": 2, "name": "오버핏 니트", "category": "상의", "price": 49000, "image": "...", "liked": false },
   ...
 ]
 ```
 
-> 💡 `"image": "/images/shirt.png"` 는 `public/images/shirt.png` 파일을 가리켜요. Day 11에서 배운 것처럼 `public` 안의 파일은 사이트 맨 위(루트) 주소에서 열리니까, 주소에는 `public` 을 빼고 `/` 로 시작해요. Day 08은 `/` 없는 상대 경로를 썼죠? React에서는 Day 17부터 `/products/3` 같은 하위 주소가 생기는데, 상대 경로는 그 주소 기준으로 바뀌어(`/products/images/...`) 사진이 깨져요. 그래서 React 단원은 처음부터 `/` 로 시작하는 경로를 써요.
+> 💡 `"image": "/images/shirt.jpg"` 는 `public/images/shirt.jpg` 파일을 가리켜요. Day 11에서 배운 것처럼 `public` 안의 파일은 사이트 맨 위(루트) 주소에서 열리니까, 주소에는 `public` 을 빼고 `/` 로 시작해요. Day 08은 `/` 없는 상대 경로를 썼죠? React에서는 Day 17부터 `/products/3` 같은 하위 주소가 생기는데, 상대 경로는 그 주소 기준으로 바뀌어(`/products/images/...`) 사진이 깨져요. 그래서 React 단원은 처음부터 `/` 로 시작하는 경로를 써요.
 
 ---
 
@@ -454,7 +454,7 @@ function App() {
 | 화면에 뜬금없는 `0` | `{count && ...}` 처럼 `&&` 왼쪽이 숫자 | `{count > 0 && ...}` |
 | 목록이 하나도 안 나옴, 오류 없음 | `map(...)` 결과를 `{}` 안에 안 넣음, 또는 `=> {` 로 쓰고 `return` 을 빠뜨림 | `=> (` 로 바로 돌려주거나, `{ return (...); }` |
 | 화면 오류 창: `Failed to resolve import "./data/products.json" from "src/App.jsx". Does the file exist?` | `products.json` 위치·이름이 다름 | `src/data/products.json` 에 있는지 확인 |
-| 카드에 사진이 안 나오고 상품 이름(`alt` 글자)이나 깨진 그림 표시만 보임. F12 → **Network** 탭을 열고 새로고침 → 그 사진 이름을 눌러 응답(Response)을 보면 사진 대신 `<!doctype html>` 로 시작하는 글자가 와 있어요. (없는 파일을 물으면 Vite 개발 서버가 `index.html` 을 대신 보내요. 그래서 404 대신 이렇게 보여요) | 사진이 `public/images/` 가 아닌 곳에 있거나(예: `src/images/`), 파일 이름이 다름 | `public/images/` 안에 `docs/shared/images/` 의 8개 파일이 **같은 이름**(`shirt.png` 등)으로 있는지 확인 |
+| 카드에 사진이 안 나오고 상품 이름(`alt` 글자)이나 깨진 그림 표시만 보임. F12 → **Network** 탭을 열고 새로고침 → 그 사진 이름을 눌러 응답(Response)을 보면 사진 대신 `<!doctype html>` 로 시작하는 글자가 와 있어요. (없는 파일을 물으면 Vite 개발 서버가 `index.html` 을 대신 보내요. 그래서 404 대신 이렇게 보여요) | 사진이 `public/images/` 가 아닌 곳에 있거나(예: `src/images/`), 파일 이름이 다름 | `public/images/` 안에 `docs/shared/images/` 의 8개 파일이 **같은 이름**(`shirt.jpg` 등)으로 있는지 확인 |
 | 화면이 하얗고 콘솔: `Uncaught TypeError: Cannot read properties of undefined (reading 'image')` | `<ProductCard />` 에 `product` prop 을 안 넘김 | `product={product}` |
 | 카테고리 버튼이 다 같은 모양 | `className` 조건에서 이름 오타 (`selectedCategory` 등) | 철자 확인 |
 

@@ -5,7 +5,7 @@
    1. 기본: 모든 요소 border-box, body 바깥 여백 없애기, 글꼴 Noto Sans KR, 바탕 #f3f4f6
 
    2. .event-banner
-      - 산 그림(images/landscape.png)이 빈틈없이 덮기
+      - 산 그림(images/landscape.jpg)이 빈틈없이 덮기
       - 모서리 16px 둥글게, 바깥 여백 24px
       - 흰 글자가 잘 읽히게: 그림 위에 반투명 바탕을 깔거나, 제목·설명에 반투명 배경을 주기
         힌트: rgb(0 0 0 / 50%)

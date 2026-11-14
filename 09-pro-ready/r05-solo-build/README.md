@@ -154,7 +154,7 @@
 | `ReferenceError: window is not defined` (빌드) | 컴포넌트 본문에서 `window` 사용 | 클릭 함수나 `useEffect` 안으로 (R03) |
 | 토큰 클래스(`bg-primary`)가 안 먹음 | `tokens.css`의 이름이 `--color-`로 시작하지 않음, 또는 `globals.css`에서 `@import './tokens.css'`를 지움 | 스타터 `globals.css`와 비교 |
 | `max-w-md`가 16px로 좁아짐 | 간격 토큰 `md`와 이름이 겹침 | `max-w-xl` 이상이나 `max-w-[28rem]` (스타터 README) |
-| 배포 사이트에서만 이미지가 안 나옴 | 파일 이름 대소문자가 코드와 다름 (`Shirt.png` vs `shirt.png`) | 파일 이름과 코드를 똑같이 (Day 24 표) |
+| 배포 사이트에서만 이미지가 안 나옴 | 파일 이름 대소문자가 코드와 다름 (`Shirt.jpg` vs `shirt.jpg`) | 파일 이름과 코드를 똑같이 (Day 24 표) |
 | Dev resource 링크가 GitHub `404` | 저장소가 Private이거나 주소 복사 실수 | 저장소 Public, GitHub에서 파일을 열고 주소창 복사 (Day 26) |
 | 3일째인데 기능이 다 안 됨 | 범위가 큼 | **배포·점검이 먼저.** 안 된 기능은 README "다음에 할 것"으로 |
 

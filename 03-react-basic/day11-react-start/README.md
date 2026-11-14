@@ -35,7 +35,7 @@
 | HMR (Hot Module Replacement) | 저장하면 새로고침 없이 바뀐 부분만 화면에 바로 반영되는 기능 |
 | `{/* */}` | JSX 안에서 쓰는 주석. 일반 JS 주석 `//`은 JSX 태그 사이에서는 못 쓴다 |
 | `export default` | "이 파일의 대표 값으로 내보내기". Day 07 모듈에서 배운 그 `export` |
-| `public/` 폴더 | 사진 같은 파일을 **그대로** 내놓는 폴더. `public/images/profile-1.png` 는 브라우저에서 `/images/profile-1.png` 주소로 열려요 |
+| `public/` 폴더 | 사진 같은 파일을 **그대로** 내놓는 폴더. `public/images/profile-1.jpg` 는 브라우저에서 `/images/profile-1.jpg` 주소로 열려요 |
 | 커밋 메시지 이름표 | 커밋 메시지 앞에 붙이는 종류 표시. `feat:`(기능 추가), `fix:`(고침), `style:`(모양), `docs:`(문서). Day 27에서 정한 팀 규칙 그대로 써요 |
 
 ---
@@ -52,7 +52,7 @@ react-basic/          ← 오늘 만들 폴더 (프로젝트를 모아 두는 �
 └─ day11-profile/     ← 오늘 Step 2에서 Vite가 만들어 줄 프로젝트 (= Git 저장소 하나)
 ```
 
-> 📷 오늘 쓰는 사진 2장(`landscape.png`, `profile-1.png`)은 강의 자료의 **`docs/shared/images/`** 폴더에 있어요. 인터넷 사진 사이트 대신 이 파일을 복사해 써요. 복사하는 방법은 Step 6 바로 앞에서 알려 줄게요.
+> 📷 오늘 쓰는 사진 2장(`landscape.jpg`, `profile-1.jpg`)은 강의 자료의 **`docs/shared/images/`** 폴더에 있어요. 인터넷 사진 사이트 대신 이 파일을 복사해 써요. 복사하는 방법은 Step 6 바로 앞에서 알려 줄게요.
 
 > 💡 터미널에 명령어를 칠 때는 **한 줄 치고 Enter**. 앞에 붙은 `$` 나 `PS C:\...>` 는 터미널이 보여 주는 안내 표시라서 치지 않아요.
 
@@ -380,23 +380,23 @@ JSX는 결국 JavaScript **값 하나**로 바뀌어요. 함수는 값을 **하�
 Step 6부터 사진을 넣어요. 사진 파일을 내 프로젝트로 먼저 복사해 둡니다.
 
 1. VS Code 탐색기에서 `day11-profile/public/` 폴더에 마우스 오른쪽 클릭 → **New Folder…** → `images` 라고 이름 짓기.
-2. 윈도우 파일 탐색기로 강의 자료의 `docs/shared/images/` 폴더를 열고, **`landscape.png`** 와 **`profile-1.png`** 두 파일을 방금 만든 `public/images/` 안으로 복사합니다. (VS Code 탐색기의 `images` 폴더 위로 끌어다 놓아도 돼요.)
+2. 윈도우 파일 탐색기로 강의 자료의 `docs/shared/images/` 폴더를 열고, **`landscape.jpg`** 와 **`profile-1.jpg`** 두 파일을 방금 만든 `public/images/` 안으로 복사합니다. (VS Code 탐색기의 `images` 폴더 위로 끌어다 놓아도 돼요.)
 
 ```
 day11-profile/
 ├─ public/
 │  ├─ images/            ← 새로 만든 폴더
-│  │  ├─ landscape.png   ← Step 6~7 풍경 사진
-│  │  └─ profile-1.png   ← Step 8~9 프로필 사진
+│  │  ├─ landscape.jpg   ← Step 6~7 풍경 사진
+│  │  └─ profile-1.jpg   ← Step 8~9 프로필 사진
 │  ├─ favicon.svg
 │  └─ icons.svg
 └─ src/ ...
 ```
 
 > 💡 **왜 `public` 에 넣고, 주소는 `/images/...` 일까?**
-> `public/` 폴더에 넣은 파일은 Vite가 **사이트 맨 위(루트) 주소**에 그대로 내놓아요. 그래서 `public/images/profile-1.png` 파일은 브라우저에서 `http://localhost:5173/images/profile-1.png` 로 열려요. 코드에는 앞부분(`http://localhost:5173`)을 빼고 **`/images/profile-1.png`** 처럼 `/` 로 시작하게 써요. 주소에 `public` 은 **쓰지 않아요.**
+> `public/` 폴더에 넣은 파일은 Vite가 **사이트 맨 위(루트) 주소**에 그대로 내놓아요. 그래서 `public/images/profile-1.jpg` 파일은 브라우저에서 `http://localhost:5173/images/profile-1.jpg` 로 열려요. 코드에는 앞부분(`http://localhost:5173`)을 빼고 **`/images/profile-1.jpg`** 처럼 `/` 로 시작하게 써요. 주소에 `public` 은 **쓰지 않아요.**
 >
-> 확인해 보기: 개발 서버가 켜진 상태에서 브라우저 주소창에 `http://localhost:5173/images/landscape.png` 를 쳐 보세요. 사진이 바로 보이면 제자리에 잘 넣은 거예요. 사진 대신 내 React 화면이 나오면 파일이 없거나 이름이 틀린 거예요. (Vite 개발 서버는 없는 파일을 물으면 `index.html` 을 대신 보내 줘요.)
+> 확인해 보기: 개발 서버가 켜진 상태에서 브라우저 주소창에 `http://localhost:5173/images/landscape.jpg` 를 쳐 보세요. 사진이 바로 보이면 제자리에 잘 넣은 거예요. 사진 대신 내 React 화면이 나오면 파일이 없거나 이름이 틀린 거예요. (Vite 개발 서버는 없는 파일을 물으면 `index.html` 을 대신 보내 줘요.)
 >
 > ⚠️ 주소에 `/public/images/...` 처럼 `public` 을 넣으면 개발 중에는 사진이 보여도 터미널에 노란 경고 `Files in the public directory are served at the root path.` 가 뜨고, 나중에 `npm run build` 로 만든 결과물(`dist/`)에는 `public` 폴더가 없어서 사진이 깨져요.
 
@@ -407,7 +407,7 @@ day11-profile/
     <div className="box">                       {/* ← className 추가 */}
       <h1>안녕, React!</h1>
       <p>오늘은 JSX를 배워요.</p>
-      <img src="/images/landscape.png" alt="풍경 사진" />  {/* ← 새로 추가 */}
+      <img src="/images/landscape.jpg" alt="풍경 사진" />  {/* ← 새로 추가 */}
     </div>
 ```
 
@@ -423,7 +423,7 @@ day11-profile/
 ```
 
 ### 🔍 결과 확인
-보라색 **점선 테두리** 안에 제목, 문장, 풍경 사진이 보여요. (사진 대신 `풍경 사진` 글자만 보이면 사진 파일을 못 찾은 거예요. `alt` 덕분에 글자라도 나와요. 바로 위 "사진 파일 준비하기"대로 `public/images/landscape.png` 가 있는지, 파일 이름이 맞는지 확인하세요.)
+보라색 **점선 테두리** 안에 제목, 문장, 풍경 사진이 보여요. (사진 대신 `풍경 사진` 글자만 보이면 사진 파일을 못 찾은 거예요. `alt` 덕분에 글자라도 나와요. 바로 위 "사진 파일 준비하기"대로 `public/images/landscape.jpg` 가 있는지, 파일 이름이 맞는지 확인하세요.)
 
 ### 한 줄씩 뜯어보기
 | 코드 | 뜻 |
@@ -509,7 +509,7 @@ function App() {
   const job = 'UI/UX 디자이너';
   const career = 2;
   const email = 'minji@example.com';
-  const imageUrl = '/images/profile-1.png';
+  const imageUrl = '/images/profile-1.jpg';
 ```
 
 이어서 **바로 아래에** 화면 모양(JSX)의 앞부분을 칩니다.
@@ -618,7 +618,7 @@ body {
 
 1. VS Code **File → Open Folder…** 로 `exercises/` 폴더를 엽니다.
 2. 터미널(**Terminal → New Terminal**)에서 `npm install` → `npm run dev` 를 칩니다.
-3. `src/App.jsx` 의 **TODO** 를 순서대로 채웁니다. (CSS는 `src/index.css`에, 사진은 `public/images/profile-1.png` 에 준비돼 있어요. 사진 주소는 `'/images/profile-1.png'`.)
+3. `src/App.jsx` 의 **TODO** 를 순서대로 채웁니다. (CSS는 `src/index.css`에, 사진은 `public/images/profile-1.jpg` 에 준비돼 있어요. 사진 주소는 `'/images/profile-1.jpg'`.)
    `// TODO` 와 `{/* TODO */}` 는 주석이에요. 지우지 말고 **그 아래 빈 줄에** 코드를 치세요.
 
 할 일 요약:
@@ -650,7 +650,7 @@ body {
 | 콘솔: ``Invalid DOM property `class`. Did you mean `className`?`` (화면은 나옴) | `class=` 를 씀 | `className=` 으로 |
 | 화면에 `{userName}` 이 아니라 `userName` 글자가 그대로 나옴 | 중괄호를 빼먹음 | `{userName}` |
 | 화면이 하얗고 오류 창도 없음 | 문법 오류 상태에서 새로고침함, 또는 저장 안 함 | `npm run dev` 터미널의 빨간 글씨 확인, `Ctrl + S`, 고친 뒤 새로고침 |
-| 사진 자리에 `alt` 글자(`풍경 사진` 등)나 깨진 그림 표시만 보임. F12 → **Network** 탭을 열고 새로고침 → 그 사진 이름을 눌러 응답(Response)을 보면 사진 대신 `<!doctype html>` 로 시작하는 글자가 와 있어요. (없는 파일을 물으면 Vite 개발 서버가 `index.html` 을 대신 보내요. 그래서 404 대신 이렇게 보여요) | 사진 파일을 못 찾음: `public/images/` 가 아닌 곳에 넣었거나(예: `src/images/`), 파일 이름이 다름(`profile1.png`, `.jpg` 등) | `public/images/` 안에 `docs/shared/images/` 의 파일이 **같은 이름**으로 있는지 확인. 주소는 `/images/파일이름.png` |
+| 사진 자리에 `alt` 글자(`풍경 사진` 등)나 깨진 그림 표시만 보임. F12 → **Network** 탭을 열고 새로고침 → 그 사진 이름을 눌러 응답(Response)을 보면 사진 대신 `<!doctype html>` 로 시작하는 글자가 와 있어요. (없는 파일을 물으면 Vite 개발 서버가 `index.html` 을 대신 보내요. 그래서 404 대신 이렇게 보여요) | 사진 파일을 못 찾음: `public/images/` 가 아닌 곳에 넣었거나(예: `src/images/`), 파일 이름이 다름(`profile1.jpg`, `.png` 등) | `public/images/` 안에 `docs/shared/images/` 의 파일이 **같은 이름**으로 있는지 확인. 주소는 `/images/파일이름.jpg` |
 | 브라우저에서 `localhost에서 연결을 거부했습니다` 같은 연결 오류 | 개발 서버가 꺼져 있음 | 프로젝트 폴더에서 `npm run dev` |
 | `git commit` 때 `Author identity unknown` … `*** Please tell me who you are.` | 이 PC에 내 이름·이메일이 설정되어 있지 않음 (공용 PC에서 지난 수업 끝에 지운 경우 등) | Day 09 Step 2대로 `git config --global user.name "..."`, `git config --global user.email "noreply주소"` 실행 후 다시 커밋 |
 

@@ -6,7 +6,7 @@ export default function HomePage() {
     <section className="flex flex-col gap-lg">
       <h1 className="text-heading font-bold">이번 주 토요일, 공원 플리마켓</h1>
 
-      <img src="/images/market.png" width={800} height={450} className="w-full rounded-lg" />
+      <img src="/images/market.jpg" width={800} height={450} className="w-full rounded-lg" />
 
       <h3 className="text-title font-bold">이런 걸 팔아요</h3>
       <ul className="flex flex-col gap-sm text-body">

@@ -37,7 +37,7 @@
 2. 강의 자료 `day05-dom/examples/` 에서 **`style.css`, `data.js` 두 파일과 `images` 폴더를 통째로 복사**해 `js-day05` 폴더에 붙여 넣습니다.
    - `style.css`: 상품 앱 디자인(CSS). 오늘은 JS 공부 날이라 CSS는 치지 않아요.
    - `data.js`: 상품 8개가 들어 있는 배열 `products`. Day 04에서 만든 상품 데이터와 같은 모양이에요. 열어서 한 번 읽어 보세요.
-   - `images` 폴더: 상품 사진 8장(`shirt.png` 등). 폴더 **이름도 위치도 그대로** 두세요. (같은 그림이 `docs/shared/images/`에도 있어요.)
+   - `images` 폴더: 상품 사진 8장(`shirt.jpg` 등). 폴더 **이름도 위치도 그대로** 두세요. (같은 그림이 `docs/shared/images/`에도 있어요.)
 3. 탐색기에서 **새 파일** 아이콘으로 `index.html`, `main.js` 두 파일을 만듭니다.
 
 ```
@@ -47,8 +47,8 @@ js-day05/
 ├─ style.css    ← 복사
 ├─ data.js      ← 복사
 └─ images/      ← 폴더째 복사
-   ├─ shirt.png
-   ├─ knit.png
+   ├─ shirt.jpg
+   ├─ knit.jpg
    └─ ... (모두 8장)
 ```
 
@@ -469,7 +469,7 @@ function createProductCard(product) {
 | `image.src = product.image` | HTML 속성(attribute) `src="..."`와 같은 이름의 JS 속성(property)에 값 넣기 |
 | `image.alt = product.name` | 이미지가 안 떠도 상품 이름이 남도록 (접근성) |
 
-> 📁 `data.js`의 사진 주소는 `'images/shirt.png'`처럼 앞에 `/`가 없는 **상대 경로**예요. 상대 경로는 **HTML 페이지(`index.html`)가 있는 폴더**에서 출발해 찾아요. 그래서 `images` 폴더가 `index.html` 바로 옆에 있어야 해요. 사진이 안 뜨면 ① `images` 폴더가 `index.html`과 같은 폴더에 있는지 ② 폴더 이름(`images`)과 파일 이름(`shirt.png`) 철자가 맞는지 확인하세요. 콘솔에 `GET .../images/shirt.png 404 (Not Found)`("그 주소에 파일이 없어요")가 보이면 위치나 이름이 틀린 거예요.
+> 📁 `data.js`의 사진 주소는 `'images/shirt.jpg'`처럼 앞에 `/`가 없는 **상대 경로**예요. 상대 경로는 **HTML 페이지(`index.html`)가 있는 폴더**에서 출발해 찾아요. 그래서 `images` 폴더가 `index.html` 바로 옆에 있어야 해요. 사진이 안 뜨면 ① `images` 폴더가 `index.html`과 같은 폴더에 있는지 ② 폴더 이름(`images`)과 파일 이름(`shirt.jpg`) 철자가 맞는지 확인하세요. 콘솔에 `GET .../images/shirt.jpg 404 (Not Found)`("그 주소에 파일이 없어요")가 보이면 위치나 이름이 틀린 거예요.
 
 ### ✍️ 따라 치기 — Step 10. 카드 함수 — 상품 정보
 **함수 안**, Step 9에서 친 `image.alt = product.name;` 아래에 이어서 칩니다. (함수 안이라 앞에 두 칸 들여쓰기)
@@ -614,7 +614,7 @@ HTML에 카드 8장을 직접 쓰면, 상품이 바뀔 때마다 HTML을 고쳐�
 | 오류는 없는데 새 요소가 안 보임 | `createElement`만 하고 `append`(또는 `after`)를 안 함 | 화면에 넣는 줄 추가 |
 | 카드 자리에 `undefined`라는 글자가 보임 | 카드 함수에 `return card;`가 없음 | 함수 끝에 `return` |
 | 카드 대신 `[object HTMLLIElement],...` 글자가 보임 | `append(cards)` — 전개(`...`)를 빼먹음 | `append(...cards)` |
-| `GET .../images/shirt.png 404 (Not Found)` (사진 자리에 상품 이름 글자만 보임, 다른 코드는 정상) | `images` 폴더를 안 복사했거나, `index.html`과 다른 폴더에 두었거나, 이름 철자가 다름 | `images` 폴더를 `index.html` 바로 옆에, 이름은 `images` 그대로 |
+| `GET .../images/shirt.jpg 404 (Not Found)` (사진 자리에 상품 이름 글자만 보임, 다른 코드는 정상) | `images` 폴더를 안 복사했거나, `index.html`과 다른 폴더에 두었거나, 이름 철자가 다름 | `images` 폴더를 `index.html` 바로 옆에, 이름은 `images` 그대로 |
 
 ## 오늘의 체크리스트
 - [ ] HTML과 DOM의 관계를 "레이어 패널"로 설명할 수 있다

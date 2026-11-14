@@ -29,7 +29,7 @@ body {
   height: 240px;
   padding: 24px;
   background-color: #111827; /* 그림을 못 불러올 때 대신 보이는 색 */
-  background-image: url('images/landscape.png');
+  background-image: url('images/landscape.jpg');
   background-repeat: no-repeat;
   background-size: cover; /* Step 3 — 빈틈없이 덮기(넘치는 부분은 잘림) */
   background-position: center; /* Step 3 — 가운데를 기준으로 */

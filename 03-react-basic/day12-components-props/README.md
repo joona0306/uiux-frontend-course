@@ -437,7 +437,7 @@ import Card from './components/Card.jsx';
 ### 도전 과제 — 팀원 소개 카드
 `exercises/challenge.md` 를 읽고 직접 설계해 보세요. (힌트만 있어요!)
 - Day 11 프로필 카드를 `ProfileCard` 컴포넌트로, 팀원 3명
-- 기본 과제를 끝낸 **`exercises/` 프로젝트에 이어서** 만들어요. 사진 3장(`profile-1.png` ~ `profile-3.png`)은 `exercises/public/images/` 에 이미 들어 있어요. (내 `day12-components` 프로젝트에서 하고 싶다면, `public/images/` 폴더를 만들고 강의 자료 `docs/shared/images/` 에서 이 세 파일을 복사하면 돼요. Day 11 "사진 파일 준비하기"와 같은 방법)
+- 기본 과제를 끝낸 **`exercises/` 프로젝트에 이어서** 만들어요. 사진 3장(`profile-1.jpg` ~ `profile-3.jpg`)은 `exercises/public/images/` 에 이미 들어 있어요. (내 `day12-components` 프로젝트에서 하고 싶다면, `public/images/` 폴더를 만들고 강의 자료 `docs/shared/images/` 에서 이 세 파일을 복사하면 돼요. Day 11 "사진 파일 준비하기"와 같은 방법)
 - 딱지 글자를 **children** 으로 받는 `Badge` 컴포넌트
 
 정답은 `solutions/` 폴더에 있어요(`npm install` → `npm run dev`). **먼저 스스로 끝까지 해 본 다음** 비교하세요.
@@ -453,7 +453,7 @@ import Card from './components/Card.jsx';
 | 화면 전체가 하얗고 콘솔: `Uncaught ReferenceError: Button is not defined` | 쓰는 파일에서 `import` 를 안 함 | 그 파일 맨 위에 `import Button from ...` |
 | 화면 오류 창: `Failed to resolve import "./components/button.jsx" from "src/App.jsx". Does the file exist?` | import 경로·파일 이름 오타 (대소문자 포함) | 탐색기의 실제 파일 이름과 똑같이 |
 | 글자 자리가 비어 있음 (`안녕하세요, 님!`) | props 이름이 서로 다름 (`<Greeting nmae="민지" />` 등) 또는 안 넘김 | 넘기는 쪽과 받는 쪽 이름을 똑같이 |
-| 사진 자리에 `alt` 글자나 깨진 그림 표시만 보임. F12 → **Network** 탭을 열고 새로고침 → 그 사진 이름을 눌러 응답(Response)을 보면 사진 대신 `<!doctype html>` 로 시작하는 글자가 와 있어요. (없는 파일을 물으면 Vite 개발 서버가 `index.html` 을 대신 보내요. 그래서 404 대신 이렇게 보여요) | `public/images/` 에 사진이 없거나 파일 이름이 다름, 또는 `photo` props 값 오타 (`profile1` 등) | `public/images/` 안에 `profile-1.png` 처럼 **같은 이름**으로 있는지, 주소가 `/images/profile-1.png` 가 되는지 확인 |
+| 사진 자리에 `alt` 글자나 깨진 그림 표시만 보임. F12 → **Network** 탭을 열고 새로고침 → 그 사진 이름을 눌러 응답(Response)을 보면 사진 대신 `<!doctype html>` 로 시작하는 글자가 와 있어요. (없는 파일을 물으면 Vite 개발 서버가 `index.html` 을 대신 보내요. 그래서 404 대신 이렇게 보여요) | `public/images/` 에 사진이 없거나 파일 이름이 다름, 또는 `photo` props 값 오타 (`profile1` 등) | `public/images/` 안에 `profile-1.jpg` 처럼 **같은 이름**으로 있는지, 주소가 `/images/profile-1.jpg` 가 되는지 확인 |
 | `월 NaN원` 또는 계산이 이상함 | 숫자 props를 `price="9900"` 처럼 따옴표로 넘김 | 숫자는 `price={9900}` |
 
 ## 오늘의 체크리스트

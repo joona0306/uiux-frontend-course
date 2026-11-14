@@ -92,7 +92,7 @@ Figma에서 바로 픽셀부터 그리지 않죠? 먼저 **어떤 화면이 필�
   title: '동네 카페 주문 앱',               // 제목
   summary: '줄 서지 않고 ...',              // 한 줄 소개 (카드에)
   tags: ['모바일', 'UX 리서치'],            // 태그 배열
-  thumbnail: '/images/cafe.png',          // 사진 주소 (public/images/ 안의 파일)
+  thumbnail: '/images/cafe.jpg',          // 사진 주소 (public/images/ 안의 파일)
   description: '카페 대기 시간을 ...',      // 긴 설명 (상세에)
 }
 ```
@@ -170,15 +170,15 @@ Tailwind가 연결 안 된 거예요. ① `vite.config.js` 에 `import tailwindc
 
 **할 일**
 1. `src` 안에 `data` 폴더를 만들고, 강의 자료 **`docs/shared/projects.js` 를 그대로 복사**해 넣어요. (파일 안을 고치지 않아요)
-2. **프로젝트 사진 3장**: `public` 안에 `images` 폴더를 만들고, 강의 자료 `docs/shared/images/` 에서 `cafe.png` `travel.png` `fitness.png` 를 복사해 넣어요. `projects.js` 의 `thumbnail: '/images/cafe.png'` 가 이 파일을 가리켜요. (Day 11에서 배운 것처럼 `public` 안의 파일은 주소에서 `public` 을 빼고 `/` 로 시작해요.)
+2. **프로젝트 사진 3장**: `public` 안에 `images` 폴더를 만들고, 강의 자료 `docs/shared/images/` 에서 `cafe.jpg` `travel.jpg` `fitness.jpg` 를 복사해 넣어요. `projects.js` 의 `thumbnail: '/images/cafe.jpg'` 가 이 파일을 가리켜요. (Day 11에서 배운 것처럼 `public` 안의 파일은 주소에서 `public` 을 빼고 `/` 로 시작해요.)
 
 ```
 my-portfolio/
 ├─ public/
 │  └─ images/
-│     ├─ cafe.png      ← docs/shared/images 에서 복사
-│     ├─ travel.png
-│     └─ fitness.png
+│     ├─ cafe.jpg      ← docs/shared/images 에서 복사
+│     ├─ travel.jpg
+│     └─ fitness.jpg
 └─ src/
    └─ data/
       └─ projects.js   ← docs/shared 에서 그대로 복사
@@ -188,7 +188,7 @@ my-portfolio/
 
 **완료 확인**
 - [ ] 화면에 `3개` 가 보인다 (확인 후 시험 코드는 지워도 돼요)
-- [ ] 주소창에 `http://localhost:5173/images/cafe.png` 를 치면 카페 사진이 보인다
+- [ ] 주소창에 `http://localhost:5173/images/cafe.jpg` 를 치면 카페 사진이 보인다
 
 #### 💥 일부러 틀려 보기
 시험 코드의 import 줄에서 **중괄호를 빼** 보세요: `import projects from './data/projects.js';`
@@ -493,7 +493,7 @@ Day 17의 `id` 는 데이터가 숫자라 `Number(id)` 가 필요했죠. 오늘 
 | 머리글만 보이고 페이지 내용이 없음 | Layout에 `<Outlet />` 이 없음 | `<main>` 안에 `<Outlet />` |
 | 상세 페이지가 늘 `프로젝트를 찾을 수 없어요` | Route는 `:slug` 인데 `const { id } = useParams()` 처럼 다른 이름으로 꺼냄 | Route의 `:이름` 과 꺼내는 이름을 똑같이 |
 | Console에 `Each child in a list should have a unique "key" prop.` | `map` 결과에 `key` 가 없음 | 프로젝트는 `key={project.slug}`, 태그는 `key={tag}` |
-| 카드·상세에 사진이 안 나오고 제목(`alt` 글자)이나 깨진 그림 표시만 보임 | `public/images/` 에 `cafe.png` `travel.png` `fitness.png` 가 없거나 이름이 다름 (`src/images/` 에 넣은 경우 포함) | Step 2 할 일 2. F12 → **Network** 탭에서 그 사진 요청의 응답(Response)이 사진이 아니라 `<!doctype html>` 글자면 파일을 못 찾은 거예요 |
+| 카드·상세에 사진이 안 나오고 제목(`alt` 글자)이나 깨진 그림 표시만 보임 | `public/images/` 에 `cafe.jpg` `travel.jpg` `fitness.jpg` 가 없거나 이름이 다름 (`src/images/` 에 넣은 경우 포함) | Step 2 할 일 2. F12 → **Network** 탭에서 그 사진 요청의 응답(Response)이 사진이 아니라 `<!doctype html>` 글자면 파일을 못 찾은 거예요 |
 | Tailwind class가 하나도 안 먹음 | `vite.config.js` 플러그인 또는 `@import "tailwindcss";` 빠짐 | Step 1 힌트 1 |
 
 ## 오늘의 체크리스트
