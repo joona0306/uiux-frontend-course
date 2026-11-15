@@ -66,6 +66,8 @@ npm run dev
 
 ---
 
+> 🔴 점검 회차예요. 여기부터 끝까지 **전부 AI 없이** 해요
+
 ## 1. 워밍업 — 프로젝트 카드와 좋아요 개수
 
 ### 개념 이해
@@ -258,9 +260,13 @@ Uncaught Error: useRoutes() may be used only in the context of a <Router> compon
 
 ## 실습 과제
 ### 기본 과제 — 코딩 문제 완성
+> 🔴 **AI 없이** 해요 (점검 회차)
+
 3장의 코딩 문제(버그 8개 + 기능 2개)를 끝까지 하고 기록표를 채워요. 점검 시간에 못 끝냈다면 보충 시간에 이어서 해요.
 
 ### 도전 과제 — 찜 목록 페이지
+> 🔴 **AI 없이** 해요 (점검 회차)
+
 `exercises/challenge.md` 를 읽고 `checkpoint-test-shop` 에 `/likes` 페이지를 더해 보세요. (힌트만 있어요, 점수 없음)
 
 정답은 점검이 끝나고 강사가 `solutions/`(필기 `answers.md`, 코딩 `test-shop/`)를 열어 줘요. **먼저 끝까지 해 본 다음** 비교하세요.

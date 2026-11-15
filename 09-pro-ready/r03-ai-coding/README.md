@@ -2,7 +2,7 @@
 
 > 📅 과정 73일차 · [109일 목차](../../README.md)
 
-> 🤖 **AI 사용**: 🟢 오늘은 AI를 직접 써요. 대신 AI가 준 코드는 **빌드·타입 검사로 확인하고, 한 줄씩 설명할 수 있을 때만** 써요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+> 🤖 **AI 사용**: 🟢 오늘은 AI를 직접 써요. 대신 AI가 준 코드는 **빌드·타입 검사로 확인하고, 한 줄씩 설명할 수 있을 때만** 써요. 단, 🔴 기본 과제는 AI 초안을 **판단하는** 연습이라 AI 없이 해요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
 
 > AI는 **일 잘하는 신입 동료**예요. 빠르고 아는 것도 많지만, 우리 프로젝트 사정은 모르고, 가끔 자신 있게 틀려요.
 > 오늘은 AI에게 **잘 묻고**, 받은 코드를 **직접 검증**하고, **무엇을 맡기고 무엇을 확인했는지 기록**하는 습관을 만들어요. F08(AI 디자인 도구)에서 시안 작업에 AI를 쓴 것처럼, 이번엔 코드 작업이에요.
@@ -47,6 +47,8 @@
 > ⚠️ AI 답은 같은 질문에도 **매번 조금씩 달라요.** 이 문서의 AI 답 예시와 글자가 달라도 괜찮아요. 대신 **검증 단계는 똑같이** 해요.
 
 ---
+
+> 🟢 오늘은 여기부터 **AI를 직접 써요** — AI가 준 코드는 빌드·타입 검사로 확인하고, 한 줄씩 설명할 수 있을 때만 써요
 
 ## 1. AI에게 잘 묻기
 
@@ -437,6 +439,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## 실습 과제
 
 ### 기본 과제 — "AI 코드 검토" 연습
+> 🔴 이 과제는 **AI 없이** 해요 — AI가 만든 초안을 **내 눈으로 판단하는** 연습이에요. 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 `exercises/ai-draft/ScrollTopButton.tsx`는 AI가 만든 "맨 위로 가기" 버튼 초안이에요.
 1. 파일을 **읽고**, 문제라고 생각하는 줄 옆에 `// 문제:` 주석으로 이유를 적으세요. (TODO 1~5가 힌트예요)
 2. `pro-ready/components/ScrollTopButton.tsx`로 복사한 뒤 고치고, `app/layout.tsx`의 `</main>` **아래**에 `<ScrollTopButton />`을 넣어 확인하세요. (import도 잊지 말고요)
@@ -451,6 +455,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 5. 타입 검사를 꺼 버린 곳(`any`) — `npm run lint`가 알려 줘요. 쓰지 않는 값은 지우세요
 
 ### 도전 과제 — 질문부터 기록까지 혼자
+> 🟢 **AI 써요** — 질문 원문·고친 곳·검증 결과까지 기록해요
+
 `exercises/challenge.md`를 읽고, **처음부터 AI에게 질문을 써서** "카드 목록 카테고리 필터 버튼"을 만들어 보세요. 질문 원문·받은 답에서 고친 곳·검증 결과를 모두 기록하는 것까지가 과제예요.
 
 정답은 `solutions/` 폴더(그대로 `npm install` → `npm run dev`로 실행되는 프로젝트)의 `components/ScrollTopButton.tsx`, `components/CategoryFilter.tsx`, `docs/ai-log.md`(기록 예시)에 있어요.
