@@ -12,7 +12,7 @@
 | (타입을 안 적음) | **추론** — TS가 처음값을 보고 알아서 정함 | `const price = 39000` → number | Day 11 |
 | `string[]` / `Array<string>` | 글자들의 배열 (두 표기는 같은 뜻) | `tags: string[]` | Day 14 |
 | `type 이름 = { … }` | 객체의 모양에 이름 붙이기 | `type Product = { id: number; name: string }` | Day 12 |
-| `interface 이름 { … }` | `type` 과 거의 같은 일. 실무에서 아주 많이 봐요 | `interface ButtonProps { label: string }` | Day 12 읽기, Day 26 직접 |
+| `interface 이름 { … }` | `type` 과 거의 같은 일. 실무에서 아주 많이 봐요 | `interface ButtonProps { label: string }` | Day 12 Step 5·Day 15a Step 1 에서 직접, Day 26 `extends` |
 | `이름?:` | **있어도 되고 없어도 되는** 값 (선택) | `size?: 'md' \| 'sm'` | Day 12 |
 | `A \| B` | **A 또는 B** (유니언) | `variant: 'primary' \| 'secondary'` — Figma Variant와 같아요 | Day 12 |
 | `null` · `undefined` 포함 | "없을 수도 있음" | `Product \| null` | Day 16 |

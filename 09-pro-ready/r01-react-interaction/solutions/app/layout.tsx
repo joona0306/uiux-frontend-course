@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Noto_Sans_KR } from 'next/font/google';
 import Header from '@/components/Header';
+import CartProvider from '@/context/CartProvider';
 import './globals.css';
 
 // Day 25 시안 글꼴(Noto Sans KR)을 next/font 로 불러옵니다. (Day 22)
@@ -29,10 +30,13 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         >
           본문 바로가기
         </a>
-        <Header />
-        <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-md py-lg">
-          {children}
-        </main>
+        {/* 여러 페이지가 함께 쓰는 값(담은 항목)은 Provider 로 감싸요 — 스타터에 있던 그대로 */}
+        <CartProvider>
+          <Header />
+          <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-md py-lg">
+            {children}
+          </main>
+        </CartProvider>
       </body>
     </html>
   );

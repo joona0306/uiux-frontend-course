@@ -118,7 +118,7 @@ F06에서 `list-mobile` 은 카드 8장이 프레임(812)보다 길어서 아래
 3. CSS에서도 `overflow-y: auto` 는 상자에 **높이가 정해져 있을 때** 스크롤이 생기죠. 같은 원리예요. H를 다시 **Fixed** `812` 로.
 
 ### 🎨 Figma 6. 카테고리 버튼 — Change to + Smart animate
-F04 도전 과제의 `FilterButton`(`selected` true/false)이 있으면 이 단계를 해요. (없으면 건너뛰고 기본 과제에서 하세요.)
+F04 도전 과제의 `FilterButton`(`selected` true/false)이 있으면 이 단계를 해요. (없으면 건너뛰어도 돼요. 기본 과제 할 일 2에서 `Button` 의 변형 두 개로 같은 연결을 연습해요.)
 1. `Components` 페이지에서 `FilterButton` 세트 안의 **`selected=false`** 변형을 선택합니다.
 2. Prototype 탭에서 연결 동그라미를 같은 세트 안의 **`selected=true`** 변형으로 끌어 놓아요. 액션이 **Change to** 로 잡혀요.
 3. 애니메이션을 **Smart animate**, 시간 `200ms` 로.

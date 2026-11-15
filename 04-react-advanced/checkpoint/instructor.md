@@ -73,7 +73,7 @@
 | 필기 1·2, 버그 3 (JSX·props·key) | Day 12 README "바꿔보기" 다시 하기 | Day 14 기본 과제를 **보지 않고** 다시 |
 | 필기 3·6, 버그 2 (state·이벤트·제어 입력) | React 복습 ① 문제 3·6·8 다시 풀고 설명하기 | React 복습 ① 작은 실습 Step 4(폼) 다시 |
 | 필기 4, 기능 1 (조건부·거르기) | Day 14 Step 2 틀려 보기 다시 | Day 16 Step 8·9 따라 치기 다시 |
-| 필기 5·8, 버그 5 (불변성·끌어올리기) | React 복습 ① 문제 7·9 + 피드백 보드 TODO 3 | React 실습(Day 16a) Step 6~8 다시 |
+| 필기 5·8, 버그 5 (불변성·끌어올리기·Context) | React 복습 ① 문제 7·9 + 피드백 보드 TODO 3, 필기 8②가 틀리면 Day 17 Step 13~15 다시 | React 실습(Day 16a) Step 6~8 다시 |
 | 필기 7 (useEffect) | Day 16 Step 1·2 다시 | Day 16 기본 과제 다시 |
 | 필기 9·10, 버그 1·6·7·8, 기능 2 (Router) | React 복습 ② 문제 1~4 | React 복습 ② 작은 실습 Step 2·4·6 다시 |
 | 필기 11 (CSS Modules) | Day 18 Step 3 틀려 보기 | Day 18 기본 과제 다시 |

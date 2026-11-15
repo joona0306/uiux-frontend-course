@@ -20,7 +20,7 @@ function Card() {
 
 ### 문제 2. props 기본값 (3점) — Day 12
 ```tsx
-function Badge({ label, color = 'gray' }) {
+function Badge({ label, color = 'gray' }: { label: string; color?: string }) {
   return <span className={`badge badge-${color}`}>{label}</span>;
 }
 
@@ -77,7 +77,8 @@ useEffect(() => {
 `npm run build` 로 배포한 사이트(StrictMode 검사 없음)에서 ① 처음 화면이 뜬 뒤 콘솔에 찍히는 것 ② 검색창에 글자를 하나 쳤을 때 **더** 찍히는 것을 쓰세요.
 
 ### 문제 8. state는 어디에? (3점) — Day 15·17
-`App` 안에 `Header`(장바구니 개수 표시)와 `ProductListPage`(담기 버튼)가 있어요. 장바구니 state를 둘 컴포넌트와 그 **이유**를 한 문장으로 쓰세요.
+① `App` 안에 `Header`(장바구니 개수 표시)와 `ProductListPage`(담기 버튼)가 있어요. 장바구니 state를 둘 컴포넌트와 그 **이유**를 한 문장으로 쓰세요. (2점)
+② 페이지가 늘어 담기 버튼이 `App` 에서 여러 층 아래로 내려가자, props 로 계속 넘기기가 번거로워졌어요. Day 17에서 배운 방법으로 바꾸면 `App` 의 내용을 **무엇으로 감싸고**, 담기 버튼 컴포넌트에서는 **무엇으로** 값을 꺼내나요? (1점)
 
 ### 문제 9. 주소와 Route (4점) — Day 17
 ```tsx

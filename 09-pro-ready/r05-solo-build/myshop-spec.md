@@ -48,7 +48,7 @@
 
 ## 5. 데이터와 그림
 - 데이터: `docs/shared/products.json` 의 8개를 내 프로젝트 `data/products.ts` 에 `export const products: Product[] = [ … ];` 로 **그대로 옮겨요**(값은 바꾸지 않아요). `Product` 타입은 `docs/shared/types.ts` 를 프로젝트 맨 위 `types.ts` 로 복사해 `import type { Product } from '@/types'` 로 가져와요. (JSON 파일을 import 하면 `category` 가 그냥 `string` 이 돼서 `Product[]` 에 못 넣어요 — Day 14·23)
-- 그림: `docs/shared/images/` 의 `shirt` `knit` `denim` `chino` `sneakers` `loafer` `crossbag` `tote` (.png) → `public/images/`
+- 그림: `docs/shared/images/` 의 `shirt` `knit` `denim` `chino` `sneakers` `loafer` `crossbag` `tote` (.jpg) → `public/images/`
 - 코드에서 경로: `/images/shirt.jpg` (앞에 `/`)
 
 ## 6. 동작 (Day 16 상품 앱과 같은 사양)

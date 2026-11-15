@@ -15,7 +15,7 @@
 
 ## 작성 규칙 (모든 단원 공통)
 1. **파일 확장자**: JSX가 있으면 `.tsx`, 없으면 `.ts`. `main.jsx`→`main.tsx`, `App.jsx`→`App.tsx`, `next.config.mjs`→`next.config.ts`.
-2. **props 타입**: 컴포넌트 바로 위에 `type 컴포넌트이름Props = { ... }`, 함수는 `function ProductCard({ name, price }: ProductCardProps)`. 기본은 `type`. `interface` 는 Day 26에서 직접 쓰고, 그 전에는 읽기 상자로 소개.
+2. **props 타입**: 컴포넌트 바로 위에 `type 컴포넌트이름Props = { ... }`, 함수는 `function ProductCard({ name, price }: ProductCardProps)`. 기본은 `type`. `interface` 는 Day 12 Step 5(children 받기)에서 처음 직접 쳐 보고, Day 15a Step 1에서 한 번 더 쓰며, Day 26 `extends` 로 이어진다. 읽기 상자로만 두지 않는다.
 3. **React 타입 가져오기**: `React.ReactNode` 처럼 전역 이름을 쓰지 않고 `import type { ReactNode, ChangeEvent } from 'react'` (verbatimModuleSyntax 때문에 `import type`).
 4. **공통 데이터 타입**: `docs/shared/types.ts` 의 `Category`·`Product`·`Project` 를 그대로 복사해 Vite는 `src/types.ts`, Next는 `types.ts`(루트, `@/types` 로 가져오기)에 둔다. 이름·필드를 바꾸지 않는다.
 5. **데이터**: `products.json` 은 그대로 쓰고(단, JSON을 `import` 하면 `category` 가 `string` 으로 읽혀 `Product[]` 에 넣을 때 TS2322가 나므로, import 해서 쓰는 회차는 `data/products.ts`(`products: Product[]`)로 둔다 — Day 14에서 확인), 읽어 온 값에 타입을 붙인다(`const products: Product[] = await res.json()` — "검사가 아니라 약속"임을 설명). 포트폴리오 데이터는 `docs/shared/projects.ts`(`projects: Project[]`).

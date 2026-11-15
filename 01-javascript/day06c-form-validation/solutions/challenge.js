@@ -9,6 +9,7 @@ const passwordInput = document.querySelector('#signup-password');
 const confirmInput = document.querySelector('#signup-password-confirm');
 const strengthText = document.querySelector('#signup-password-strength');
 const errorSummary = document.querySelector('.error-summary');
+let submitted = false; // 4. 한 번이라도 제출해서 검사가 시작됐는지 (제출 전에는 오류 표시를 붙이지 않아요)
 
 function getErrorMessage(input) {
   if (input.validity.valueMissing) {
@@ -46,6 +47,7 @@ function showError(input, message) {
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
+  submitted = true;
 
   let firstInvalid = null;
   let errorCount = 0; // 3. 틀린 칸 개수
@@ -73,6 +75,7 @@ form.addEventListener('submit', (event) => {
   errorSummary.hidden = true;
   formResult.textContent = `${userIdInput.value.trim()}님, 가입을 환영해요!`;
   form.reset();
+  submitted = false; // 새 가입 폼처럼 다시 시작
   strengthText.textContent = ''; // reset 은 input 이벤트를 안 일으켜서 직접 비워요
 });
 
@@ -97,8 +100,9 @@ passwordInput.addEventListener('input', () => {
     strengthText.textContent = '';
   }
 
-  // 4. 확인 칸에 이미 글자가 있으면 다시 비교
-  if (confirmInput.value !== '') {
+  // 4. 제출해서 검사가 시작된 뒤에, 확인 칸에 이미 글자가 있으면 다시 비교
+  //    (제출 전에는 aria-invalid 를 붙이지 않아요 — 위 input 리스너와 같은 약속)
+  if (submitted && confirmInput.value !== '') {
     showError(confirmInput, getErrorMessage(confirmInput));
   }
 });

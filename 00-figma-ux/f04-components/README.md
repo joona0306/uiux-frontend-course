@@ -171,7 +171,7 @@ Button 인스턴스를 놓고 오른쪽 사이드바를 보세요. `variant`·`s
 | `label` (Text) | 태그 사이 글자 `children` — `<Button>담기</Button>` |
 | `showIcon` + `icon` | prop **하나** `icon` (Day 26 도전 과제). 넘기면 아이콘을 그리고, 안 넘기면 안 그려요. 그래서 `showIcon` prop은 따로 없어요 |
 
-```jsx
+```tsx
 // 읽기만 하세요
 <Button variant="secondary" size="sm" icon={<HeartIcon />}>담기</Button>
 ```

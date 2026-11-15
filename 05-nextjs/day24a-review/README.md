@@ -625,7 +625,7 @@ Route (app)
 1. `/about` 페이지 — `app/about/page.tsx` 를 **새로 만들어** `metadata`(title `About`) + 제목·소개(1-1), `Header.tsx` 에 About 메뉴(1-2)
 2. 상세 페이지 — `project.tags` 를 `map` 으로 태그 배지
 3. 홈 — `projects[0]` 대표 작업 카드(`Link` + `Image`)
-4. `/projects` — 클라이언트 `components/ProjectList.tsx` 에 태그 버튼과 거르기(4-1), 페이지는 `<ProjectList projects={projects} />` 만(4-2)
+4. `/projects` — 클라이언트 `components/ProjectList.tsx` 에 태그 버튼과 거르기(4-1), 페이지는 `<ProjectList projects={projects} />` 만(4-2). Day 22처럼 주소(`?tag=`)가 아니라 `useState` 로 만드는 까닭은 위 💡(서버·클라이언트 나누기 복습)를 보세요.
 
 **확인 방법**: 탭 제목 `About | Next 복습`, 메뉴 `About` 이 굵게. 상세에 `모바일` `UX 리서치` 배지. 홈의 대표 작업 카드 → `/projects/cafe-app`. `/projects` 에서 `웹` 버튼 → `1개 프로젝트`(여행 일정 웹 서비스), `전체` → 3개. `npm run build` 통과.
 

@@ -682,7 +682,7 @@ input {
     </ul>
 ```
 
-`<h2 class="product-name">린넨 셔츠</h2>` **바로 아래**에 가격 줄을 칩니다. (W10과 같은 구조예요.)
+`<h2 class="product-name">린넨 셔츠</h2>` **바로 아래**에 가격 줄을 칩니다. (W10과 같은 구조예요. 이 `.product-meta` 줄은 flex 연습용이라 W12에서 빼요.)
 
 ```html
           <div class="product-meta">

@@ -24,7 +24,7 @@ R06 팀 리허설, 프로젝트 1(서비스 클론), 프로젝트 2(반응형 �
 | [meeting-notes.md](meeting-notes.md) | Notion 회의록 템플릿 | 매일 | 그날 진행자 | 회의록 — 정한 것, 할 일, 강사 피드백 (+ 스탠드업 표) |
 | [standup-log.md](standup-log.md) | Notion 회의록 (종류: 스탠드업) | 매일 아침 | 진행자(돌아가며) | 스탠드업 진행 순서와 기록 |
 | [reflection-journal.md](reflection-journal.md) | Notion 성찰일지 템플릿 | 매일 5분 | 개인 | 성찰일지 — 오늘 한 일·배운 것·막힌 것·내일, 마무리 칸 |
-| [ai-log.md](ai-log.md) | Notion AI 사용 기록 템플릿 | AI를 쓸 때마다 | 개인 | 맡긴 것·결과·직접 확인한 것·고친 것·저작권/개인정보 확인 |
+| [ai-log.md](ai-log.md) | Notion AI 사용 기록 템플릿 | 결과물에 AI 도움을 넣을 때마다 | 개인 | 3칸: 맡긴 것 · 고친 것·버린 것 · 무엇으로 확인했나·설명할 수 있나 |
 | [code-review-checklist.md](code-review-checklist.md) | — | 구현 기간 | 리뷰어 | 코드 리뷰할 때 보는 목록 |
 | [test-scenarios.md](test-scenarios.md) | 저장소 `docs/` | 기능 동결 뒤 | 팀 전체 | 테스트 시나리오(375/768/1440·휴대폰), 버그 우선순위 |
 | [presentation.md](presentation.md) | 저장소 `docs/` | 발표 전날·당일 | 팀 전체 | 발표 구성(문제 → 근거 → 해결 → 결과) |

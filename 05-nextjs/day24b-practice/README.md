@@ -564,7 +564,7 @@ Route (app)
 |---|---|---|
 | 모든 상세 페이지가 404 | `item.id === id` (글자 vs 숫자) | `Number(id)` |
 | 검색해도 늘 `전체 8개 상품` + 터미널에 `searchParams` is a Promise … 오류 (타입 오류 `Property 'q' does not exist on type 'Promise<...>'`) | `await props.searchParams` 를 안 함 | `const { q: rawQ } = await props.searchParams;` |
-| `error TS2339: Property 'trim' does not exist on type 'string | string[]'.` 같은 빨간 줄 (`searchParams` 값에서) | 주소 값이 글자 하나인지 확인 없이 씀 | `typeof rawQ === 'string' ? rawQ : ''` 로 좁히기 |
+| `error TS2339: Property 'trim' does not exist on type 'string \| string[]'.` 같은 빨간 줄 (`searchParams` 값에서) | 주소 값이 글자 하나인지 확인 없이 씀 | `typeof rawQ === 'string' ? rawQ : ''` 로 좁히기 |
 | 검색해도 늘 `전체 8개 상품` (오류 없음) | 입력창에 `name` 이 없거나 `name` 과 꺼내는 이름이 다름 | `name="q"` ↔ `{ q: rawQ }` 의 `q` |
 | `Image with src "/images/denim.jpg" is missing required "width" property.` | 상세 `Image` 에 크기 없음 | `width={400} height={300}` |
 | 상세 탭 제목이 `와이드 데님` 만 (뒤가 없음) | `layout.tsx` 의 `title` 이 아직 글자 | Step 3 ①의 `{ default, template }` |

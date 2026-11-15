@@ -462,7 +462,7 @@ dialog.addEventListener('click', (event) => {
 | `event.target === dialog` | 막(`::backdrop`)을 누르면 클릭은 **`<dialog>` 자신**에서 일어난 것으로 와요 |
 | 왜 `.dialog-box`가 꽉 채워야 하나 | `<dialog>`에 `padding`이 있으면, 창 **안쪽 여백**을 눌러도 `target`이 `<dialog>` 자신이라 닫혀 버려요. 그래서 `<dialog>`의 `padding`은 0, 여백은 안쪽 상자가 갖게 했어요 |
 
-> 📌 **알아 두기 — `closedby="any"`**: `<dialog closedby="any">`라고 쓰면 JS 없이도 바깥 클릭으로 닫혀요. 하지만 MDN에서 이 기능은 아직 **Limited availability**(일부 주요 브라우저에서 안 됨)로 표시돼 있어요(호환성 표 기준 Chrome 134, Firefox 141, Safari 27.3(현재 베타)부터). 그래서 오늘은 모든 브라우저에서 되는 **JS 방법**을 써요. 나중에 Baseline이 되면 그때 바꾸면 돼요.
+> 📌 **알아 두기 — `closedby="any"`**: `<dialog closedby="any">`라고 쓰면 JS 없이도 바깥 클릭으로 닫혀요. 하지만 MDN에서 이 기능은 아직 **Limited availability**(일부 주요 브라우저에서 안 됨)로 표시돼 있어요(MDN 호환성 표 기준, 2026-11 확인: Chrome·Edge 134, Firefox 141부터 지원하고 Safari는 아직 지원하지 않아요). 그래서 오늘은 모든 브라우저에서 되는 **JS 방법**을 써요. 닫기 버튼도 꼭 따로 둬요. 나중에 Baseline이 되면 그때 바꾸면 돼요.
 
 ### 🔧 바꿔보기
 - `style.css`의 `.product-dialog::backdrop { background: rgba(0, 0, 0, 0.5); }`에서 `0.5`를 `0.8`로 고치면? → 막이 더 어두워져요. Figma Overlay의 배경 투명도와 같은 값이에요.

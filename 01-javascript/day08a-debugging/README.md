@@ -236,7 +236,7 @@ Day 07에서 `catch`가 두 사람을 챙긴다고 했죠. **사용자**에게�
 4. **Status** 칸이 모두 `200`(성공)인지 보세요. (`304`가 보이면 "바뀐 게 없어서 저장해 둔 것을 썼다"는 뜻이라 괜찮아요.)
 5. `products.json` 줄을 누르고 **Preview** 탭을 보면 받은 데이터가 펼쳐져 보여요. **Response** 탭은 받은 글자 그대로예요.
 
-### 💥 일부러 틀려 보기 ③ — 없는 파일
+### 💥 일부러 틀려 보기 ① — 없는 파일
 Step 4의 `fetch('./data/products.json')`을 `fetch('./data/product.json')`(s 빠짐)으로 고치고 저장하세요.
 - 화면: `상품을 불러오지 못했어요...`, 카드 없음
 - Console:
@@ -350,7 +350,7 @@ Step 3 `render` 함수 안의 `countText.textContent = ...` 줄을 아래 **두 
 
 ## 6. 흔한 오류 모아 보기
 
-### 💥 일부러 틀려 보기 ⑥ — await 빼먹기
+### 💥 일부러 틀려 보기 ② — await 빼먹기
 Step 4의 `products = await response.json();`에서 `await`를 지우고 저장하세요.
 - 화면: `상품을 불러오지 못했어요...`
 - Console: Step 5의 `console.table`이 상품 표 대신 **Promise** 하나를 보여 주고, 그 아래에
@@ -363,7 +363,7 @@ Step 4의 `products = await response.json();`에서 `await`를 지우고 저장�
 
 다시 `await`를 붙여 두세요.
 
-### 💥 일부러 틀려 보기 ⑦ — 괄호 하나 지우기
+### 💥 일부러 틀려 보기 ③ — 괄호 하나 지우기
 Step 3 `render` 함수의 **마지막 `}`** 를 지우고 저장하세요.
 - 화면: `불러오는 중...`에서 멈춤, 카드 없음
 - Console: `Uncaught SyntaxError: Unexpected end of input`
@@ -380,7 +380,7 @@ Step 3 `render` 함수의 **마지막 `}`** 를 지우고 저장하세요.
 | `X.Y is not a function` | TypeError — 그 값에 그런 메서드가 없음 | X가 생각한 종류(배열? 요소?)인지 `console.log` |
 | `Unexpected end of input` / `Unexpected token` | SyntaxError — 괄호·쉼표·따옴표 짝 | 파일 전체가 멈춤. 괄호 짝부터 |
 | `404 (Not Found)` | 파일 요청 실패 | Network의 Status, 경로·파일 이름 |
-| (메시지 없음) 화면만 이상 | 논리 버그 — `=`와 `===`, 괄호 빠진 `trim`, `&&`/`||` | `console.log`·`console.table`·중단점으로 **값 보기** |
+| (메시지 없음) 화면만 이상 | 논리 버그 — `=`와 `===`, 괄호 빠진 `trim`, `&&`/`\|\|` | `console.log`·`console.table`·중단점으로 **값 보기** |
 
 ---
 

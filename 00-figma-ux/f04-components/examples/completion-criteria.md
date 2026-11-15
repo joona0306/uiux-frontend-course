@@ -45,7 +45,7 @@ F01 카드와 같고, 차이는 세 가지:
 - Reset all changes → 린넨 셔츠로 돌아가는 것 확인 후 `Ctrl + Z`
 
 ## 같은 버튼을 코드로 쓰면 (읽기만 하세요 — Day 26에서 직접 칩니다)
-```jsx
+```tsx
 // variant·size·disabled → 같은 이름 prop, label → children(태그 사이 글자),
 // showIcon + icon → Day 26 도전 과제의 icon prop 하나 (넘기면 아이콘을 그림)
 <Button variant="secondary" size="sm" disabled={false} icon={<HeartIcon />}>담기</Button>

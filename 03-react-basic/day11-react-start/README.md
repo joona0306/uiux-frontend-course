@@ -57,6 +57,7 @@
 
 0. 강의 자료 폴더에서 오늘 자료는 `03-react-basic/day11-react-start/` 안에 있어요. `examples/`(완성본), `exercises/`(실습 프로젝트), `solutions/`(정답 프로젝트)를 수업 중에 씁니다.
 1. 바탕화면(또는 수업 폴더)에 **`react-basic`** 폴더를 새로 만듭니다. Day 11~16의 React 프로젝트를 모두 이 폴더 **안에** 하나씩 만들 거예요.
+   > ⚠️ **경로 확인**: 탐색기 주소창에서 전체 경로를 보세요. 경로에 **`OneDrive`** 나 **한글 폴더 이름**(예: `바탕 화면`)이 보이면, 바탕화면 대신 **짧은 영문 경로**를 권해요. 예: `C:\dev\react-basic`. React 프로젝트는 `node_modules` 에 파일이 수천 개 들어가서, OneDrive가 동기화하면 설치가 느려지거나 "파일이 사용 중" 같은 잠김 오류가 날 수 있어요. (Day 09 `js-practice` 를 `C:\dev` 에 만들었다면 그 옆에 만들면 돼요.)
 2. VS Code 메뉴 **File → Open Folder…** 로 `react-basic` 폴더를 엽니다.
 3. VS Code 메뉴 **Terminal → New Terminal** 을 누르면 아래쪽에 터미널이 열려요. (단축키 `` Ctrl + ` `` — 숫자 1 왼쪽 키)
 

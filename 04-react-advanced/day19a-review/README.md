@@ -275,7 +275,7 @@ Provider 밖에서는 `useContext` 가 처음값 `null` 을 줘요 → `throw` �
 가격표만 **CSS Module** 로 만들어, Tailwind와 CSS Module을 한 프로젝트에서 함께 써 봐요. 5만 원 이상이면 검은 배지 모양이 돼요.
 
 ### ✍️ 따라 치기 — Step 1. 프로젝트 만들고 설치하기
-① `react-basic` 폴더의 터미널에서 칩니다. (`Oxlint`, `No`)
+① `react-basic` 폴더의 터미널에서 칩니다. (질문이 나오면 **Which linter to use?** → `Oxlint`, **Install with npm and start now?** → `No`)
 
 ```bash
 npm create vite@latest review-shop -- --template react-ts
@@ -807,9 +807,9 @@ src/components/Layout.tsx:15:51 - error TS2551: Property 'cartId' does not exist
 3. `Layout.tsx` — `likedCount` 받기(3-1, `type LayoutProps` 도 만들기), `찜 N` NavLink(3-2)
 4. `LikeButton.tsx` — 배경 class를 **하나만** 고르는 `likeBgClass`
 5. `ProductCard.tsx` — import(5-1), props와 타입(5-2), `relative`(5-3), 링크 밖 하트(5-4) · `HomePage.tsx` — props 타입 만들고 받고 넘기기(5-5)
+6. `LikesPage.tsx` — 찜한 것만 계산(6-1), 0개 안내(6-2), 반응형 grid(6-3)
 
 > 💡 TODO를 채우기 전에는 `npm run build` 가 `error TS6133: 'Link' is declared but its value is never read.` 같은 "가져왔는데 안 씀" 오류를 내요. 다 채우면 사라져요. 확인은 `npm run dev` 로 하고, 끝난 뒤 `npm run build` 로 마무리하세요.
-6. `LikesPage.tsx` — 찜한 것만 계산(6-1), 0개 안내(6-2), 반응형 grid(6-3)
 
 **확인 방법**: 처음 메뉴 `찜 0`. 린넨 셔츠·와이드 데님 하트 → 하트 배경이 연분홍, 메뉴 `찜 2`. `찜 2` 를 누르면 `/likes` 에 `찜한 상품 2개` 와 카드 2장(메뉴 `찜 2` 가 굵게). 거기서 하트를 누르면 카드가 빠지고, 다 빠지면 `아직 찜한 상품이 없어요.`
 

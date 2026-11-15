@@ -4,7 +4,7 @@
 |---|---|---|---|---|
 | ① | 화면이 `불러오는 중...`에서 멈춤. 콘솔에 `.../util.js` 와 `404 (Not Found)` | Console, Network (`util.js` 줄의 Status 404) | `import` 경로 오타 `'./util.js'`. 모듈 하나를 못 가져오면 `exercise.js` 전체가 실행되지 않아요 | `import { formatPrice } from './utils.js';` |
 | ② | `상품을 불러오지 못했어요...`. 콘솔에 `TypeError: products.filter is not a function` (`at getVisibleProducts` → `at render` → `at loadProducts`) | Console (오류 아래 호출 순서), Sources 중단점에서 `products` 값이 `Promise` | `response.json()` 앞에 `await`가 빠져 `products`에 배열 대신 Promise가 들어감 | `products = await response.json();` |
-| ③ | 오류는 없는데 `0개 상품` + `조건에 맞는 상품이 없어요.` | Sources: `getVisibleProducts` 안에 중단점 → `matchCategory`가 늘 `false` | `selectedCategory === '전체' && ...` — '전체'일 때 "그리고"라서 상품 카테고리도 '전체'여야 통과 | `||` 로 바꾸기 |
+| ③ | 오류는 없는데 `0개 상품` + `조건에 맞는 상품이 없어요.` | Sources: `getVisibleProducts` 안에 중단점 → `matchCategory`가 늘 `false` | `selectedCategory === '전체' && ...` — '전체'일 때 "그리고"라서 상품 카테고리도 '전체'여야 통과 | `\|\|` 로 바꾸기 |
 | ④ | 카드는 8장인데 사진 자리에 상품 이름 글자만 보임 | Network: `undefined` 라는 이름의 요청이 404, Elements: `<img src="undefined">` | `product.img` — 데이터에 없는 속성이라 `undefined` | `image.src = product.image;` |
 | ⑤ | 카테고리 버튼을 눌러도 아무 반응 없음, 오류도 없음 | Console에 `console.log(filterButtons.length)` → `0` | 선택자 오타 `'.filter-button'` (HTML 클래스는 `filter-btn`). `querySelectorAll`은 못 찾으면 `null`이 아니라 **빈 목록**이라 오류가 안 나요 | `document.querySelectorAll('.filter-btn')` |
 | ⑥ | 검색어를 쳐도 안 걸러지다가, Enter를 치거나 다른 곳을 누르면 그때 걸러짐 | Sources: 리스너 안 중단점이 글자를 칠 때는 안 멈추고 Enter 때만 멈춤 | `'change'` 이벤트는 값이 "확정"될 때 한 번 (Day 06) | `addEventListener('input', ...)` |

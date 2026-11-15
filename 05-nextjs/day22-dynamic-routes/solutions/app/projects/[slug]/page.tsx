@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import type { Project } from '@/types';
-// TODO 2-1. Link 는 쓰는 파일마다 import 해야 해요.
+// TODO 1-1. Link 는 쓰는 파일마다 import 해야 해요.
 import Link from 'next/link';
 
 export function generateStaticParams(): { slug: string }[] {
@@ -48,7 +48,7 @@ export default async function ProjectDetailPage(props: PageProps<'/projects/[slu
 
   return (
     <article>
-      {/* TODO 2-2. 사이트 안 이동이므로 Link. 사진보다 위에 둬야 바로 눈에 띄어요. */}
+      {/* TODO 1-2. 사이트 안 이동이므로 Link. 사진보다 위에 둬야 바로 눈에 띄어요. */}
       <Link href="/projects" className="text-sm text-zinc-500 hover:text-zinc-900">
         ← 목록으로
       </Link>
@@ -61,7 +61,7 @@ export default async function ProjectDetailPage(props: PageProps<'/projects/[slu
       />
       <h1 className="mt-8 text-3xl font-bold">{project.title}</h1>
 
-      {/* TODO 1. 배열 → 목록은 map. 태그 글자는 겹치지 않으니 key 로 그대로 써요. */}
+      {/* TODO 2. 배열 → 목록은 map. 태그 글자는 겹치지 않으니 key 로 그대로 써요. */}
       {/* project.tags 는 string[] 라서 tag 는 string 으로 추론돼요 */}
       <ul className="mt-3 flex gap-2">
         {project.tags.map((tag) => (

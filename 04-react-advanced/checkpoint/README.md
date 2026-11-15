@@ -43,7 +43,7 @@
 | `solutions/` | 정답 | **점검이 끝나고** 강사가 열어 줄 때 |
 
 2. `react-basic` 폴더(Git 저장소가 아닌 곳)를 VS Code로 엽니다. `node -v` 가 `v22.22.0` 이상인지 확인해요.
-3. 워밍업 프로젝트를 만들어요. (`Oxlint`, `No`)
+3. 워밍업 프로젝트를 만들어요. (질문이 나오면 **Which linter to use?** → `Oxlint`, **Install with npm and start now?** → `No`)
 
 ```bash
 npm create vite@latest checkpoint-warmup -- --template react-ts

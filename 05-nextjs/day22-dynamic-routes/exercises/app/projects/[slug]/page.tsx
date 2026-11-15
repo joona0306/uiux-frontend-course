@@ -4,7 +4,7 @@ import { projects } from '@/data/projects';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import type { Metadata } from 'next';
-// TODO 2-1. "목록으로" 링크를 만들 거예요. 이 줄 바로 아래에 Link 를 불러오는 import 줄을 쓰세요.
+// TODO 1-1. "목록으로" 링크를 만들 거예요. 이 줄 바로 아래에 Link 를 불러오는 import 줄을 쓰세요.
 
 
 export function generateStaticParams(): { slug: string }[] {
@@ -39,7 +39,7 @@ export default async function ProjectDetailPage(props: PageProps<'/projects/[slu
 
   return (
     <article>
-      {/* TODO 2-2. 여기(사진 위)에 /projects 로 가는 Link 를 넣으세요. 글자: ← 목록으로 */}
+      {/* TODO 1-2. 여기(사진 위)에 /projects 로 가는 Link 를 넣으세요. 글자: ← 목록으로 */}
       {/*   내 파일의 사진 className 앞에도 mt-4 를 더하면 링크와 사진 사이에 간격이 생겨요. */}
       {/*   className="text-sm text-zinc-500 hover:text-zinc-900" 를 주면 작은 회색 링크가 돼요. */}
 
@@ -52,7 +52,7 @@ export default async function ProjectDetailPage(props: PageProps<'/projects/[slu
       />
       <h1 className="mt-8 text-3xl font-bold">{project.title}</h1>
 
-      {/* TODO 1. project.tags 배열을 map 으로 돌려 태그를 하나씩 <li> 로 보여 주세요. */}
+      {/* TODO 2. project.tags 배열을 map 으로 돌려 태그를 하나씩 <li> 로 보여 주세요. */}
       {/*   - 바깥은 <ul className="mt-3 flex gap-2">                                      */}
       {/*   - 각 태그는 <li key={tag} className="rounded-full bg-blue-50 px-3 py-1 text-xs text-blue-700"> */}
       {/*   project.tags 는 string[] 이라 tag 의 타입은 따로 안 적어도 돼요(추론).            */}

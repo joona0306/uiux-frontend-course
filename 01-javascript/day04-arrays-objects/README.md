@@ -727,7 +727,7 @@ products.map((product) => ({ ...product, liked: false }));
 | 값이 `undefined`로 나옴 (오류 없음) | 속성 이름 오타(`product.prcie`), 없는 번호(`categories[4]`) | 키 이름·번호 확인. 마지막 번호는 `length - 1` |
 | `map` 결과 배열에 `undefined`가 들어 있음 | 콜백에 `{ }`를 쓰고 `return`을 빠뜨림 / `if` 밖의 `return product;` 빠뜨림 | 모든 경우에 돌려줄 값 쓰기 |
 | `Uncaught TypeError: products.mapp is not a function` | 메서드 이름 오타 (`mapp`, `filtter`, `forEach`의 대소문자 등) | 철자·대소문자 확인 (`forEach`의 E는 대문자) |
-| `Uncaught SyntaxError: Unexpected identifier 'name'` / `Unexpected string` / `Unexpected token '{'` (**다른 출력도 전부 사라짐**) | 객체 속성 사이나 배열 요소 사이의 **쉼표를 빠뜨림** (빠진 쉼표 뒤가 이름이면 identifier, 문자열이면 string, 객체면 `'{'`) |
+| `Uncaught SyntaxError: Unexpected identifier 'name'` / `Unexpected string` / `Unexpected token '{'` (**다른 출력도 전부 사라짐**) | 객체 속성 사이나 배열 요소 사이의 **쉼표를 빠뜨림** (빠진 쉼표 뒤가 이름이면 identifier, 문자열이면 string, 객체면 `'{'`) | 오류 메시지가 가리키는 줄과 그 **바로 윗줄 끝**을 보고 쉼표 넣기 |
 | `Uncaught SyntaxError: missing ) after argument list` / `Unexpected token ')'` (**다른 출력도 전부 사라짐**) | 괄호 짝이 안 맞음. 예: `forEach(... => { ... });` 의 끝 `});` 를 `};` 로 씀 | 쉼표·괄호 짝 확인. 오류 메시지의 줄 번호로 이동 |
 | 원본까지 바뀌어 버림 | `product.liked = true` 처럼 원본 객체를 직접 고침 | `{ ...product, liked: true }` 로 복사본 만들기 |
 | `filter` 결과가 빈 배열 `[]` | 비교 값 오타(`'상의 '`처럼 띄어쓰기, `'상위'`처럼 글자 틀림) | 데이터의 글자와 똑같이 쓰기 |

@@ -56,7 +56,7 @@ checkpoint/exercises/      ← 점검 문제 (강의 자료 그대로)
 | 순서 | 무엇을 | 시간(예정) | 자료 보기 |
 |---|---|---|---|
 | ① | 몸풀기 (2절) | 20분 | 자유 |
-| ② | 읽기 문제 12개 (3절) — 답안지에 쓰기 | 40분 | **안 봐요** (머릿속으로만) |
+| ② | 읽기 문제 14개 (3절) — 답안지에 쓰기 | 40분 | **안 봐요** (머릿속으로만) |
 | ③ | 실습 문제 3개 (실습 과제) | 150분 | 강의 자료·MDN은 봐도 돼요. **AI 도구는 쓰지 않아요** |
 | ④ | 강사 채점·한 사람씩 짧은 피드백 | — | — |
 | ⑤ | 보충 (4절 표를 보고 내 약한 곳부터) | 오후 | 자유 |
@@ -221,7 +221,7 @@ const getFee = (total) => { total >= 50000 ? 0 : 3000; };
 console.log(getFee(10000));
 ```
 
-**5. (3점)**
+**5. (2점)**
 ```js
 const ids = products
   .filter((product) => product.price >= 50000)
@@ -236,7 +236,7 @@ console.log(found);
 console.log(found.name);
 ```
 
-**7. (3점)**
+**7. (2점)**
 ```js
 const a = { name: '린넨 셔츠', liked: false };
 const b = a;
@@ -252,7 +252,7 @@ console.log(buyButton);
 buyButton.addEventListener('click', () => {});
 ```
 
-**9. (3점)** 페이지를 열고, 버튼을 **한 번** 누른 뒤까지 찍힌 결과를 순서대로 적으세요. (`quizButton`은 버튼 요소예요.)
+**9. (2점)** 페이지를 열고, 버튼을 **한 번** 누른 뒤까지 찍힌 결과를 순서대로 적으세요. (`quizButton`은 버튼 요소예요.)
 ```js
 console.log('1');
 quizButton.addEventListener('click', () => {
@@ -261,7 +261,7 @@ quizButton.addEventListener('click', () => {
 console.log('3');
 ```
 
-**10. (3점)** 찍히는 순서를 적으세요. (`products.json`은 있는 파일이에요.)
+**10. (2점)** 찍히는 순서를 적으세요. (`products.json`은 있는 파일이에요.)
 ```js
 async function load() {
   console.log('A');
@@ -295,6 +295,21 @@ console.log(faqButton.getAttribute('aria-expanded') === false);
 console.log(faqButton.getAttribute('aria-expanded') === 'false');
 ```
 
+**13. (2점)** 두 줄의 결과를 적으세요. (`products[0]` 은 `린넨 셔츠`, `products[1]` 은 `오버핏 니트` 예요. 상품 객체에는 `stock` 이라는 속성이 **없어요**.)
+```js
+const { name, price, stock = 10 } = products[0];
+console.log(name, price, stock);
+
+const showName = ({ name }) => name;
+console.log(showName(products[1]));
+```
+
+**14. (2점)** `utils.js` 에는 `export const formatPrice = ...`, `card.js` 에는 `export default function createProductCard(product) { ... }` 가 있어요. 아래 `main.js` 의 두 `import` 줄에는 각각 틀린 곳이 있어요. 줄마다 어떻게 고쳐야 하는지 **고친 줄**을 쓰세요.
+```js
+import { createProductCard } from './card.js';
+import formatPrice from './utils.js';
+```
+
 ---
 
 ## 4. 점검 뒤 보충 안내
@@ -308,8 +323,10 @@ console.log(faqButton.getAttribute('aria-expanded') === 'false');
 | 함수와 `return` | 4 | Day 03 Step 3·4·8, JS 복습 ① Step 4 | Day 03 기본 과제 |
 | 배열 메서드 (`map`/`filter`/`find`) | 5, 6, 실습 1 | Day 04 7절, JS 복습 ① 4·5절 | JS 복습 ① 기본·도전 과제 |
 | 복사본과 원본 (`...`) | 7, 실습 1 TODO 5 | Day 04 6·8절, JS 복습 ① Step 7 | Day 04 도전 과제 |
+| 구조 분해 (기본값·매개변수) | 13 | Day 04 5절 Step 7·9 | Day 04 5절 따라 치기·바꿔보기 다시 |
 | DOM 찾기·`null` 오류 | 8 | Day 05 2·9절, JS 디버깅 연습 Step 6 | JS 디버깅 연습 기본 과제 ⑤ |
 | 이벤트 실행 시점 | 9 | Day 06 1절, JS 종합 복습 Step 2 | Day 06 기본 과제 |
+| 모듈 (`export default`·이름 있는 `export`) | 14 | Day 07 1절 Step 2~4 | Day 07 기본 과제 |
 | `async`/`await` 순서 | 10 | Day 07 4·5절, JS 종합 복습 Step 5 | JS 종합 복습 2절 다시 풀기 |
 | `fetch` 실패 처리 | 11, 실습 3 TODO 1 | Day 07 7절, JS 종합 복습 Step 6 | Day 07 도전 과제 |
 | `aria-*`·인터랙션 | 12, 실습 2 TODO 1 | JS 인터랙션 ① 1·3절 | JS 인터랙션 ① 기본 과제 |
@@ -333,6 +350,8 @@ console.log(faqButton.getAttribute('aria-expanded') === 'false');
 | 3. 상품 찾기 앱 | `task3-app/task3.js` | `index.html`을 Live Server | 25 | ① 불러오기(`try...catch`, `response.ok`) ② 거르기 ③ `render` ④ 카테고리 `change` ⑤ 검색 폼 검사 |
 
 > 💡 막히면 **오늘 배운 순서대로**: 콘솔 빨간 줄 읽기 → `console.log`로 값 보기 → 중단점. 그래도 안 되면 그 TODO는 두고 **다음 TODO로** 넘어가세요. 부분 점수가 있어요.
+
+> 💡 실습 3의 검색칸은 `required minlength="2"` 라서, 한 번 검색하고 나면 칸을 비운 채로는 검색할 수 없어요(`검색어를 입력해 주세요.`가 떠요). 걸러진 목록에서 **처음 상태(전체 8개)로 돌아가려면 새로고침(F5)** 하세요. 검색어를 지우고 되돌리는 `모두 보기` 버튼은 아래 도전 과제예요.
 
 ### 도전 과제 — 시간이 남으면 (점수 없음)
 실습 3을 끝냈다면 `task3-app/task3.js`에 더해 보세요. (힌트만 있어요!)

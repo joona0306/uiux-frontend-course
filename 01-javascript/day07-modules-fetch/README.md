@@ -161,7 +161,7 @@ Uncaught SyntaxError: Cannot use import statement outside a module
 ### ✍️ 따라 치기 — Step 4. export default로 카드 함수 내보내기
 Day 05에서 만든 카드 함수를 `card.js`로 옮겨요. 함수 본문은 Day 05 Step 9~11과 **똑같아요.** (Day 05에서 직접 쳐 봤으니, 이번만은 여러분의 Day 05 `main.js`에서 함수 부분을 복사해 와도 괜찮아요. 단, `const formatPrice = ...` 줄은 빼고요.)
 
-> ⚠️ 아래 코드 블록은 **그대로 치지 말고 모양만 보세요.** `// ... Day 05 Step 9~11의 나머지 내용 그대로 ...` 줄 자리에는 Day 05 함수 본문(이미지 → 상품 정보 → 좋아요 버튼 만드는 줄들)이 **실제로 들어가야** 해요. 바뀌는 건 ① 맨 위 `import` 줄 추가 ② `function` 앞에 `export default ` 추가, 두 가지뿐이에요. 전체 모습은 `examples/card.js`와 비교하세요.
+> ⚠️ 아래 코드 블록은 **그대로 치지 말고 모양만 보세요.** `// ... Day 05 Step 9~11의 나머지 내용 그대로 ...` 줄 자리에는 Day 05 함수 본문(이미지 → 상품 정보 → 좋아요 버튼 만드는 줄들)이 **실제로 들어가야** 해요. 바뀌는 건 ① 맨 위 `import` 줄 추가 ② `function` 앞에 `export default ` 추가, 두 가지뿐이에요. 전체 모습은 `examples/card.js`와 비교하세요. Day 05 파일이 없거나 다르게 쳤다면, 이 회차 `examples/card.js` 에서 `createProductCard` 함수를 복사해 써도 돼요(맨 위 `import` 줄과 `export default` 는 이미 들어 있어요).
 
 ```js
 import { formatPrice } from './utils.js';

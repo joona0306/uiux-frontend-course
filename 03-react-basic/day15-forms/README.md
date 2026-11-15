@@ -735,7 +735,7 @@ export default TodoPanel;
 import TodoPanel from './components/TodoPanel.tsx';
 ```
 
-return 안의 `<ul className="todo-list"> ... </ul>` 세 줄짜리 묶음을 **통째로 지우고** 그 자리에 한 줄을 씁니다.
+return 안의 `<ul>` 부터 `</ul>` 까지의 묶음을 **통째로 지우고** 그 자리에 한 줄을 씁니다.
 
 ```tsx
       <TodoPanel title="오늘 할 일" todos={todos} onToggle={handleToggle} onDelete={handleDelete} />

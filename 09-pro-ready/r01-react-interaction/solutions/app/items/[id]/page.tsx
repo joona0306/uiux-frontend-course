@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import AddToCartButton from '@/components/AddToCartButton';
 import Button from '@/components/Button';
 import ImageZoomButton from '@/components/ImageZoomButton';
 import Tabs from '@/components/Tabs';
@@ -39,6 +40,7 @@ export default async function ItemDetailPage(props: PageProps<'/items/[id]'>) {
       />
       {/* Step 7 — 서버 컴포넌트 안에 클라이언트 컴포넌트를 한 조각만 넣어요 */}
       <div className="flex flex-wrap gap-sm">
+        <AddToCartButton itemId={item.id} />
         <VisitGuideButton placeName={item.title} />
         <Button href="/items" variant="secondary">
           목록으로

@@ -225,7 +225,9 @@ export default function MobileMenu({ items }: MobileMenuProps) {
 > 💡 `ref.current`는 **화면에 그려진 다음에** 채워져요. 그래서 컴포넌트 함수 본문(그리는 중)에서 바로 쓰지 않고, 이벤트 함수나 `useEffect` 안에서만 써요.
 
 ### ✍️ 따라 치기 — Step 4. 헤더에 모바일 메뉴 연결하기
-`components/Header.tsx`를 고쳐요. ① 맨 위 `import Link ...` **아래**에 import 한 줄:
+`components/Header.tsx`를 고쳐요. 스타터 헤더에는 이미 **담은 개수**(`<CartCount />`, 담기 버튼과 함께 스타터에 들어 있는 장바구니 기능)가 있어요. 그 줄은 **그대로 두고** 메뉴만 고쳐요.
+
+① 맨 위 `import CartCount ...` **아래**에 import 한 줄:
 ```tsx
 import MobileMenu from '@/components/MobileMenu';
 ```
@@ -235,13 +237,13 @@ import MobileMenu from '@/components/MobileMenu';
 ```
 ③ 원래 있던 `<nav>` 여는 태그를 아래처럼 바꿔요. (넓은 화면에서만 보이게 + 이름 붙이기)
 ```tsx
-        <nav aria-label="주 메뉴" className="hidden sm:block">
+          <nav aria-label="주 메뉴" className="hidden sm:block">
 ```
-④ 그 `</nav>` **바로 아래**에 모바일용 `<nav>`를 추가해요.
+④ `<CartCount />` **바로 아래**(감싸는 `</div>` 바로 위)에 모바일용 `<nav>`를 추가해요.
 ```tsx
-        <nav aria-label="모바일 메뉴" className="sm:hidden">
-          <MobileMenu items={navItems} />
-        </nav>
+          <nav aria-label="모바일 메뉴" className="sm:hidden">
+            <MobileMenu items={navItems} />
+          </nav>
 ```
 
 ### 🤔 예상해 보기
@@ -429,10 +431,11 @@ export default function VisitGuideButton({ placeName }: VisitGuideButtonProps) {
 ```tsx
 import VisitGuideButton from '@/components/VisitGuideButton';
 ```
-② 맨 아래 `<div>` ~ `</div>`(목록으로 버튼을 감싼 것)를 아래로 **바꿔요.**
+② 맨 아래 `<div>` ~ `</div>`(담기·목록으로 버튼을 감싼 것)를 아래로 **바꿔요.** 스타터에 있던 `<AddToCartButton ... />` 줄은 **그대로 남겨요.** (지우면 담기 버튼이 사라지고, 위의 `import AddToCartButton` 줄만 남아 `npm run lint` 경고가 나요)
 ```tsx
       {/* Step 7 — 서버 컴포넌트 안에 클라이언트 컴포넌트를 한 조각만 넣어요 */}
       <div className="flex flex-wrap gap-sm">
+        <AddToCartButton itemId={item.id} />
         <VisitGuideButton placeName={item.title} />
         <Button href="/items" variant="secondary">
           목록으로
@@ -689,7 +692,7 @@ import type { KeyboardEvent } from 'react';
 키보드 사용자는 페이지마다 헤더 메뉴를 `Tab`으로 다 지나야 본문에 닿아요. 그래서 **첫 번째 `Tab`에 "본문 바로가기" 링크**를 보여 주는 게 관례예요. 그리고 지금 포커스가 어디 있는지 **눈에 잘 보이는 테두리**가 필요해요.
 
 ### ✍️ 따라 치기 — Step 11. 본문 바로가기 링크
-`app/layout.tsx`의 `<body ...>` **바로 아래**, `<Header />` **위**에 추가합니다.
+`app/layout.tsx`의 `<body ...>` **바로 아래**, `<CartProvider>` **위**에 추가합니다. (바로가기 링크는 장바구니 값을 쓰지 않으니 Provider 밖에 둬도 돼요)
 ```tsx
         {/* ===== Step 11. 본문 바로가기 링크 ===== */}
         <a
@@ -699,11 +702,11 @@ import type { KeyboardEvent } from 'react';
           본문 바로가기
         </a>
 ```
-그리고 `<main className=...>`에 `id="main"`을 추가해요.
+그리고 `<CartProvider>` 안의 `<main className=...>`에 `id="main"`을 추가해요.
 ```tsx
-        <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-md py-lg">
-          {children}
-        </main>
+          <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-md py-lg">
+            {children}
+          </main>
 ```
 
 ### 한 줄씩 뜯어보기
@@ -754,7 +757,7 @@ import type { KeyboardEvent } from 'react';
 2. `app/items/[id]/page.tsx`를 **직접 고쳐요.**
    - `import ImageZoomButton from '@/components/ImageZoomButton';` 추가
    - 맨 위 `<Image ... />` 덩어리를 `<ImageZoomButton image={item.image} title={item.title} />` 한 줄로 바꾸기
-   - 이제 이 파일에서 `Image`를 안 쓰니 맨 위 `import Image from 'next/image';` 줄도 지우기 (우리 프로젝트의 ESLint 설정은 "쓰지 않는 import"를 잡지 **않아요.** 그래서 눈으로 정리해야 해요)
+   - 이제 이 파일에서 `Image`를 안 쓰니 맨 위 `import Image from 'next/image';` 줄도 지우기 (안 지우면 VS Code에서 그 줄이 흐리게 보이고, `npm run lint` 가 `'Image' is defined but never used` 경고(warning)를 보여 줘요. 경고라 빌드는 되지만 지워서 깨끗하게 둬요)
 
 할 일 요약:
 1. 열림 상태 만들기 (`useState`)

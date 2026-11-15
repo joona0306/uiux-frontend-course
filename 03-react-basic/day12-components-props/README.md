@@ -375,10 +375,10 @@ import Button from './components/Button.tsx';   // ← 새로 추가
 | `variant?:` | `?` = **선택 props**. 안 넘겨도 돼요. `label` 에는 `?` 가 없으니 꼭 넘겨야 해요 |
 | `'primary' \| 'secondary'` | **유니언** — `\|` 는 "또는". 이 두 글자 말고 다른 글자는 못 받아요 |
 | `{ label, variant = 'primary' }: ButtonProps` | `variant` 를 안 넘기면(= `undefined`) 대신 `'primary'` 를 써요 (기본값) |
-
-> 💡 다른 코드에서는 이렇게도 써요: `const Button: React.FC<ButtonProps> = ({ label, variant = 'primary' }) => ( ... );` — 컴포넌트를 화살표 함수로 만들고 `React.FC<ButtonProps>`("ButtonProps 를 받는 함수 컴포넌트")를 붙인 **옛 코드**의 모양이에요. 하는 일은 우리 `function Button({ ... }: ButtonProps)` 와 같아요.
 | ``className={`btn btn-${variant}`}`` | 템플릿 리터럴로 클래스 이름 만들기 → `'btn btn-secondary'` |
 | `type="button"` | HTML 그대로. 폼 안에 있어도 제출 버튼이 되지 않게 (Day 15에서 중요해져요) |
+
+> 💡 다른 코드에서는 이렇게도 써요: `const Button: React.FC<ButtonProps> = ({ label, variant = 'primary' }) => ( ... );` — 컴포넌트를 화살표 함수로 만들고 `React.FC<ButtonProps>`("ButtonProps 를 받는 함수 컴포넌트")를 붙인 **옛 코드**의 모양이에요. 하는 일은 우리 `function Button({ ... }: ButtonProps)` 와 같아요.
 
 ### 💥 일부러 틀려 보기 — 정해 두지 않은 variant
 `<Button label="취소" variant="secondary" />` **바로 아래에** 한 줄을 추가하고 저장하세요.

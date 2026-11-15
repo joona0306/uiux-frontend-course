@@ -3,6 +3,7 @@ import { Noto_Sans_KR } from 'next/font/google';
 import Link from 'next/link';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import Header from '@/components/Header';
+import CartProvider from '@/context/CartProvider';
 import './globals.css';
 
 // Day 25 시안 글꼴(Noto Sans KR)을 next/font 로 불러옵니다. (Day 22)
@@ -35,10 +36,13 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         >
           본문 바로가기
         </a>
-        <Header />
-        <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-md py-lg">
-          {children}
-        </main>
+        {/* 여러 페이지가 함께 쓰는 값(담은 항목)은 Provider 로 감싸요 — 스타터에 있던 그대로 */}
+        <CartProvider>
+          <Header />
+          <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-md py-lg">
+            {children}
+          </main>
+        </CartProvider>
         {/* ===== Step 5. 개인정보 처리방침 링크 ===== */}
         <footer className="border-t border-border bg-surface">
           <div className="mx-auto flex max-w-5xl justify-between px-md py-md text-caption text-text-muted">

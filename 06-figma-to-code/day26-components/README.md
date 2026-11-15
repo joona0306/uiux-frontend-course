@@ -882,7 +882,7 @@ git push -u origin main
 
 > 💡 링크를 지우려면 Inspect 패널에서 링크 옆 **Additional options** → **Delete link**.
 
-> 💡 **현업에서는 Code Connect** 라는 기능도 써요. Figma 컴포넌트를 실제 코드와 연결해 두면, Dev Mode에서 버튼을 클릭했을 때 Inspect 패널에 `<Button variant="primary">` 처럼 **이 프로젝트에서 실제로 쓰는 코드**가 보여요. 팀 라이브러리 게시가 필요하고, 실제 코드 조각까지 보이게 하려면 명령줄 도구(CLI) 설정도 필요해서 수업에서는 하지 않고, 같은 생각을 Dev resource로 경험해 봤어요.
+> 💡 **현업에서는 Code Connect** 라는 기능도 써요. Figma 컴포넌트를 실제 코드와 연결해 두면, Dev Mode에서 버튼을 클릭했을 때 Inspect 패널에 `<Button variant="primary">` 처럼 **이 프로젝트에서 실제로 쓰는 코드**가 보여요. 팀 라이브러리 게시가 필요하고, 실제 코드 조각까지 보이게 하려면 명령줄 도구(CLI) 설정도 필요해서 수업에서는 하지 않고, 같은 생각을 Dev resource로 경험해 봤어요. 또 Figma 개발자 문서 기준으로 Code Connect 는 **Organization·Enterprise 플랜**의 Full 또는 Dev 좌석에서만 쓸 수 있어요(2026-11 확인). 수업에서 쓰는 Education 플랜에서 되는지는 확인하지 못했으니, 회사에 가면 팀 플랜부터 확인하세요.
 
 ## 다음 시간 예고
 이제 혼자서 F 단원에서 만든 Figma 시안을 컴포넌트 단위 코드로 옮길 수 있어요.

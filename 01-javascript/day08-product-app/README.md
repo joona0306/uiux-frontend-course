@@ -179,7 +179,7 @@ const emptyMessage = document.querySelector('.empty');
 - 맨 위 `import { formatPrice } ...` 줄은 **가져오지 않아요** (Step 2에서 이미 했어요).
 - `export default function`에서 **`export default `를 지워** 그냥 `function createProductCard(product) {`로 시작해요.
 
-> ⚠️ 아래 코드 블록은 **그대로 치지 말고 모양만 보세요.** `// ... Day 05 Step 9~11과 같은 내용 ...` 줄 자리에는 이미지·상품 정보·좋아요 버튼을 만드는 줄들이 **실제로 들어가야** 해요.
+> ⚠️ 아래 코드 블록은 **그대로 치지 말고 모양만 보세요.** `// ... Day 05 Step 9~11과 같은 내용 ...` 줄 자리에는 이미지·상품 정보·좋아요 버튼을 만드는 줄들이 **실제로 들어가야** 해요. Day 07 `card.js` 가 없거나 다르게 쳤다면, 이 회차 `examples/main.js` 에서 `createProductCard` 함수를 복사해 써도 돼요.
 
 ```js
 function createProductCard(product) {

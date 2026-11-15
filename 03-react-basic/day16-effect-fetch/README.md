@@ -482,7 +482,7 @@ const categories: CategoryFilter[] = ['전체', '상의', '하의', '신발', '�
 
 | 코드 | 뜻 |
 |---|---|
-| `type CategoryFilter = '전체' | Category;` | 버튼에 쓰는 값은 `'전체'` **또는** `Category`(`'상의' | '하의' | '신발' | '가방'`) 중 하나 — Day 14와 같은 유니언 타입이에요 |
+| `type CategoryFilter = '전체' \| Category;` | 버튼에 쓰는 값은 `'전체'` **또는** `Category`(`'상의' \| '하의' \| '신발' \| '가방'`) 중 하나 — Day 14와 같은 유니언 타입이에요 |
 | `CategoryFilter[]` | 그런 값들의 배열. `'신방'` 처럼 오타를 넣으면 `npm run build` 가 잡아 줘요 |
 
 3. return 안의 `</header>` 와 `<p className="result-count">` **사이에** 카테고리 버튼 줄을 칩니다. (Day 14 Step 4와 같아요)
@@ -698,7 +698,7 @@ function ProductCard({ product, onToggleLike }: ProductCardProps) {
 | `onToggleLike: (id: number) => void;` | "숫자 id 하나를 받고, 돌려주는 값은 없는 함수" (Day 13·15의 함수 props 타입) |
 | `products.find(...)` | 조건에 맞는 **첫** 상품. 못 찾으면 `undefined` (Day 04) |
 | `?? null` | 왼쪽이 `null`/`undefined` 면 오른쪽 값. 못 찾았을 때를 `null`("없음")로 맞춰요 |
-| `Product | null` | "Product **또는** 없음". 좋아요한 상품이 하나도 없으면 `null` 이에요 |
+| `Product \| null` | "Product **또는** 없음". 좋아요한 상품이 하나도 없으면 `null` 이에요 |
 | `firstLiked?.name` | `firstLiked` 가 있으면 `.name` 을 꺼내고, `null` 이면 오류 대신 `undefined` |
 | `?? '아직 없어요'` | 그 결과가 `undefined` 면 `'아직 없어요'` 를 보여 줘요 |
 
@@ -810,7 +810,7 @@ Day 08 `01-javascript/day08-product-app/examples/main.js` (또는 내 `js-practi
 | `npm run build`: `error TS2741: Property 'onToggleLike' is missing in type '{ key: number; product: Product; }' but required in type 'ProductCardProps'.` | 위와 같은 실수. `ProductCardProps` 에 꼭 받아야 하는 칸으로 적어 둬서 TypeScript 가 알려 줘요 | `onToggleLike={handleToggleLike}` |
 | `npm run build`: `error TS2345: Argument of type 'Product[]' is not assignable to parameter of type 'SetStateAction<never[]>'.` | `useState([])` 처럼 빈 배열에 타입을 안 적음 | `useState<Product[]>([])` |
 | `npm run build`: `error TS18046: 'err' is of type 'unknown'.` | `catch (err)` 의 `err` 에서 바로 `err.message` 를 꺼냄 | `err instanceof Error ? err.message : String(err)` 처럼 확인한 뒤 쓰기 |
-| `npm run build`: `error TS18047: 'firstLiked' is possibly 'null'.` | `Product | null` 인 값을 확인 없이 씀 | `firstLiked?.name`, `firstLiked && ...` 또는 `if (firstLiked)` 로 좁히기 |
+| `npm run build`: `error TS18047: 'firstLiked' is possibly 'null'.` | `Product \| null` 인 값을 확인 없이 씀 | `firstLiked?.name`, `firstLiked && ...` 또는 `if (firstLiked)` 로 좁히기 |
 | 화면이 하얗고 콘솔: `Cannot read properties of null (reading 'name')` 같은 빨간 글씨 | 위와 같은 실수가 실행 중에 터진 것 (`npm run dev` 는 타입 검사를 안 해요) | 위와 같아요 |
 | `npm run build`: `error TS7006: Parameter 'price' implicitly has an 'any' type.` | `utils.ts` 에서 `(price) =>` 처럼 매개변수 타입을 안 적음 | `(price: number) =>` |
 | `npm run dev` 화면은 잘 나오는데 `npm run build` 만 실패 | `npm run dev` 는 타입 검사를 하지 않아요. `npm run build` 가 `tsc -b` 로 먼저 검사해요 | 오류 메시지의 `파일:줄:칸` 으로 가서 고치기 (Day 11) |

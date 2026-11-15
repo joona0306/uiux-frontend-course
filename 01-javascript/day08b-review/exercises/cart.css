@@ -12,7 +12,7 @@
 /* 좁은 화면: 상품 목록 아래에 장바구니 / 넓은 화면: 오른쪽에 장바구니 */
 .shop-layout { display: grid; }
 
-@media (min-width: 960px) {
+@media (min-width: 1024px) {
   .shop-layout { grid-template-columns: 1fr 320px; align-items: start; }
 }
 

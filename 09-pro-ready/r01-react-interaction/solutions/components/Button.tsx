@@ -7,31 +7,26 @@ import Link from 'next/link';
 //   onClick 은 'use client' 가 붙은 컴포넌트 안에서 쓸 때만 넘길 수 있어요. (Day 23)
 // 공통 컴포넌트는 "주인" 한 명이 관리합니다. 고치고 싶으면 이슈를 먼저 올려 주세요.
 
-type ButtonVariant = 'primary' | 'secondary';
-
-type ButtonProps = {
-  children: ReactNode;
-  href?: string;
-  variant?: ButtonVariant;
-  type?: 'button' | 'submit';
-  onClick?: () => void;
-};
-
 const baseClass =
   'inline-flex items-center justify-center rounded-md px-md py-sm text-label font-bold transition-colors';
+
+// Figma Variant 값 목록 = 유니언 타입. 다른 값을 넘기면 빨간 줄이 생겨요.
+type ButtonVariant = 'primary' | 'secondary';
 
 const variantClass: Record<ButtonVariant, string> = {
   primary: 'bg-primary text-on-primary hover:bg-primary-strong',
   secondary: 'border border-primary bg-surface text-primary hover:bg-primary-subtle',
 };
 
-export default function Button({
-  children,
-  href,
-  variant = 'primary',
-  type = 'button',
-  onClick,
-}: ButtonProps) {
+type ButtonProps = {
+  children: ReactNode;
+  href?: string; // 있으면 링크, 없으면 버튼
+  variant?: ButtonVariant;
+  type?: 'button' | 'submit' | 'reset';
+  onClick?: () => void;
+};
+
+export default function Button({ children, href, variant = 'primary', type = 'button', onClick }: ButtonProps) {
   const className = `${baseClass} ${variantClass[variant]}`;
 
   if (href) {

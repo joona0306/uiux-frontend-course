@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import AddToCartButton from '@/components/AddToCartButton';
 import Button from '@/components/Button';
 import VisitGuideButton from '@/components/VisitGuideButton';
 // ===== Step 3. 초안을 넣고 빌드로 확인하기 =====
@@ -43,6 +44,7 @@ export default async function ItemDetailPage(props: PageProps<'/items/[id]'>) {
       <p className="text-body text-text">{item.description}</p>
       {/* R01 Step 7 — 서버 컴포넌트 안에 클라이언트 컴포넌트를 한 조각만 넣어요 */}
       <div className="flex flex-wrap gap-sm">
+        <AddToCartButton itemId={item.id} />
         <VisitGuideButton placeName={item.title} />
         <ShareButton />
         <Button href="/items" variant="secondary">

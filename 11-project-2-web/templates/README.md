@@ -23,7 +23,7 @@
 | [코드 리뷰 체크리스트 code-review-checklist.md](../../08-team-project/templates/code-review-checklist.md) | D04–D16 |
 | [회의록 meeting-notes.md](../../08-team-project/templates/meeting-notes.md) | 매일 (Notion) |
 | [성찰일지 reflection-journal.md](../../08-team-project/templates/reflection-journal.md) | 매일 5분, D17 마무리 (개인) |
-| [AI 사용 기록 ai-log.md](../../08-team-project/templates/ai-log.md) | AI를 쓸 때마다 (개인) |
+| [AI 사용 기록 ai-log.md](../../08-team-project/templates/ai-log.md) | 결과물에 AI 도움을 넣을 때마다 (개인, 3칸) |
 | [테스트 시나리오 test-scenarios.md](../../08-team-project/templates/test-scenarios.md) | D13–D15 |
 | [발표 구성 presentation.md](../../08-team-project/templates/presentation.md) | D16–D17 |
 | [상호 피드백 peer-feedback.md](../../08-team-project/templates/peer-feedback.md) | D10, D16, D17 |

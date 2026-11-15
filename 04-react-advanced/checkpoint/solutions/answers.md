@@ -11,7 +11,7 @@
 | 5 | ②, ③ (둘 다 **새 배열**) | 3점 · ②만 고르면 2점, ①이나 ④를 고르면 0점 | Day 15 불변성 |
 | 6 | 글자가 **안 쳐져요**(읽기 전용, 콘솔 경고). `<input value={text} onChange={(event) => setText(event.target.value)} />` | 3점 · 증상 1점 + 코드 2점 | Day 15 Step 1 |
 | 7 | ① `A`, `B` (한 번씩) ② `B` | 3점 · ①2점 ②1점 | Day 16 Step 1·2 |
-| 8 | **App**. Header(보여 주기)와 ProductListPage(바꾸기)가 **함께** 쓰니 가장 가까운 공통 부모에 둬요 | 3점 · 컴포넌트 1점 + 이유 2점 | Day 15 끌어올리기, React 복습 ① 문제 8 |
+| 8 | ① **App**. Header(보여 주기)와 ProductListPage(바꾸기)가 **함께** 쓰니 가장 가까운 공통 부모에 둬요 ② Context: `CartProvider`(Provider)로 감싸고, 버튼에서는 `useCart()`(안에서 `useContext`)로 꺼내요 | 3점 · ① 컴포넌트 1점 + 이유 1점, ② 1점(Provider·useCart 둘 다 맞아야) | Day 15 끌어올리기, React 복습 ① 문제 8, Day 17 Step 13~15(Context) |
 | 9 | ① ProductDetailPage ② ProductDetailPage ③ NotFoundPage ④ NotFoundPage | 4점 · 하나에 1점 | Day 17 Step 8·11, React 복습 ② 문제 1 |
 | 10 | `undefined`. 주소에서 꺼낸 `id` 는 문자열 `'3'`(타입 `string \| undefined`), 데이터 `id` 는 숫자 `3` 이라 `===` 가 거짓. `item.id === Number(id)`. (TS가 `error TS2367` 로 미리 알려 준다고 덧붙이면 잘 이해한 것) | 3점 · 결과 1점 + 이유 1점 + 코드 1점 | Day 17 Step 9 |
 | 11 | `styles.like-btn` 은 JS에서 `styles.like` **빼기** `btn` 으로 읽혀요(TS: `error TS2304: Cannot find name 'btn'.`, 실행하면 화면이 하얘지고 `btn is not defined`). CSS 이름을 camelCase `.likeBtn` 으로 바꾸고 `styles.likeBtn` | 3점 · 문제점 1.5점 + 고친 방법 1.5점 | Day 18 Step 3 틀려 보기 |

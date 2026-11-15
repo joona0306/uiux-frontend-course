@@ -30,8 +30,8 @@
 | 브랜치 (Branch) | 원본(`main`)을 건드리지 않고 작업하는 **갈래** (Day 27) |
 | `git switch -c 이름` | 새 브랜치를 만들고 그리로 옮겨 가기 (Day 27) |
 | `type CartItem = { id: number; quantity: number };` | 장바구니 항목 하나의 **모양**에 이름 붙이기 (Day 12의 `type`) |
-| `Product | undefined` | `find` 가 돌려주는 값의 타입. "찾았으면 Product, 못 찾았으면 undefined" |
-| 좁히기 (Narrowing) | `if (product)` 처럼 **있는지 확인한 뒤** 쓰면, 그 안에서는 TypeScript 가 `product` 를 `Product` 로 봐 줘요 (Day 16의 `Product | null` 과 같은 방법) |
+| `Product \| undefined` | `find` 가 돌려주는 값의 타입. "찾았으면 Product, 못 찾았으면 undefined" |
+| 좁히기 (Narrowing) | `if (product)` 처럼 **있는지 확인한 뒤** 쓰면, 그 안에서는 TypeScript 가 `product` 를 `Product` 로 봐 줘요 (Day 16의 `Product \| null` 과 같은 방법) |
 
 ---
 
@@ -383,7 +383,7 @@ type CartItem = {
 | 코드 | 뜻 |
 |---|---|
 | `type CartItem = { ... }` | `{ id, quantity }` 모양에 이름 붙이기. `{ id, quantity: 1 }` 처럼 칸이 빠지거나 `quantity: '1'` 처럼 글자를 넣으면 `npm run build` 가 잡아 줘요 |
-| `cart.find((item) => item.id === id)` | 이미 담긴 상품인지 찾기. 없으면 `undefined` (Day 04). 그래서 `found` 의 타입은 `CartItem | undefined` 예요 |
+| `cart.find((item) => item.id === id)` | 이미 담긴 상품인지 찾기. 없으면 `undefined` (Day 04). 그래서 `found` 의 타입은 `CartItem \| undefined` 예요 |
 | `if (found)` | 찾았으면(이미 담겼으면). 이 안에서는 `found` 가 `CartItem` 이에요(좁히기) |
 | `{ ...item, quantity: item.quantity + 1 }` | 그 항목만 개수를 1 올린 **새 객체** (Day 15 `handleToggle` 과 같은 모양) |
 | `[...cart, { id, quantity: 1 }]` | 처음 담는 상품이면 맨 끝에 1개짜리로 추가. `{ id }` 는 `{ id: id }` 의 줄임 |
@@ -484,7 +484,7 @@ Step 7처럼 린넨 셔츠 2개, 캔버스 토트백 1개를 담았다면 요약
 | `for (const item of cart)` | 담은 항목을 하나씩 꺼내 반복 (Day 04) |
 | `products.find((p) => p.id === item.id)` | 그 id 의 상품 정보(이름·가격) 찾기. 이름을 `p` 로 짧게 쓴 건, 바깥의 `product` 와 헷갈리지 않게 하려고요 |
 | `cartCount += item.quantity` | 개수는 **수량을** 더해요 (항목 수가 아니라) |
-| `if (product) { ... }` | `find` 는 못 찾으면 `undefined` 를 줘요(`Product | undefined`). **있을 때만** 금액에 더해요 |
+| `if (product) { ... }` | `find` 는 못 찾으면 `undefined` 를 줘요(`Product \| undefined`). **있을 때만** 금액에 더해요 |
 | `product.price * item.quantity` | 가격 × 개수 |
 
 ### 💡 왜 cartCount 를 state로 만들지 않았을까?

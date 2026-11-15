@@ -1,3 +1,5 @@
+// 예시 데이터 — 자리 표시용이에요. 팀 주제에 맞게 바꾸세요.
+// 항목의 모양은 types.ts 의 Item 과 같아야 해요. 필드가 빠지거나 철자가 다르면 npm run build 가 알려 줘요.
 import type { Item } from '@/types';
 
 export const items: Item[] = [

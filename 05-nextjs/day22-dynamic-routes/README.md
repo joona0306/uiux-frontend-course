@@ -152,6 +152,8 @@ const { slug } = useParams();
 const { slug } = await props.params;
 ```
 
+> 💡 **페이지 함수 앞에 왜 `async` 가 붙을까요?** React(Vite)에서 만든 컴포넌트는 모두 **브라우저**에서 실행됐어요. Next.js `app/` 폴더의 `page.tsx` 는 기본으로 **서버**(내 컴퓨터의 `npm run dev`, 배포 후엔 Vercel)에서 먼저 실행돼서 완성된 HTML 을 브라우저로 보내요. 서버에서 도는 컴포넌트는 Day 07 `fetch` 처럼 `async` 로 만들고 안에서 `await` 로 기다릴 수 있어요. 그래서 페이지 함수에 `async` 를 붙이고 `params` 를 `await` 로 꺼내요. 서버·브라우저를 나누는 자세한 규칙은 Day 23에서 배워요.
+
 ### ✍️ 따라 치기 — Step 3. 동적 라우트 폴더 만들기
 1. `app/projects` 폴더를 오른쪽 클릭 → **New Folder** → `[slug]` (대괄호까지 그대로 입력).
 2. `[slug]` 폴더 안에 `page.tsx`를 만들고 칩니다.
@@ -669,8 +671,8 @@ Failed to type check.
 > 💡 내 파일을 아직 거의 안 바꿨다면 그냥 덮어써도 돼요. 그때는 덮어쓰기 **전에** 내 파일의 이름·소개 문장을 메모해 두었다가 다시 넣으세요.
 
 할 일 요약:
-1. 상세 페이지에 `project.tags`를 `map`으로 태그 배지 목록 만들기
-2. 상세 페이지 사진 위에 `← 목록으로` 링크 넣기 (2-1 import, 2-2 Link)
+1. 상세 페이지 사진 위에 `← 목록으로` 링크 넣기 (1-1 import, 1-2 Link)
+2. 상세 페이지에 `project.tags`를 `map`으로 태그 배지 목록 만들기
 3. 홈 페이지에서 `projects` 데이터 불러오기
 4. 홈 페이지에 첫 번째 프로젝트를 "대표 작업" 카드로 보여 주고 상세로 연결하기 (4-1 상수, 4-2 Link)
 

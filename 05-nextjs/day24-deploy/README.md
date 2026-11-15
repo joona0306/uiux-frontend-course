@@ -356,14 +356,6 @@ Failed to type check.
 ```
 "`href` 는 글자(`string`)여야 하는데 숫자(`number`)를 줬어요" 라는 뜻이에요. (`파일(줄,칸)` 숫자는 내 파일에 따라 달라요.) 이 상태로 GitHub 에 올리면 Vercel 의 빌드 로그에서도 같은 오류로 배포가 멈춰요. **로컬에서 먼저 잡는 이유**예요. 확인했으면 `"/about"` 으로 되돌려 두세요.
 
-### 💥 일부러 틀려 보기 — 타입 오류가 있으면 빌드가 멈춰요
-`components/Header.tsx` 의 `<NavLink href="/about">About</NavLink>` 를 `<NavLink href={42}>About</NavLink>` 로 바꾸고 `npm run build` 를 실행해 보세요.
-```
-components/Header.tsx(21,22): error TS2322: Type 'number' is not assignable to type 'string'.
-Failed to type check.
-```
-"`href` 는 글자(`string`)여야 하는데 숫자(`number`)를 줬어요" 라는 뜻이에요. (`파일(줄,칸)` 숫자는 내 파일에 따라 달라요.) 이 상태로 GitHub 에 올리면 Vercel 의 빌드 로그에서도 같은 오류로 배포가 멈춰요. **로컬에서 먼저 잡는 이유**예요. 확인했으면 `"/about"` 으로 되돌려 두세요.
-
 ### 💥 일부러 틀려 보기 — 린트 경고 읽기
 `app/about/page.tsx`의 `return (` 안, `<h1>` 위에 아래 한 줄을 넣고 `npm run lint`를 실행해 보세요.
 ```tsx
@@ -441,7 +433,6 @@ GitHub의 `next-portfolio` 저장소 페이지에서 오늘 바꾼 파일(`app/g
 | `Module not found: Can't resolve '@/components/header'` | 대소문자 다른 import (Linux 서버는 대소문자를 엄격히 구분) | 파일 이름과 똑같이 고쳐서 다시 push |
 | `Build error occurred` | 내 컴퓨터에서도 build가 실패하는 코드 | 내 컴퓨터에서 `npm run build`로 먼저 재현 → 고치고 push |
 | `error TS2322: Type '...' is not assignable to type '...'.` 그리고 `Failed to type check.` | 타입이 안 맞는 코드. `npm run dev` 에서는 화면이 떠도 build 는 타입을 검사해서 멈춰요 | 로그의 `파일(줄,칸)` 으로 가서 고치기 → 내 컴퓨터에서 `npm run build` 통과 확인 → push |
-| `error TS2322: Type '...' is not assignable to type '...'.` 그리고 `Failed to type check.` | 타입이 안 맞는 코드. `npm run dev` 에서는 화면이 떠도 build 는 타입을 검사해서 멈춰요 | 로그의 `파일(줄,칸)` 으로 가서 고치기 → 내 컴퓨터에서 `npm run build` 통과 확인 → push |
 | 저장소가 Import 목록에 없음 | Vercel GitHub App에 저장소 권한이 없음 | 2)의 권한 조정 |
 
 ---
@@ -481,7 +472,6 @@ GitHub의 `next-portfolio` 저장소 페이지에서 오늘 바꾼 파일(`app/g
 | ``You're importing a module that depends on `usePathname` into a React Server Component module.`` | `NavLink.tsx` 첫 줄에 `'use client'`가 없음 | 맨 첫 줄에 `'use client';` |
 | 모든 페이지에서 Home 메뉴가 켜짐 | 홈도 `startsWith('/')`로 검사 | 홈은 `pathname === '/'` 로 따로 |
 | `error TS2741: Property 'children' is missing in type '{ href: string; }' but required in type 'NavLinkProps'.` | `NavLinkProps` 에 적은 값(`href`, `children`)을 빠뜨리고 씀 | 두 값을 모두 넣기: `<NavLink href="/">Home</NavLink>` |
-| `error TS2741: Property 'children' is missing in type '{ href: string; }' but required in type 'NavLinkProps'.` | `NavLinkProps` 에 적은 값(`href`, `children`)을 빠뜨리고 씀 | 두 값을 모두 넣기: `<NavLink href="/">Home</NavLink>` |
 | `npm run lint`에 `no-img-element` 경고 | `<img>` 사용 | `next/image`의 `Image`로 |
 | `git push` 에서 `rejected ... (fetch first)` | GitHub 쪽에 내 컴퓨터에 없는 커밋이 있음(예: GitHub에서 README를 만듦) | `git pull` 후 다시 `git push` |
 
@@ -489,7 +479,7 @@ GitHub의 `next-portfolio` 저장소 페이지에서 오늘 바꾼 파일(`app/g
 - [ ] `@theme`의 `--color-brand`가 `text-brand`/`bg-brand` 클래스가 되는 걸 안다
 - [ ] 대응표를 보고 `<Route path="/projects/:slug">` 가 어떤 폴더가 되는지 말할 수 있다
 - [ ] `useParams()` 대신 `await props.params`(+ `PageProps`), `to` 대신 `href`를 쓴다
-- [ ] 배포 전에 `npm run build`와 `npm run lint`를 내 컴퓨터에서 통과시킨다 (build 는 타입 오류도 잡아요) (build 는 타입 오류도 잡아요)
+- [ ] 배포 전에 `npm run build`와 `npm run lint`를 내 컴퓨터에서 통과시킨다 (build 는 타입 오류도 잡아요)
 - [ ] GitHub push → Vercel 자동 배포 흐름을 그림으로 설명할 수 있다
 
 ---

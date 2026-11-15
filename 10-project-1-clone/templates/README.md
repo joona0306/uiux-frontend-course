@@ -27,7 +27,7 @@
 |---|---|---|
 | [회의록](../../08-team-project/templates/meeting-notes.md) | 매일 | Notion 회의록 데이터베이스 템플릿 내용 |
 | [성찰일지](../../08-team-project/templates/reflection-journal.md) | 매일 5분 (개인) | 오늘 한 일·배운 것·막힌 것·내일 |
-| [AI 사용 기록](../../08-team-project/templates/ai-log.md) | AI를 쓸 때마다 (개인) | 맡긴 것·결과·직접 검증한 것·고친 것·저작권/개인정보 확인 |
+| [AI 사용 기록](../../08-team-project/templates/ai-log.md) | 결과물에 AI 도움을 넣을 때마다 (개인) | 3칸: 맡긴 것 · 고친 것·버린 것 · 무엇으로 확인했나·설명할 수 있나 |
 | [역할 분담표](../../08-team-project/templates/roles.md) | D01 | 역할, 공통 파일 주인, 팀 약속 |
 | [스탠드업 기록](../../08-team-project/templates/standup-log.md) | 매일 아침 | 어제·오늘·막힌 것 |
 | [기능 명세(MoSCoW)](../../08-team-project/templates/feature-spec.md) | D04 참고 | 우선순위 정하는 법 (프로젝트 1은 요구사항 명세서로 대신) |
