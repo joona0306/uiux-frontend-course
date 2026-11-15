@@ -384,8 +384,6 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 | `{children}` | 여기에 지금 주소의 `page.tsx`가 끼워져요 |
 | `mx-auto max-w-3xl` | 가운데 정렬 + 최대 너비 (Day 19 Tailwind) |
 
-> 💬 **다른 코드에서는 이렇게도 써요** — 다른 Next.js 템플릿·블로그 글에서는 `export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>)` 를 자주 봐요. "children 은 화면에 그릴 수 있는 것(`ReactNode`)이고, 바꾸지 못하게(`Readonly`) 읽기만 해요"라는 뜻이고, 우리가 쓴 `LayoutProps<'/'>` 와 같은 일을 직접 적은 거예요. `{ children }: { children: ReactNode }` (`import type { ReactNode } from 'react'`) 로 써도 같아요.
-
 ### 💥 일부러 틀려 보기 — title 철자 틀리기
 `metadata` 의 `title:` 을 `titel:` 로 바꾸고 저장하면 VS Code에서 `titel` 아래에 빨간 밑줄이 생겨요. 터미널에서 `npm run build` 를 치면 이렇게 나와요.
 ```

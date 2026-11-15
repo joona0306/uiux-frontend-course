@@ -626,7 +626,7 @@ type ProductDetailPageProps = {
 
 ```tsx
 function ProductDetailPage({ products, onToggleLike }: ProductDetailPageProps) {
-  const { id } = useParams();
+  const { id } = useParams<'id'>();
 
   return <p className="page">상품 번호: {id}</p>;
 }
@@ -664,10 +664,10 @@ import ProductDetailPage from './pages/ProductDetailPage.tsx';
 | 코드 | 뜻 |
 |---|---|
 | `path="/products/:id"` | `/products/` 뒤에 무엇이 오든 이 Route가 맞아요. 그 값의 이름은 `id` |
-| `useParams()` | 주소의 동적 자리 값들을 객체로 돌려줘요. 지금은 `{ id: '3' }` |
-| `const { id } = useParams();` | 그 객체에서 `id` 만 구조 분해로 꺼내기 (Day 04) |
+| `useParams<'id'>()` | 주소의 동적 자리 값들을 객체로 돌려줘요. 지금은 `{ id: '3' }`. 꺾쇠 `<'id'>` 는 "꺼낼 이름은 `id`"라고 알려 주는 것(제네릭)이에요. `:id` 와 이름이 같아야 해요 |
+| `const { id } = useParams<'id'>();` | 그 객체에서 `id` 만 구조 분해로 꺼내기 (Day 04) |
 | `id` 의 타입 `string \| undefined` | 주소에서 꺼낸 값은 **항상 글자**예요. 그런데 TS는 이 컴포넌트가 `:id` 가 있는 Route에서 쓰일지 모르니 "없을 수도 있음(`undefined`)"까지 붙여 둬요 |
-| (다른 코드에서는) `useParams<'id'>()` | 꺼낼 이름을 꺾쇠로 알려 주는 모양이에요. 그래도 값은 `string \| undefined` 예요. React Router 안의 타입 정의가 `readonly [key in Key]: string \| undefined` ("어떤 이름이든 값은 글자 또는 없음")로 되어 있기 때문이에요 |
+| 꺾쇠를 붙였는데도 `string \| undefined` | React Router 안의 타입 정의가 `readonly [key in Key]: string \| undefined` ("어떤 이름이든 값은 글자 또는 없음")로 되어 있기 때문이에요 |
 
 ### 💡 왜 `undefined` 까지 붙어 있을까?
 `<Route path="/products/:id">` 는 `App.tsx` 에, `useParams()` 는 `ProductDetailPage.tsx` 에 있어요. 두 파일은 서로 연결되어 있지 않아서, TS 입장에서는 "이 페이지가 `:id` 없는 주소에 쓰일 수도 있다"고 봐요. 그래서 안전하게 `string | undefined` 로 알려 줘요. 우리는 이 값을 쓸 때 **숫자로 바꾸고, 못 찾은 경우를 먼저 처리**하면 돼요(Step 9).
@@ -941,7 +941,7 @@ type ProductDetailPageProps = {
 function ProductDetailPage({ products, isLoading, error, onToggleLike }: ProductDetailPageProps) {
 ```
 
-**③ 같은 파일**: `const { id } = useParams();` **바로 아래에** 추가.
+**③ 같은 파일**: `const { id } = useParams<'id'>();` **바로 아래에** 추가.
 
 ```tsx
   if (isLoading) {
@@ -1178,8 +1178,6 @@ export default CartProvider;
 | `export type` | 타입도 다른 파일에서 쓰게 내보내기 |
 | 파일을 둘로 나눈 이유 | 한 파일에서 컴포넌트와 훅을 같이 내보내면 `npm run lint` 가 `only-export-components` 경고를 내요. 저장할 때 화면만 바로 바뀌는 기능(Fast Refresh)이 컴포넌트만 내보내는 파일에서 잘 동작하기 때문이에요 |
 
-> 💡 다른 코드에서는 `<CartContext.Provider value={...}>` 처럼 `.Provider` 를 붙인 모양도 많이 봐요. React 19부터는 `.Provider` 없이 `<CartContext value={...}>` 로 써도 같은 뜻이에요.
-
 ### 💥 일부러 틀려 보기 — null일 수 있는 값
 `CartContext.ts` 의 `if (!context) { ... }` 세 줄을 잠깐 지우고, 다음 Step까지 한 뒤 `npx tsc -b` 를 쳐 보세요. (지금 해 봐도 되고, Step 15를 마친 뒤 해 봐도 돼요.)
 
@@ -1214,14 +1212,14 @@ function Layout() {
   const { cartIds } = useCart();
 ```
 
-**③ `ProductDetailPage.tsx`**: 타입과 구조 분해에서 `onAddToCart` 를 지우고, import 와 `const { id } = useParams();` 아래에 한 줄씩 추가합니다. 버튼의 `onAddToCart(product.id)` 는 `addToCart(product.id)` 로 바꿔요.
+**③ `ProductDetailPage.tsx`**: 타입과 구조 분해에서 `onAddToCart` 를 지우고, import 와 `const { id } = useParams<'id'>();` 아래에 한 줄씩 추가합니다. 버튼의 `onAddToCart(product.id)` 는 `addToCart(product.id)` 로 바꿔요.
 
 ```tsx
 import { useCart } from '../context/CartContext.ts';
 ```
 
 ```tsx
-  const { id } = useParams();
+  const { id } = useParams<'id'>();
   const { addToCart } = useCart();
 ```
 

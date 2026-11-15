@@ -221,7 +221,7 @@ Day 20 `my-portfolio`의 `src/App.tsx`는 이런 모양이었죠. (읽기만 하
 | `<Route path="*" element={<NotFoundPage />} />` | `app/not-found.tsx` |
 | `import { Link } from 'react-router'` + `<Link to="/about">` | `import Link from 'next/link'` + `<Link href="/about">` |
 | `NavLink` + `getNavClassName({ isActive })` | Step 3의 `components/NavLink.tsx` (`usePathname`) |
-| `const { slug } = useParams();` | `const { slug } = await props.params;` (페이지 함수에 `async`, `props: PageProps<'/projects/[slug]'>`) |
+| `const { slug } = useParams<'slug'>();` | `const { slug } = await props.params;` (페이지 함수에 `async`, `props: PageProps<'/projects/[slug]'>`) |
 | 못 찾았을 때 `return (<section>...찾을 수 없어요...</section>)` | `notFound();` → `app/not-found.tsx` 화면 |
 | `index.html`의 `<title>My Portfolio</title>` | `export const metadata: Metadata = { title: ... }` |
 | `<img src=... alt=... />` | `<Image src=... alt=... width={600} height={400} />` (`next/image`) |
@@ -250,7 +250,7 @@ import { useParams, Link } from 'react-router';
 import { projects } from '../data/projects.ts';
 
 function ProjectDetailPage() {
-  const { slug } = useParams();
+  const { slug } = useParams<'slug'>();
   const project = projects.find((item) => item.slug === slug);
   if (!project) {
     return <section><h1>프로젝트를 찾을 수 없어요</h1></section>;

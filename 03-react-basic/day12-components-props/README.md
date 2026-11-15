@@ -259,7 +259,7 @@ function Greeting({ name }: GreetingProps) {
 | `function Greeting({ name }: GreetingProps)` | 넘어온 props 객체에서 `name` 만 꺼내고, 그 객체의 모양은 `GreetingProps` 라고 알려 주기 |
 | `{name}` | 꺼낸 값을 JSX 안에 넣기 (Day 11의 중괄호) |
 
-> 💡 `: GreetingProps` 를 빼고 `function Greeting({ name })` 로만 쓰면 화면은 똑같이 나와요. 하지만 `npm run build` 를 하면 `error TS7031: Binding element 'name' implicitly has an 'any' type.` ("name 이 무슨 타입인지 몰라서 아무거나(any)로 됐어요")가 나와요. 우리 프로젝트는 **엄격 검사(strict)** 가 켜져 있어서, props에는 꼭 타입을 붙여야 해요.
+> 💡 `: GreetingProps` 를 빼고 `function Greeting({ name })` 로만 쓰면 화면은 똑같이 나와요. 하지만 `npm run build` 를 하면 `error TS7031: Binding element 'name' implicitly has an 'any' type.` ("name 이 무슨 타입인지 몰라서 아무거나(any)로 됐어요")가 나와요. 우리 프로젝트는 **엄격 검사(strict)** 가 켜져 있어서(TypeScript 7 기본값이라 `tsconfig.app.json` 에 `strict` 글자는 없어요), props에는 꼭 타입을 붙여야 해요.
 
 > 💡 **문자열이 아닌 값**(숫자, 변수, 참/거짓)은 따옴표 대신 **중괄호**로 넘겨요. 예: `price={9900}`, `name={myName}`. `price="9900"` 이라고 쓰면 Day 01에서 본 것처럼 **글자** `'9900'` 이 넘어가요.
 
@@ -379,8 +379,6 @@ import Button from './components/Button.tsx';   // ← 새로 추가
 | `{ label, variant = 'primary' }: ButtonProps` | `variant` 를 안 넘기면(= `undefined`) 대신 `'primary'` 를 써요 (기본값) |
 | ``className={`btn btn-${variant}`}`` | 템플릿 리터럴로 클래스 이름 만들기 → `'btn btn-secondary'` |
 | `type="button"` | HTML 그대로. 폼 안에 있어도 제출 버튼이 되지 않게 (Day 15에서 중요해져요) |
-
-> 💡 다른 코드에서는 이렇게도 써요: `const Button: React.FC<ButtonProps> = ({ label, variant = 'primary' }) => ( ... );` — 컴포넌트를 화살표 함수로 만들고 `React.FC<ButtonProps>`("ButtonProps 를 받는 함수 컴포넌트")를 붙인 **옛 코드**의 모양이에요. 하는 일은 우리 `function Button({ ... }: ButtonProps)` 와 같아요.
 
 ### 💥 일부러 틀려 보기 — 정해 두지 않은 variant
 `<Button label="취소" variant="secondary" />` **바로 아래에** 한 줄을 추가하고 저장하세요.

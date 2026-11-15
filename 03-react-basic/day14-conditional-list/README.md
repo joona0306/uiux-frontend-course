@@ -704,7 +704,7 @@ npm run build
 npm run lint
 ```
 
-`npm run build` 끝에 `✓ built in ...`, `npm run lint` 에 `warning`·`error` 줄이 하나도 없으면 통과예요. `error TS...` 가 나오면 위 "자주 나는 오류" 표에서 번호를 찾아 고치세요. (`dist/` 폴더가 생기지만 `.gitignore` 에 있어서 Git에 올라가지 않아요.)
+`npm run lint` 는 **코드 습관 검사**(Oxlint, Day 11에서 본 `.oxlintrc.json` 의 규칙)예요. 타입 검사인 `npm run build` 와는 따로 돌아요. `npm run build` 끝에 `✓ built in ...`, `npm run lint` 에 `warning`·`error` 줄이 하나도 없으면 통과예요. `warning` 도 고치고 올려요. `error TS...` 가 나오면 위 "자주 나는 오류" 표에서 번호를 찾아 고치세요. (`dist/` 폴더가 생기지만 `.gitignore` 에 있어서 Git에 올라가지 않아요.)
 
 **1. 저장소 만들고 첫 커밋** — 0번에서 연 새 터미널이 `react-basic` 에 있다면(새 터미널은 VS Code로 연 폴더에서 열려요) **먼저 프로젝트 폴더로 들어갑니다.** 이미 `day14-list` 안이라면 `cd` 줄은 건너뛰세요.
 

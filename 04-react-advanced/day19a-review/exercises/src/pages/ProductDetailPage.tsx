@@ -5,7 +5,7 @@ import PriceTag from '../components/PriceTag.tsx';
 import { useCartStore } from '../store/cartStore.ts';
 
 function ProductDetailPage() {
-  const { id } = useParams();
+  const { id } = useParams<'id'>();
   // ===== Step 7. Zustand로 같은 장바구니 만들어 보기 =====
   const addToCart = useCartStore((state) => state.addToCart);
   const product = products.find((item) => item.id === Number(id));

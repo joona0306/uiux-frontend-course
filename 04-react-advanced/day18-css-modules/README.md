@@ -192,8 +192,6 @@ import styles from './AboutPage.module.css';
 | `{ }` | JSX 안에서 "여기는 JavaScript 값이에요" 표시 (Day 11) |
 | `styles` 의 타입 | VS Code에서 `styles` 위에 마우스를 올리면 `CSSModuleClasses` 가 보여요. 따로 타입을 적지 않아도 되는 이유는 프로젝트 설정(`tsconfig.app.json` 의 `"types": ["vite/client"]`)이 Vite의 타입 설명서를 불러오기 때문이에요 |
 
-> 💡 다른 프로젝트에서는 `src/vite-env.d.ts` 같은 파일이나 라이브러리 안에서 이런 줄을 보게 돼요. Vite가 실제로 넣어 둔 설명서(`vite/client.d.ts`)의 내용이에요: `declare module '*.module.css' { const classes: CSSModuleClasses; export default classes }` — "`.module.css` 로 끝나는 파일을 import 하면 `CSSModuleClasses` 모양의 값이 온다"는 **선언**(declare)이에요.
-
 ### 💥 일부러 틀려 보기 — 오타 (TS도 못 잡아요)
 이번엔 JSX만 `styles.productNmae` 로 오타를 내 보세요. 이번에는 **오류가 안 나요!** VS Code에도 빨간 밑줄이 없고, `npm run build` 도 통과해요. 그냥 빨간색만 사라집니다.
 `styles` 의 타입이 `{ readonly [key: string]: string }`, 즉 "**어떤 이름**으로 꺼내도 글자"라서 TS는 CSS 파일 안에 그 이름이 진짜 있는지 몰라요. 실제로는 표에 없는 이름을 꺼내면 `undefined` 가 나와서, class가 **아무것도 안 붙어요.** 스타일이 갑자기 사라지면 Elements 탭에서 class가 붙어 있는지부터 확인하세요. 확인했으면 오타를 고쳐 두세요.
@@ -239,7 +237,7 @@ Figma에서 컴포넌트를 만들면 그 안에 레이어와 스타일이 함�
   overflow: hidden;
   border-radius: 12px;
   background: #ffffff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 8%);
 }
 
 .link {
@@ -295,7 +293,7 @@ Figma에서 컴포넌트를 만들면 그 안에 레이어와 스타일이 함�
   height: 36px;
   border: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgb(255 255 255 / 90%);
   font-size: 18px;
   color: #ff3b30;
   cursor: pointer;

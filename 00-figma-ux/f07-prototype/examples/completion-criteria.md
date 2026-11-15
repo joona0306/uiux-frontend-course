@@ -6,7 +6,7 @@
 | `proto-list` | 375 × 812 (H **Fixed**, Clip content) | F06 `list-mobile` 복사본, 카드 8장 |
 | `proto-detail` | 375 × 812 | back-bar(44+) · image 280 · Tag · 이름 · 가격 · `장바구니 담기`(W Fill, min 44) |
 | `proto-cart` | 375 × 812 | 상품 줄 2개(셔츠·토트백) · 합계 `68,000원` · `주문하기`(W Fill, min 44) |
-| `toast-added` | W 343, Hug | 어두운 바탕(`color/text`) · Gap Auto · `장바구니에 담았어요` · `보기` 버튼 |
+| `toast-added` | W Fixed 343, H Hug | 어두운 바탕(`color/text`) · Gap Auto · `장바구니에 담았어요` · `보기` 버튼 |
 
 ## 연결 표 (Prototype 탭)
 | 출발 (핫스팟) | 트리거 | 액션 | 도착 / 설정 |

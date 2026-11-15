@@ -96,7 +96,7 @@ useEffect(() => {
 ### 문제 10. useParams (3점) — Day 17
 `/products/3` 에서 아래 `product` 는 무엇이 되나요? 이유와 고친 코드를 쓰세요. (`products` 의 `id` 는 숫자예요)
 ```tsx
-const { id } = useParams();
+const { id } = useParams<'id'>();
 const product = products.find((item) => item.id === id);
 ```
 

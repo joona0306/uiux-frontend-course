@@ -71,7 +71,7 @@ body {
   background: #ffffff;
   border-left: 4px solid #ff9500;
   border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 6%);
 }
 
 .feedback.is-resolved { border-left-color: #34c759; }

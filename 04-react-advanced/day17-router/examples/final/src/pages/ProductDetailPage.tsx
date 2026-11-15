@@ -14,7 +14,7 @@ type ProductDetailPageProps = {
 
 function ProductDetailPage({ products, isLoading, error, onToggleLike }: ProductDetailPageProps) {
   // id 의 타입은 string | undefined — 주소에서 꺼낸 값은 "글자이거나, 없을 수도 있음"
-  const { id } = useParams();
+  const { id } = useParams<'id'>();
   // ===== Step 15. Provider로 감싸고 props 걷어 내기 =====
   const { addToCart } = useCart();
 

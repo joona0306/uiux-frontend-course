@@ -84,6 +84,8 @@
 3. 변수 창이 화면 가득 열려요. 작게 보고 싶으면 **Minimize** 를 누르면 작은 창이 돼요.
 
 ### 🎨 Figma 2. 색 변수 8개
+먼저 변수 창 왼쪽의 컬렉션 이름(처음엔 `Collection 1` 같은 기본 이름)을 더블클릭해 `tokens` 로 바꿔요. 오늘 만드는 변수는 모두 이 컬렉션에 넣어요.
+
 1. **+ Create variable** → 종류 **Color**.
 2. 첫 칸(이름)에 `primary`, 두 번째 칸(값)에 `2563EB` → Enter.
 3. 같은 방법으로 표의 Color 8개를 모두 만듭니다. 이름에는 `color/` 를 **빼고** `primary-subtle`, `on-primary` … 로 써요.

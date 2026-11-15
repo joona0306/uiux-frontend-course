@@ -5,7 +5,7 @@ import { projects } from '../data/projects.ts';
 import ProjectCard from '../components/ProjectCard.tsx';
 
 function ProjectDetailPage() {
-  const { slug } = useParams();
+  const { slug } = useParams<'slug'>();
 
   // 도전 ②. 아래 "다른 프로젝트"를 누르면 주소만 바뀌고 스크롤은 아래에 남아 있어요.
   // slug가 바뀔 때마다 맨 위로 올려 줘요. (훅이라 if-return 보다 위에 둬요)

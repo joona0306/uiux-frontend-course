@@ -25,7 +25,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 }
 
 function ProductDetailDraft() {
-  const { id } = useParams();
+  const { id } = useParams<'id'>();
   const { cartIds, addToCart } = useContext(CartContext);
   const [seconds, setSeconds] = useState(0);
   const product = products.find((item) => item.id === id);

@@ -11,7 +11,7 @@ type CategoryPageProps = {
 function CategoryPage({ products, onToggleLike }: CategoryPageProps) {
   // TODO 2. 주소 /category/:name 의 name 자리 값을 꺼내요. 타입은 string | undefined.
   //   주소에는 한글이 %EC%83%81... 처럼 바뀌어 들어가지만, useParams는 '상의'로 되돌려 줘요.
-  const { name } = useParams();
+  const { name } = useParams<'name'>();
 
   // TODO 3. category는 문자열, name도 문자열(또는 undefined) → 그대로 === 로 비교해요.
   //   name이 undefined면 어떤 상품과도 같지 않으니 0개가 돼요.

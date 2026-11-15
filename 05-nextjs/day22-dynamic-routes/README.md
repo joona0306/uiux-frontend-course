@@ -146,7 +146,7 @@ Day 17 React Router와 비교하면 (읽기만 하세요)
 ```tsx
 // React Router: 경로에 :slug, 컴포넌트에서 useParams()
 <Route path="/projects/:slug" element={<ProjectDetail />} />
-const { slug } = useParams();
+const { slug } = useParams<'slug'>();
 ```
 ```tsx
 // Next.js: 폴더 이름 [slug], 페이지가 받는 params 를 await
@@ -184,8 +184,6 @@ export default async function ProjectDetailPage(props: PageProps<'/projects/[slu
 | `props: PageProps<'/projects/[slug]'>` | "이 주소(`/projects/[slug]`)의 페이지가 받는 값"이라는 **타입**. Next.js가 `npm run dev`·`build` 때 이 타입을 자동으로 만들어서 import 도 필요 없어요. 주소 글자에 오타가 있으면(`'/project/[slug]'`) 빨간 밑줄로 알려 줘요 |
 | `await props.params` | `params`는 **Promise**(나중에 도착하는 값)예요. `await`로 기다렸다가 꺼내요. 타입으로 쓰면 `Promise<{ slug: string }>` 예요 |
 | `const { slug } = ...` | 꺼낸 상자 `{ slug: 'travel-web' }` 에서 `slug`만 꺼내기 (구조 분해, Day 04). 폴더 이름이 `[slug]`라서 이름도 `slug` 이고, 타입은 `string` 으로 알아서 정해져요 |
-
-> 💬 **다른 코드에서는 이렇게도 써요** — 인터넷 예제에서는 `export default async function ProjectDetailPage({ params }: { params: Promise<{ slug: string }> })` 처럼 params 의 모양을 **직접 적은** 것도 많이 봐요. 우리가 쓴 `PageProps<'/projects/[slug]'>` 가 이 모양을 폴더 이름에서 자동으로 만들어 주는 거예요. 폴더 이름을 바꿔도 따라 바뀌니 더 안전해요.
 
 ### 💥 일부러 틀려 보기 — await를 빼면?
 `const { slug } = await props.params;` 에서 `await ` 를 지우고 저장하세요.

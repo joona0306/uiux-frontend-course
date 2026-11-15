@@ -15,7 +15,7 @@ function App() {
 
       </main>
       {/* TODO 7. 위 <main> 의 className 끝에 반응형 격자 클래스를 더하세요.
-          모바일 프레임 1열 → md(768px 이상) 2열 → lg(1024px 이상) 3열
+          모바일 프레임 1열 → sm(640px 이상) 2열 → lg(1024px 이상) 3열
           힌트: grid grid-cols-1 sm:grid-cols-? lg:grid-cols-? (Step 8과 같은 기준: 640px 이상 2열) */}
     </div>
   );

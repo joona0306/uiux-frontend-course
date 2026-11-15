@@ -12,7 +12,7 @@ type ProductDetailPageProps = {
 };
 
 function ProductDetailPage({ products, isLoading, error, onToggleLike }: ProductDetailPageProps) {
-  const { id } = useParams();
+  const { id } = useParams<'id'>();
   const { addToCart } = useCart();
 
   // 상세 주소로 바로 들어오면 아직 데이터가 없어요. 그동안은 안내만 보여 줘요.

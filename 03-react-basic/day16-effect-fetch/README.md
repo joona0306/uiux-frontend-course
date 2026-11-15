@@ -278,7 +278,6 @@ async function fetchProducts(): Promise<Product[]> {
 | `import type { Product }` | **타입만** 가져오기 (Day 12). 실행 코드에는 남지 않아요 |
 | `async function fetchProducts(): Promise<Product[]>` | `()` 뒤의 `: Promise<Product[]>` 는 **돌려주는 값의 타입**이에요. async 함수는 값을 바로 못 주고 "나중에 줄게"(Promise)를 돌려주니까, "나중에 Product 배열을 줄게"라고 적어요 |
 | `const data: Product[] = await response.json();` | `response.json()` 은 무슨 모양이 올지 몰라요. 그래서 "이건 Product 배열이야"라고 **이름표(약속)** 를 붙여요. 아래 💡 를 꼭 읽어 보세요 |
-| (다른 코드에서는) `(await response.json()) as Product[]` | 팀·AI 코드에서 자주 보는 모양이에요. `as` 는 "이 타입이라고 **치자**"(단언)라서 같은 약속이지만, 아무 타입으로나 우길 수 있어 더 위험해요. 우리 수업 코드는 이름표(`: Product[]`)를 써요 |
 | `useState<Product[]>([])` | 처음엔 빈 배열. `[]` 만 보고는 무엇이 들어갈지 몰라서 꺾쇠 `<>` 로 알려 줘요(**제네릭**). 불러오기 전에도 `products.length`, `products.map` 이 오류 없이 돌아가요 |
 | `const data = await fetchProducts();` | 여기는 타입을 안 적었지만, `fetchProducts` 가 `Promise<Product[]>` 라서 `data` 는 저절로 `Product[]` 예요(**추론**, Day 11). VS Code에서 `data` 에 마우스를 올려 보세요 |
 | `async function loadProducts()` | `useEffect` 에 주는 함수 자체는 `async` 로 만들 수 없어서, **안에** async 함수를 만들고 바로 불러요 |
@@ -434,8 +433,10 @@ try {
 화면에는 `상품을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.` 가 나오고, 콘솔에는 이런 빨간 글씨가 보여요.
 
 ```
-SyntaxError: Unexpected token '<', "<!doctype "... is not valid JSON
+Unexpected token '<', "<!doctype "... is not valid JSON
 ```
+
+(우리 코드는 `err.message` 글자만 찍어서 앞에 `SyntaxError:` 는 안 붙어요. 이 오류의 종류는 SyntaxError(JSON 모양이 아님)예요.)
 
 - 이상하죠? 없는 파일인데 상태 코드 404가 아니에요. Vite 개발 서버는 **없는 주소를 요청하면 `index.html` 을 대신 보내 줘서** `response.ok` 는 `true` 예요.
 - 그런데 받은 내용이 JSON이 아니라 `<!doctype html>...` 로 시작하는 HTML이라서, `response.json()` 이 "`<` 는 JSON이 아니에요"라며 오류를 던졌고 → `catch` 가 잡았어요.
@@ -806,7 +807,7 @@ Day 08 `01-javascript/day08-product-app/examples/main.js` (또는 내 `js-practi
 
 | 증상 (실제 메시지) | 원인 | 해결 |
 |---|---|---|
-| 화면에 `상품을 불러오지 못했어요...`, 콘솔: `SyntaxError: Unexpected token '<', "<!doctype "... is not valid JSON` | fetch 주소 오타, 또는 `products.json` 이 `public` 이 아닌 곳에 있음 | `public/products.json` 위치와 `fetch('/products.json')` 철자 확인 |
+| 화면에 `상품을 불러오지 못했어요...`, 콘솔: `Unexpected token '<', "<!doctype "... is not valid JSON` | fetch 주소 오타, 또는 `products.json` 이 `public` 이 아닌 곳에 있음 | `public/products.json` 위치와 `fetch('/products.json')` 철자 확인 |
 | 카드에 사진이 안 나오고 상품 이름(`alt` 글자)이나 깨진 그림 표시만 보임. F12 → **Network** 탭에서 그 사진 이름을 눌러 응답(Response)을 보면 사진 대신 `<!doctype html>` 글자 (없는 파일이라 Vite가 `index.html` 을 대신 보냄) | 사진이 `public/images/` 가 아닌 곳에 있거나, 파일 이름이 다름 | `public/images/` 안에 `docs/shared/images/` 의 8개 파일이 **같은 이름**(`shirt.jpg` 등)으로 있는지 확인 |
 | 콘솔에 로그가 두 번, Network에 요청이 두 번 | 개발 모드의 StrictMode 검사 (정상) | 그대로 두세요. 배포하면 한 번이에요 |
 | 요청이 끝없이 반복되고 화면이 버벅임 | `useEffect` 의 `[]` 를 빠뜨렸거나, fetch 를 이펙트 밖(컴포넌트 함수 안)에서 함 | `useEffect(() => {...}, [])` 안에서만 fetch |

@@ -1,4 +1,4 @@
-// ===== Step 10. 좋아요 토글하기 =====
+// ===== (Day 16) Step 10. 좋아요 토글하기 =====
 // products 는 App 이 가지고 있으니(state 끌어올리기) 바꾸는 함수도 App 에 두고 ProductCard 에 내려 줘요.
 // 새 배열을 만드는 모양은 Day 08 Step 9 의 toggleLike 와 똑같아요.
 // firstLiked: Product | null — 좋아요한 상품이 없으면 null. 화면에서는 ?. 와 ?? 로 안전하게 꺼내요.

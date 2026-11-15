@@ -70,7 +70,7 @@ react-basic/
 | 앱 안에서 이동 | `<Link to="/about">` (`<a href>` 는 새로 불러와서 state가 사라져요) | Day 17 Step 5 | |
 | 모든 페이지에 헤더 | `<Route element={<Layout />}>` 로 감싸고 Layout 안에 `<Outlet />` | Day 17 Step 6 | |
 | 지금 메뉴 표시 | `<NavLink className={({ isActive }) => ...}>` | Day 17·18 | |
-| 상세 페이지 | `path="/products/:id"` + `const { id } = useParams();` + `Number(id)` | Day 17 Step 8·9 | |
+| 상세 페이지 | `path="/products/:id"` + `const { id } = useParams<'id'>();` + `Number(id)` | Day 17 Step 8·9 | |
 | 404 | `<Route path="*" element={<NotFoundPage />} />` (맨 아래) | Day 17 Step 11 | |
 | 여러 페이지가 쓰는 값 | `createContext<CartContextValue \| null>(null)` + `CartProvider` + `useCart()` | Day 17 Step 13~15 | |
 | 그 파일 전용 CSS | `import styles from './X.module.css';` → `className={styles.card}` | Day 18 | |
@@ -113,7 +113,7 @@ react-basic/
 ### 🤔 예상해 보기 — 문제 2. 문자열 '3' 과 숫자 3
 `/products/3` 에서 아래 코드의 `product` 는?
 ```tsx
-const { id } = useParams();
+const { id } = useParams<'id'>();
 const product = products.find((item) => item.id === id);
 ```
 
@@ -539,7 +539,7 @@ import { products } from '../data/products.ts';
 import { formatPrice } from '../utils.ts';
 
 function ProductDetailPage() {
-  const { id } = useParams();
+  const { id } = useParams<'id'>();
   const product = products.find((item) => item.id === Number(id));
 ```
 
@@ -737,7 +737,7 @@ import { useCartStore } from '../store/cartStore.ts';
           <span className="text-gray-900">장바구니 {cartCount}</span>
 ```
 
-④ `ProductDetailPage.tsx`: import 줄들 아래에 한 줄, `const { id } = useParams();` 바로 아래에 한 줄, `<PriceTag ... />` 바로 아래에 버튼을 추가합니다.
+④ `ProductDetailPage.tsx`: import 줄들 아래에 한 줄, `const { id } = useParams<'id'>();` 바로 아래에 한 줄, `<PriceTag ... />` 바로 아래에 버튼을 추가합니다.
 
 ```tsx
 import { useCartStore } from '../store/cartStore.ts';
@@ -835,7 +835,7 @@ src/components/Layout.tsx:15:51 - error TS2551: Property 'cartId' does not exist
 AI 에게 "상품 상세 페이지를 만들어 줘. 가격을 보여 주고, 머문 시간을 초로 세고, 장바구니 담기 버튼과 담은 개수는 Context 로 나눠 줘"라고 시킨 **것처럼 꾸민** 코드예요. 겉으로는 멀쩡해 보이지만 **틀린 곳이 4군데** 있어요. (어디인지는 비밀이에요!) 빌드가 잡아 주는 것도, TS 의 입을 막아서 아무 도구도 알려 주지 못하는 것도 있어요.
 
 1. **예상** — `exercises/ai-draft/ProductDetailDraft.tsx` 를 읽고, **실행하기 전에** `npm run build` 결과와 `/products/3` 에서 보일 화면을 공책에 적어요.
-2. **찾기** — 오늘 만든 `review-shop` 의 `src/pages/` 에 이 파일을 복사해요. `App.tsx` 에서 `ProductDetailPage` 대신 이 컴포넌트를 `/products/:id` 에 연결하고, `main.tsx` 에서 `<App />` 을 `CartProvider` 로 감싸는 건 **하지 않고** 먼저 실행해 봐요. `npm run build` 와 화면, 콘솔로 틀린 곳을 찾아요. (확인이 끝나면 원래대로 되돌려요)
+2. **찾기** — 오늘 만든 `review-shop` 의 `src/pages/` 에 이 파일을 복사해요. `App.tsx` 에서 `ProductDetailPage` 대신 이 컴포넌트를 `/products/:id` 에 연결하고, `main.tsx` 에서 `<App />` 을 `CartProvider` 로 감싸는 건 **하지 않고** 먼저 실행해 봐요. (`CartProvider` 는 이 초안 파일 안에서 `export` 돼요. 나중에 감쌀 때는 `import { CartProvider } from './pages/ProductDetailDraft.tsx'` 로 가져와요.) `npm run build` 와 화면, 콘솔로 틀린 곳을 찾아요. (확인이 끝나면 원래대로 되돌려요)
 3. **고치기** — 한 군데씩 고치고 다시 확인해요. 고치면 **다음 문제**가 나타날 수 있어요.
 4. **설명** — 고친 줄마다 아래 표에 **한 줄**씩 적어요. (`as`·`@ts-ignore` 는 TS 를 속이거나 입을 막는 표기예요. [TS 읽기 표](../../docs/shared/ts-reading.md))
 

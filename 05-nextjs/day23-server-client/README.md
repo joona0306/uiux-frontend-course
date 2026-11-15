@@ -717,7 +717,6 @@ Error: useWish는 WishProvider 안에서만 쓸 수 있어요.
 
 ### 💡 왜 이렇게 쓸까?
 - layout 이 **서버 컴포넌트로 남아서** `await getProducts()` 로 데이터를 읽을 수 있었어요. Provider 만 클라이언트예요. 서버가 읽은 값(`initialWishIds`)을 클라이언트 Provider 에 props 로 넘기는 모양, 이게 Next.js에서 자주 보는 패턴이에요.
-- 💬 **다른 코드에서는 이렇게도 써요** — Provider 파일 안에 Context 도 같이 만들고 훅까지 한 파일에 두는 코드가 많아요. 우리는 Day 17처럼 `WishContext.ts`(Context+훅)와 `WishProvider.tsx`(Provider)로 나눠서 읽기 쉽게 했어요.
 
 ---
 

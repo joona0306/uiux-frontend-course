@@ -17,7 +17,7 @@ function App() {
         </Button>
       </header>
 
-      {/* TODO 7. 모바일 1열 → md 2열 → lg 3열 */}
+      {/* TODO 7. 모바일 1열 → sm 2열 → lg 3열 */}
       <main className="mx-auto grid max-w-6xl grid-cols-1 gap-md p-md sm:grid-cols-2 lg:grid-cols-3 lg:p-lg">
         {/* TODO 6. key 는 겹치지 않는 값(slug)으로 */}
         {projects.map((project) => (

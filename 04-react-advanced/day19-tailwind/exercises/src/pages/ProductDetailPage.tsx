@@ -14,7 +14,7 @@ type ProductDetailPageProps = {
 };
 
 function ProductDetailPage({ products, isLoading, error, onToggleLike }: ProductDetailPageProps) {
-  const { id } = useParams();
+  const { id } = useParams<'id'>();
   const { addToCart } = useCart();
 
   // TODO 1. 아래 세 화면(불러오는 중 / 오류 / 상품 없음)의 className="page" 를 Tailwind로 바꾸세요.
@@ -61,7 +61,7 @@ function ProductDetailPage({ products, isLoading, error, onToggleLike }: Product
             공통: 좌우 18px(4.5) 위아래 10px, 1px 빨간 테두리(border-red-500), 완전 둥글게, 14px 글자, 손가락 커서
             좋아요 전: 흰 배경, 빨간 글자, 마우스를 올리면 아주 연한 빨강 배경(red-50)
             좋아요 후: 빨간 배경(red-500), 흰 글자
-            힌트: Step 6처럼 "바뀌는 클래스만" 조건에 넣어요.
+            힌트: Step 6처럼 clsx(공통 클래스, 바뀌는 클래스)로 써요. 파일 맨 위에 import clsx from 'clsx'; 도 넣어요.
             바로 아래 "장바구니 담기" 버튼(className="detail-cart")도 함께: 테두리 없이 검은 배경(gray-900), 흰 글자,
             크기·둥글기·글자 크기·커서는 좋아요 버튼과 같게. */}
         <button

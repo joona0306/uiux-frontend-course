@@ -372,7 +372,7 @@ Day 17의 `id` 는 데이터가 숫자라 `Number(id)` 가 필요했죠. 오늘 
 <summary>힌트 2 — 코드 뼈대</summary>
 
 ```tsx
-  const { slug } = useParams();
+  const { slug } = useParams<'slug'>();
   const project = projects.find((item) => item.slug === slug);
 
   if (!project) {

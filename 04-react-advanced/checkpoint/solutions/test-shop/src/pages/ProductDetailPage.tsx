@@ -9,7 +9,7 @@ type ProductDetailPageProps = {
 };
 
 function ProductDetailPage({ likedIds, onToggleLike }: ProductDetailPageProps) {
-  const { id } = useParams();
+  const { id } = useParams<'id'>();
   // 버그 6 고침: useParams 의 값은 문자열 '3', 데이터의 id 는 숫자 3 → Number() 로 맞춰 비교
   const product = products.find((item) => item.id === Number(id));
 

@@ -48,7 +48,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 /* 넓은 화면: 메뉴 버튼은 숨기고, 메뉴는 늘 보이게 가로로 */
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .menu-btn { display: none; }
   .site-nav { display: block; width: auto; }
   .menu-list { display: flex; gap: 20px; margin: 0; }

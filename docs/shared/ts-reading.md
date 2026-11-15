@@ -34,6 +34,7 @@
 | `keyof T` | T의 칸 이름들 (`'id' \| 'name' \| …`) | |
 | `typeof 값` | 그 값의 타입을 가져오기 | `keyof typeof styles` |
 | `import type { … }` | **타입만** 가져오기 (실행 코드에는 안 남음) | `import type { Product } from './types'` |
+| `declare module '*.module.css' { … }` | "이런 파일을 import 하면 이런 값이 온다"는 **선언**. `vite-env.d.ts`·라이브러리 안에서 봐요 | Vite의 `vite/client.d.ts` (Day 18) |
 | `export type` | 다른 파일이 쓰게 타입을 내보내기 | |
 
 ## 3. 조심해서 읽어야 하는 표기 (AI 코드에서 특히 확인)
@@ -62,7 +63,9 @@
 | `KeyboardEvent` | 키 이벤트 | R01 |
 | `useRef<HTMLDivElement>(null)` | DOM 요소를 가리키는 ref | R01 |
 | `Dispatch<SetStateAction<T>>` | `setState` 함수의 타입 (props로 넘길 때 보임) | Day 13 읽기 |
-| `React.FC<Props>` | 옛 코드에서 자주 보던 컴포넌트 타입 표기 | Day 12 읽기 |
+| `React.FC<Props>` | 옛 코드에서 자주 보던 컴포넌트 타입 표기. `const Button: React.FC<ButtonProps> = (…) => …` = 우리 `function Button(…: ButtonProps)` | Day 12 |
+| `<CartContext.Provider value={…}>` | React 18까지의 Provider 표기. React 19부터는 `<CartContext value={…}>` 와 같은 뜻 | Day 17 |
+| `useParams<'id'>()` | 꺼낼 주소 값 이름을 꺾쇠로 알려 줌. 값은 그래도 `string \| undefined` | Day 17 |
 
 ## 5. Next.js에서 자주 보는 타입
 
@@ -82,3 +85,13 @@ src/ProductCard.tsx(12,7): error TS2322: Type 'string' is not assignable to type
 ```
 - **파일과 줄**부터 봐요. 그 줄에서 어떤 값이 어떤 자리에 들어가는지 찾아요.
 - 자주 보는 것: `TS2322`(타입이 안 맞음) · `TS2339`(그런 속성 없음 — 오타 의심) · `TS18047`/`TS2531`(null일 수 있음) · `TS7006`(매개변수 타입이 없음, 암시적 any) · `TS2741`(필수 props가 빠짐).
+
+## 부록. CSS에서 만나는 다른 모양
+
+수업 코드에는 쓰지 않지만 인터넷 예제·옛 코드에서 자주 보는 CSS 표기예요. 뜻은 같아요.
+
+| 보이는 표기 | 수업에서 쓰는 표기 | 설명 | 처음 배운 곳 |
+|---|---|---|---|
+| `rgba(0, 0, 0, 0.08)` | `rgb(0 0 0 / 8%)` | 쉼표 + `rgba` 는 예전 표기. MDN은 `rgb()` 를 권해요 | W07 |
+| `@media (min-width: 640px)` | `@media (width >= 640px)` | 똑같은 뜻. `>=` 모양은 2023년부터 주요 브라우저가 지원하고 Tailwind도 이 모양을 만들어요 | W14 |
+| `.product-card__name` · `.product-card--active` | `.product-name` · `.is-active` | **BEM** 이름 규칙(Block__Element--Modifier). 팀에 가면 그 팀 규칙을 따라요 | W17 |

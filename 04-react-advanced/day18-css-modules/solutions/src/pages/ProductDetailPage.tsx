@@ -14,7 +14,7 @@ type ProductDetailPageProps = {
 };
 
 function ProductDetailPage({ products, isLoading, error, onToggleLike }: ProductDetailPageProps) {
-  const { id } = useParams();
+  const { id } = useParams<'id'>();
   const { addToCart } = useCart();
 
   // TODO 3. className="문자열" → className={styles.이름}

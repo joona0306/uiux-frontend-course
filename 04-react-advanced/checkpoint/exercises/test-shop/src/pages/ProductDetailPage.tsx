@@ -9,7 +9,7 @@ type ProductDetailPageProps = {
 };
 
 function ProductDetailPage({ likedIds, onToggleLike }: ProductDetailPageProps) {
-  const { id } = useParams();
+  const { id } = useParams<'id'>();
   const product = products.find((item) => item.id === id);
 
   if (!product) {

@@ -276,7 +276,7 @@ day11-profile/
 ├─ package-lock.json  ← 설치된 정확한 버전 기록 (npm install 이 만듦)
 ├─ README.md          ← Vite가 써 준 영어 설명서
 ├─ tsconfig.json      ← TypeScript 설정 (아래 두 파일을 묶는 목록)
-├─ tsconfig.app.json  ← src/ 코드를 얼마나 엄격하게 검사할지 (strict 등)
+├─ tsconfig.app.json  ← src/ 코드를 얼마나 엄격하게 검사할지 (엄격 검사 strict 는 TypeScript 7 기본값이라 파일에 글자로는 안 보여요)
 ├─ tsconfig.node.json ← vite.config.ts 검사 설정
 └─ vite.config.ts     ← Vite 설정 (React 플러그인 연결)
 ```
@@ -671,7 +671,7 @@ body {
   text-align: center;
   background: #ffffff;
   border-radius: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
 }
 ```
 

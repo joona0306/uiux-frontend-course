@@ -185,6 +185,8 @@ p { color: #15803d; }         /* 초록 */
 ```
 ① 화면 폭 400px일 때 글자 크기는? 800px일 때는? ② `.q8-thumb` 의 높이는?
 
+> 확인할 때는 F12 → **기기 모드**(W14)에서 폭을 400, 800으로 바꾸고 Computed 의 `font-size` 를 보세요.
+
 <details>
 <summary>정답 보기</summary>
 

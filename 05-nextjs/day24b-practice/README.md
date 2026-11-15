@@ -35,7 +35,7 @@
 
 ## 준비하기
 1. VS Code **File → Open Folder…** 로 `next-course/next-shop` 을 엽니다. (Day 23 프로젝트)
-   - Day 23 따라 치기를 다 못 끝냈다면: `app`, `components`, `lib`, `data` 폴더를 지우고 강의 자료 `05-nextjs/day23-server-client/examples/` 의 같은 폴더들을 복사해 넣으세요. `public/images/`(상품 사진 8장)도 없으면 같이 복사해요. 그다음 `git add .` → `git commit -m "fix: Day 23 최종본으로 맞추기"`.
+   - Day 23 따라 치기를 다 못 끝냈다면: `app`, `components`, `context`, `lib`, `data` 폴더와 맨 위 `types.ts` 를 지우고, 강의 자료 `05-nextjs/day23-server-client/examples/` 의 같은 폴더들과 `types.ts` 를 복사해 넣으세요. `public/images/`(상품 사진 8장)도 없으면 같이 복사해요. 그다음 `git add .` → `git commit -m "fix: Day 23 최종본으로 맞추기"`.
 2. 터미널에서 `npm run dev` → `localhost:3000` 에 `MY SHOP` 과 카드 8장이 보이면 준비 끝!
 
 ```

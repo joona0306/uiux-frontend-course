@@ -467,7 +467,7 @@ dialog.addEventListener('click', (event) => {
 > 📌 **알아 두기 — `closedby="any"`**: `<dialog closedby="any">`라고 쓰면 JS 없이도 바깥 클릭으로 닫혀요. 하지만 MDN에서 이 기능은 아직 **Limited availability**(일부 주요 브라우저에서 안 됨)로 표시돼 있어요(MDN 호환성 표 기준, 2026-11 확인: Chrome·Edge 134, Firefox 141부터 지원하고 Safari는 아직 지원하지 않아요). 그래서 오늘은 모든 브라우저에서 되는 **JS 방법**을 써요. 닫기 버튼도 꼭 따로 둬요. 나중에 Baseline이 되면 그때 바꾸면 돼요.
 
 ### 🔧 바꿔보기
-- `style.css`의 `.product-dialog::backdrop { background: rgba(0, 0, 0, 0.5); }`에서 `0.5`를 `0.8`로 고치면? → 막이 더 어두워져요. Figma Overlay의 배경 투명도와 같은 값이에요.
+- `style.css`의 `.product-dialog::backdrop { background: rgb(0 0 0 / 50%); }`에서 `50%`를 `80%`로 고치면? → 막이 더 어두워져요. Figma Overlay의 배경 투명도와 같은 값이에요.
 - Step 7의 `<button class="close-dialog-btn" type="button">닫기</button>`에 `autofocus`를 붙여 `<button class="close-dialog-btn" type="button" autofocus>닫기</button>`로 바꿔도 결과는 같아요(이미 첫 번째 버튼이라서). MDN은 "모달을 열면 **사용자가 가장 먼저 쓸 요소**에 `autofocus`를 두라"고 안내해요. 나중에 입력칸이 있는 모달을 만들면 그 입력칸에 붙이세요.
 
 ---

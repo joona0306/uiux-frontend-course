@@ -71,14 +71,6 @@ body {
   font-size: 20px;
 }
 
-/* TODO 6. 이 설명 글자는 흰 카드 위에서 잘 안 읽혀요.
-   DevTools 로 대비를 재 보고(README Step 9 방법), 알맞은 색 토큰으로 바꾸세요. */
-.card-desc {
-  margin: 0;
-  font-size: 14px;
-  color: #9ca3af;
-}
-
 /* TODO 5. .card-btn 의 네 값과, 그 아래 :focus-visible 의 바깥선 색을 토큰으로:
    안쪽 여백(위아래 sm, 좌우 md), 모서리 md, 배경 primary, 글자 색 on-primary */
 .card-btn {
@@ -95,4 +87,12 @@ body {
 .card-btn:focus-visible {
   outline: 3px solid #2563eb;
   outline-offset: 2px;
+}
+
+/* TODO 6. 이 설명 글자는 흰 카드 위에서 잘 안 읽혀요.
+   DevTools 로 대비를 재 보고(README Step 9 방법), 알맞은 색 토큰으로 바꾸세요. */
+.card-desc {
+  margin: 0;
+  font-size: 14px;
+  color: #9ca3af;
 }

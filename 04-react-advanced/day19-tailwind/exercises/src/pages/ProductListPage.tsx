@@ -1,4 +1,5 @@
 // 목록 페이지. 상품 데이터·불러오기 상태·하트 함수는 App에게 props로 받아요.
+import clsx from 'clsx';
 import { useEffect, useState } from 'react';
 import ProductCard from '../components/ProductCard.tsx';
 import type { Category, Product } from '../types.ts';
@@ -68,9 +69,10 @@ function ProductListPage({ products, isLoading, error, onToggleLike }: ProductLi
         {categories.map((category) => (
           <button
             key={category}
-            className={`cursor-pointer rounded-full border px-4 py-2 text-sm ${
-              filterVariantClasses[category === selectedCategory ? 'selected' : 'default']
-            }`}
+            className={clsx(
+              'cursor-pointer rounded-full border px-4 py-2 text-sm',
+              filterVariantClasses[category === selectedCategory ? 'selected' : 'default'],
+            )}
             type="button"
             onClick={() => setSelectedCategory(category)}
           >

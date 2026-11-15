@@ -4,7 +4,7 @@ import { useParams, Link } from 'react-router';
 import { projects } from '../data/projects.ts';
 
 function ProjectDetailPage() {
-  const { slug } = useParams();
+  const { slug } = useParams<'slug'>();
   // slug는 원래 문자열이라 Day 17의 id처럼 Number()가 필요 없어요.
   const project = projects.find((item) => item.slug === slug);
 

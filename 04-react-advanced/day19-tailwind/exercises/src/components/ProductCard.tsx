@@ -1,4 +1,5 @@
 // 상품 1개 = 카드 1개. ProductCard.module.css 대신 Tailwind 클래스로 꾸며요.
+import clsx from 'clsx';
 import { Link } from 'react-router';
 import { formatPrice } from '../utils.ts';
 import type { Product } from '../types.ts';
@@ -31,7 +32,10 @@ function ProductCard({ product, onToggleLike }: ProductCardProps) {
         </div>
       </Link>
       <button
-        className={`absolute top-2.5 right-2.5 size-9 cursor-pointer rounded-full text-lg text-red-500 transition hover:scale-110 ${likeBgClass}`}
+        className={clsx(
+          'absolute top-2.5 right-2.5 size-9 cursor-pointer rounded-full text-lg text-red-500 transition hover:scale-110',
+          likeBgClass,
+        )}
         type="button"
         aria-label="좋아요"
         onClick={() => onToggleLike(product.id)}

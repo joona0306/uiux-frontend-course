@@ -38,7 +38,7 @@ body {
   padding: 24px;
   background: #ffffff;
   border-radius: 12px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 8%);
 }
 
 .plan-name { margin: 0; font-size: 18px; }

@@ -223,8 +223,6 @@ import type { SubmitEvent } from 'react';
 | `event: SubmitEvent<HTMLFormElement>` | "`event` 는 `<form>` 의 제출 이벤트예요." 함수를 JSX **밖에** 따로 만들면 TS는 이 함수가 어디에 쓰일지 몰라서 직접 적어 줘야 해요 |
 | `<HTMLFormElement>` | 꺾쇠 안 = **어떤 태그**의 이벤트인지. `<form>` 은 `HTMLFormElement`, `<input>` 은 `HTMLInputElement`, `<button>` 은 `HTMLButtonElement` (Day 13) |
 
-> 💡 실무 코드나 예전 자료에서는 같은 자리에 `FormEvent<HTMLFormElement>` 를 쓴 코드를 아주 많이 봐요. 지금 React 타입 정의(`@types/react` 19.3)에는 `FormEvent` 에 "실제로는 없는 이벤트이니 `SubmitEvent` 등을 쓰라"는 `@deprecated`(앞으로 쓰지 말라는 표시) 설명이 붙어 있어서, 우리는 `SubmitEvent` 를 써요. `FormEvent` 로 써도 빌드는 통과해요. 만나면 "같은 자리의 옛 표기"라고 읽으면 돼요.
-
 ### 💥 일부러 틀려 보기 ① — 타입 오류
 `function handleSubmit(event: SubmitEvent<HTMLFormElement>)` 에서 `: SubmitEvent<HTMLFormElement>` 부분을 지워 `function handleSubmit(event)` 로 만들고 저장하세요. 브라우저 화면은 **아무 문제 없이** 돌아가요. `npm run dev` 는 타입을 검사하지 않거든요. 개발 서버 터미널은 그대로 두고 **새 터미널**(`+`)에서 `cd day15-todo` → `npm run build` 를 쳐 보세요.
 
@@ -381,7 +379,7 @@ Found 2 errors in the same file, starting at: src/App.tsx:7
 | `const newTodo = { ... }` | 타입을 안 적어도 TS가 `{ id: string; text: string; done: boolean }` 으로 추론해요. `Todo` 와 모양이 같으니 `[...todos, newTodo]` 를 `setTodos` 에 넣을 수 있어요 |
 | `[...todos, newTodo]` | 기존 할 일을 펼쳐 넣고 끝에 새 할 일을 붙인 **새 배열** |
 
-> 💡 다른 코드에서는 아직 id 가 없는 새 할 일을 `Omit<Todo, 'id'>`(`Todo` 에서 `id` 칸만 뺀 모양)로 적기도 해요. 오늘 실습 과제의 `EntryInput` 이 바로 그 모양이에요.
+> 💡 아직 id 가 없는 새 값은 `Omit<Todo, 'id'>`(`Todo` 에서 `id` 칸만 뺀 모양)로 적어요. 오늘 실습 과제 `src/types.ts` 의 `EntryInput` 이 이 모양이에요(미리 써 두었으니 읽어 보세요).
 
 > 💡 `crypto.randomUUID()` 는 `http://localhost` 나 `https://` 주소에서 동작해요. `npm run dev` 로 연 주소(`localhost:5173`)에서는 문제없어요.
 
@@ -630,9 +628,9 @@ src/App.tsx:12:12 - error TS6133: 'handleAdd' is declared but its value is never
 12   function handleAdd(text: string) {
               ~~~~~~~~~
 
-src/App.tsx:28:8 - error TS2741: Property 'onAdd' is missing in type '{}' but required in type 'TodoFormProps'.
+src/App.tsx:36:8 - error TS2741: Property 'onAdd' is missing in type '{}' but required in type 'TodoFormProps'.
 
-28       <TodoForm />
+36       <TodoForm />
           ~~~~~~~~
 
   src/components/TodoForm.tsx:5:3 - 'onAdd' is declared here.

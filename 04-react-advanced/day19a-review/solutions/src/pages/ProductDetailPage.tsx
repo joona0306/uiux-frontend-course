@@ -12,7 +12,7 @@ type ProductDetailPageProps = {
 };
 
 function ProductDetailPage({ likedIds, onToggleLike }: ProductDetailPageProps) {
-  const { id } = useParams();
+  const { id } = useParams<'id'>();
   // ===== Step 7. Zustand로 같은 장바구니 만들어 보기 =====
   const addToCart = useCartStore((state) => state.addToCart);
   // 주소의 id 는 문자열 → 숫자로 바꿔 비교

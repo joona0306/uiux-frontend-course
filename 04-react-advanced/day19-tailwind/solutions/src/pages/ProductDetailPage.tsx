@@ -1,4 +1,5 @@
 // Day 19 기본 과제 정답 — 상세 페이지를 Tailwind로
+import clsx from 'clsx';
 import { useParams, Link } from 'react-router';
 import { formatPrice } from '../utils.ts';
 import type { Product } from '../types.ts';
@@ -12,7 +13,7 @@ type ProductDetailPageProps = {
 };
 
 function ProductDetailPage({ products, isLoading, error, onToggleLike }: ProductDetailPageProps) {
-  const { id } = useParams();
+  const { id } = useParams<'id'>();
   const { addToCart } = useCart();
 
   // TODO 1. 40px → 10, 24px → 6 (px ÷ 4)
@@ -58,7 +59,7 @@ function ProductDetailPage({ products, isLoading, error, onToggleLike }: Product
         <p className="text-2xl font-bold">{formatPrice(product.price)}</p>
 
         <button
-          className={`cursor-pointer rounded-full border border-red-500 px-4.5 py-2.5 text-sm ${likeStateClass}`}
+          className={clsx('cursor-pointer rounded-full border border-red-500 px-4.5 py-2.5 text-sm', likeStateClass)}
           type="button"
           onClick={() => onToggleLike(product.id)}
         >

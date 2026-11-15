@@ -15,7 +15,7 @@ type ProductDetailPageProps = {
 };
 
 function ProductDetailPage({ products, isLoading, error, onToggleLike }: ProductDetailPageProps) {
-  const { id } = useParams();
+  const { id } = useParams<'id'>();
   const { addToCart } = useCart();
 
   // TODO 3. 이 파일의 className="..." 11곳을 className={styles.이름} 으로 바꾸세요. (좋아요 버튼은 TODO 4에서 해요)

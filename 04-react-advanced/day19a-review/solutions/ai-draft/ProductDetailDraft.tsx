@@ -34,7 +34,7 @@ function useCart() {
 }
 
 function ProductDetailDraft() {
-  const { id } = useParams();
+  const { id } = useParams<'id'>();
   const { cartIds, addToCart } = useCart();
   const [seconds, setSeconds] = useState(0);
   const product = products.find((item) => item.id === Number(id)); // 고침 1: 주소의 id 는 글자 → Number()

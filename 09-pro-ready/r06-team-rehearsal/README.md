@@ -377,6 +377,8 @@ export default function Footer() {
 | `radius/md` · `lg` · `full` | `--radius-md` · `--radius-lg` · `--radius-full` | `rounded-md` `rounded-lg` `rounded-full` | 8 · 16 · 9999 |
 | 텍스트 스타일 Heading · Title · Body · Label · Caption | `--text-heading` … (+ `--text-이름--line-height`) | `text-heading` `text-title` … | 32/40 · 20/28 · 14/20 · 14/20 · 12/16 |
 
+> ※ `primary-strong` 과 `Heading` 은 **스타터가 더한 예시**예요. F05·Day 25에서 만든 Figma 변수(15개)·텍스트 스타일(4개)에는 없어요. 팀 시안에 필요하면 Figma에도 같은 이름으로 더해요.
+
 > ⚠️ **보조 글자색(`text-text-muted`)은 흰 바탕(`bg-surface`, 카드·헤더·푸터 안)에서만** 써요. 스타터 값 `#6b7280` 은 흰 바탕에서 대비 4.83으로 괜찮지만, 회색 페이지 배경(`#f3f4f6`) 위에서는 4.39로 기준 4.5에 모자라 Lighthouse 접근성에서 걸려요(R02 3절). 페이지 바탕에 바로 놓는 글자는 `text-text` 로 써요.
 - 더 필요하면 **같은 규칙**으로 `@theme static { }` 안에 추가합니다. `color/text` 는 클래스가 `text-text` 로 겹쳐 보이지만 Day 25와 같은 이름이라 그대로 써요.
 - ⚠️ **간격 토큰 이름은 너비 클래스와 겹쳐요.** `--spacing-xs`·`sm`·`md`·`lg` 때문에 `max-w-xs/sm/md/lg`, `w-md` 같은 클래스도 **간격 값(4~24px)** 이 돼요(`max-w-md` → 16px). 콘텐츠 폭은 `max-w-xl` 이상이나 `max-w-[28rem]` 처럼 쓰고, 간격 토큰을 더 만들 때도 `xl`, `2xl` 같은 이름은 피하세요.

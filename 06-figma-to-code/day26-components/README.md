@@ -432,8 +432,6 @@ function Button({ variant = 'primary', size = 'md', className = '', children, ..
 | `className = ''` | 밖에서 `className` 을 넘기면 우리 클래스 **뒤에 이어 붙여요** (`${className}`). 안 넘기면 빈 글자라 아무 일도 없어요 |
 | `disabled:opacity-40` | `disabled` 상태일 때만 Opacity 40% — Figma에서 만든 값 그대로 |
 
-> 💡 다른 코드에서는 `const Button: React.FC<ButtonProps> = (…) => …` 처럼 쓴 것도 볼 수 있어요. 옛 코드의 표기이고, 우리가 쓴 `function Button(props: ButtonProps)` 와 같은 일을 해요.
-
 ### 🤔 방금 친 줄이 무슨 일을 하는지 한 문장으로
 `interface ButtonProps extends ComponentProps<'button'>` 한 줄을 한 문장으로 말해 보세요. (예: "진짜 button 이 받는 속성은 다 받고, 거기에 variant 와 size 를 더했어요.")
 
@@ -709,7 +707,7 @@ F12를 열고 위쪽의 **기기 모양 아이콘(Toggle device toolbar)** 을 �
 ## 7. 버튼에 동작 붙이기
 
 ### ✍️ 따라 치기 — Step 9. 담기 버튼 동작 붙이기
-`ProductCard.tsx` 에서 두 곳을 고칩니다. props에 `added`, `onAdd` 를 추가하고, `Button` 인스턴스의 속성을 상태에 따라 바꿔요.
+`ProductCard.tsx` 에서 **세 곳**을 고칩니다. ① 함수 괄호와 ② `ProductCardProps` 에 `added`, `onAdd` 를 추가하고, ③ `Button` 인스턴스의 속성을 상태에 따라 바꿔요.
 
 ```tsx
 function ProductCard({ category, name, description, price, image, added, onAdd }: ProductCardProps) {  // ← added, onAdd 추가
@@ -721,6 +719,8 @@ function ProductCard({ category, name, description, price, image, added, onAdd }
   added?: boolean;
   onAdd?: () => void; // 받는 값도, 돌려주는 값도 없는 함수 (Day 13)
 ```
+
+마지막으로 Step 6에서 친 `<Button size="sm">담기</Button>` 한 줄을 아래 세 줄로 **바꿔요**(하나 더 붙이지 말고 바꾸기).
 
 ```tsx
         <Button size="sm" variant={added ? 'secondary' : 'primary'} disabled={added} onClick={onAdd}>
@@ -806,7 +806,7 @@ Day 20·24의 포트폴리오 데이터(`projects.ts`)로 프로젝트 카드 �
 4. `src/components/ProjectCard.tsx` — `tags` 를 `map` 으로 `Tag` 목록 그리기 (첫 태그만 primary)
 5. `ProjectCard.tsx` — `Button` 인스턴스 놓기 (ghost, fullWidth). `fullWidth` 를 지웠다 붙였다 하며 Hug(글자만큼)와 Fill(가로 꽉)의 차이를 확인
 6. `src/App.tsx` — `projects` 를 `map` 으로 `ProjectCard` 그리기
-7. `App.tsx` — `<main>` 에 반응형 격자 클래스 (1열 → md 2열 → lg 3열)
+7. `App.tsx` — `<main>` 에 반응형 격자 클래스 (1열 → sm(640px 이상) 2열 → lg(1024px 이상) 3열, Step 8과 같은 기준)
 
 > 💡 처음 열면 화면에 카드가 하나도 없는 게 정상이에요(TODO 6을 해야 보여요). 순서대로 하되, 결과를 빨리 보고 싶으면 TODO 6을 먼저 해도 괜찮아요.
 

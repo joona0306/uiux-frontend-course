@@ -14,6 +14,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .open-dialog-btn,
 .close-dialog-btn { padding: 8px 16px; border: 1px solid #d2d2d7; border-radius: 999px; background: #ffffff; }
 .notice-dialog { width: calc(100% - 32px); max-width: 360px; padding: 0; border: none; border-radius: 12px; }
-.notice-dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+.notice-dialog::backdrop { background: rgb(0 0 0 / 50%); }
 .dialog-box { padding: 24px; }
 .dialog-box h2 { margin-top: 0; }

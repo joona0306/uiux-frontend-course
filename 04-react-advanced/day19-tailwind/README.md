@@ -362,16 +362,27 @@ const likeBgClass = product.liked ? 'bg-red-100' : 'bg-white/90';
 ```
 
 ### ✍️ 따라 치기 — Step 6. 조건부 클래스와 Tailwind
+**⓪ class 이어 주는 도구 설치**: 터미널에서 `Ctrl + C` 로 개발 서버를 멈추고 아래를 친 뒤, 다시 `npm run dev`.
+
+```bash
+npm install clsx
+```
+
+`clsx`(클래스엑스)는 class 덩어리 여러 개를 **띄어쓰기로 이어 주는** 작은 함수예요. 실무 React·Tailwind 코드에서 조건부 class를 붙일 때 거의 늘 써요.
+
 **① `ProductCard.tsx`**: `function ProductCard(...) {` **바로 아래에** 추가.
 
 ```tsx
   const likeBgClass = product.liked ? 'bg-red-100' : 'bg-white/90';
 ```
 
-**② 하트 버튼 className** 을 템플릿 리터럴로 바꾸고, `bg-white/90` 은 빼고 끝에 `${likeBgClass}` 를 넣어요.
+**② 같은 파일 맨 위** import 줄들 **맨 위에** `import clsx from 'clsx';` 를 넣고, **하트 버튼 className** 을 `clsx(공통 class, 바뀌는 class)` 로 바꿔요. 공통 쪽에서 `bg-white/90` 은 빼요.
 
 ```tsx
-        className={`absolute top-2.5 right-2.5 size-9 cursor-pointer rounded-full text-lg text-red-500 transition hover:scale-110 ${likeBgClass}`}
+        className={clsx(
+          'absolute top-2.5 right-2.5 size-9 cursor-pointer rounded-full text-lg text-red-500 transition hover:scale-110',
+          likeBgClass,
+        )}
 ```
 
 **③ `ProductListPage.tsx`**: 필터 버튼은 상태가 둘이에요(고름 / 안 고름). Figma 버튼 컴포넌트의 **Variant** 처럼, 상태마다 바뀌는 class를 **한 묶음**으로 정리해 둘게요. `type ProductListPageProps` 줄 **바로 위에** 칩니다.
@@ -385,14 +396,15 @@ const filterVariantClasses: Record<FilterVariant, string> = {
 };
 ```
 
-**④ 같은 파일 필터 버튼** className을 바꿉니다.
+**④ 같은 파일** 맨 위에 `import clsx from 'clsx';` 를 넣고, **필터 버튼** className을 바꿉니다.
 
 ```tsx
           <button
             key={category}
-            className={`cursor-pointer rounded-full border px-4 py-2 text-sm ${
-              filterVariantClasses[category === selectedCategory ? 'selected' : 'default']
-            }`}
+            className={clsx(
+              'cursor-pointer rounded-full border px-4 py-2 text-sm',
+              filterVariantClasses[category === selectedCategory ? 'selected' : 'default'],
+            )}
 ```
 
 **⑤ `ProductListPage.tsx`** 맨 위 `import styles from './ProductListPage.module.css';` 줄을 지우고, **`ProductListPage.module.css` 파일도 지웁니다.**
@@ -408,12 +420,13 @@ const filterVariantClasses: Record<FilterVariant, string> = {
 ### 한 줄씩 뜯어보기
 | 코드 | 뜻 |
 |---|---|
-| `` `공통 class ${조건 ? 'A' : 'B'}` `` | 템플릿 리터럴 안에서 바로 삼항 연산자를 써도 돼요 |
+| `import clsx from 'clsx'` | `npm install clsx` 로 받은 함수를 가져오기 |
+| `clsx('공통 class', 바뀌는 class)` | 넣은 덩어리를 **띄어쓰기로 이어** 한 줄의 class로 만들어요. `false`·`undefined`·빈 글자는 빼고 이어요 |
+| `clsx('px-4', isActive && 'bg-gray-900')` | 이렇게 조건을 바로 넣어도 돼요. `isActive` 가 `false` 면 `'px-4'` 만 남아요 |
 | `border` + `border-gray-900` | `border` = 두께 1px 테두리, `border-색` = 테두리 색. 둘이 한 쌍 |
 | `type FilterVariant = 'selected' \| 'default'` | 버튼 상태 이름 두 개 (Day 12 문자열 유니언, Figma Variant 값과 같은 생각) |
 | `Record<FilterVariant, string>` | "`selected`·`default` 두 열쇠가 **모두** 있고, 값은 글자인 객체". 하나라도 빠지거나 오타가 나면 TS가 알려 줘요 |
 | `filterVariantClasses[조건 ? 'selected' : 'default']` | 상태 이름으로 class 묶음을 꺼내요. 대괄호 `[ ]` 는 Day 05의 "객체에서 이름으로 꺼내기" |
-| (다른 코드에서는) `clsx(...)` · `cn(...)` | 실무 코드에서는 `className={clsx('px-4', isActive && 'bg-gray-900')}` 처럼 class를 조건으로 합쳐 주는 작은 도구를 자주 써요. 하는 일은 우리가 쓴 템플릿 리터럴 + 삼항과 같아요 |
 
 ### 💥 일부러 틀려 보기 — 빠진 Variant
 `filterVariantClasses` 에서 `default: ...` 줄을 지우고 저장해 보세요. `filterVariantClasses` 아래에 빨간 밑줄이 생기고, `npx tsc -b` 로 보면:
@@ -505,7 +518,7 @@ w-full sm:w-55
 2. 같은 파일 — 상세 영역: 모바일 세로 → `md` 이상 가로, 간격 32px
 3. 같은 파일 — 사진: 너비 100%, 최대 400px, 모서리 12px
 4. 같은 파일 — 정보 영역 4곳 (28px 제목은 임의 값 `[ ]` 으로)
-5. 같은 파일 — 좋아요 버튼: 공통 class + 바뀌는 class만 조건으로 (바로 아래 `장바구니 담기` 버튼도 함께)
+5. 같은 파일 — 좋아요 버튼: `clsx(공통 class, 바뀌는 class)` 로 (바뀌는 class만 조건으로 고르기) (바로 아래 `장바구니 담기` 버튼도 함께)
 6. 같은 파일 — `← 목록으로` 링크: 회색, hover 밑줄
 7. `NotFoundPage.tsx` — 404 페이지
 8. 정리 — `App.css` 와 그 import 줄 지우기, `index.css` 의 `.product-category` 지우기
@@ -561,7 +574,7 @@ git commit -m "style: Tailwind CSS로 헤더·카드·목록 다시 만들기 (h
 git push
 ```
 
-- `package.json` 이 바뀐 것(Tailwind 설치)도 함께 커밋돼요. 다른 컴퓨터에서 `npm install` 하면 Tailwind도 같이 설치돼요.
+- `package.json` 이 바뀐 것(Tailwind·clsx 설치)도 함께 커밋돼요. 다른 컴퓨터에서 `npm install` 하면 Tailwind도 같이 설치돼요.
 
 ## 다음 시간 예고
 React Router, CSS Modules, Tailwind까지 배웠어요. 다음 시간에는 이 세 가지를 **복습**해요(React 복습 ②): 결과 맞히기 문제를 풀고, 작은 카탈로그 앱을 처음부터 만들어 봐요. (복습 회차를 건너뛰는 반은 바로 아래 미니 프로젝트로 가요)

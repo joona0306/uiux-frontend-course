@@ -111,7 +111,7 @@ TypeScript 쪽도 한 장으로 모아 보면 이래요.
 | 함수 props | `onClick: () => void` / `onAdd: (text: string) => void` | Day 13·15 | |
 | 버튼 이벤트 함수 | `function handleClick(event: MouseEvent<HTMLButtonElement>)` | Day 13 | |
 | 데이터 모양 | `src/types.ts` 의 `Product`, `Product[]`, `Category` | Day 14 | |
-| 폼 이벤트 함수 | `event: SubmitEvent<HTMLFormElement>`, `event: ChangeEvent<HTMLInputElement>` (예전·실무 코드에서는 같은 자리에 `FormEvent<HTMLFormElement>` 도 자주 봐요) | Day 15 | |
+| 폼 이벤트 함수 | `event: SubmitEvent<HTMLFormElement>`, `event: ChangeEvent<HTMLInputElement>` | Day 15 | |
 | 타입 검사 | `npm run build` → `src/App.tsx:줄:칸 - error TS번호: 설명` 읽기 | Day 11 | |
 
 > 💡 오늘 새로 정리하는 원칙 하나: **계산할 수 있는 값은 state로 만들지 않는다.** react.dev "Choosing the State Structure" 문서의 "Avoid redundant state(겹치는 state 피하기)" 원칙이에요. Day 14의 `visibleProducts`, Day 15의 `remainingCount` 가 모두 이 원칙대로 **계산**한 값이었어요.
