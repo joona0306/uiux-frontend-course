@@ -56,6 +56,8 @@ js-day05/
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. DOM이 뭘까? — HTML ↔ Figma 레이어 패널
 
 ### 개념 이해
@@ -580,6 +582,8 @@ HTML에 카드 8장을 직접 쓰면, 상품이 바뀔 때마다 HTML을 고쳐�
 ## 실습 과제
 
 ### 기본 과제 — 나만의 상품 목록 화면
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료의 `exercises/` 폴더를 VS Code로 열고 `exercise.js`의 **TODO**를 순서대로 채우세요. `index.html`을 Live Server로 열어 화면과 콘솔로 확인합니다. (`style.css`, `data.js`, `images` 폴더는 이미 들어 있어요.)
 `// TODO` 줄은 지우지 말고 **그 아래 빈 줄에** 코드를 치세요.
 
@@ -592,6 +596,8 @@ HTML에 카드 8장을 직접 쓰면, 상품이 바뀔 때마다 HTML을 고쳐�
 6. `map`으로 카드 배열을 만들고 `append(...cards)`로 `.product-list`에 넣기
 
 ### 도전 과제 — 필터 버튼 개수 + 최저가 강조
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.js`에 직접 설계해 보세요. (힌트만 있어요!)
 - 먼저 `exercises/index.html`에서 `<!-- <script src="challenge.js"></script> -->` 줄의 **`<!--` 와 `-->` 를 지워야** challenge.js가 실행돼요.
 - 두 파일은 한 페이지에서 함께 실행되므로 **기본 과제에서 만든 이름(`shopTitle`, `countText`, `filterButtons`, `formatPrice`, `createProductCard`, `productList`, `cards`)은 다시 만들지 마세요.** 새 이름을 쓰거나, 기본 과제의 `filterButtons`처럼 **이미 있는 것을 그대로 써도 돼요.**

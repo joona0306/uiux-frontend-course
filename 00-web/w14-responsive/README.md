@@ -70,6 +70,8 @@ web-w14/
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. viewport 메타 태그 — 휴대폰에게 "진짜 너비로 그려 줘"
 
 ### 개념 이해
@@ -339,6 +341,8 @@ Step 6의 `flex-wrap: wrap;` 을 `flex-wrap: nowrap;`(줄 바꾸지 않기, 기�
 ## 실습 과제
 
 ### 기본 과제 — 반응형 작업 모음 페이지
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료의 `exercises/` 폴더를 VS Code로 열고, `index.html` 을 Live Server로 엽니다. **TODO 6개**를 순서대로 채우세요. TODO 1은 `index.html`, TODO 2~6은 `exercise.css` 에 있어요. 확인은 기기 모드에서 너비를 바꿔 가며 해요.
 
 1. (`index.html`) viewport 메타 태그 넣기
@@ -349,6 +353,8 @@ Step 6의 `flex-wrap: wrap;` 을 `flex-wrap: nowrap;`(줄 바꾸지 않기, 기�
 6. 1024px 이상: 작업 목록 3열
 
 ### 도전 과제 — 화면별로 페이지 배치 바꾸기
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.html` 을 Live Server로 열고, `challenge.css` 에 직접 설계해 보세요. (힌트만 있어요!)
 - 1024px보다 좁으면 머리글 → 소개 → 작업 모음 → 바닥글이 **위에서 아래로 한 줄씩**, 1024px 이상이면 W13처럼 **왼쪽 소개 200px + 오른쪽 작업 모음**.
 - `grid-template-areas` 는 미디어쿼리 안에서 **다시 쓸 수 있어요.** 지도를 화면마다 바꾸는 거예요.

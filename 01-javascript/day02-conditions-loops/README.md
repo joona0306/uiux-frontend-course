@@ -68,6 +68,8 @@ js-day02/
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. if — 만약 ~라면
 
 ### 개념 이해
@@ -568,6 +570,8 @@ console.log('품절!');
 ## 실습 과제
 
 ### 기본 과제 — 쇼핑몰 규칙 만들기
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료의 `day02-conditions-loops/exercises/` 폴더를 VS Code로 열고(**File → Open Folder…**) `exercise.js`의 **TODO** 를 순서대로 채우세요. `index.html`을 Live Server로 열고 콘솔로 확인합니다.
 `// TODO` 로 시작하는 줄은 주석이에요. 지우지 말고, **그 아래 빈 줄에** 코드를 치세요. 파일 맨 위의 변수 3개(`cartTotal`, `point`, `isMember`)는 미리 만들어 두었으니 그대로 쓰세요.
 
@@ -580,6 +584,8 @@ console.log('품절!');
 6. 1~20 중 3의 배수만 출력하기 (`for` + `if`)
 
 ### 도전 과제 — 구구단 전체 출력하기
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.js`에 직접 설계해 보세요. (힌트만 있어요!)
 - 먼저 `exercises/index.html`을 열어 `<!-- <script src="challenge.js"></script> -->` 줄에서 **`<!--` 와 `-->` 를 지워야** challenge.js가 실행돼요.
 - 두 파일은 한 페이지에서 함께 실행되므로, **기본 과제에서 만든 변수 이름(`cartTotal`, `shippingFee` 등)은 다시 만들지 마세요.**

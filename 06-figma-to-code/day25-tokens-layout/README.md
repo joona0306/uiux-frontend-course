@@ -161,6 +161,8 @@ figma-day25/
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 디자인 토큰이란?
 
 ### 개념 이해
@@ -872,6 +874,8 @@ src/App.tsx:12:22 - error TS2322: Type '{ price: number; }' is not assignable to
 ## 실습 과제
 
 ### 기본 과제 — 프로필 카드를 토큰으로 옮기기
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 **① Figma에서 먼저 만들기 (복습)** — `my-shop-design` 파일의 `Components` 페이지 빈 곳에, 아래 시안을 Auto Layout과 F05 변수·텍스트 스타일로 만들고 **Create component** 로 컴포넌트 `ProfileCard` 를 만듭니다. F01·F04·F05에서 한 방법 그대로예요.
 
 ```
@@ -904,6 +908,8 @@ src/App.tsx:12:22 - error TS2322: Type '{ price: number; }' is not assignable to
 > 💡 다 채우면 브라우저에 **똑같은 프로필 카드 두 장**이 보여야 해요. Tailwind 숫자 한 칸은 4px이에요(`w-90` = 360px, `size-14` = 56px).
 
 ### 도전 과제 — 다크 모드 토큰
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 힌트만 있어요. 자세한 안내는 `exercises/challenge.md` 를 보세요.
 - Figma: F05에서 만든 `Dark` 모드의 색 값을 변수 창(또는 `Design System` 페이지의 Dark 색 견본)에서 읽어 오세요. `ProfileCard` 인스턴스를 하나 놓고 **Apply variable mode → Dark** 를 주면 어두운 시안도 볼 수 있어요.
 - 코드: `tokens.css` 의 `@theme` **바깥 아래**에 `[data-theme='dark'] { … }` 블록을 만들어 **같은 이름의 색 변수 값만** 바꿔 쓰세요.

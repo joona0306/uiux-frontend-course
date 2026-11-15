@@ -72,6 +72,8 @@ js-day04/
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 배열 — 값을 줄 세워 담기
 
 ### 개념 이해
@@ -694,6 +696,8 @@ products.map((product) => ({ ...product, liked: false }));
 ## 실습 과제
 
 ### 기본 과제 — 상품 데이터 가공하기
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료의 `day04-arrays-objects/exercises/` 폴더를 VS Code로 열고(**File → Open Folder…**) `exercise.js`의 **TODO** 를 순서대로 채우세요. `index.html`을 Live Server로 열고 콘솔로 확인합니다.
 `// TODO` 로 시작하는 줄은 주석이에요. 지우지 말고, **그 아래 빈 줄에** 코드를 치세요. 파일 맨 위의 `products` 데이터는 미리 넣어 두었으니 그대로 쓰세요.
 
@@ -707,6 +711,8 @@ products.map((product) => ({ ...product, liked: false }));
 7. 전개 연산자로 `liked`만 바꾼 복사본 만들고 원본과 비교하기
 
 ### 도전 과제 — 상품 카드 앱의 "두뇌" 미리 만들기
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.js`에 직접 설계해 보세요. (힌트만 있어요!)
 - 먼저 `exercises/index.html`을 열어 `<!-- <script src="challenge.js"></script> -->` 줄에서 **`<!--` 와 `-->` 를 지워야** challenge.js가 실행돼요.
 - 두 파일은 한 페이지에서 함께 실행돼요. 기본 과제의 `products`, `formatPrice`를 **그대로 쓸 수 있어요.** 대신 기본 과제에서 만든 이름(`products`, `formatPrice`, `shoes`, `productNames`, `foundProduct`, `expensiveNames`, `likedProduct` 등)은 다시 만들지 마세요. 다시 만들면 `Identifier 'products' has already been declared` 같은 오류가 나요.

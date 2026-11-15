@@ -142,6 +142,8 @@ body {
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 상자의 네 겹
 
 ### 개념 이해
@@ -513,6 +515,8 @@ DevTools Elements 패널에서 카드 1(`<li class="product-card">`)과 카드 2
 ## 실습 과제
 
 ### 기본 과제 — 캔버스 스니커즈 카드 상자 다듬기
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료의 `exercises/` 폴더를 VS Code로 열고(**File → Open Folder…**) `index.html` 을 Live Server로 엽니다. `index.html` 은 완성되어 있고, `style.css` 에는 W07 글자 스타일이 미리 들어 있어요. `style.css` 의 **TODO** 를 순서대로 채우세요.
 `/* TODO ... */` 는 주석(메모)이에요. 지우지 말고 **그 아래 빈 줄에** 코드를 치세요. TODO 5·6·7은 이미 있는 규칙의 `{ }` **안**에 들어 있으니, 그 안의 빈 줄에 치면 돼요.
 
@@ -529,6 +533,8 @@ DevTools Elements 패널에서 카드 1(`<li class="product-card">`)과 카드 2
 다 채우면 DevTools로 카드를 확인해 보세요. 카드 너비가 정확히 **260px** 이면 성공이에요.
 
 ### 도전 과제 — MY SHOP 쿠폰 상자
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.html` 은 완성되어 있고, `exercises/challenge.css` 에 힌트만 있어요. (`challenge.html` 을 Live Server로 따로 열어요.)
 아래 Figma 시안 값대로 상자를 만들어 보세요.
 

@@ -110,6 +110,8 @@ figma-day26/
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 토큰 가져오기
 
 ### ✍️ 따라 치기 — Step 1. 토큰과 Tailwind 준비하기
@@ -784,6 +786,8 @@ import { useState } from 'react';
 ## 실습 과제
 
 ### 기본 과제 — 포트폴리오 프로젝트 카드
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 Day 20·24의 포트폴리오 데이터(`projects.ts`)로 프로젝트 카드 화면을 만듭니다.
 
 **① Figma에서 먼저** — `my-shop-design` 파일에서 해요. 있는 것은 확인하고, 없는 것만 더해요.
@@ -807,6 +811,8 @@ Day 20·24의 포트폴리오 데이터(`projects.ts`)로 프로젝트 카드 �
 > 💡 처음 열면 화면에 카드가 하나도 없는 게 정상이에요(TODO 6을 해야 보여요). 순서대로 하되, 결과를 빨리 보고 싶으면 TODO 6을 먼저 해도 괜찮아요.
 
 ### 도전 과제 — Boolean 속성과 Instance swap 속성 옮기기
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 힌트만 있어요. 자세한 안내는 `exercises/challenge.md` 를 보세요.
 - Figma `ProjectCard` 의 이미지 레이어에 **Boolean 속성** `showImage` 를 연결 → React `showImage` prop + 조건부 렌더링(`{showImage && …}`, Day 14). 헤더의 버튼으로 모든 카드의 이미지를 한꺼번에 숨기고 보이게 해 보세요.
 - Figma `Button` 에 아이콘 자리를 만들고 **Instance swap 속성** `icon` 을 연결 → React `icon` prop. 넘긴 것만 그리고, 안 넘기면 아무것도 안 그리기.

@@ -77,6 +77,8 @@ day15-todo/src/
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 제어 컴포넌트 — 입력값을 state로
 
 ### 개념 이해
@@ -836,6 +838,8 @@ Found 1 error in src/App.tsx:43
 ## 실습 과제
 
 ### 기본 과제 — 방명록
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료 `exercises/` 폴더를 VS Code로 열고, 터미널에서 `npm install` → `npm run dev`.
 `src/components/GuestForm.tsx` 와 `src/App.tsx` 의 **TODO** 를 번호 순서대로 채우세요. (CSS와 데이터 모양 `src/types.ts` 는 준비돼 있어요.)
 `<textarea>` 도 `<input>` 과 똑같이 `value` + `onChange` 로 제어해요. 함수로 뺄 때 타입은 `ChangeEvent<HTMLTextAreaElement>` 예요.
@@ -854,6 +858,8 @@ Found 1 error in src/App.tsx:43
 다 채웠으면 `npm run build` 로 타입 오류가 없는지(`✓ built in ...`)까지 확인하세요.
 
 ### 도전 과제 — 방명록 업그레이드
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.md` 를 읽고 직접 설계해 보세요. (힌트만 있어요!)
 - 남은 글자 수, 100자 넘으면 제출 버튼 비활성화 (`disabled`)
 - 글마다 공감 버튼 + 맨 위에 공감 합계 → **state 끌어올리기** 연습 (데이터에 `likes` 를 더하면 `Entry` 타입에도 더하기)

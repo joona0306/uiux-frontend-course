@@ -67,6 +67,8 @@
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 모바일 메뉴 — 열고, 닫고, 알려 주기
 
 ### 개념 이해
@@ -751,6 +753,8 @@ import type { KeyboardEvent } from 'react';
 ## 실습 과제
 
 ### 기본 과제 — 사진 크게 보기 모달
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 상세 페이지의 큰 사진을 누르면 모달로 크게 보여 주세요. 오늘 만든 `Modal.tsx`를 **그대로 다시 써요.**
 
 1. `exercises/components/ImageZoomButton.tsx`를 `pro-ready/components/ImageZoomButton.tsx` 위치로 **복사**하고 TODO 1~4를 채우세요.
@@ -768,6 +772,8 @@ import type { KeyboardEvent } from 'react';
 확인: 사진에 `Tab` → `Enter`로 열리고, `Esc`로 닫히면 포커스가 사진 버튼으로 돌아오면 성공.
 
 ### 도전 과제 — 키보드로 움직이는 탭
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.md`를 읽고 상세 페이지에 "소개 / 방문 팁" 탭을 만들어 보세요. 화살표 키로 탭을 옮기는 것까지가 목표예요.
 
 정답은 `solutions/` 폴더(그대로 `npm install` → `npm run dev`로 실행되는 프로젝트)의 `components/ImageZoomButton.tsx`, `components/Tabs.tsx`, `app/items/[id]/page.tsx`에 있어요. **먼저 스스로 끝까지 해 본 다음** 비교하세요.

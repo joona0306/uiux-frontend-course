@@ -53,6 +53,8 @@
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 폼과 label
 
 ### 개념 이해
@@ -336,6 +338,8 @@ Step 1에서 친 `<button type="submit">문의 보내기</button>` **바로 위*
 ## 실습 과제
 
 ### 기본 과제 — MY SHOP 회원가입 폼
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료의 `exercises/` 폴더를 VS Code로 열고(**File → Open Folder…**) `index.html` 의 **TODO** 를 순서대로 채우세요. Live Server로 열고, 하나 채울 때마다 **이름표를 눌러 칸이 선택되는지** 확인하세요.
 `<!-- TODO … -->` 줄은 지우지 말고, **그 아래 빈 줄에** 코드를 치세요.
 
@@ -352,6 +356,8 @@ Step 1에서 친 `<button type="submit">문의 보내기</button>` **바로 위*
 > ⚠️ 비밀번호 칸에 **진짜 비밀번호를 쓰지 마세요.** 오늘 폼은 보낸 값이 주소창에 그대로 보여요. 확인해 보면 왜 실제 서비스가 `method="post"` 를 쓰는지 알 수 있어요.
 
 ### 도전 과제 — MY SHOP 머리글에 검색창과 버튼 달기
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.html` 의 안내를 읽고 직접 만들어 보세요. (힌트만 있어요!)
 - W04에서 만든 MY SHOP 페이지(`web-w04/index.html` 또는 강의 자료 `w04-html-semantic/examples/index.html`)를 복사해 `exercises/` 에 `shop.html` 로 두고 시작해요. 그림 파일도 `images/` 에 함께 복사하세요.
 - `<header class="header">` 안, `<h1>MY SHOP</h1>` 아래에 **검색 폼**: 이름표 `상품 검색`, 입력칸 `class="search"`, 예시 글자 `상품 이름 검색`, `검색` 버튼.

@@ -83,6 +83,8 @@ my-shop/
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. useEffect — 그린 다음에 할 일
 
 ### 개념 이해
@@ -774,6 +776,8 @@ Day 08 `01-javascript/day08-product-app/examples/main.js` (또는 내 `js-practi
 ## 실습 과제
 
 ### 기본 과제 — 보지 않고 다시 만들기 + 좋아요 개수
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료 `exercises/` 폴더를 VS Code로 열고, 터미널에서 `npm install` → `npm run dev`.
 데이터(`public/products.json`), 상품 사진(`public/images/` 8장), 공통 CSS(`src/index.css`), `src/utils.ts`, `src/types.ts` 는 준비돼 있어요. `src/App.tsx` 와 `src/components/ProductCard.tsx` 의 **TODO** 를 번호 순서대로 채우세요. **README를 되도록 보지 말고** 해 보세요.
 
@@ -787,6 +791,8 @@ Day 08 `01-javascript/day08-product-app/examples/main.js` (또는 내 `js-practi
 7. 로딩·오류가 아니고 0개일 때만 빈 목록 메시지
 
 ### 도전 과제 — 정렬과 "좋아요만 보기"
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.md` 를 읽고 직접 설계해 보세요. (힌트만 있어요!)
 - `<select>` 로 가격 정렬 (제어 컴포넌트 + `[...배열].sort(...)`)
 - `♥ 좋아요만` 토글 버튼

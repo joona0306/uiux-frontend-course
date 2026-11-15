@@ -53,6 +53,8 @@
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. Next.js는 왜 쓸까?
 
 ### 개념 이해
@@ -528,6 +530,8 @@ Module not found: Can't resolve '@/components/header'
 ## 실습 과제
 
 ### 기본 과제 — Contact 페이지 추가하기
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 | exercises 파일 | 어떻게 쓰나요 |
 |---|---|
 | `exercises/app/contact/page.tsx` | `next-portfolio/app/contact/page.tsx` 위치로 **복사**(새 파일)한 뒤 TODO 채우기 |
@@ -548,6 +552,8 @@ Module not found: Can't resolve '@/components/header'
 확인: 메뉴의 **Contact**를 누르면 `/contact` 화면이, About 아래 링크를 눌러도 같은 화면이 나오면 성공.
 
 ### 도전 과제 — 나만의 404 페이지
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.md`를 읽고 직접 설계해 보세요. (힌트만 있어요!) 없는 주소로 갔을 때 내 사이트 분위기의 404 화면이 나오게 만드는 과제예요.
 
 정답은 `solutions/` 폴더(그대로 `npm install` → `npm run dev` 로 실행되는 프로젝트)에 있어요. **먼저 스스로 끝까지 해 본 다음** 비교하세요.

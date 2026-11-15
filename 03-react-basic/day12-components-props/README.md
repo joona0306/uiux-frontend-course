@@ -80,6 +80,8 @@ react-basic/
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 컴포넌트 — 화면 부품 만들기
 
 ### 개념 이해
@@ -536,6 +538,8 @@ import Card from './components/Card.tsx';
 ## 실습 과제
 
 ### 기본 과제 — 요금제 카드 화면
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료 `exercises/` 폴더를 VS Code로 열고, 터미널에서 `npm install` → `npm run dev`.
 `src/components/Button.tsx`, `src/components/PlanCard.tsx`, `src/App.tsx` 의 **TODO** 를 번호 순서대로 채우세요. (CSS는 준비돼 있어요.)
 
@@ -551,6 +555,8 @@ import Card from './components/Card.tsx';
 > 다 채웠으면 `npm run build` 로 타입까지 확인하세요. `price="9900"` 처럼 따옴표로 넘겼다면 `error TS2322: Type 'string' is not assignable to type 'number'.` 이 나와요.
 
 ### 도전 과제 — 팀원 소개 카드
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.md` 를 읽고 직접 설계해 보세요. (힌트만 있어요!)
 - Day 11 프로필 카드를 `ProfileCard` 컴포넌트로, 팀원 3명 (props 타입도 직접 만들기)
 - 기본 과제를 끝낸 **`exercises/` 프로젝트에 이어서** 만들어요. 사진 3장(`profile-1.jpg` ~ `profile-3.jpg`)은 `exercises/public/images/` 에 이미 들어 있어요. (내 `day12-components` 프로젝트에서 하고 싶다면, `public/images/` 폴더를 만들고 강의 자료 `docs/shared/images/` 에서 이 세 파일을 복사하면 돼요. Day 11 "사진 파일 준비하기"와 같은 방법)

@@ -49,6 +49,8 @@
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 반응형 점검 — DevTools 기기 모드
 
 ### 개념 이해
@@ -380,6 +382,8 @@ Info: Trailing slash on void elements has no effect and interacts badly with unq
 ## 실습 과제
 
 ### 기본 과제 — 문제를 숨겨 둔 사이트 고치기
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 `exercises/quality-lab/`은 **문제를 일부러 숨겨 둔** 작은 Next.js 사이트("동네 플리마켓")예요.
 1. `exercises/quality-lab` 폴더를 내 작업 폴더로 **복사** → VS Code로 열기 → `npm install` → `npm run build` → `npm run start`.
 2. 오늘 순서(기기 모드 → Lighthouse → ESLint → HTML 검사)로 문제를 찾아 `quality-checklist.md`(이 폴더 것을 복사)에 적어요.
@@ -400,6 +404,8 @@ Info: Trailing slash on void elements has no effect and interacts badly with unq
 11. 쓰지 않는 변수가 있다 (ESLint warning — `@typescript-eslint/no-unused-vars`)
 
 ### 도전 과제 — 내 R01 결과물 점검표 완성
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 R01 기본·도전 과제(사진 크게 보기, 탭)까지 넣은 `pro-ready`의 **모든 페이지**를 오늘 순서로 점검하고, 배포 주소 기준으로 점검표를 끝까지 채우세요. 특히 탭과 모달을 넣은 상세 페이지를 W3C 검사기로 검사해 보세요. 모달이 두 개인데 `id`가 겹치지 않는지(R01 `useId`)도 확인 포인트예요.
 
 정답: `solutions/quality-lab/`(고친 사이트, 고친 곳마다 "고침 ①~⑪" 주석)과 `solutions/quality-checklist-example.md`(채운 점검표 예시). `examples/`는 오늘 Step 1~9를 마친 `pro-ready`예요.

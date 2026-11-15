@@ -83,6 +83,8 @@ export default App;
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 이벤트 — 누르면 함수 실행하기
 
 ### 개념 이해
@@ -673,6 +675,8 @@ export default Counter;
 ## 실습 과제
 
 ### 기본 과제 — 장바구니 수량 선택기 + 공지 접기
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료 `exercises/` 폴더를 VS Code로 열고, 터미널에서 `npm install` → `npm run dev`.
 `src/components/QuantityPicker.tsx` 와 `src/App.tsx` 의 **TODO** 를 번호 순서대로 채우세요. props 설명서 `QuantityPickerProps`(`productName` 글자, `price` 숫자)는 미리 써 두었어요.
 
@@ -687,6 +691,8 @@ export default Counter;
 > 시작 파일은 그대로 `npm run build` 가 통과해요. 다 채운 뒤에도 `npm run build` 로 타입까지 확인하세요.
 
 ### 도전 과제 — 포트폴리오 탭 메뉴
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.md` 를 읽고 직접 설계해 보세요. (힌트만 있어요!)
 - Day 06에서 JS로 만든 탭 메뉴를 React로
 - Day 06과 같은 화면·클래스(`.tabs`, `.tab-btn`, `.tab-panel`)·문구, 처음 고른 탭은 `작업`

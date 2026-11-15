@@ -52,6 +52,8 @@
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## Step 1. 버튼·카드 전환(transition)
 
 ### 개념 이해
@@ -389,6 +391,8 @@ my-shop-season/        ← 이 폴더가 44일차 JS 마무리 실습의 시작�
 ## 실습 과제
 
 ### 기본 과제 — 내 페이지 마무리와 점검표
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 내 페이지 폴더에서 하세요. 밀렸다면 강의 자료 `exercises/`(READING ROOM 북카페, W19 끝 상태)를 복사해 쓰세요. `exercises/css/style.css` 맨 아래와 `exercises/index.html` 맨 위에 TODO가 있어요.
 
 할 일 요약:
@@ -402,6 +406,8 @@ my-shop-season/        ← 이 폴더가 44일차 JS 마무리 실습의 시작�
 예시 답안은 `solutions/`. `solutions/quality-check.md` 는 자료를 만들 때 **실제로 돌려 본 결과**와 **확인 못 한 것**을 나눠 적은 예시예요. 여러분도 해 보지 않은 칸은 "안 해 봄"이라고 솔직히 적어요.
 
 ### 도전 과제 — 한 걸음 더
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 힌트만 있어요.
 - 질문(`<details>`)을 열었을 때 질문 줄 색을 바꿔 보세요. 힌트: `.faq-item[open] .faq-question { … }` (`[open]` = open 속성이 있을 때)
 - 상품 카드에 마우스를 올리면 그림만 살짝 커지게 해 보세요. 힌트: `.product-card:hover .product-image { transform: scale(1.05); }` — 카드에 `overflow: hidden` 이 이미 있어서 넘치지 않아요. `prefers-reduced-motion` 에서 끄는 것도 잊지 마세요.

@@ -67,6 +67,8 @@ js-day03/
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 함수 만들고 부르기
 
 ### 개념 이해
@@ -509,6 +511,8 @@ console.log(`오버핏 니트 할인가: ${formatPrice(salePrice)}`);
 ## 실습 과제
 
 ### 기본 과제 — 쇼핑몰 계산 함수 만들기
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료의 `day03-functions/exercises/` 폴더를 VS Code로 열고(**File → Open Folder…**) `exercise.js`의 **TODO** 를 순서대로 채우세요. `index.html`을 Live Server로 열고 콘솔로 확인합니다.
 `// TODO` 로 시작하는 줄은 주석이에요. 지우지 말고, **그 아래 빈 줄에** 코드를 치세요. 함수를 만든 뒤에는 꼭 **불러서** 결과를 출력해 확인하세요.
 
@@ -520,6 +524,8 @@ console.log(`오버핏 니트 할인가: ${formatPrice(salePrice)}`);
 5. 함수들을 함께 써서 `'최종 결제 금액: 42,200원'` 출력하기
 
 ### 도전 과제 — 주문 영수증 함수
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.js`에 직접 설계해 보세요. (힌트만 있어요!)
 - 먼저 `exercises/index.html`을 열어 `<!-- <script src="challenge.js"></script> -->` 줄에서 **`<!--` 와 `-->` 를 지워야** challenge.js가 실행돼요.
 - 두 파일은 한 페이지에서 함께 실행돼요. 그래서 기본 과제에서 만든 `formatPrice`, `getShippingFee`를 **그대로 불러 쓸 수 있어요.** 대신 같은 이름은 **어떤 방식으로든 다시 만들지 마세요.** (예: `const getShippingFee = ...` 를 또 만들면 `Identifier 'getShippingFee' has already been declared` 오류가 나요.)

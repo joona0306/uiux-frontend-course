@@ -53,6 +53,8 @@ js-day06b/
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 슬라이드 — 번호 하나로 넘기기
 
 ### 개념 이해
@@ -473,6 +475,8 @@ dialog.addEventListener('click', (event) => {
 ## 실습 과제
 
 ### 기본 과제 — 가을 추천 슬라이드와 사이즈 안내
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료 `day06b-interaction-2/exercises/` 폴더를 VS Code로 열고 `exercise.js`의 **TODO**를 순서대로 채우세요. `index.html`을 Live Server로 열어 직접 눌러 보며 확인합니다. (`index.html`, `style.css`, `images` 폴더는 이미 있어요.)
 `// TODO` 줄은 지우지 말고 **그 아래 빈 줄에** 코드를 치세요.
 
@@ -485,6 +489,8 @@ dialog.addEventListener('click', (event) => {
 6. 바깥 막 클릭으로 닫기
 
 ### 도전 과제 — 더 친절한 슬라이드
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.html`을 Live Server로 열고 `exercises/challenge.js`에 직접 설계해 보세요. (힌트만 있어요!) 먼저 **기본 과제를 끝낸 `exercise.js` 내용을 전부 `challenge.js`에 복사**해서 시작해요.
 - 점(인디케이터) 버튼으로 바로 가기 + 지금 점에 `aria-current="true"`
 - 자동 넘김 중 **마우스를 올리면 잠깐 멈춤**, 나가면 다시 (단, 사용자가 끈 상태면 그대로. 다시 켜기 전에 이미 켜져 있는지 확인) — APG도 "마우스가 올라가 있는 동안은 멈춘다"고 안내해요

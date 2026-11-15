@@ -52,6 +52,8 @@ js-day06c/
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 폼 화면 만들기
 
 ### 개념 이해
@@ -465,6 +467,8 @@ inputs.forEach((input) => {
 ## 실습 과제
 
 ### 기본 과제 — 배송지 입력 폼
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료 `day06c-form-validation/exercises/` 폴더를 VS Code로 열고 `exercise.js`의 **TODO**를 순서대로 채우세요. `index.html`을 Live Server로 열어 직접 입력해 보며 확인합니다. (`index.html`에는 `required`, `pattern`, `aria-describedby`, `novalidate`까지 다 들어 있어요.)
 `// TODO` 줄은 지우지 말고 **그 아래 빈 줄에** 코드를 치세요.
 
@@ -476,6 +480,8 @@ inputs.forEach((input) => {
 5. 배송 메모 글자 수 `12/50` 표시 (`reset()` 뒤에는 `0/50`으로)
 
 ### 도전 과제 — 더 친절한 회원가입 폼
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.html`을 Live Server로 열고 `exercises/challenge.js`에 직접 설계해 보세요. (힌트만 있어요!) 먼저 **수업에서 친 `main.js` 내용을 전부 `challenge.js`에 복사**해서 시작해요. (`challenge.html`은 수업 화면에 오류 요약 상자와 비밀번호 강도 자리가 더 있어요.)
 - 아이디에 **빈칸만** 넣으면 오류 (`trim()`)
 - 비밀번호를 칠 때마다 강도 표시 (`너무 짧아요 (5/8)` / `보통이에요` / `튼튼해요`)

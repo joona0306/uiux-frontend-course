@@ -79,6 +79,8 @@ js-day04a/
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 한눈에 보는 Day 01~04 (개념 요약 표)
 
 문제를 풀기 전에 표를 한 번 훑어보세요. 문제를 풀다 막히면 다시 이 표로 돌아오면 돼요. (이 절은 **읽기만** 하세요.)
@@ -540,6 +542,8 @@ console.log(`결제 금액: ${formatPrice(subtotal + shippingFee)}`);
 ## 실습 과제
 
 ### 기본 과제 — 상품 데이터 가공하기
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료의 `day04a-review/exercises/` 폴더를 VS Code로 열고(**File → Open Folder…**) `exercise.js`의 **TODO** 를 순서대로 채우세요. `index.html`을 Live Server로 열고 콘솔로 확인합니다.
 `// TODO` 로 시작하는 줄은 주석이에요. 지우지 말고, **그 아래 빈 줄에** 코드를 치세요. `products`는 `data.js`에 있으니 다시 만들지 마세요.
 
@@ -552,6 +556,8 @@ console.log(`결제 금액: ${formatPrice(subtotal + shippingFee)}`);
 6. 원본 가격이 그대로인지 확인하기
 
 ### 도전 과제 — 장바구니 함수 세트
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.js`에 직접 설계해 보세요. (힌트만 있어요!)
 - 먼저 `exercises/index.html`을 열어 `<!-- <script src="challenge.js"></script> -->` 줄에서 **`<!--` 와 `-->` 를 지워야** challenge.js가 실행돼요.
 - 두 파일은 한 페이지에서 함께 실행되므로 `products`, `formatPrice`는 그대로 쓸 수 있어요. 대신 기본 과제에서 만든 이름(`formatPrice`, `categories`, `totalPrice`, `averagePrice`, `mostExpensive`, `saleProducts`)은 **다시 만들지 마세요.**

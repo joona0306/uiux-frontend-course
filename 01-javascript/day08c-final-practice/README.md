@@ -62,6 +62,8 @@ my-shop-js/
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## Step 1. 시작 폴더 준비와 스크립트 연결
 
 `index.html` 맨 아래, `</dialog>` 아래이자 `</body>` 바로 위에 칩니다.
@@ -477,6 +479,8 @@ faqItems.forEach((item) => {
 ## 실습 과제
 
 ### 기본 과제 — 북카페 페이지에 동작 붙이기
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료 `exercises/` 폴더를 복사해 VS Code로 열고, `index.html` 을 Live Server로 엽니다. W20 예시 답안이었던 **READING ROOM 북카페** 페이지예요. 클래스 이름이 MY SHOP과 같아요.
 `js/exercise.js` 의 TODO를 **오늘 친 코드를 보지 않고** 채워 보세요. TODO 줄은 지우지 말고 그 아래에 쳐요.
 
@@ -493,6 +497,8 @@ faqItems.forEach((item) => {
 > 💡 내 W20 페이지가 있다면, 클래스 이름이 MY SHOP과 같은지 확인한 뒤 그 페이지에도 붙여 보세요. 다른 이름을 썼다면 `querySelector` 의 이름만 내 이름으로 바꾸면 돼요.
 
 ### 도전 과제 — 추천 메뉴를 JSON에서 불러오기
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 힌트만 있어요. `exercises/js/challenge.js` 에 힌트가 더 있어요.
 - 먼저 `exercises/index.html` 맨 아래의 `<!-- <script type="module" src="js/challenge.js"></script> -->` 줄에서 **앞의 `<!--` 와 뒤의 `-->` 를 지워야** challenge.js가 실행돼요.
 - `data/menu.json` 에 메뉴 6개가 있어요. Day 07의 `fetch` + `async/await` + `try...catch`, Day 08의 카드 함수를 떠올리세요.

@@ -40,6 +40,8 @@
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. Tailwind 적용 정리
 
 ### 개념 이해 — Tailwind는 어디에 연결돼 있을까?
@@ -440,6 +442,8 @@ GitHub의 `next-portfolio` 저장소 페이지에서 오늘 바꾼 파일(`app/g
 ## 실습 과제
 
 ### 기본 과제 — 푸터 컴포넌트 (바깥 링크)
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 1. `exercises/components/Footer.tsx`를 `next-portfolio/components/Footer.tsx` 위치로 **복사**(새 파일)하고 TODO 1~3을 채우세요.
 2. TODO 4는 `app/layout.tsx`를 **직접 고쳐요.** (덮어쓰지 않아요. 여러분이 바꾼 브랜드·글꼴 설정이 그대로 남아야 하니까요)
    - 4-1. `import Header from '@/components/Header';` 줄 **바로 아래**에 `import Footer from '@/components/Footer';` 추가
@@ -457,6 +461,8 @@ GitHub의 `next-portfolio` 저장소 페이지에서 오늘 바꾼 파일(`app/g
 3장의 체크리스트대로 Day 20 작업을 옮긴 뒤, Step 5(`npm run build`, `npm run lint`)를 통과시키고 GitHub에 push 하세요. 정답 파일은 없어요. 여러분 각자의 작품이니까요.
 
 ### 도전 과제 — 모바일 메뉴
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.md`를 읽고 직접 설계해 보세요. 좁은 화면에서 "메뉴" 버튼으로 펼치는 메뉴예요.
 
 정답은 `solutions/` 폴더(그대로 `npm install` → `npm run dev` 로 실행되는 프로젝트)에 있어요. **먼저 스스로 끝까지 해 본 다음** 비교하세요.

@@ -52,6 +52,8 @@ js-day06/
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 이벤트와 addEventListener — 누르면 동작하게
 
 ### 개념 이해
@@ -497,6 +499,8 @@ themeButton.addEventListener('click', () => {
 ## 실습 과제
 
 ### 기본 과제 — 상품 상세 페이지 인터랙션
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료 `exercises/` 폴더를 VS Code로 열고 `exercise.js`의 **TODO**를 순서대로 채우세요. `index.html`을 Live Server로 열어 직접 눌러 보며 확인합니다. (`style.css`는 이미 있어요.)
 `// TODO` 줄은 지우지 말고 **그 아래 빈 줄에** 코드를 치세요.
 
@@ -508,6 +512,8 @@ themeButton.addEventListener('click', () => {
 5. 리뷰 폼 제출 — `preventDefault`, 빈칸 안내, `<li>`로 리뷰 추가
 
 ### 도전 과제 — 이미지 갤러리 모달
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.html`을 Live Server로 열고, `exercises/challenge.js`에 직접 설계해 보세요. (힌트만 있어요! 이번엔 HTML 파일이 따로 있어서 주석을 풀 필요가 없어요.) 썸네일 사진 3장은 `exercises/images/` 폴더에 들어 있어요. `challenge.html`을 다른 곳으로 옮겨서 하려면 `images` 폴더도 같이 옮겨 `challenge.html` 바로 옆에 두세요.
 - 썸네일을 누르면 모달이 열리고, 그 썸네일의 큰 이미지와 설명이 보이기
 - 닫기 버튼, 어두운 배경 클릭, **키보드 Esc 키** 세 가지로 닫기 (`keydown` 이벤트와 `event.key`)

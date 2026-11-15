@@ -54,6 +54,8 @@ js-day06a/
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 모바일 메뉴 — 열고 닫고, 상태 알려 주기
 
 ### 개념 이해
@@ -499,6 +501,8 @@ Step 11의 `=== 'true'`에서 따옴표를 지워 `=== true`로 저장해 보세
 ## 실습 과제
 
 ### 기본 과제 — 캔버스 스니커즈 상세 페이지
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료 `day06a-interaction-1/exercises/` 폴더를 VS Code로 열고 `exercise.js`의 **TODO**를 순서대로 채우세요. `index.html`을 Live Server로 열어 직접 눌러 보며 확인합니다. (`index.html`, `style.css`는 이미 있어요. HTML에 `role`, `aria-*`도 다 들어 있으니 JS만 쓰면 돼요.)
 `// TODO` 줄은 지우지 말고 **그 아래 빈 줄에** 코드를 치세요. 메뉴는 **창을 좁혀야** 보여요.
 
@@ -511,6 +515,8 @@ Step 11의 `=== 'true'`에서 따옴표를 지워 `=== true`로 저장해 보세
 6. 자주 묻는 질문 아코디언 (`getAttribute`로 읽고 `setAttribute`로 쓰기)
 
 ### 도전 과제 — 더 친절한 메뉴·탭·아코디언
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.html`을 Live Server로 열고 `exercises/challenge.js`에 직접 설계해 보세요. (힌트만 있어요!) 먼저 **기본 과제를 끝낸 `exercise.js` 내용을 전부 `challenge.js`에 복사**해서 시작해요. (`challenge.html`은 `challenge.js` 하나만 연결해서 이름이 겹치지 않아요.)
 - 탭에서 **Home** 키는 첫 탭, **End** 키는 마지막 탭으로
 - 자주 묻는 질문을 **한 번에 하나만** 열리게 (JS로 `name="faq"` 흉내 내기)

@@ -115,6 +115,8 @@ export type Product = {
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 조건부 렌더링 — 보이기/숨기기
 
 ### 개념 이해
@@ -625,6 +627,8 @@ src/App.tsx:8:78 - error TS2322: Type '"모자"' is not assignable to type 'Cate
 ## 실습 과제
 
 ### 기본 과제 — 상품 카드 목록 꾸미기
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료 `exercises/` 폴더를 VS Code로 열고, 터미널에서 `npm install` → `npm run dev`.
 데이터(`src/data/products.ts`), 타입(`src/types.ts`), 상품 사진(`public/images/` 8장), 공통 CSS(`src/index.css`), `src/utils.ts` 는 준비돼 있어요. `src/components/ProductCard.tsx` 와 `src/App.tsx` 의 **TODO** 를 번호 순서대로 채우세요. (추가 스타일 `.badge` 는 `src/App.css` 에 있어요.)
 
@@ -644,6 +648,8 @@ src/App.tsx:8:78 - error TS2322: Type '"모자"' is not assignable to type 'Cate
 다 했으면 터미널에서 `npm run build` 와 `npm run lint` 를 쳐서 **오류 0개**인지 확인하세요.
 
 ### 도전 과제 — 카테고리별로 묶어 보기
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.md` 를 읽고 직접 설계해 보세요. (힌트만 있어요!)
 - 카테고리마다 제목 + 그 카테고리 상품 카드 → **map 안에 map**
 - 카테고리 배열에 `Category[]` 타입 붙이기

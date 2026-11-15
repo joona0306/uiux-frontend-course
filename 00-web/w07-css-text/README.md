@@ -105,6 +105,8 @@ web-w07/
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 웹 폰트 — 글꼴을 인터넷에서 빌려 오기
 
 ### 개념 이해
@@ -523,6 +525,8 @@ Step 3의 `.product-name { }` 안 `font-size: 2rem;` 을 `font-size: 2 rem;` (�
 ## 실습 과제
 
 ### 기본 과제 — 오버핏 니트 상세 글 꾸미기
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료의 `exercises/` 폴더를 VS Code로 열고(**File → Open Folder…**) `index.html` 을 Live Server로 엽니다. `index.html` 은 완성되어 있어요. `style.css` 의 **TODO** 를 순서대로 채우세요.
 `/* TODO ... */` 는 주석(메모)이에요. 지우지 말고 **그 아래 빈 줄에** 코드를 치세요.
 
@@ -537,6 +541,8 @@ Step 3의 `.product-name { }` 안 `font-size: 2rem;` 을 `font-size: 2 rem;` (�
 8. `.detail-desc` 줄 간격 1.6 (단위 없이)
 
 ### 도전 과제 — 나만의 글자 스타일 4종 만들기
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 Figma에서는 자주 쓰는 글자 모양을 텍스트 스타일(Title, Body, Label, Caption)로 저장해 두고 써요(F05에서 배워요). 그것처럼 CSS로 글자 스타일 4종을 만들어 공지사항 글에 입혀 보세요.
 - `exercises/challenge.html` 은 완성되어 있고, `exercises/challenge.css` 에 힌트만 있어요. (`challenge.html` 을 Live Server로 따로 열어요.)
 - 아래 Figma 값을 CSS로 옮기세요. 글자 크기는 rem, 줄 높이는 **단위 없는 숫자**(줄 높이 ÷ 글자 크기)로.

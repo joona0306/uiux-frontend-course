@@ -55,6 +55,8 @@ next-course/
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 한눈에 보는 Day 21~24
 
 | 하고 싶은 것 | Next.js에서 | React(Vite)였다면 | ✔/✘ |
@@ -617,6 +619,8 @@ Route (app)
 ## 실습 과제
 
 ### 기본 과제 — About · 태그 · 대표 작업 · 태그 거르기
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 1. 강의 자료 `exercises/` 폴더를 **통째로 복사**해 `next-course` 안에 `next-review-exercise` 로 두고 VS Code로 엽니다. (오늘 따라 치기를 끝낸 상태예요)
 2. 터미널에서 `npm install` → `npm run dev`.
 3. `TODO` 를 **번호 순서대로** 채웁니다. TODO 주석은 지우지 말고 그 아래에 쳐요.
@@ -630,6 +634,8 @@ Route (app)
 **확인 방법**: 탭 제목 `About | Next 복습`, 메뉴 `About` 이 굵게. 상세에 `모바일` `UX 리서치` 배지. 홈의 대표 작업 카드 → `/projects/cafe-app`. `/projects` 에서 `웹` 버튼 → `1개 프로젝트`(여행 일정 웹 서비스), `전체` → 3개. `npm run build` 통과.
 
 ### 도전 과제 — 프로젝트 검색
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.md` 를 읽고 `ProjectList` 에 제목 검색창을 더해 보세요. (힌트만 있어요!)
 
 정답은 `solutions/` 폴더(`npm install` → `npm run dev`)에 있어요. **먼저 스스로 끝까지 해 본 다음** 비교하세요.

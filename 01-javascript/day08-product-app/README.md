@@ -66,6 +66,8 @@ export const formatPrice = (price) => `${price.toLocaleString('ko-KR')}원`;
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. 화면 뼈대 — 공통 화면 구조
 
 ### 개념 이해
@@ -493,6 +495,8 @@ function toggleLike(id) {
 ## 실습 과제
 
 ### 기본 과제 — 앱을 내 손으로 완성하기
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 강의 자료 `exercises/` 폴더를 VS Code로 열고 **`index.html`을 Live Server로** 엽니다. `exercise.js`의 **TODO**를 순서대로 채우세요. 카드 함수와 불러오기 함수는 미리 들어 있어요. (`style.css`, `utils.js`, `data/products.json`, `images` 폴더도 있어요.)
 `// TODO` 줄은 지우지 말고 **그 아래 빈 줄에** 코드를 치세요. (TODO 3·4는 `true`라고 적힌 줄을 고쳐요.)
 
@@ -508,6 +512,8 @@ function toggleLike(id) {
 7. `toggleLike(id)` 완성 (`map` + `{ ...product, liked: !product.liked }`)
 
 ### 도전 과제 — 정렬, 좋아요만 보기, 좋아요 개수
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.html`을 Live Server로 열고 `exercises/challenge.js`에 직접 설계해 보세요. (힌트만 있어요!)
 - 먼저 **기본 과제를 끝낸 `exercise.js` 내용을 전부 `challenge.js`에 복사**해서 시작해요. (`challenge.html`에는 정렬 상자, `♥ 좋아요만` 버튼, `♥ 0` 표시가 이미 들어 있어요)
 - 정렬: 기본순 / 낮은 가격순 / 높은 가격순 (상태 `sortOrder`, `change` 이벤트, `sort`)

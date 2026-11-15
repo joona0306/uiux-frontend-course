@@ -45,6 +45,8 @@
 
 ---
 
+> 🔴 여기부터 실습 과제까지 **따라 치기는 AI 없이** · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 ## 1. GA4 만들기 — 계정·속성·데이터 스트림
 
 > 이 장은 **화면 흐름 설명**이에요. 버튼 이름은 Google 도움말(https://support.google.com/analytics/answer/9304153 , 한국어판)을 기준으로 적었어요. 화면 언어가 영어면 괄호 안 영어를 찾으세요.
@@ -388,6 +390,8 @@ A는 **안 돼요**(이메일 = 개인정보). B는 괜찮아요. C는 **조심*
 ## 실습 과제
 
 ### 기본 과제 — "링크 복사" 성공 이벤트
+> 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
+
 `exercises/components/ShareButton.tsx`의 TODO 1~3을 보고, 내 `pro-ready/components/ShareButton.tsx`(R03에서 고친 것)에 **직접** 넣으세요.
 
 할 일 요약:
@@ -398,6 +402,8 @@ A는 **안 돼요**(이메일 = 개인정보). B는 괜찮아요. C는 **조심*
 확인: `window.dataLayer`에 `['event', 'copy_link', {page_path: '/items/1'}]`가 생기고, 배포 뒤 실시간 보고서에 `copy_link`가 보이면 성공.
 
 ### 도전 과제 — 슬라이드 이벤트 설계하고 심기
+> 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
+
 `exercises/challenge.md`를 읽고, **설계표를 먼저** 쓴 다음 `change_slide` 이벤트를 심어 보세요. 그리고 `exercises/ga4-insight.md`의 개선안을 완성하세요.
 
 정답은 `solutions/` 폴더(그대로 `npm install` → `npm run dev`로 실행되는 프로젝트)의 `components/ShareButton.tsx`, `components/ImageSlider.tsx`, `docs/ga4-plan.md`, `docs/ga4-insight-example.md`에 있어요. (`.env.local`은 들어 있지 않아요. 내 측정 ID로 직접 만들어요)
