@@ -1,8 +1,10 @@
 # Day 21. Next.js 시작 — 폴더가 곧 주소가 되는 React
 
-> 📅 과정 63일차 · [109일 목차](../../README.md)
+> 📅 과정 125~126일차 · [218일 목차](../../README.md)
 
 > 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
+> ⏱ **수업 시간**(예정): 이 회차는 **이틀**이에요(하루 4교시, 교시마다 수업 50분 + 쉬는 시간 10분). 강사 설명 총 94분 · 훈련생 실습 총 306분 = 수업 400분. 어느 날 몇 교시에 하는지는 절 제목 아래 `[첫날 N교시]` 를 보세요. 늦어져도 괜찮아요 — 기본 과제까지가 목표예요
 
 > React(Vite)가 **부품 상자**라면, Next.js는 부품 상자에 **페이지 구조·이미지·글꼴·배포 설정까지 갖춘 작업 템플릿**이에요.
 > 오늘은 폴더 하나를 만들 때마다 페이지가 하나씩 생기는 경험을 해 보고, 포트폴리오 사이트의 뼈대(Home / About / Projects)를 세웁니다.
@@ -13,11 +15,17 @@
 > 📘 Next.js도 Day 11부터 쓴 **TypeScript**(`.tsx`)로 만들어요. 처음 보는 타입 표기는 [실무 TypeScript 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요.
 
 ## 오늘의 목표
+
+> ⏱ [첫날 1교시] 강사 설명 3분
+
 - [ ] `create-next-app`으로 Next.js 프로젝트를 만들고 `npm run dev`로 띄울 수 있다.
 - [ ] `app/` 안에 폴더와 `page.tsx`를 만들어 새 주소(페이지)를 추가할 수 있다.
 - [ ] `layout.tsx`로 모든 페이지에 공통 메뉴를 넣고, `Link`로 페이지 사이를 이동할 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
+
+> ⏱ [첫날 1교시] 강사 설명 5분
+
 | 용어 | 쉬운 뜻 |
 |---|---|
 | Next.js (넥스트제이에스) | React로 웹사이트를 만들 때 필요한 것(페이지 주소, 이미지 최적화, 배포 준비 등)을 미리 갖춰 둔 **프레임워크** |
@@ -41,6 +49,8 @@
 
 ## 준비하기
 
+> ⏱ [첫날 1교시] 강사 설명 총 2분 · 훈련생 실습 총 4분 (합계 6분)
+
 0. 강의 자료 폴더에서 오늘 자료는 `05-nextjs/day21-next-start/` 안에 있어요. `examples/`(완성본), `exercises/`(과제 파일), `solutions/`(정답)를 수업 중에 씁니다.
 1. **Node.js 버전 확인** — VS Code 메뉴 **Terminal → New Terminal**(단축키 ``Ctrl + ` ``)을 열고 아래를 칩니다.
    ```bash
@@ -57,7 +67,12 @@
 
 ## 1. Next.js는 왜 쓸까?
 
+> ⏱ [첫날 1교시] 강사 설명 9분
+
 ### 개념 이해
+
+⏱ 강사 설명 9분
+
 Day 11~20에서 Vite로 React 앱을 만들 때, 페이지를 늘리려면 React Router를 설치하고 `<Route path="/about" ...>` 처럼 **주소 목록을 코드로** 적었죠. Next.js는 이런 "웹사이트에 꼭 필요한 일"을 규칙으로 정해 두고 대신 해 줍니다.
 
 | 하고 싶은 일 | React + Vite (Day 11~20) | Next.js (오늘부터) |
@@ -75,7 +90,12 @@ Day 11~20에서 Vite로 React 앱을 만들 때, 페이지를 늘리려면 React
 
 ## 2. 프로젝트 만들기
 
+> ⏱ [첫날 1~2교시] 강사 설명 총 28분 · 훈련생 실습 총 44분 (합계 72분)
+
 ### ✍️ 따라 치기 — 프로젝트 생성
+
+⏱ 훈련생 실습 6분
+
 터미널(`...\next-course>` 위치)에 아래 **한 줄**을 칩니다. 길지만 띄어쓰기에 주의해서 그대로 쳐 주세요.
 
 ```bash
@@ -85,6 +105,9 @@ npx create-next-app@latest next-portfolio --ts --tailwind --eslint --app --no-sr
 처음이면 `Need to install the following packages: create-next-app@... Ok to proceed? (y)` 가 나올 수 있어요. `y` 를 치고 Enter. 설치는 인터넷 속도에 따라 몇 분 걸려요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 18분
+
 | 조각 | 뜻 |
 |---|---|
 | `npx create-next-app@latest` | Next.js 프로젝트 생성기의 최신판을 실행 |
@@ -122,6 +145,9 @@ npx create-next-app@latest next-portfolio --ts --tailwind --eslint --app --no-sr
 </details>
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 4분
+
 끝나면 이런 줄들이 보여요.
 ```
 Initialized a git repository.
@@ -148,6 +174,9 @@ npm run dev
 > 📄 **AI 코딩 도구**(Claude Code, Copilot 에이전트 같은 것) 안에서 `npm run dev` 를 켜면, 터미널에 ``✓ Generated AGENTS.md for AI agents. Set `agentRules: false` in next.config to disable.`` 줄이 보이고 폴더에 **`AGENTS.md`** 파일이 생길 수 있어요. Next.js 16.4는 AI 코딩 도구가 실행했다는 걸 알아챘을 때만 이 파일을 만들어요(공식 문서 `agentRules`). VS Code 터미널에서 직접 켜면 보통은 생기지 않아요. 생겼다면 AI 도구가 읽는 안내 파일이라 **우리 사이트 화면과는 상관없으니** 지우지 말고 그대로 두세요.
 
 ### 폴더 구경하기
+
+⏱ 강사 설명 5분 · 훈련생 실습 9분
+
 ```
 next-portfolio/
 ├─ app/                  ← ★ 오늘의 주인공. 이 안의 폴더 = 주소
@@ -170,6 +199,9 @@ Vite 프로젝트에 있던 `index.html`, `src/main.tsx`가 **없죠?** Next.js�
 Vite의 `tsconfig.json` + `tsconfig.app.json` + `tsconfig.node.json` 세 개와 달리, Next.js는 `tsconfig.json` **하나**예요. 설정은 오늘 건드리지 않아요. (`strict: true` 라서 Day 11 처럼 엄격하게 검사해요.)
 
 ### ✍️ 따라 치기 — Step 1. 홈 화면 바꾸기
+
+⏱ 훈련생 실습 13분
+
 파일 확장자가 `.tsx` 예요. **TypeScript(`ts`) + JSX(`x`)** 라는 뜻이고, Day 11~20에서 만든 `App.tsx` 와 같은 종류예요. 오늘 만들 컴포넌트는 값을 받지 않아서(props 없음) 타입을 적을 곳이 거의 없어요.
 
 `app/page.tsx`를 열어 **내용을 전부 지우고** 아래를 칩니다.
@@ -190,9 +222,15 @@ export default function HomePage() {
 (이름·소개 문장은 여러분 것으로 바꿔도 돼요.)
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 저장(`Ctrl + S`)하면 브라우저가 알아서 바뀌고 `안녕하세요, 민지입니다.` 가 크게 보여요. 아직 왼쪽 위에 딱 붙어 있어도 괜찮아요(Step 5에서 정리).
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 5분
+
 | 코드 | 뜻 |
 |---|---|
 | `export default function HomePage()` | 이 파일의 **대표 컴포넌트**를 내보내기. Next.js는 `page.tsx`의 대표 컴포넌트를 찾아 화면에 그려요. 받는 값이 없어서 `()` 안에 타입이 필요 없어요 |
@@ -200,6 +238,9 @@ export default function HomePage() {
 | `text-zinc-600` | 회색 글자. `zinc`는 Tailwind 기본 회색 계열 이름 |
 
 ### ✍️ 따라 치기 — Step 2. 기본 스타일 정리하기
+
+⏱ 훈련생 실습 6분
+
 `app/globals.css`를 열면 색 변수와 다크 모드 설정 등이 들어 있어요. 오늘은 Tailwind만 쓰므로 **내용을 전부 지우고** 한 줄만 남깁니다.
 
 ```css
@@ -207,13 +248,21 @@ export default function HomePage() {
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 컴퓨터가 다크 모드여서 배경이 검게 보였다면, 이제 흰 배경이 돼요. 이 한 줄이 "Tailwind 클래스를 쓸 수 있게 해 줘" 라는 연결 고리예요. (Tailwind 설정은 Day 24에서 자세히 봐요.)
 
 ---
 
 ## 3. 파일 기반 라우팅 — 폴더 = 주소
 
+> ⏱ [첫날 2~3교시] 강사 설명 총 8분 · 훈련생 실습 총 45분 (합계 53분)
+
 ### 개념 이해
+
+⏱ 강사 설명 5분
+
 Next.js는 `app/` 안을 이렇게 읽어요. **폴더 이름이 주소**, 그 안의 **`page.tsx`가 화면**.
 
 | 파일 위치 | 주소 |
@@ -229,6 +278,9 @@ Day 17에서는 이렇게 썼죠. (읽기만 하세요)
 Next.js에서는 이 줄이 필요 없어요. **`about` 폴더를 만드는 것 자체가 이 줄**이에요. Figma에서 페이지 목록에 페이지를 추가하는 것과 비슷해요.
 
 ### ✍️ 따라 치기 — Step 3. About 페이지 만들기
+
+⏱ 훈련생 실습 16분
+
 VS Code 왼쪽 탐색기에서 `app` 폴더를 **오른쪽 클릭 → New Folder** → `about`. 그 `about` 폴더를 오른쪽 클릭 → **New File** → `page.tsx`. 그리고 아래를 칩니다.
 
 ```tsx
@@ -254,12 +306,21 @@ export default function AboutPage() {
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 이 화면을 보려면 브라우저 주소창에 무엇을 쳐야 할까요? 먼저 적어 본 다음 확인하세요.
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 주소창에 `localhost:3000/about` → `About` 제목과 점 목록 3줄이 보여요. **라우터 코드를 한 줄도 안 썼는데** 페이지가 생겼어요!
 
 ### ✍️ 따라 치기 — Step 4. Projects 페이지 만들기
+
+⏱ 훈련생 실습 12분
+
 같은 방법으로 `app/projects/page.tsx`를 만들고 칩니다.
 ```tsx
 export default function ProjectsPage() {
@@ -276,6 +337,9 @@ export default function ProjectsPage() {
 `localhost:3000/projects` 에서 확인하세요.
 
 ### 💥 일부러 틀려 보기 ①: 없는 주소
+
+⏱ 훈련생 실습 4분
+
 주소창에 `localhost:3000/contact` 를 쳐 보세요.
 ```
 404
@@ -284,6 +348,9 @@ This page could not be found.
 `app/contact/page.tsx`가 없으니 "그런 페이지 없어요(404)" 가 나와요. 브라우저 탭 제목은 바뀌지 않고 `Create Next App` 그대로예요. (탭 제목은 `layout.tsx`가 정하고 있어서예요. Step 5에서 바꿔요.)
 
 ### 💥 일부러 틀려 보기 ②: export default를 빼면?
+
+⏱ 훈련생 실습 4분
+
 `app/about/page.tsx` 첫 줄의 `export default ` 를 지우고(`function AboutPage() {` 만 남게) 저장한 뒤 `/about` 을 보세요. 화면에 빨간 오류 창이 뜨고, 터미널에도 이렇게 나와요.
 ```
 ⨯ Error: The default export is not a React Component in "/about/page"
@@ -291,10 +358,16 @@ This page could not be found.
 "`/about/page` 파일에 대표로 내보낸(default export) React 컴포넌트가 없어요" 라는 뜻이에요. Next.js는 `page.tsx`의 **`export default`** 를 보고 화면을 찾기 때문이에요. 확인했으면 `export default `를 **다시 붙여** 두세요.
 
 ### 💡 왜 이렇게 쓸까?
+
+⏱ 강사 설명 3분
+
 - 주소 목록을 코드로 관리하지 않으니 **폴더 구조만 보면 사이트 지도가 보여요.** 디자이너가 IA(정보 구조도)를 보는 느낌이에요.
 - 파일 이름이 **정해져 있어서**(`page.tsx`, `layout.tsx`) 누가 만들어도 같은 구조가 돼요. 협업(R06 팀 리허설·프로젝트 1·2)에서 큰 장점이에요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 4분
+
 - `app/about/page.tsx`의 `<h1>` 글자를 `About Me`로 바꾸고 저장 → 바로 바뀌는지 확인.
 - `app/hello/page.tsx`를 새로 만들어 `<h1>Hello</h1>`만 보여 주는 `HelloPage` 컴포넌트를 만들어 보세요. `localhost:3000/hello` 에서 보이면 성공. 확인했으면 `hello` **폴더째 지워** 두세요. (지운 뒤 `/hello`는 다시 404)
 
@@ -302,7 +375,12 @@ This page could not be found.
 
 ## 4. layout.tsx — 모든 페이지의 공통 틀
 
+> ⏱ [첫날 3~4교시] 강사 설명 총 12분 · 훈련생 실습 총 40분 (합계 52분)
+
 ### 개념 이해
+
+⏱ 강사 설명 3분
+
 지금은 페이지를 옮겨 다니려면 주소창에 직접 쳐야 해요. 모든 페이지 위에 **메뉴(헤더)** 가 있으면 좋겠죠. 페이지마다 헤더를 복사하는 대신 `layout.tsx`에 **한 번만** 넣어요.
 
 ```
@@ -317,6 +395,9 @@ This page could not be found.
 Figma로 치면 **헤더·푸터가 고정된 공통 프레임**이고, 가운데 슬롯(`children`)에 페이지마다 다른 내용이 끼워지는 거예요.
 
 ### ✍️ 따라 치기 — Step 5. 레이아웃에 공통 메뉴 넣기
+
+⏱ 훈련생 실습 25분
+
 `app/layout.tsx`를 열면 create-next-app이 만든 코드(Geist 글꼴 등)가 있어요. **전부 지우고** 4조각으로 나눠 칩니다.
 
 > ⚠️ **5-4까지 모두 친 다음에 저장해서 확인**하세요. 중간에 저장하면(자동 저장 포함) 빨간 오류가 나는데, 아직 덜 쳤으니 **정상**이에요.
@@ -369,11 +450,17 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 - 어느 페이지에 가든 위에 `MINJI   Home  About  Projects` 메뉴, 아래에 `© 2026 민지` 가 보여요.
 - 메뉴를 눌러 페이지를 옮겨 다닐 수 있어요.
 - 브라우저 탭 제목이 `민지의 포트폴리오` 예요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 9분
+
 | 코드 | 뜻 |
 |---|---|
 | `import type { Metadata } from 'next';` | `Metadata` 는 **타입**(모양 설명서)이라 `import type` 으로 가져와요. 실행할 때는 지워져요 (Day 12에서 배운 `import type`) |
@@ -385,6 +472,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 | `mx-auto max-w-3xl` | 가운데 정렬 + 최대 너비 (Day 19 Tailwind) |
 
 ### 💥 일부러 틀려 보기 — title 철자 틀리기
+
+⏱ 훈련생 실습 5분
+
 `metadata` 의 `title:` 을 `titel:` 로 바꾸고 저장하면 VS Code에서 `titel` 아래에 빨간 밑줄이 생겨요. 터미널에서 `npm run build` 를 치면 이렇게 나와요.
 ```
 app/layout.tsx(15,3): error TS2561: Object literal may only specify known properties, but 'titel' does not exist in type 'Metadata'. Did you mean to write 'title'?
@@ -393,9 +483,15 @@ Failed to type check.
 Vite와 달리 Next.js 빌드는 `파일(줄,칸): error TS번호: 설명` 모양으로 알려 줘요. 읽는 법은 같아요. "`Metadata` 타입에는 `titel` 이 없어요. `title` 아니에요?" 라는 뜻이에요. (`npm run dev` 는 타입 오류가 있어도 화면을 띄워 주지만 탭 제목은 바뀌지 않아요. 타입 검사는 VS Code 와 `npm run build` 가 해요.) 줄·칸 숫자는 내 파일에 따라 달라요. 확인했으면 `title` 로 되돌려 두세요.
 
 ### 🤔 방금 친 줄 중 하나를 말해 보기
+
+⏱ 훈련생 실습 3분
+
 `export const metadata: Metadata = {` 에서 `: Metadata` 가 하는 일을 한 문장으로 말해 보세요. (예: "이 객체가 Next.js가 아는 메타데이터 모양이어야 한다고 약속해요.")
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 4분
+
 - 푸터 글자를 `© 2026 여러분이름`으로 바꿔 보세요.
 - 5-1의 `title`을 `'○○의 작업실'`로 바꾸고 브라우저 **탭 제목**을 확인해 보세요.
 
@@ -403,7 +499,12 @@ Vite와 달리 Next.js 빌드는 `파일(줄,칸): error TS번호: 설명` 모�
 
 ## 5. Link — 페이지 전체를 새로 받지 않는 이동
 
+> ⏱ [둘째 날 1교시] 강사 설명 총 8분 · 훈련생 실습 총 23분 (합계 31분)
+
 ### 개념 이해
+
+⏱ 강사 설명 5분
+
 `<a href>`로 이동하면 브라우저가 **페이지 전체를 새로** 받아와요(새로고침과 같아요). Next.js의 `Link`는 **바뀐 부분(children 자리)만** 바꿔 끼워요. 그래서 더 빠르고, 헤더 같은 공통 부분은 그대로 유지돼요. Day 17의 React Router `Link`와 같은 역할인데, 쓰는 속성 이름이 달라요.
 
 | | React Router (Day 17) | Next.js |
@@ -412,6 +513,9 @@ Vite와 달리 Next.js 빌드는 `파일(줄,칸): error TS번호: 설명` 모�
 | 쓰기 | `<Link to="/about">` | `<Link href="/about">` |
 
 ### 🔍 먼저 `<a>`일 때 확인해 보기 (읽고 따라 하기)
+
+⏱ 훈련생 실습 5분
+
 1. 브라우저에서 **F12 → Console** 탭을 엽니다.
 2. 콘솔에 `window.memo = '그대로?'` 를 치고 Enter.
 3. 화면의 **About** 메뉴를 클릭합니다.
@@ -420,6 +524,9 @@ Vite와 달리 Next.js 빌드는 `파일(줄,칸): error TS번호: 설명` 모�
 페이지가 통째로 새로 로딩되면서 브라우저에 적어 둔 메모가 사라졌어요.
 
 ### ✍️ 따라 치기 — Step 6. a를 Link로 바꾸기
+
+⏱ 훈련생 실습 9분
+
 `app/layout.tsx` **맨 위**(`import './globals.css';` 위)에 한 줄 추가합니다.
 ```tsx
 import Link from 'next/link';
@@ -435,16 +542,28 @@ import Link from 'next/link';
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 위의 콘솔 실험(메모 적기 → About 클릭 → `window.memo`)을 **다시** 해 보면 이번엔 무엇이 나올까요?
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 `'그대로?'` 가 나와요. 페이지 전체를 새로 받지 않았다는 증거예요. 화면에서는 큰 차이가 안 느껴져도, 사이트가 커지고 이미지가 많아질수록 Link가 훨씬 빠르고 부드러워요.
 
 ### 💡 왜 이렇게 쓸까?
+
+⏱ 강사 설명 3분
+
 - **내 사이트 안**에서 이동할 때는 항상 `Link`. 
 - **바깥 사이트**(GitHub, 인스타그램)로 갈 때는 `<a href="https://...">`를 그대로 써요. (Day 24 과제에서 해 봐요)
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 4분
+
 - Step 6에서 고친 `<Link href="/projects" ...>`의 `href`를 `"/project"`(s 빠짐)로 바꾸고 메뉴를 눌러 보세요. 무엇이 나올지 먼저 예상! → `404 This page could not be found.` (그런 폴더가 없으니까요) 확인 후 `"/projects"`로 되돌려 두세요.
 - `Projects` 글자를 `Works`로 바꿔 보세요. 메뉴 **글자**만 바뀌고 주소는 `/projects` 그대로예요. 글자와 주소는 따로라는 걸 확인하고 원하는 쪽으로 정해 두세요.
 
@@ -452,10 +571,18 @@ import Link from 'next/link';
 
 ## 6. 헤더를 컴포넌트로 나누기
 
+> ⏱ [둘째 날 1~2교시] 강사 설명 총 8분 · 훈련생 실습 총 28분 (합계 36분)
+
 ### 개념 이해
+
+⏱ 강사 설명 3분
+
 `layout.tsx`가 길어졌죠. Day 12에서 배운 대로 헤더를 **컴포넌트 파일**로 떼어내면 layout이 깔끔해져요. Next.js에서는 `app/` 바깥에 `components/` 폴더를 만들어 두는 경우가 많아요. (`app/` 안의 폴더는 주소가 되니까요.)
 
 ### ✍️ 따라 치기 — Step 7. 헤더를 컴포넌트로 나누기
+
+⏱ 훈련생 실습 16분
+
 1. 탐색기에서 **프로젝트 맨 위**(`app`과 같은 높이)에 `components` 폴더를 만들고, 그 안에 `Header.tsx` 파일을 만듭니다. (컴포넌트 파일 이름은 대문자로 시작: `Header.tsx`)
 2. `components/Header.tsx`에 칩니다.
 ```tsx
@@ -483,6 +610,9 @@ import Header from '@/components/Header';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 화면은 **똑같아요.** 코드 정리만 했으니 같아야 정상이에요. 완성된 `app/layout.tsx`는 이렇게 짧아져요. (읽고 비교만 하세요)
 ```tsx
 import type { Metadata } from 'next';
@@ -505,6 +635,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 ```
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 5분
+
 | 코드 | 뜻 |
 |---|---|
 | `import Header from '@/components/Header';` | `프로젝트/components/Header.tsx`의 대표 컴포넌트를 불러오기. `.tsx`는 생략해요 |
@@ -512,6 +645,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 | `<Header />` | 불러온 컴포넌트 쓰기 (Day 12와 같음) |
 
 ### 💥 일부러 틀려 보기
+
+⏱ 훈련생 실습 4분
+
 `app/layout.tsx`의 import를 `'@/components/header'` (소문자 h)로 바꿔 저장해 보세요. 화면에 빨간 오류 창이 뜨고 이런 문장이 보여요.
 ```
 Module not found: Can't resolve '@/components/header'
@@ -519,6 +655,9 @@ Module not found: Can't resolve '@/components/header'
 "`@/components/header`라는 파일을 찾을 수 없어요" 라는 뜻이에요. 파일 이름은 `Header.tsx`(대문자 H)니까요. Next.js는 **대소문자까지 똑같아야** 파일을 찾아요. 확인했으면 `Header`로 되돌려 두세요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 5분
+
 - `components/Header.tsx`의 로고 글자 `MINJI`를 여러분 이름(영문)으로 바꿔 보세요. 파일 **한 곳**만 고쳤는데 Home·About·Projects **모든 페이지**가 바뀌어요. Figma에서 메인 컴포넌트를 고치면 인스턴스가 전부 바뀌는 것과 같아요.
 - `app/layout.tsx`에서 `<Header />` 아래에 `<Header />`를 한 줄 더 쓰면 화면이 어떻게 될지 예상해 보세요. → 헤더가 **두 개** 보여요. 컴포넌트는 쓴 만큼 그려져요. 확인 후 한 줄은 지워 두세요.
 - `components/Header.tsx`의 `export default function Header()` 를 `export default function SiteHeader()` 로 바꿔도 화면은 그대로예요. `export default`는 이름이 아니라 "이 파일의 대표"를 내보내서, 불러오는 쪽(`import Header from ...`)은 원하는 이름으로 받을 수 있거든요. 확인 후 `Header`로 되돌려 두세요.
@@ -527,7 +666,12 @@ Module not found: Can't resolve '@/components/header'
 
 ## 실습 과제
 
+> ⏱ [둘째 날 2~4교시] 훈련생 실습 112분
+
 ### 기본 과제 — Contact 페이지 추가하기
+
+⏱ 훈련생 실습 71분
+
 > 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
 
 | exercises 파일 | 어떻게 쓰나요 |
@@ -550,6 +694,9 @@ Module not found: Can't resolve '@/components/header'
 확인: 메뉴의 **Contact**를 누르면 `/contact` 화면이, About 아래 링크를 눌러도 같은 화면이 나오면 성공.
 
 ### 도전 과제 — 나만의 404 페이지
+
+⏱ 훈련생 실습 41분
+
 > 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
 
 `exercises/challenge.md`를 읽고 직접 설계해 보세요. (힌트만 있어요!) 없는 주소로 갔을 때 내 사이트 분위기의 404 화면이 나오게 만드는 과제예요.
@@ -559,6 +706,8 @@ Module not found: Can't resolve '@/components/header'
 ---
 
 ## 자주 나는 오류
+
+> ⏱ [둘째 날 4교시] 강사 설명 8분
 
 | 증상 (실제 메시지) | 원인 | 해결 |
 |---|---|---|
@@ -571,6 +720,9 @@ Module not found: Can't resolve '@/components/header'
 | 메뉴 글자를 바꿨는데 화면이 안 바뀜 | 저장 안 함 | `Ctrl + S` (VS Code 탭 이름 옆 ● 표시가 저장 안 된 표시) |
 
 ## 오늘의 체크리스트
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
+
 - [ ] `create-next-app`으로 프로젝트를 만들고 `npm run dev`로 `localhost:3000`을 열 수 있다
 - [ ] `app/about/page.tsx`를 만들면 `/about` 주소가 생기는 이유를 설명할 수 있다
 - [ ] `layout.tsx`의 `children` 자리에 무엇이 들어오는지 말할 수 있다
@@ -581,6 +733,8 @@ Module not found: Can't resolve '@/components/header'
 ---
 
 ## 오늘 작업 커밋하기
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
 
 **프로젝트 폴더 하나 = 저장소 하나**예요. `next-portfolio` 폴더가 오늘부터 Day 24까지 쓰는 저장소가 됩니다.
 
@@ -622,4 +776,7 @@ git push
 > 💡 `node_modules/`와 `.next/`는 `.gitignore`에 들어 있어서 올라가지 않아요. 정상이에요.
 
 ## 다음 시간 예고
+
+> ⏱ [둘째 날 4교시] 강사 설명 3분
+
 Projects 페이지가 아직 텅 비어 있죠? 다음 시간에는 프로젝트 데이터(`projects.ts`, `Project` 타입 포함)로 목록을 그리고, **폴더 하나(`[slug]`)로 상세 페이지 여러 개**를 만드는 동적 라우트를 배워요. 사진(`next/image`), 한글 글꼴(`next/font`), 페이지마다 다른 탭 제목(메타데이터)도 함께 붙입니다.

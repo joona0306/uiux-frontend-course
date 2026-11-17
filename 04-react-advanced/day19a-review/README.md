@@ -1,8 +1,10 @@
 # React 복습 ② Router·스타일링
 
-> 📅 과정 60일차 · [109일 목차](../../README.md)
+> 📅 과정 119~120일차 · [218일 목차](../../README.md)
 
 > 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
+> ⏱ **수업 시간**(예정): 이 회차는 **이틀**이에요(하루 4교시, 교시마다 수업 50분 + 쉬는 시간 10분). 강사 설명 총 66분 · 훈련생 실습 총 334분 = 수업 400분. 어느 날 몇 교시에 하는지는 절 제목 아래 `[첫날 N교시]` 를 보세요. 늦어져도 괜찮아요 — 기본 과제까지가 목표예요
 
 > Day 17~19에서 `my-shop` 에 **페이지**(React Router)를 붙이고, **스타일**을 CSS Modules와 Tailwind로 두 번 정리했어요. 오늘은 그 세 가지를 **표 한 장**으로 다시 보고, 결과를 맞혀 보는 문제를 푼 뒤, 작은 카탈로그 앱을 **처음부터** 만들어요.
 > 내일(Day 20)은 포트폴리오 사이트를 **혼자** 처음부터 만드는 날이에요. 오늘이 그 리허설이에요. 설치부터 라우트·반응형까지 한 번에 손에 익혀 둬요.
@@ -13,12 +15,18 @@
 > 📘 처음 보는 TypeScript 표기는 [실무 TypeScript 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요.
 
 ## 오늘의 목표
+
+> ⏱ [첫날 1교시] 강사 설명 3분
+
 - [ ] 코드만 보고 "이 주소에서 어떤 화면이 나올지, 어떤 class가 붙을지" 먼저 말할 수 있다.
 - [ ] Vite 프로젝트에 React Router와 Tailwind를 **혼자** 설치하고, 목록 → 상세(`/products/:id`) → 404 구조를 만들 수 있다.
 - [ ] Tailwind 반응형 grid와 CSS Module 조건부 class를 한 프로젝트에서 함께 쓸 수 있다.
 - [ ] 값마다 `useState` / props / Context 중 어디에 둘지 고르고, 같은 장바구니를 Zustand로 만든 코드를 읽을 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
+
+> ⏱ [첫날 1교시] 강사 설명 5분
+
 대부분 **이미 배운 말**이에요. 바로 설명이 안 되는 줄에 표시하고 그 회차 README를 다시 보세요.
 
 | 용어 | 쉬운 뜻 | 처음 배운 곳 |
@@ -39,6 +47,8 @@
 ---
 
 ## 준비하기
+
+> ⏱ [첫날 1교시] 강사 설명 총 3분 · 훈련생 실습 총 5분 (합계 8분)
 
 1. 오늘 프로젝트는 **새로** 만들어요. `my-shop` 이 들어 있는 `react-basic` 폴더를 VS Code로 엽니다. (Git 저장소가 **아닌** 폴더여야 해요. `my-shop` **안**에서 만들면 안 돼요.)
 2. `node -v` 로 `v22.22.0` 이상인지 확인해요. (Day 17)
@@ -63,6 +73,8 @@ react-basic/
 
 ## 1. 한눈에 보는 Day 17~19
 
+> ⏱ [첫날 1교시] 강사 설명 12분
+
 | 하고 싶은 것 | 쓰는 모양 | 배운 곳 | ✔/✘ |
 |---|---|---|---|
 | 라우터 켜기 | `main.tsx` 에서 `<BrowserRouter><App /></BrowserRouter>` | Day 17 Step 2 | |
@@ -86,6 +98,10 @@ react-basic/
 
 ## 2. 손으로 풀어 보는 문제
 
+> ⏱ [첫날 1~2교시] 훈련생 실습 37분
+
+⏱ 바로 아래 본문 — 훈련생 실습 7분
+
 코드는 **읽기만 하세요.** 답을 공책에 적은 다음 정답을 여세요.
 
 아래 문제 1~4는 이 라우트를 기준으로 해요.
@@ -101,6 +117,9 @@ react-basic/
 ```
 
 ### 🤔 예상해 보기 — 문제 1. 어느 페이지가 나올까?
+
+⏱ 훈련생 실습 3분
+
 주소창에 차례로 치면 각각 어느 페이지 컴포넌트가 그려질까요?
 ① `/about` ② `/products/5` ③ `/products/abc` ④ `/products/5/review` ⑤ `/About`
 
@@ -111,6 +130,9 @@ react-basic/
 </details>
 
 ### 🤔 예상해 보기 — 문제 2. 문자열 '3' 과 숫자 3
+
+⏱ 훈련생 실습 3분
+
 `/products/3` 에서 아래 코드의 `product` 는?
 ```tsx
 const { id } = useParams<'id'>();
@@ -124,6 +146,9 @@ const product = products.find((item) => item.id === id);
 </details>
 
 ### 🤔 예상해 보기 — 문제 3. 메뉴 굵기
+
+⏱ 훈련생 실습 2분
+
 ```tsx
 <NavLink to="/">상품</NavLink>
 <NavLink to="/about">소개</NavLink>
@@ -139,6 +164,9 @@ const product = products.find((item) => item.id === id);
 </details>
 
 ### 🤔 예상해 보기 — 문제 4. `<a>` 와 `<Link>`
+
+⏱ 훈련생 실습 2분
+
 목록에서 하트를 3개 누른 뒤, 메뉴의 `소개` → `상품` 으로 돌아왔어요. 메뉴가 ① `<NavLink to="/about">` 일 때와 ② `<a href="/about">` 일 때 하트는 각각 어떻게 될까요?
 
 <details>
@@ -148,6 +176,9 @@ const product = products.find((item) => item.id === id);
 </details>
 
 ### 🤔 예상해 보기 — 문제 5. CSS Module 오타
+
+⏱ 훈련생 실습 2분
+
 ```tsx
 import styles from './Card.module.css';   // 안에 .productName { color: crimson; }
 <span className={styles.productNmae}>린넨 셔츠</span>
@@ -161,6 +192,9 @@ import styles from './Card.module.css';   // 안에 .productName { color: crimso
 </details>
 
 ### 🤔 예상해 보기 — 문제 6. 띄어쓰기 하나
+
+⏱ 훈련생 실습 2분
+
 ```tsx
 className={`${styles.likeBtn}${styles.liked}`}
 ```
@@ -173,6 +207,9 @@ className={`${styles.likeBtn}${styles.liked}`}
 </details>
 
 ### 🤔 예상해 보기 — 문제 7. Figma 수치 → Tailwind
+
+⏱ 훈련생 실습 3분
+
 디자이너가 준 카드 수치예요. 알맞은 class를 적어 보세요.
 안쪽 여백 16px · 아래 바깥 여백 8px · 모서리 12px · 글자 14px · 너비 220px · 굵게
 
@@ -184,6 +221,9 @@ className={`${styles.likeBtn}${styles.liked}`}
 </details>
 
 ### 🤔 예상해 보기 — 문제 8. 모바일 우선
+
+⏱ 훈련생 실습 2분
+
 ```tsx
 <li className="w-full sm:w-55 md:w-60">
 ```
@@ -197,6 +237,9 @@ className={`${styles.likeBtn}${styles.liked}`}
 </details>
 
 ### 🤔 예상해 보기 — 문제 9. 같이 붙이면 누가 이길까?
+
+⏱ 훈련생 실습 2분
+
 ```tsx
 <button className={`rounded-full bg-white ${liked ? 'bg-red-100' : ''}`}>
 ```
@@ -209,6 +252,9 @@ className={`${styles.likeBtn}${styles.liked}`}
 </details>
 
 ### 🤔 예상해 보기 — 문제 10. class 이름 만들어 붙이기
+
+⏱ 훈련생 실습 3분
+
 ```tsx
 const color = isError ? 'red' : 'green';
 <p className={`text-${color}-600`}>저장 결과</p>
@@ -225,6 +271,9 @@ const color = isError ? 'red' : 'green';
 
 
 ### 🤔 예상해 보기 — 문제 11. Context 훅의 `throw`
+
+⏱ 훈련생 실습 3분
+
 Day 17의 `useCart` 예요. `main.tsx` 에서 `<CartProvider>` 로 감싸는 걸 잊고 `Layout` 이 `useCart()` 를 부르면 어떻게 될까요? 그리고 `if (!context) { throw ... }` 세 줄이 **없다면** TS는 무엇을 알려 줄까요?
 ```ts
 export const CartContext = createContext<CartContextValue | null>(null);
@@ -246,6 +295,9 @@ Provider 밖에서는 `useContext` 가 처음값 `null` 을 줘요 → `throw` �
 </details>
 
 ### 🤔 예상해 보기 — 문제 12. 이 값은 어디에 둘까?
+
+⏱ 훈련생 실습 3분
+
 아래 값을 ㉠ 그 컴포넌트의 `useState` ㉡ 부모로 끌어올려 props ㉢ Context(또는 Zustand) 중 어디에 두면 좋을까요?
 ① 상세 페이지의 "사이즈 안내" 모달이 열렸는지 ② 회원가입 화면 안에서 1단계 → 2단계 → 3단계로 넘어가는 여러 단계 폼의 입력값 ③ 모든 페이지 머리글에 보이는 장바구니 개수 ④ 목록 페이지의 검색어 ⑤ 로그인한 사용자 이름(머리글·마이페이지·주문 페이지에서 씀)
 
@@ -264,7 +316,12 @@ Provider 밖에서는 `useContext` 가 처음값 `null` 을 줘요 → `throw` �
 
 ## 3. 작은 실습 — MY SHOP 카탈로그
 
+> ⏱ [첫날 2교시~둘째 날 2교시] 강사 설명 총 30분 · 훈련생 실습 총 191분 (합계 221분)
+
 ### 개념 이해
+
+⏱ 강사 설명 5분
+
 `my-shop` 과 같은 상품 8개로, **페이지 4개짜리 카탈로그**를 처음부터 만들어요. 오늘은 복습이 목적이라 데이터를 `fetch` 하지 않고 JSON을 **바로 import** 해요. (그래서 불러오는 중·오류 상태가 없어요)
 
 | 주소 | 페이지 | 쓰는 것 |
@@ -277,6 +334,9 @@ Provider 밖에서는 `useContext` 가 처음값 `null` 을 줘요 → `throw` �
 가격표만 **CSS Module** 로 만들어, Tailwind와 CSS Module을 한 프로젝트에서 함께 써 봐요. 5만 원 이상이면 검은 배지 모양이 돼요.
 
 ### ✍️ 따라 치기 — Step 1. 프로젝트 만들고 설치하기
+
+⏱ 훈련생 실습 17분
+
 ① `react-basic` 폴더의 터미널에서 칩니다. (질문이 나오면 **Which linter to use?** → `Oxlint`, **Install with npm and start now?** → `No`)
 
 ```bash
@@ -328,9 +388,15 @@ body {
    - `index.html` 의 `lang="en"` → `lang="ko"`, `<title>` → `MY SHOP 카탈로그`
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 `package.json` 의 `dependencies` 에 `react-router`(**8**로 시작), `tailwindcss`·`@tailwindcss/vite`(**4**로 시작)가 있으면 성공. 아직 `npm run dev` 는 켜지 않아요. (App.tsx 가 비어 있으니까요)
 
 ### ✍️ 따라 치기 — Step 2. 라우트와 레이아웃
+
+⏱ 훈련생 실습 42분
+
 ① `src/main.tsx` 에서 `import { createRoot } ...` **바로 아래에** 한 줄 추가하고, `<App />` 을 감쌉니다.
 
 ```tsx
@@ -440,11 +506,17 @@ export default App;
 ⑥ 이제 개발 서버를 켜요: `npm run dev` → `http://localhost:5173/`
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 - 흰 머리글에 `MY SHOP`, 오른쪽에 `상품` `소개`. 지금 페이지 메뉴만 굵고 진해요.
 - `소개` 를 누르면 새로고침 없이 소개 페이지로. `상품 보러 가기 →` 로 돌아와요.
 - 브라우저 폭을 640px보다 좁히면(F12 → 기기 아이콘) 메뉴가 `MY SHOP` **아래로** 내려가요.
 
 ### 💥 일부러 틀려 보기 — BrowserRouter 를 빼면
+
+⏱ 훈련생 실습 3분
+
 `main.tsx` 에서 `<BrowserRouter>` 와 `</BrowserRouter>` 두 줄을 지우고 저장해 보세요. 화면이 하얘지고 Console에:
 
 ```
@@ -453,6 +525,9 @@ Uncaught Error: useRoutes() may be used only in the context of a <Router> compon
 "`<Routes>` 는 `<Router>` 안에서만 쓸 수 있어요"라는 뜻이에요. 우리는 `useRoutes` 를 직접 쓰지 않았지만, `<Routes>` 가 속에서 그 훅을 써요. 라우터 관련 오류가 나면 **`main.tsx` 의 감싸기**부터 확인하세요. 두 줄을 다시 넣어 두세요.
 
 ### ✍️ 따라 치기 — Step 3. 상품 카드 목록 — Tailwind 반응형 grid
+
+⏱ 훈련생 실습 27분
+
 ① `src/components/ProductCard.tsx` 를 만들고 칩니다. (가격 줄은 Step 5에서 `PriceTag` 로 바꿀 거라 지금은 간단히)
 
 ```tsx
@@ -510,12 +585,21 @@ export default HomePage;
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 DevTools 기기 모드에서 너비를 ① 375 ② 700 ③ 1100 으로 바꾸면 한 줄에 카드가 몇 장씩 보일까요?
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 `전체 상품 8개` 와 카드 8장. ① 375 → **1장씩** ② 700 → **2장씩** ③ 1100 → **4장씩**. 카드에 마우스를 올리면 살짝 떠올라요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 5분
+
 | 코드 | 뜻 |
 |---|---|
 | `import { products } from '../data/products.ts';` | 타입이 붙은 상품 배열(`Product[]`)을 이름으로 가져오기 (Day 14). `products.map((product) => ...)` 의 `product` 는 TS가 알아서 `Product` 로 알아요(추론) |
@@ -525,12 +609,21 @@ DevTools 기기 모드에서 너비를 ① 375 ② 700 ③ 1100 으로 바꾸면
 | `h3` | 페이지 제목(`h2`) 아래의 카드 제목이라 한 단계 아래 태그 (Preflight 때문에 크기·굵기는 class로) |
 
 ### 💡 Day 19와 무엇이 다를까?
+
+⏱ 강사 설명 2분
+
 Day 19는 `flex flex-wrap` + 카드 너비 `sm:w-55` 로 배치했어요. 오늘은 **`grid` + 칸 수**로 정해서 카드 너비가 화면에 맞게 늘어나요. Figma로 치면 Auto Layout(Wrap)과 **Layout grid(열 개수)** 의 차이예요. 둘 다 쓸 줄 알면 시안에 맞춰 고를 수 있어요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 3분
+
 - `lg:grid-cols-4` 를 `lg:grid-cols-3` 으로 바꿔 보세요. 넓은 화면에서 한 줄에 3장. 확인했으면 4로 돌려 두세요.
 
 ### ✍️ 따라 치기 — Step 4. 상세 페이지 — useParams와 Number
+
+⏱ 훈련생 실습 22분
+
 ① `src/pages/ProductDetailPage.tsx` 를 만들고 위쪽을 칩니다.
 
 ```tsx
@@ -587,14 +680,23 @@ import ProductDetailPage from './pages/ProductDetailPage.tsx';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 - 카드를 누르면 `/products/1` … 상세 화면. 768px 이상에서는 사진 **옆**에 정보, 좁으면 사진 **아래**.
 - `/products/99` → `상품을 찾을 수 없어요` / `99번 상품은 없어요.`
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 4분
+
 - `Number(id)` 를 `id` 로 바꾸면? VS Code에 빨간 밑줄(`error TS2367` — 숫자와 `string | undefined` 비교)이 먼저 생기고, `/products/1` 을 열면 늘 `상품을 찾을 수 없어요`. (문제 2의 답이에요) 확인했으면 `Number(id)` 로 돌려 두세요.
 - `if (!product) { ... }` 를 지우면 아래 `product.image` 들에 `error TS18048: 'product' is possibly 'undefined'.` 가 생겨요. `find` 결과가 `Product | undefined` 라서예요. 되돌려 두세요.
 
 ### ✍️ 따라 치기 — Step 5. CSS Module 가격표 — 조건부 class
+
+⏱ 훈련생 실습 19분
+
 ① `src/components/PriceTag.module.css` 를 만들고 칩니다.
 
 ```css
@@ -639,12 +741,21 @@ export default PriceTag;
 ④ `ProductDetailPage.tsx` 도 똑같이: `import { formatPrice } ...` 줄을 `import PriceTag from '../components/PriceTag.tsx';` 로 바꾸고, `<p className="font-bold">...</p>` 를 `<PriceTag price={product.price} />` 로.
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 카드 8장 중 **검은 배지** 가격표는 몇 장일까요? 어느 상품일까요?
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 **3장**: 와이드 데님 `59,000원`, 캔버스 스니커즈 `59,000원`, 레더 로퍼 `89,000원`. 상세 페이지에서도 똑같이 보여요. F12 → Elements로 보면 그 `<p>` 에만 `_price_..._premium_...` 처럼 class가 **두 개** 붙어 있어요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 4분
+
 | 코드 | 뜻 |
 |---|---|
 | `price >= 50000 ? A : B` | 5만 원 **이상**이면 A (Day 02 비교 + 삼항) |
@@ -653,9 +764,15 @@ export default PriceTag;
 | `PriceTag` 를 카드와 상세에서 함께 | 두 곳 이상에서 쓰는 모양 = 컴포넌트 |
 
 ### 💡 Tailwind 프로젝트에 왜 CSS Module 을?
+
+⏱ 강사 설명 3분
+
 실무에서는 한 프로젝트에 둘이 섞여 있는 경우가 흔해요. 배지처럼 **이름을 붙여 두고 싶은 모양**은 CSS Module로, 배치·여백처럼 **그 자리에서 정하는 것**은 Tailwind로 쓰는 식이에요. Day 19의 `AboutPage.module.css` 도 Tailwind와 함께 동작했죠. 단, 한 요소의 **같은 속성**을 둘이 동시에 정하지는 마세요(문제 9와 같은 이유).
 
 ### ✍️ 따라 치기 — Step 6. 404 페이지
+
+⏱ 훈련생 실습 15분
+
 ① `src/pages/NotFoundPage.tsx` 를 만들고 칩니다.
 
 ```tsx
@@ -690,10 +807,16 @@ import NotFoundPage from './pages/NotFoundPage.tsx';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 `/hello`, `/products/3/abc` → 머리글 아래 큰 회색 `404` 와 `홈으로 가기`. `/products/abc` 는 404가 아니라 `상품을 찾을 수 없어요` (문제 1의 ③④를 직접 확인했어요!)
 
 
 ### ✍️ 따라 치기 — Step 7. Zustand로 같은 장바구니 만들어 보기
+
+⏱ 훈련생 실습 18분
+
 Day 17에서는 헤더의 `장바구니 N` 을 **Context**(`CartContext.ts` + `CartProvider.tsx` + `useCart`)로 만들었어요. 실무에서는 같은 일을 **Zustand**(주스탄트, 독일어로 "상태")라는 작은 라이브러리로 하는 코드도 아주 많이 봐요. 오늘은 **알아보는 수준**으로 같은 장바구니를 한 번 만들어 비교해요.
 
 ① 개발 서버는 그대로 두고 새 터미널에서 설치합니다.
@@ -758,9 +881,15 @@ import { useCartStore } from '../store/cartStore.ts';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 상세 페이지에서 `장바구니 담기` 를 누를 때마다 머리글의 `장바구니 0` → `1` → `2`. 다른 페이지로 가도 숫자가 남아 있어요. `main.tsx` 는 **고치지 않았어요** — Provider로 감쌀 필요가 없거든요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 8분
+
 | 코드 | 뜻 |
 |---|---|
 | `create<CartState>()(...)` | 저장소(store)를 만들고, 그걸 꺼내 쓰는 **훅**(`useCartStore`)을 돌려줘요. `<CartState>` 는 저장소 모양(제네릭). 괄호가 **두 번**인 모양은 설치된 zustand 5.1.0 안내서(`node_modules/zustand/readme.md`의 TypeScript Usage)가 TS에서 쓰라고 한 모양이에요 |
@@ -778,6 +907,9 @@ import { useCartStore } from '../store/cartStore.ts';
 > 💡 둘 다 "여러 페이지의 서로 먼 컴포넌트가 같은 값을 쓸 때" 써요. 팀 프로젝트 스타터는 **Context** 로 되어 있어요. Zustand는 실무 코드에서 만나면 "아, 장바구니 같은 걸 모아 둔 저장소구나" 하고 읽을 수 있으면 충분해요.
 
 ### 💥 일부러 틀려 보기 — 저장소에 없는 이름
+
+⏱ 훈련생 실습 3분
+
 `Layout.tsx` 의 `state.cartIds.length` 를 `state.cartId.length` 로 바꾸고 `npx tsc -b` 를 쳐 보세요.
 
 ```
@@ -786,6 +918,9 @@ src/components/Layout.tsx:15:51 - error TS2551: Property 'cartId' does not exist
 `create<CartState>()` 로 모양을 알려 줬기 때문에, TS가 "`CartState` 에 `cartId` 는 없어요. `cartIds` 아닌가요?"라고 고칠 이름까지 알려 줘요. (줄·칸 숫자는 달라요) 되돌려 두세요.
 
 ### 🔍 마무리 검사
+
+⏱ 강사 설명 3분
+
 새 터미널에서 `npm run build` 와 `npm run lint` 를 쳐서 오류 없이 끝나는지 확인하세요. (`npm run build` 는 타입 검사 `tsc -b` 를 먼저 해요)
 
 🎉 **완성!** 설치 → 라우트 → 반응형 → 동적 경로 → CSS Module → 404 → 전역 상태(Zustand)를 한 번에 해냈어요. 내일 포트폴리오도 이 순서 그대로예요.
@@ -794,7 +929,12 @@ src/components/Layout.tsx:15:51 - error TS2551: Property 'cartId' does not exist
 
 ## 실습 과제
 
+> ⏱ [둘째 날 2~4교시] 훈련생 실습 87분
+
 ### 기본 과제 — 찜 목록 페이지 `/likes`
+
+⏱ 훈련생 실습 55분
+
 > 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
 
 카드마다 하트를 달고, 찜한 상품만 모아 보는 `/likes` 페이지를 만들어요. 머리글 메뉴에는 `찜 2` 처럼 개수가 보여요.
@@ -818,6 +958,9 @@ src/components/Layout.tsx:15:51 - error TS2551: Property 'cartId' does not exist
 **확인 방법**: 처음 메뉴 `찜 0`. 린넨 셔츠·와이드 데님 하트 → 하트 배경이 연분홍, 메뉴 `찜 2`. `찜 2` 를 누르면 `/likes` 에 `찜한 상품 2개` 와 카드 2장(메뉴 `찜 2` 가 굵게). 거기서 하트를 누르면 카드가 빠지고, 다 빠지면 `아직 찜한 상품이 없어요.`
 
 ### 도전 과제 — 상세 페이지 다듬기
+
+⏱ 훈련생 실습 32분
+
 > 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
 
 `exercises/challenge.md` 를 읽고 직접 설계해 보세요. (힌트만 있어요!)
@@ -829,6 +972,8 @@ src/components/Layout.tsx:15:51 - error TS2551: Property 'cartId' does not exist
 ---
 
 ## AI 코드 다루기
+
+> ⏱ [둘째 날 4교시] 강사 설명 총 2분 · 훈련생 실습 총 4분 (합계 6분)
 
 > 🤖 **AI 사용**: 이 과제는 🔴 **AI 없이** 해요. 오늘은 AI 를 *쓰는* 게 아니라, AI 가 만든 코드를 **판단하는** 연습이에요.
 
@@ -853,6 +998,8 @@ AI 에게 "상품 상세 페이지를 만들어 줘. 가격을 보여 주고, �
 
 ## 자주 나는 오류
 
+> ⏱ [둘째 날 4교시] 강사 설명 8분
+
 | 증상 (실제 메시지) | 원인 | 해결 |
 |---|---|---|
 | 화면이 하얗고 Console: `Uncaught Error: useRoutes() may be used only in the context of a <Router> component.` | `main.tsx` 에서 `<BrowserRouter>` 로 안 감쌈 | Step 2 ① |
@@ -871,6 +1018,9 @@ AI 에게 "상품 상세 페이지를 만들어 줘. 가격을 보여 주고, �
 | 카드 사진이 안 나옴 (`alt` 글자만) | `public/images/` 에 사진이 없거나 이름이 다름 | Step 1 ⑤ |
 
 ## 오늘의 체크리스트 (자기 점검표)
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
+
 - [ ] `npm create vite` → `npm i react-router` → Tailwind 설치·연결을 **보지 않고** 할 수 있다
 - [ ] 주소를 보고 어느 Route가 맞는지 말할 수 있다 (`:id`, `*`)
 - [ ] `useParams()` 값이 `string | undefined` 라 `Number()` 와 `if (!product)` 좁히기가 필요한 이유를 말할 수 있다
@@ -885,6 +1035,9 @@ AI 에게 "상품 상세 페이지를 만들어 줘. 가격을 보여 주고, �
 ---
 
 ## 오늘 작업 커밋하기
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
+
 `review-shop` 은 새 프로젝트라 **새 저장소**로 시작해요. (`node_modules` 는 `.gitignore` 덕분에 올라가지 않아요)
 
 1. VS Code 터미널에서 `review-shop` 폴더가 열린 상태로 칩니다. (개발 서버가 켜져 있으면 새 터미널에서)
@@ -908,4 +1061,7 @@ git push -u origin main
 - 과제 폴더(`review-shop-exercise`)는 강사가 제출 방법을 안내하면 그대로 따르세요.
 
 ## 다음 시간 예고
+
+> ⏱ [둘째 날 4교시] 강사 설명 3분
+
 다음 시간(Day 20)은 **나의 포트폴리오 사이트**를 처음부터 혼자 만들어요. Home / About / Projects / 프로젝트 상세(`/projects/:slug`) — 오늘 만든 카탈로그와 **구조가 똑같아요.** 상품이 프로젝트로, `:id` 가 `:slug` 로 바뀔 뿐이에요. 오늘 Step 1~6 순서를 메모해 두세요.

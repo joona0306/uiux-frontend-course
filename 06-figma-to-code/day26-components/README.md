@@ -1,8 +1,10 @@
 # Day 26. Figma → 코드 ② 컴포넌트·Variants → React props, 반응형 화면
 
-> 📅 과정 70일차 · [109일 목차](../../README.md)
+> 📅 과정 139~140일차 · [218일 목차](../../README.md)
 
 > 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
+> ⏱ **수업 시간**(예정): 이 회차는 **이틀**이에요(하루 4교시, 교시마다 수업 50분 + 쉬는 시간 10분). 강사 설명 총 99분 · 훈련생 실습 총 301분 = 수업 400분. 어느 날 몇 교시에 하는지는 절 제목 아래 `[첫날 N교시]` 를 보세요. 늦어져도 괜찮아요 — 기본 과제까지가 목표예요
 
 > Figma의 **컴포넌트 세트**(Variants)와 React의 **컴포넌트 + props** 는 쌍둥이예요.
 > 오늘은 F04에서 만든 `Button` 세트와 `ProductCard` 를 `my-shop-design` 파일에서 다시 열어 **같은 속성 이름**을 React props로 옮기고, F06의 `list-mobile`·`list-desktop` 두 프레임을 반응형 코드 하나로 만듭니다.
@@ -15,12 +17,18 @@
 > 🤖 오늘 만드는 `Button` 은 Figma Make·AI가 만들어 주는 React 컴포넌트와 같은 모양의 TypeScript예요. 오늘 끝에는 그 모양을 읽을 수 있어요.
 
 ## 오늘의 목표
+
+> ⏱ [첫날 1교시] 강사 설명 3분
+
 - [ ] Figma 컴포넌트의 Variant·Text 속성을 React props(`variant`, `size`, `disabled`, `children`)로 옮길 수 있다.
 - [ ] props 값에 따라 Tailwind 클래스를 고르는 객체(`variantClasses`)를 만들 수 있다.
 - [ ] Figma Variant 값 목록을 유니언 타입(`'primary' | 'secondary'`)으로, `<button>` 이 원래 받는 속성을 `interface ButtonProps extends ComponentProps<'button'>` 으로 옮길 수 있다.
 - [ ] F06의 `list-mobile`·`list-desktop` 프레임 차이를 `sm:`, `md:`, `lg:` 반응형 클래스로 옮길 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
+
+> ⏱ [첫날 1교시] 강사 설명 5분
+
 | 용어 | 쉬운 뜻 |
 |---|---|
 | Main component (메인 컴포넌트) | Figma에서 원본이 되는 컴포넌트. 고치면 모든 인스턴스가 바뀐다 |
@@ -46,7 +54,12 @@
 
 ## 준비하기
 
+> ⏱ [첫날 1교시] 강사 설명 총 16분 · 훈련생 실습 총 9분 (합계 25분)
+
 ### A. 오늘의 대응표 — 이것만 기억해도 반은 끝
+
+⏱ 강사 설명 8분
+
 | Figma | React |
 |---|---|
 | Main component `Button` | `function Button() { … }` (컴포넌트 정의) |
@@ -62,9 +75,15 @@
 | 메인 컴포넌트를 고치면 인스턴스 전부 바뀜 | `Button.tsx` 를 고치면 모든 `<Button>` 이 바뀜 |
 
 ### B. 플랜 확인
+
+⏱ 강사 설명 3분
+
 F04에서 만든 **컴포넌트, Variants, Component properties** 는 Figma 공식 도움말 기준 **모든 플랜(무료 Starter 포함)** 에서 됩니다. (라이브러리로 **게시**하는 것은 무료 Starter에서는 안 되고 Professional 등급부터 돼요. 우리 Education 플랜은 Professional 등급이지만, 오늘은 한 파일 안에서만 쓰니 게시는 하지 않아요.) 값은 Day 25처럼 **Dev Mode**(`Shift + D`)의 Inspect 패널에서 읽어요. Dev Mode가 안 되면 Day 25의 "방법 ② 오른쪽 사이드바에서 읽기"를 씁니다.
 
 ### C. Figma 준비 — `my-shop-design` 다시 열기
+
+⏱ 강사 설명 1분 · 훈련생 실습 2분
+
 1. Day 25처럼 `my-shop-design` 파일(Education 팀)을 엽니다. 새 파일이나 새 페이지는 만들지 않아요.
 2. 오늘 쓰는 페이지는 두 개예요.
 
@@ -76,6 +95,9 @@ F04에서 만든 **컴포넌트, Variants, Component properties** 는 Figma 공�
 > 💡 F 단원을 빠져서 컴포넌트나 프레임이 없다면, 2절·4절·6절의 **확인하기 표**가 완성 기준이에요. F04 🎨 Figma 2~9, F06 🎨 Figma 1~4 방법으로 먼저 채우거나, 시간이 모자라면 표만 보고 코드를 쳐도 돼요.
 
 ### D. 코드 프로젝트 만들기
+
+⏱ 강사 설명 4분 · 훈련생 실습 7분
+
 Day 25와 같은 순서예요. 수업 폴더에서 칩니다.
 
 > ⚠️ 이 폴더가 **이미 Git 저장소 안**(예: Day 09에 `git init` 한 `js-practice` 안)이면 안 돼요. 오늘 만들 프로젝트가 자기만의 저장소를 갖도록, 바탕화면이나 `react-basic`처럼 Git 저장소가 아닌 폴더에서 시작하세요.
@@ -114,7 +136,12 @@ figma-day26/
 
 ## 1. 토큰 가져오기
 
+> ⏱ [첫날 1~2교시] 강사 설명 총 3분 · 훈련생 실습 총 15분 (합계 18분)
+
 ### ✍️ 따라 치기 — Step 1. 토큰과 Tailwind 준비하기
+
+⏱ 훈련생 실습 13분
+
 1. Day 25 프로젝트의 `src/tokens.css` 를 이 프로젝트의 `src/` 에 **복사**합니다. (Step 7까지 마쳐서 첫 줄이 `@theme static {` 인 파일이어야 해요. 디자인 토큰은 프로젝트가 바뀌어도 그대로 가져다 쓰는 게 목적이에요.) Day 25 파일이 없거나 끝까지 못 했다면 강의 자료의 `06-figma-to-code/day26-components/examples/src/tokens.css` 를 복사하세요.
 2. `src/index.css` 의 내용을 **전부 지우고** 아래를 칩니다.
 
@@ -146,9 +173,15 @@ export default App;
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 연회색 배경에 파란 굵은 글씨 `토큰 연결 완료` 가 보이면 성공! (`text-primary` 가 파랗게 나오면 토큰이 연결된 거예요.)
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 3분
+
 | 클래스 | 뜻 |
 |---|---|
 | `mx-auto max-w-6xl` | 가운데 정렬 + 최대 너비 72rem(1152px). 넓은 화면에서 내용이 너무 퍼지지 않게 |
@@ -158,7 +191,12 @@ export default App;
 
 ## 2. Figma에서 Button 컴포넌트 세트 확인하기
 
+> ⏱ [첫날 2교시] 강사 설명 총 7분 · 훈련생 실습 총 10분 (합계 17분)
+
 ### 개념 이해
+
+⏱ 강사 설명 7분
+
 Figma에서 버튼을 화면마다 따로 그리면, 색 하나 바꿀 때 전부 찾아다녀야 하죠. 그래서 F04에서 **컴포넌트**로 만들고 **Variants** 로 모양을 묶었어요. 버튼은 속성 3개, 모두 2가지씩이라 **2 × 2 × 2 = 8가지** 모양이 있어요.
 
 | variant | size | disabled |
@@ -175,6 +213,9 @@ Figma에서 버튼을 화면마다 따로 그리면, 색 하나 바꿀 때 전�
 | 공통 | Horizontal Auto layout, Hug contents, Gap `space/xs`, 모서리 `radius/md` |
 
 ### 🎨 Figma 1. Button 세트 확인하기
+
+⏱ 훈련생 실습 5분
+
 `Components` 페이지에서 `Button` 컴포넌트 세트(보라색 점선 상자)를 선택하고 하나씩 확인합니다.
 - [ ] 변형이 **8개**이고, 이름이 `Button/variant/size/disabled` 순서다. 왼쪽 위(기본값)가 `primary / md / false` 다
 - [ ] 오른쪽 사이드바 **Properties** 에 속성 **6개**: `variant`·`size`·`disabled`(Variant), `label`(Text, 기본 `버튼`), `showIcon`(Boolean, 기본 false), `icon`(Instance swap, 기본 `icon/plus`)
@@ -186,16 +227,27 @@ Figma에서 버튼을 화면마다 따로 그리면, 색 하나 바꿀 때 전�
 > 💡 왜 안 보이는 Stroke가 있을까요? Figma auto layout은 기본 설정에서 **안쪽(Inside) Stroke 두께도 크기에 넣어 계산해요**(Figma 공식 도움말 "Strokes in layout"). 그래서 primary에도 투명한 Stroke를 줘서 secondary와 크기를 맞췄어요. 코드의 `border-transparent` 와 똑같은 생각이에요(Step 3).
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 왼쪽 **Assets** 탭에서 `Button` 을 캔버스 빈 곳으로 끌어다 놓으세요(이게 **인스턴스**). 인스턴스를 선택하면 오른쪽 사이드바에 손잡이 6개가 나오고, 드롭다운과 글자 칸으로 모양과 글자를 바꿀 수 있으면 성공! 오늘 React로 옮길 것은 이 중 `variant`·`size`·`disabled`·`label` 4개예요(`showIcon`·`icon` 은 도전 과제). 확인했으면 인스턴스는 지우세요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 3분
+
 메인 컴포넌트 중 `primary / md / false` 의 모서리를 `radius/lg` 로 바꿔 보세요. `Screens` 페이지의 화면과 `Components` 페이지의 인스턴스 중 같은 모양인 버튼이 **함께** 바뀌어요. 확인했으면 `radius/md` 로 되돌려 두세요.
 
 ---
 
 ## 3. Button을 React 컴포넌트로
 
+> ⏱ [첫날 2~4교시] 강사 설명 총 24분 · 훈련생 실습 총 80분 (합계 104분)
+
 ### ✍️ 따라 치기 — Step 2. Button 뼈대 — Text 속성은 children으로
+
+⏱ 훈련생 실습 21분
+
 `src/components/Button.tsx` 를 새로 만들어 칩니다. 지금은 primary · md 한 모양만 있어요.
 
 ```tsx
@@ -241,9 +293,15 @@ export default App;
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 파란 버튼 `기본 버튼` 이 보이면 성공! Figma에서 인스턴스의 `label` 칸에 글자를 쓴 것처럼, 태그 사이에 쓴 글자가 버튼 글자가 됐어요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 5분
+
 | 코드 | Figma에서는 |
 |---|---|
 | `function Button(…)` | 메인 컴포넌트 |
@@ -254,6 +312,9 @@ export default App;
 | `border border-transparent` | 투명한 1px 테두리. 이유는 Step 3에서 |
 
 ### ✍️ 따라 치기 — Step 3. variant prop — Variant 속성 옮기기
+
+⏱ 훈련생 실습 15분
+
 `Button.tsx` **맨 위**(`function Button` 위)에 객체를 추가합니다. Figma의 값 이름(`primary`, `secondary`)을 **그대로 키 이름**으로 써요.
 
 ```tsx
@@ -298,9 +359,15 @@ function Button({ variant = 'primary', children }: ButtonProps) {  // ← varian
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 파란 `기본 버튼` 옆에 흰 바탕·파란 테두리의 `보조 버튼` 이 보이면 성공! 두 버튼의 **높이가 같은지**도 보세요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 6분
+
 | 코드 | 뜻 |
 |---|---|
 | `type ButtonVariant = 'primary' \| 'secondary'` | Figma Variant 값 목록을 **유니언 타입**으로. `\|` 는 "또는" — 이 두 글자 말고는 못 넣어요 |
@@ -312,9 +379,15 @@ function Button({ variant = 'primary', children }: ButtonProps) {  // ← varian
 | `border` + `border-transparent` | 모든 버튼이 1px 테두리를 갖고 primary만 투명하게. CSS `border` 는 버튼 크기를 키워요(Figma auto layout의 안쪽 Stroke도 기본 설정에서 똑같이 크기에 들어가요). 그래서 primary도 투명한 1px 테두리를 줘야 두 버튼 높이가 같아요 — Figma에서 primary에 불투명도 0% Stroke를 준 것과 같은 짝이에요 |
 
 ### 💡 왜 객체로 클래스를 고를까?
+
+⏱ 강사 설명 2분
+
 `` `bg-${variant}` `` 처럼 글자를 **이어 붙여 클래스 이름을 만들면 안 돼요.** Tailwind 공식 문서에 따르면 Tailwind는 파일을 **글자 그대로** 읽어서 클래스를 찾기 때문에, 이어 붙여서 만든 이름은 못 찾고 CSS도 안 만들어요. 그래서 **클래스 이름을 통째로 적어 둔 객체**에서 골라 쓰는 거예요. 이 방식은 Figma의 Variant 표와 모양도 비슷해서 읽기 쉬워요.
 
 ### 💥 일부러 틀려 보기 — 타입 오류
+
+⏱ 훈련생 실습 3분
+
 `App.tsx` 에 `<Button variant="tertiary">세 번째</Button>` 을 추가해 보세요. `variant` 아래에 **빨간 물결 밑줄**이 생겨요. 마우스를 올리거나, 새 터미널에서 `npx tsc -b` 를 치면 이렇게 나와요.
 
 ```
@@ -323,6 +396,9 @@ src/App.tsx:39:19 - error TS2322: Type '"tertiary"' is not assignable to type 'B
 (`파일:줄:칸 - error TS번호: 설명` 모양이에요. 줄·칸 숫자는 내 파일에 따라 달라요.) "`'tertiary'` 는 `ButtonVariant`(또는 안 넘김) 자리에 넣을 수 없어요"라는 뜻이에요. Figma에 없는 Variant 값을 고르려 하면 드롭다운에 없어서 못 고르는 것과 같아요. 이 오류는 **Figma 값 이름과 코드 값 이름이 어긋나는 것**을 코드를 실행하기도 전에 잡아 줘요.
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 `npm run dev` 화면에는 이 버튼이 어떻게 보일까요? 먼저 적어 본 다음 저장하고 확인하세요.
 <details>
 <summary>정답 보기</summary>
@@ -331,9 +407,15 @@ src/App.tsx:39:19 - error TS2322: Type '"tertiary"' is not assignable to type 'B
 </details>
 
 ### 🤔 방금 친 줄이 무슨 일을 하는지 한 문장으로
+
+⏱ 훈련생 실습 2분
+
 `type ButtonVariant = 'primary' | 'secondary';` 한 줄이 하는 일을 한 문장으로 말해 보세요. (예: "Figma Variant 값 목록처럼, variant 에 넣을 수 있는 값을 두 글자로 제한해요.")
 
 ### ✍️ 따라 치기 — Step 4. size prop 더하기
+
+⏱ 훈련생 실습 11분
+
 `Button.tsx` 의 `variantClasses` 객체 **바로 아래**에 추가합니다.
 
 ```tsx
@@ -370,18 +452,30 @@ function Button({ variant = 'primary', size = 'md', children }: ButtonProps) {  
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 버튼 4개가 보이고, 뒤의 두 개가 작으면 성공! Figma 인스턴스에서 `variant` 와 `size` 를 **따로따로** 고를 수 있던 것처럼, props도 따로따로 넘겨요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 3분
+
 | 코드 | 뜻 |
 |---|---|
 | `type ButtonSize = 'sm' \| 'md'` | Figma `size` 속성의 값 목록. Variant 속성이 하나 늘 때마다 유니언 하나, `Record` 하나가 늘어요 |
 | `size?: ButtonSize` | `variant` 와 따로따로 고를 수 있어요 — 인스턴스에서 드롭다운이 따로 있는 것과 같아요 |
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 3분
+
 `App.tsx` 의 `<Button size="sm">작은 버튼</Button>` 에서 `size="sm"` 을 지워 보세요. 어떤 크기가 될까요? → 기본값 `md` 가 돼서 `기본 버튼` 과 같은 크기. 확인했으면 되돌려 두세요.
 
 ### ✍️ 따라 치기 — Step 5. disabled prop — 상태 속성 옮기기
+
+⏱ 훈련생 실습 13분
+
 Figma `disabled` 는 HTML `<button>` 이 **원래 가진 속성**이에요. 그래서 새로 만들지 않고 `<button>` 의 속성을 **이어받아요.** `Button.tsx` 맨 위 `import` 를 고치고, `ButtonProps` 를 `type` 에서 `interface` 로 바꿉니다.
 
 ```tsx
@@ -420,9 +514,15 @@ function Button({ variant = 'primary', size = 'md', className = '', children, ..
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 마지막 버튼이 흐리게(40%) 보이고, 마우스를 올리면 커서가 🚫 모양이 되면 성공! 그리고 `<Button disabled=` 까지 치면 VS Code가 `disabled`·`onClick`·`type` 같은 `<button>` 의 속성을 자동 완성으로 보여 줘요. `interface` 에 한 줄도 안 썼는데도요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 6분
+
 | 코드 | 뜻 |
 |---|---|
 | `interface ButtonProps { … }` | 객체 모양을 적는 `type` 의 친척. 실무 코드에서 props 에 많이 써서 읽을 줄 알아야 해요 (Figma Make·AI가 만든 컴포넌트도 대부분 이 모양이에요) |
@@ -433,16 +533,27 @@ function Button({ variant = 'primary', size = 'md', className = '', children, ..
 | `disabled:opacity-40` | `disabled` 상태일 때만 Opacity 40% — Figma에서 만든 값 그대로 |
 
 ### 🤔 방금 친 줄이 무슨 일을 하는지 한 문장으로
+
+⏱ 훈련생 실습 2분
+
 `interface ButtonProps extends ComponentProps<'button'>` 한 줄을 한 문장으로 말해 보세요. (예: "진짜 button 이 받는 속성은 다 받고, 거기에 variant 와 size 를 더했어요.")
 
 ### 💡 Figma 컴포넌트와 다른 점
+
+⏱ 강사 설명 2분
+
 Figma의 `disabled=true` 는 **모양만** 바꾼 거예요. 코드에서는 모양(`disabled:opacity-40`)과 **동작**(`{...rest}` 로 진짜 버튼에 넘겨진 `disabled`)을 둘 다 챙겨야 해요. 디자인 인수인계 때 "이 상태에서는 무엇이 안 되나요?"를 같이 적어 두면 좋아요.
 
 ---
 
 ## 4. ProductCard 컴포넌트에 Button 인스턴스 넣기
 
+> ⏱ [첫날 4교시~둘째 날 1교시] 강사 설명 총 6분 · 훈련생 실습 총 40분 (합계 46분)
+
 ### 🎨 Figma 2. ProductCard 확인하기
+
+⏱ 훈련생 실습 6분
+
 `Components` 페이지에서 메인 `ProductCard` 를 선택하고 오른쪽 사이드바(속성은 **Properties** 영역)에서 확인합니다. 값은 `Shift + D` 로 Dev Mode를 켜서 Inspect 패널로 읽어도 돼요.
 - [ ] `footer` 안 버튼이 `Button` **인스턴스**(◇)이고, 속성이 `variant` primary · `size` **sm** · `label` `담기` 다 (F04 🎨 Figma 8)
 - [ ] Text 속성 4개가 있다: `category`(상의) · `name`(린넨 셔츠) · `description`(가볍고 시원한 여름용 셔츠예요.) · `price`(39,000원) (F04 🎨 Figma 9)
@@ -464,6 +575,9 @@ Figma의 `disabled=true` 는 **모양만** 바꾼 거예요. 코드에서는 모
 > 💡 F06에서 메인 `ProductCard` 안 버튼에 **min height 44**(모바일 터치 크기)를 걸었다면 Dev Mode에 `min-height: 44px` 가 보여요. 이건 Variant가 아니라 그 자리 **인스턴스의 크기 설정**이라, 코드로는 실습 과제의 `fullWidth` 처럼 크기용 prop으로 옮겨요. 오늘 따라 치기에서는 F05까지의 모양(버튼 높이 26)으로 옮깁니다.
 
 ### ✍️ 따라 치기 — Step 6. ProductCard 컴포넌트 — 인스턴스 넣기
+
+⏱ 훈련생 실습 24분
+
 `src/components/ProductCard.tsx` 를 새로 만들어 칩니다. Figma 컴포넌트 이름과 **같은 이름**이에요. 먼저 바깥 틀과 사진·글자예요(Day 25 `TailwindCard` 와 거의 같아요).
 
 > ⚠️ 이 Step은 **두 조각을 다 친 뒤에** 저장하세요. 첫 조각만 치고 저장하면 태그가 닫히지 않아 브라우저에 빨간 오류 화면이 나와요. 두 번째 조각까지 치고 저장하면 사라지니 걱정하지 마세요(정상이에요).
@@ -526,9 +640,15 @@ import ProductCard from './components/ProductCard.tsx';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 버튼 견본 아래에 설명 줄까지 있는 카드 한 장이 **화면 너비만큼 넓게** 보이면 성공! Figma 메인 `ProductCard` 와 같은 구성이에요. (Day 25 카드의 `w-80` 을 뺐기 때문에 넓어요. 이유는 6절에서.)
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 6분
+
 | 코드 | 뜻 |
 |---|---|
 | `import Button from './Button.tsx';` | 같은 `components` 폴더 안이라 `./` |
@@ -540,6 +660,9 @@ import ProductCard from './components/ProductCard.tsx';
 | `price.toLocaleString('ko-KR')` | `39000` → `'39,000'` 처럼 세 자리마다 쉼표를 넣은 글자로 |
 
 ### 💥 일부러 틀려 보기 — 타입 오류
+
+⏱ 훈련생 실습 3분
+
 `App.tsx` 의 `<ProductCard … />` 에서 `price="39000"` 처럼 **따옴표로** 가격을 넘겨 보세요(또는 `price` 줄을 지워 보세요). `price` 아래에 빨간 밑줄이 생겨요.
 
 ```
@@ -548,16 +671,27 @@ src/App.tsx:50:15 - error TS2322: Type 'string' is not assignable to type 'numbe
 `price` 는 계산에 쓸 숫자(`number`)인데 글자(`string`)를 넘겼다는 뜻이에요. 줄을 지웠을 때는 `error TS2741: Property 'price' is missing in type … but required in type 'ProductCardProps'.` ("`price` 가 빠졌는데 꼭 필요해요")가 나와요. 글자를 넘기면 화면에는 쉼표 없는 `39000원` 처럼 조용히 틀어져 보일 수 있어요. 확인했으면 되돌려 두세요.
 
 ### 🤔 방금 친 줄이 무슨 일을 하는지 한 문장으로
+
+⏱ 훈련생 실습 2분
+
 `description?: string;` 에서 `?` 가 하는 일을 한 문장으로 말해 보세요. (예: "description 은 안 넘겨도 된다는 표시예요. 안 넘기면 undefined 가 돼요.")
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 3분
+
 `Button.tsx` 의 `sizeClasses` 에서 `sm` 값의 `text-caption` 을 `text-label` 로 고쳐 보세요. 견본의 작은 버튼 **과** 카드 안의 `담기` 가 함께 커져요. 메인 컴포넌트를 고치면 인스턴스가 다 바뀌는 것과 같아요. 확인했으면 되돌려 두세요.
 
 ---
 
 ## 5. 데이터로 카드 여러 장
 
+> ⏱ [둘째 날 1교시] 강사 설명 총 4분 · 훈련생 실습 총 11분 (합계 15분)
+
 ### ✍️ 따라 치기 — Step 7. 데이터로 카드 여러 장 그리기
+
+⏱ 훈련생 실습 9분
+
 `App.tsx` 맨 위 `import` 줄들 **맨 위**에 추가합니다.
 
 ```tsx
@@ -579,9 +713,15 @@ import products from './data/products.json';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 카드 8장이 한 줄에 하나씩 쌓이면 성공! 이번엔 **설명 줄이 없어요.** `products.json` 에는 `description` 이 없어서 `{description && …}` 이 아무것도 안 그렸기 때문이에요. Figma에서 글자를 비워 둔 것과 달리, 코드에서는 아예 그리지 않아요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 4분
+
 | 코드 | 뜻 |
 |---|---|
 | `import products from './data/products.json';` | Vite에서는 JSON 파일을 `import` 하면 바로 배열로 들어와요. TypeScript가 JSON 안을 읽어서 `products[0].price` 가 숫자라는 것도 알아요(그래서 `ProductCard` 의 `price: number` 에 넘길 수 있어요). (Day 16처럼 `fetch` 해도 되지만, 프로젝트 안의 파일이면 이게 더 간단해요) |
@@ -592,7 +732,12 @@ import products from './data/products.json';
 
 ## 6. 반응형 — 프레임 두 개를 코드 하나로
 
+> ⏱ [둘째 날 1~2교시] 강사 설명 총 12분 · 훈련생 실습 총 25분 (합계 37분)
+
 ### 개념 이해
+
+⏱ 강사 설명 8분
+
 Figma에서는 **화면 크기마다 프레임을 따로** 그려요(F06의 `list-mobile` · `list-tablet` · `list-desktop`). 코드에서는 **파일 하나**에 "이 너비 이상이면 이렇게"를 적어요.
 
 | Figma (F06 `Screens` 페이지) | 코드 (Tailwind) |
@@ -615,6 +760,9 @@ Figma에서는 **화면 크기마다 프레임을 따로** 그려요(F06의 `lis
 카드는 열 수만큼 왼쪽→오른쪽으로 채우고, 넘치면 다음 줄로 내려가요(Figma Grid 흐름과 같은 순서).
 
 ### ✍️ 잠깐 쳐 보기 (Step 아님) — Grid 열 수 바꾸기
+
+⏱ 훈련생 실습 4분
+
 `App.tsx` 카드 목록 `<section>` 의 `className` 에서 `grid-cols-1` 을 `grid-cols-2` 로 고치고 저장하세요.
 
 ```tsx
@@ -624,6 +772,9 @@ Figma에서는 **화면 크기마다 프레임을 따로** 그려요(F06의 `lis
 카드가 2열로 나란히 서요. 창을 아주 좁혀도 **계속 2열**이에요(접두사가 없으니 모든 너비에 적용). 확인했으면 `grid-cols-1` 로 되돌리세요. 아래 Step 8에서 너비마다 다르게 바꿉니다.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 3분
+
 같은 자리를 `grid-cols-4` 로 고쳐 보세요. 카드가 열 4개에 나눠 들어가고, 8장이라 딱 두 줄이 돼요. 확인했으면 `grid-cols-1` 로 되돌리세요.
 
 Tailwind 기본 브레이크포인트 (공식 문서):
@@ -638,6 +789,9 @@ Tailwind 기본 브레이크포인트 (공식 문서):
 > 💡 `sm:` 을 "작은 화면용"으로 읽으면 헷갈려요. **"sm 너비(640px) 이상부터"** 라고 읽으세요.
 
 ### 🎨 Figma 3. `list-mobile`·`list-desktop` 읽기
+
+⏱ 훈련생 실습 5분
+
 F06에서 만든 화면을 Dev Mode로 읽어서, 코드에 옮길 값을 표로 모아요.
 1. `Screens` 페이지로 가서 `Shift + D` 로 Dev Mode를 켭니다.
 2. `list-mobile` 의 `product-list` 를 클릭해 열 수와 간격을 읽고, 프레임 `list-mobile` 자체를 클릭해 Padding을 읽습니다. `header` 를 클릭해 방향을 읽습니다.
@@ -659,6 +813,9 @@ F06에서 만든 화면을 Dev Mode로 읽어서, 코드에 옮길 값을 표로
 > 💡 Auto layout의 Grid 흐름은 비교적 새 기능이에요(공식 도움말에 **베타(open beta)** 로 소개된 적이 있어요). F06에서 Grid 대신 **Vertical**(모바일) / **Horizontal + Wrap**(넓은 화면)으로 만들었다면, 카드 줄 수를 세어 열 수를 읽으면 돼요. 코드에서는 둘 다 CSS Grid로 옮깁니다.
 
 ### ✍️ 따라 치기 — Step 8. 반응형 격자 — 프레임 두 개를 코드 하나로
+
+⏱ 훈련생 실습 6분
+
 `App.tsx` 에서 카드 목록 `<section>` 의 `className` 을 고칩니다.
 
 ```tsx
@@ -675,9 +832,15 @@ F06에서 만든 화면을 Dev Mode로 읽어서, 코드에 옮길 값을 표로
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 브라우저 창 너비가 **800px** 일 때 카드는 한 줄에 몇 장일까요? 헤더의 제목과 `장바구니 0개` 는 위아래일까요, 좌우일까요? 먼저 적어 보세요.
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 F12를 열고 위쪽의 **기기 모양 아이콘(Toggle device toolbar)** 을 누르면 화면 너비를 바꿔 볼 수 있어요. 너비를 375 → 700 → 800 → 1100 으로 바꿔 보세요.
 <details>
 <summary>정답 보기</summary>
@@ -691,6 +854,9 @@ F12를 열고 위쪽의 **기기 모양 아이콘(Toggle device toolbar)** 을 �
 </details>
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 4분
+
 | 클래스 | 뜻 |
 |---|---|
 | `grid grid-cols-1` | CSS Grid, 1열 (`list-mobile`) |
@@ -700,13 +866,21 @@ F12를 열고 위쪽의 **기기 모양 아이콘(Toggle device toolbar)** 을 �
 | `md:items-center md:justify-between` | 768px 이상에서 세로 가운데 + 양 끝 정렬 (Figma Gap **Auto**) |
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 3분
+
 `lg:grid-cols-3` 을 `lg:grid-cols-4` 로 고쳐 보세요. 넓은 화면에서 4열이 돼요. 카드에 고정 너비가 없어서(Fill) 칸에 맞게 줄어들어요. 확인했으면 3으로 되돌려 두세요.
 
 ---
 
 ## 7. 버튼에 동작 붙이기
 
+> ⏱ [둘째 날 2교시] 강사 설명 총 6분 · 훈련생 실습 총 17분 (합계 23분)
+
 ### ✍️ 따라 치기 — Step 9. 담기 버튼 동작 붙이기
+
+⏱ 훈련생 실습 13분
+
 `ProductCard.tsx` 에서 **세 곳**을 고칩니다. ① 함수 괄호와 ② `ProductCardProps` 에 `added`, `onAdd` 를 추가하고, ③ `Button` 인스턴스의 속성을 상태에 따라 바꿔요.
 
 ```tsx
@@ -761,9 +935,15 @@ import { useState } from 'react';
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 `린넨 셔츠` 의 `담기` 를 **두 번** 누르면 헤더 숫자는 몇이 될까요?
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 <details>
 <summary>정답 보기</summary>
 
@@ -771,6 +951,9 @@ import { useState } from 'react';
 </details>
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 6분
+
 | 코드 | 뜻 |
 |---|---|
 | `useState<number[]>([])` | 빈 배열로 시작하는 state. 비어 있으면 TS가 안에 뭐가 들어갈지 모르니 `<number[]>` 로 알려 줘요 (Day 13) |
@@ -785,7 +968,12 @@ import { useState } from 'react';
 
 ## 실습 과제
 
+> ⏱ [둘째 날 2~4교시] 훈련생 실습 79분
+
 ### 기본 과제 — 포트폴리오 프로젝트 카드
+
+⏱ 훈련생 실습 50분
+
 > 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
 
 Day 20·24의 포트폴리오 데이터(`projects.ts`)로 프로젝트 카드 화면을 만듭니다.
@@ -811,6 +999,9 @@ Day 20·24의 포트폴리오 데이터(`projects.ts`)로 프로젝트 카드 �
 > 💡 처음 열면 화면에 카드가 하나도 없는 게 정상이에요(TODO 6을 해야 보여요). 순서대로 하되, 결과를 빨리 보고 싶으면 TODO 6을 먼저 해도 괜찮아요.
 
 ### 도전 과제 — Boolean 속성과 Instance swap 속성 옮기기
+
+⏱ 훈련생 실습 29분
+
 > 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
 
 힌트만 있어요. 자세한 안내는 `exercises/challenge.md` 를 보세요.
@@ -822,6 +1013,8 @@ Day 20·24의 포트폴리오 데이터(`projects.ts`)로 프로젝트 카드 �
 ---
 
 ## 자주 나는 오류
+
+> ⏱ [둘째 날 4교시] 강사 설명 8분
 
 | 증상 (실제 메시지) | 원인 | 해결 |
 |---|---|---|
@@ -842,6 +1035,9 @@ Day 20·24의 포트폴리오 데이터(`projects.ts`)로 프로젝트 카드 �
 | Dev resource 링크를 눌렀더니 GitHub `404` 화면 | 주소를 잘못 복사함, 또는 저장소가 Private인데 그 브라우저에서 GitHub에 로그인이 안 됐거나 권한이 없는 사람이 엶 | GitHub에서 파일을 다시 열어 주소 복사. 저장소 **Settings** 에서 공개 여부 확인(오늘은 Public) |
 
 ## 오늘의 체크리스트
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
+
 - [ ] Figma Variant 속성과 값 이름을 React prop 이름과 유니언 타입 값으로 그대로 옮길 수 있다
 - [ ] `interface ButtonProps extends ComponentProps<'button'>` 이 하는 일을 말할 수 있고, Figma Make·AI가 만든 컴포넌트에서 같은 모양을 찾을 수 있다
 - [ ] Button의 Text 속성 `label` 은 `children`, ProductCard의 Text 속성은 같은 이름의 props, Boolean 속성은 조건부 렌더링이라는 걸 설명할 수 있다
@@ -853,6 +1049,11 @@ Day 20·24의 포트폴리오 데이터(`projects.ts`)로 프로젝트 카드 �
 ---
 
 ## 오늘 작업 커밋하기
+
+> ⏱ [둘째 날 4교시] 강사 설명 총 2분 · 훈련생 실습 총 10분 (합계 12분)
+
+⏱ 바로 아래 본문 — 훈련생 실습 6분
+
 오늘은 새 프로젝트(`figma-day26`)를 만들었으니 **새 저장소**로 올립니다. (프로젝트 폴더 하나 = 저장소 하나)
 
 1. `figma-day26` 폴더의 터미널에서 저장소를 만들고 첫 커밋을 합니다. (Vite가 만든 `.gitignore` 에 `node_modules` 가 이미 들어 있어서 함께 올라가지 않아요.)
@@ -876,6 +1077,9 @@ git push -u origin main
 - 이후 이 프로젝트를 더 고쳤다면 `git add .` → `git commit -m "feat: …"` → `git push` 만 하면 돼요. 메시지 앞에는 `feat:`(기능), `fix:`(버그 수정), `style:`(모양), `docs:`(문서) 중 하나를 붙여요.
 
 ### 🔗 Figma ↔ GitHub 연결하기 — Dev resource
+
+⏱ 강사 설명 2분 · 훈련생 실습 4분
+
 코드가 GitHub에 올라갔으니, 이제 Figma 컴포넌트에 **"이 버튼의 코드는 여기 있어요"** 라는 링크를 붙여 둘 수 있어요. 개발자가 시안에서 버튼을 클릭하면 바로 코드로 갈 수 있게요. Figma는 이것을 **Dev resource**(개발 자료 링크)라고 불러요. (Education·Professional 이상 플랜 기능)
 
 1. GitHub의 `figma-day26` 저장소에서 `src` → `components` → `Button.tsx` 를 열고, 브라우저 주소창의 주소를 **복사**합니다.
@@ -891,5 +1095,8 @@ git push -u origin main
 > 💡 **현업에서는 Code Connect** 라는 기능도 써요. Figma 컴포넌트를 실제 코드와 연결해 두면, Dev Mode에서 버튼을 클릭했을 때 Inspect 패널에 `<Button variant="primary">` 처럼 **이 프로젝트에서 실제로 쓰는 코드**가 보여요. 팀 라이브러리 게시가 필요하고, 실제 코드 조각까지 보이게 하려면 명령줄 도구(CLI) 설정도 필요해서 수업에서는 하지 않고, 같은 생각을 Dev resource로 경험해 봤어요. 또 Figma 개발자 문서 기준으로 Code Connect 는 **Organization·Enterprise 플랜**의 Full 또는 Dev 좌석에서만 쓸 수 있어요(2026-11 확인). 수업에서 쓰는 Education 플랜에서 되는지는 확인하지 못했으니, 회사에 가면 팀 플랜부터 확인하세요.
 
 ## 다음 시간 예고
+
+> ⏱ [둘째 날 4교시] 강사 설명 3분
+
 이제 혼자서 F 단원에서 만든 Figma 시안을 컴포넌트 단위 코드로 옮길 수 있어요.
 다음 시간(R01)에는 JS 인터랙션 시간에 만든 모바일 메뉴·모달·슬라이드를 **React 컴포넌트**로 다시 만들고, 키보드·화면 낭독기로도 쓸 수 있게 다듬어요. 팀 리허설(R06)과 프로젝트에서는 Day 27에서 배운 브랜치·PR로 한 저장소를 나눠 쓰면서, 팀별로 오늘처럼 **디자인 토큰 + 공통 컴포넌트**를 먼저 정의하게 돼요.

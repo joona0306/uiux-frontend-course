@@ -1,8 +1,10 @@
 # Day 17. React Router — 한 앱 안에 여러 페이지 만들기
 
-> 📅 과정 57일차 · [109일 목차](../../README.md)
+> 📅 과정 113~114일차 · [218일 목차](../../README.md)
 
 > 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
+> ⏱ **수업 시간**(예정): 이 회차는 **이틀**이에요(하루 4교시, 교시마다 수업 50분 + 쉬는 시간 10분). 강사 설명 총 97분 · 훈련생 실습 총 303분 = 수업 400분. 어느 날 몇 교시에 하는지는 절 제목 아래 `[첫날 N교시]` 를 보세요. 늦어져도 괜찮아요 — 기본 과제까지가 목표예요
 
 > Figma 프로토타입에서 버튼에 "Navigate to → 상세 화면"을 연결하듯, 오늘은 **주소(URL)마다 다른 화면**을 연결합니다.
 > 상품 카드 목록 앱에 **상세 페이지(`/products/3`)**, **소개 페이지**, **404 페이지**를 붙이고, 모든 페이지 헤더에 보이는 **장바구니 개수**를 Context로 나눠 줘요.
@@ -13,12 +15,18 @@
 > 📘 Day 11부터 React는 **TypeScript**(`.tsx`)로 써요. 처음 보는 타입 표기는 [실무 TypeScript 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요.
 
 ## 오늘의 목표
+
+> ⏱ [첫날 1교시] 강사 설명 3분
+
 - [ ] React Router를 설치하고, 주소마다 다른 페이지 컴포넌트를 보여 줄 수 있다.
 - [ ] `Link`/`NavLink`로 새로고침 없이 페이지를 이동하고, 지금 메뉴를 표시할 수 있다.
 - [ ] `/products/:id` 같은 동적 경로를 만들고 `useParams`로 주소의 값(`string | undefined`)을 꺼내 `Number(id)` 로 바꾸고, 못 찾은 경우를 좁혀서 상세 페이지를 그릴 수 있다.
 - [ ] 여러 페이지가 함께 쓰는 장바구니 개수를 Context(`CartProvider` + `useCart`)로 나눠 줄 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
+
+> ⏱ [첫날 1교시] 강사 설명 5분
+
 | 용어 | 쉬운 뜻 |
 |---|---|
 | URL / 주소 / 경로(path) | 주소창의 글자. `http://localhost:5173/products/3` 에서 `/products/3` 부분을 **경로**라고 불러요 |
@@ -46,6 +54,8 @@
 ---
 
 ## 준비하기
+
+> ⏱ [첫날 1교시] 강사 설명 총 4분 · 훈련생 실습 총 7분 (합계 11분)
 
 0. 강의 자료 폴더의 `04-react-advanced/day17-router/` 를 열어 두세요. `examples/start/`(오늘 시작 파일), `examples/final/`(오늘 완성본), `exercises/`(실습), `solutions/`(정답)가 있어요.
 1. **Node.js 버전부터 확인**해요. VS Code 메뉴 **Terminal → New Terminal** 을 열고 `node -v` 를 칩니다.
@@ -92,7 +102,12 @@ my-shop/
 
 ## 1. 왜 페이지가 여러 개 필요할까?
 
+> ⏱ [첫날 1교시] 강사 설명 총 8분 · 훈련생 실습 총 3분 (합계 11분)
+
 ### 개념 이해
+
+⏱ 강사 설명 4분
+
 Figma에서 쇼핑앱을 디자인하면 프레임이 여러 개 생기죠. **목록 화면**, **상세 화면**, **소개 화면**… 그리고 프로토타입 탭에서 카드에 "On click → Navigate to 상세 화면"을 연결해요.
 웹에서는 이 "화면 하나하나"를 **주소(URL)** 로 구분합니다.
 
@@ -110,6 +125,9 @@ Figma에서 쇼핑앱을 디자인하면 프레임이 여러 개 생기죠. **�
 - 새로고침해도 **같은 화면**에 머물러요.
 
 ### SPA는 어떻게 페이지를 바꿀까?
+
+⏱ 강사 설명 2분 · 훈련생 실습 3분
+
 옛날 웹사이트는 `about.html`, `detail.html` 처럼 **파일이 여러 개**였고, 링크를 누를 때마다 새 HTML을 통째로 받아 왔어요(화면이 하얗게 깜빡).
 우리 React 앱은 `index.html` **하나**예요. React Router가 주소창을 지켜보다가, 주소가 바뀌면 **필요한 컴포넌트만 바꿔 끼웁니다.** 그래서 빠르고, 하트를 눌러 둔 state도 그대로 남아요.
 
@@ -124,13 +142,21 @@ React Router: "/products/:id 라우트와 맞네!"
 ```
 
 ### React Router는 어떤 방식으로 쓸까?
+
+⏱ 강사 설명 2분
+
 React Router 공식 문서는 쓰는 방식을 세 가지(**Declarative 선언형 / Data 데이터 / Framework 프레임워크**)로 나눠요. 공식 문서가 "React Router를 **가능한 한 단순하게** 쓰고 싶다면" 권하는 **Declarative(선언형) 모드**를 씁니다. 지금 Vite 프로젝트에 라이브러리 하나만 더 설치하고 컴포넌트(`<Routes>`, `<Route>`)로 주소를 적는 방식이라, 이미 배운 React만으로 이해할 수 있어요.
 
 ---
 
 ## 2. React Router 설치하고 연결하기
 
+> ⏱ [첫날 1교시] 강사 설명 총 8분 · 훈련생 실습 총 11분 (합계 19분)
+
 ### ✍️ 따라 치기 — Step 1. React Router 설치하기
+
+⏱ 훈련생 실습 3분
+
 개발 서버가 켜진 터미널은 그대로 두고, **새 터미널**(터미널 오른쪽 위 **+**)에서 칩니다.
 
 ```bash
@@ -138,6 +164,9 @@ npm i react-router
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 1분
+
 `package.json` 을 열어 `"dependencies"` 안을 보세요. 아래 줄이 생겼으면 성공이에요. (뒤의 숫자는 조금 달라도 괜찮아요. **8로 시작**하면 됩니다.)
 
 ```json
@@ -145,6 +174,9 @@ npm i react-router
 ```
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 3분
+
 | 코드 | 뜻 |
 |---|---|
 | `npm i` | `npm install`의 줄임말. "이 라이브러리를 내려받아 프로젝트에 넣어 줘" |
@@ -153,6 +185,9 @@ npm i react-router
 > ⚠️ 인터넷 검색을 하면 `react-router-dom` 을 설치하라는 글이 많이 나와요. **옛날 버전(v7까지)의 방법**입니다. 지금(v8)은 `react-router` 하나만 설치하고, `import`도 모두 `'react-router'` 에서 해요.
 
 ### ✍️ 따라 치기 — Step 2. BrowserRouter로 앱 감싸기
+
+⏱ 훈련생 실습 6분
+
 `src/main.tsx` 를 엽니다. 두 군데를 고쳐요.
 
 ① 맨 위 `import` 줄들 중 `import { createRoot } from 'react-dom/client'` **바로 아래에** 한 줄 추가:
@@ -176,22 +211,36 @@ import './index.css'
 > 💡 `main.tsx`는 Vite가 만들어 준 파일이라 줄 끝에 세미콜론(`;`)이 없어요. 이 파일은 그 모양 그대로 두고, 우리가 새로 만드는 파일에는 세미콜론을 붙입니다. (있어도 없어도 동작은 같아요.)
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 1분
+
 저장하면 화면은 **그대로**예요. 아직 라우트를 안 만들었으니 정상입니다. 화면이 하얗게 비었다면 F12 → Console의 빨간 글씨를 확인하세요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 3분
+
 | 코드 | 뜻 |
 |---|---|
 | `import { BrowserRouter } from 'react-router'` | React Router에서 `BrowserRouter`(브라우저 라우터)를 가져와요 |
 | `<BrowserRouter>` | 브라우저 주소창을 지켜보는 **관리자**. 이 안에 있는 컴포넌트만 Router 기능(`Link`, `Routes` 등)을 쓸 수 있어요 |
 
 ### 💡 왜 main.tsx에서 감쌀까?
+
+⏱ 강사 설명 2분
+
 가장 바깥에서 감싸야 앱의 **모든** 컴포넌트가 주소 정보를 쓸 수 있어요. Figma로 치면 가장 바깥 프레임에 "프로토타입 시작점"을 지정하는 것과 같아요.
 
 ---
 
 ## 3. 페이지 컴포넌트와 라우트
 
+> ⏱ [첫날 1~2교시] 강사 설명 총 12분 · 훈련생 실습 총 39분 (합계 51분)
+
 ### 개념 이해
+
+⏱ 강사 설명 5분
+
 지금은 `App.tsx` 에 목록 화면이 통째로 들어 있어요. 페이지가 여러 개가 되면 App은 **"어느 주소에 어느 페이지"** 만 정하는 **안내 데스크**가 되고, 화면 내용은 페이지 컴포넌트들이 맡아요.
 
 ```
@@ -214,6 +263,9 @@ App (안내 데스크: 상품 데이터 보관 + 주소 → 페이지 연결)
 | | `visibleProducts`, `countText`, `showEmpty`, `firstLiked`, 그리고 `return ( ... );` 전체 |
 
 ### ✍️ 따라 치기 — Step 3. 목록 화면을 페이지 컴포넌트로 옮기기
+
+⏱ 훈련생 실습 15분
+
 > ⚠️ 이 Step은 코드를 **옮기는 중간**에는 화면에 빨간 오류가 나오는 게 정상이에요. **⑥까지 다 끝낸 다음** 저장하고 화면을 확인하세요. (중간에 저장해도 망가지지 않아요. 끝까지 하면 돌아와요.)
 
 **① 새 폴더와 파일 만들기**: VS Code 탐색기에서 `src` 폴더를 오른쪽 클릭 → **New Folder** → `pages`. 그 안에 `ProductListPage.tsx` 파일을 만듭니다. (JSX가 들어 있는 파일이라 확장자는 `.tsx` 예요.)
@@ -286,10 +338,16 @@ import type { Product } from './types.ts';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 이제 저장하세요. 화면이 **Step 2와 똑같이** 보이면 성공이에요. 처음에 잠깐 `불러오는 중...`, 그다음 `8개 상품`. 검색, 카테고리 버튼, 하트, 검색할 때 바뀌는 탭 제목도 모두 그대로 동작해야 해요. (겉모습은 같고 **집 안 정리만** 한 거예요.)
 App.tsx 맨 위 `import { useEffect, useState } from 'react';` 는 그대로 둡니다. App에 state와 상품 불러오기 `useEffect` 가 남아 있으니까요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 4분
+
 | 코드 | 뜻 |
 |---|---|
 | `'../components/ProductCard.tsx'` | `..` = "한 칸 위 폴더로". `pages` 폴더에서 한 칸 올라가 `components` 폴더로 |
@@ -298,6 +356,9 @@ App.tsx 맨 위 `import { useEffect, useState } from 'react';` 는 그대로 둡
 | `<ProductListPage products={products} ... />` | App이 가진 데이터·상태·함수를 페이지에 내려 주기 |
 
 ### ✍️ 따라 치기 — Step 4. Routes와 Route로 주소 연결하기
+
+⏱ 훈련생 실습 15분
+
 **① 소개 페이지 만들기**: `src/pages/AboutPage.tsx` 를 새로 만들고 칩니다. (props를 받지 않는 컴포넌트라 타입을 적을 게 없어요.)
 
 ```tsx
@@ -342,13 +403,22 @@ import AboutPage from './pages/AboutPage.tsx';
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 1분
+
 주소창에 `localhost:5173/about` 을 직접 쳐서 들어가면 무엇이 보일까요? `localhost:5173/` 이면요? 먼저 적어 보세요.
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 1분
+
 - `localhost:5173/` → 상품 목록
 - `localhost:5173/about` → `MY SHOP 소개` 제목과 문장 한 줄 (스타일은 아직 기본 모양)
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 3분
+
 | 코드 | 뜻 |
 |---|---|
 | `<Routes>` (라우츠) | 라우트 묶음. 안에 있는 `<Route>` 중 **지금 주소와 맞는 하나**를 골라 그려요 |
@@ -357,6 +427,9 @@ import AboutPage from './pages/AboutPage.tsx';
 | `element` (엘리먼트) | 그 주소일 때 그릴 **JSX**. 컴포넌트 이름만 쓰지 않고 `<AboutPage />` 처럼 태그로 써요 |
 
 ### 💥 일부러 틀려 보기 — 타입 오류 먼저, 화면 오류 다음
+
+⏱ 훈련생 실습 3분
+
 `element={<AboutPage />}` 를 `element={AboutPage}` 로 바꾸고 저장해 보세요.
 
 **① 브라우저보다 먼저 VS Code가 알려 줘요.** `element` 아래에 빨간 물결 밑줄이 생겨요. 마우스를 올리거나, 새 터미널에서 `npx tsc -b` 를 치면 이렇게 나와요.
@@ -375,13 +448,21 @@ Functions are not valid as a React child. This may happen if you return AboutPag
 `element` 에는 "컴포넌트 이름"이 아니라 **그려 낸 화면(JSX)** 을 줘야 해요. 다시 `<AboutPage />` 로 고쳐 두면 빨간 밑줄도 사라져요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 2분
+
 - `path="/about"` 을 `path="/intro"` 로 바꿔 보세요. 이제 `/about` 은 빈 화면, `/intro` 에 소개가 나와요. (빈 화면인 이유는 Step 11에서 해결해요.) 확인했으면 `/about` 으로 돌려 두세요.
 
 ---
 
 ## 4. 페이지 사이를 이동하기 — Link
 
+> ⏱ [첫날 3교시] 강사 설명 총 3분 · 훈련생 실습 총 8분 (합계 11분)
+
 ### 개념 이해
+
+⏱ 강사 설명 3분
+
 HTML에서는 `<a href="/about">` 로 이동했죠. SPA에서 `<a>` 를 쓰면 브라우저가 **페이지를 통째로 새로 받아 와서** 지금까지의 state(하트 등)가 **모두 사라져요.** React Router의 `<Link>` 는 새로 받지 않고 화면만 바꿉니다.
 
 | | `<a href="/about">` | `<Link to="/about">` |
@@ -391,6 +472,9 @@ HTML에서는 `<a href="/about">` 로 이동했죠. SPA에서 `<a>` 를 쓰면 �
 | 쓰는 곳 | **다른 사이트**로 갈 때 | **우리 앱 안**에서 이동할 때 |
 
 ### ✍️ 따라 치기 — Step 5. Link로 페이지 이동하기
+
+⏱ 훈련생 실습 4분
+
 `src/pages/AboutPage.tsx` 를 고칩니다.
 
 ① 파일 **맨 위**에 한 줄 추가:
@@ -408,9 +492,15 @@ import { Link } from 'react-router';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 `localhost:5173/about` 에서 `상품 보러 가기 →` 를 누르면 목록으로 갑니다. 주소창도 `/` 로 바뀌어요. 브라우저의 **뒤로 가기**를 누르면 소개 페이지로 돌아와요.
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 1. 목록에서 하트를 2~3개 눌러 ♥ 로 만드세요.
 2. 주소창에 `localhost:5173/about` 을 직접 치고 Enter → `상품 보러 가기 →` 클릭. 하트는 어떻게 되어 있을까요? 먼저 예상해 보고 확인하세요.
 
@@ -424,7 +514,12 @@ import { Link } from 'react-router';
 
 ## 5. 모든 페이지에 같은 헤더 — 레이아웃과 Outlet
 
+> ⏱ [첫날 3~4교시] 강사 설명 총 10분 · 훈련생 실습 총 43분 (합계 53분)
+
 ### 개념 이해
+
+⏱ 강사 설명 2분
+
 목록에도, 소개에도, 상세에도 `MY SHOP` 헤더와 메뉴가 있어야 해요. 페이지마다 헤더를 복사해 넣으면, 메뉴 하나 바꿀 때 모든 파일을 고쳐야 하죠.
 그래서 **헤더가 있는 틀(Layout)** 을 하나 만들고, 가운데 **빈자리(`Outlet`)** 에 페이지를 갈아 끼웁니다.
 
@@ -440,6 +535,9 @@ import { Link } from 'react-router';
 Figma로 치면 **헤더가 들어간 화면 틀 컴포넌트**를 만들어 두고, 본문 영역만 화면마다 바꾸는 것과 같아요.
 
 ### ✍️ 따라 치기 — Step 6. 공통 레이아웃과 Outlet
+
+⏱ 훈련생 실습 24분
+
 **① `src/components/Layout.tsx` 를 새로 만들고** 칩니다.
 
 ```tsx
@@ -521,11 +619,17 @@ import './App.css';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 - `/` 와 `/about` **둘 다** 위에 `MY SHOP` 헤더가 보여요.
 - 소개 페이지에서 `MY SHOP` 을 누르면 목록으로 가요.
 - 목록에서는 헤더 아래에 검색창이 보여요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 3분
+
 | 코드 | 뜻 |
 |---|---|
 | `<Route element={<Layout />}>` | **`path`가 없는** Route. 주소는 그대로 두고, 안쪽 Route들에 `Layout` 틀을 씌워요 |
@@ -534,9 +638,15 @@ import './App.css';
 | `<main>` | 페이지의 본문이라는 뜻의 HTML 태그 (화면 모양은 `div`와 같아요) |
 
 ### 💡 왜 Layout에 검색창은 안 넣었을까?
+
+⏱ 강사 설명 2분
+
 검색창은 **목록 화면에서만** 쓰니까요. "모든 화면에 공통인 것"만 Layout에, "그 화면에서만 쓰는 것"은 그 페이지에 둡니다. Figma에서 공통 컴포넌트에 넣을 것과 화면별로 둘 것을 나누는 것과 같아요.
 
 ### ✍️ 따라 치기 — Step 7. NavLink로 현재 메뉴 표시하기
+
+⏱ 훈련생 실습 12분
+
 **① `Layout.tsx`**: 첫 줄의 `{ Link, Outlet }` 을 `{ Link, NavLink, Outlet }` 으로 고칩니다.
 
 ```tsx
@@ -576,10 +686,16 @@ import { Link, NavLink, Outlet } from 'react-router';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 헤더 오른쪽에 `상품` `소개` 메뉴가 생겨요. 지금 있는 페이지의 메뉴만 **진하고 굵게** 보여요.
 F12 → **Elements** 탭에서 메뉴를 찾아보면, 지금 페이지의 링크에만 `class="active"` 가 붙어 있어요. (`aria-current="page"` 같은 다른 속성이 함께 보여도 괜찮아요. 화면 읽기 프로그램에 "지금 페이지"라고 알려 주는 표시예요.)
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 3분
+
 | 코드 | 뜻 |
 |---|---|
 | `<NavLink to="/about">` | `Link`와 같지만, 주소가 `/about` 이면 스스로 `class="active"` 를 붙여요 |
@@ -588,6 +704,9 @@ F12 → **Elements** 탭에서 메뉴를 찾아보면, 지금 페이지의 링�
 > 💡 `NavLink to="/"` 는 특별해서, 주소가 **정확히 `/` 일 때만** active가 돼요. 다른 주소(예: `/products`)는 `/products/3` 처럼 뒤에 더 붙어도 active로 봐요. 정확히 같을 때만 active로 하고 싶으면 `<NavLink to="/products" end>` 처럼 `end` 를 붙여요.
 
 ### 💥 다시 해 보기 — `<a>` 와 `<Link>` 비교
+
+⏱ 훈련생 실습 3분
+
 1. 목록에서 하트를 2~3개 눌러 ♥ 로 만든 뒤, 메뉴 `소개` → `상품` 을 눌러 돌아오세요. 하트가 **그대로**예요.
 2. 이번엔 `Layout.tsx` 에서 `<NavLink to="/about">소개</NavLink>` 를 `<a href="/about">소개</a>` 로 바꾸고 저장 → 하트를 누르고 → `소개` → `상품`. 하트가 **모두 사라졌어요.** 페이지가 통째로 새로 불려 왔기 때문이에요.
 3. 확인했으면 다시 `<NavLink to="/about">소개</NavLink>` 로 돌려 두세요.
@@ -596,7 +715,12 @@ F12 → **Elements** 탭에서 메뉴를 찾아보면, 지금 페이지의 링�
 
 ## 6. 상세 페이지 — 동적 경로와 useParams
 
+> ⏱ [첫날 4교시~둘째 날 1교시] 강사 설명 총 17분 · 훈련생 실습 총 46분 (합계 63분)
+
 ### 개념 이해
+
+⏱ 강사 설명 2분
+
 상품이 8개면 상세 페이지도 8개 만들어야 할까요? `/products/1`, `/products/2` … 라우트를 8개 쓰는 대신, **"번호 자리"를 비워 둔 라우트 하나**를 만들어요.
 
 ```
@@ -610,6 +734,9 @@ F12 → **Elements** 탭에서 메뉴를 찾아보면, 지금 페이지의 링�
 `:id` 처럼 `:` 로 시작하는 자리가 **동적 경로**예요. Figma의 컴포넌트 속성(Property)처럼 "모양은 같고 값만 다른" 화면을 하나로 처리합니다. 그 자리에 들어온 값은 `useParams()` 로 꺼내요.
 
 ### ✍️ 따라 치기 — Step 8. 동적 경로와 useParams
+
+⏱ 훈련생 실습 11분
+
 **① `src/pages/ProductDetailPage.tsx` 를 새로 만들고** 칩니다. 먼저 import 와 props 타입이에요.
 
 ```tsx
@@ -653,14 +780,23 @@ import ProductDetailPage from './pages/ProductDetailPage.tsx';
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 1분
+
 주소창에 `localhost:5173/products/3` 을 치면 무엇이 보일까요? `/products/hello` 는요?
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 - `/products/3` → `상품 번호: 3`
 - `/products/hello` → `상품 번호: hello`
 - VS Code에서 `id` 위에 마우스를 올려 보세요. `const id: string | undefined` 라고 보여요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 4분
+
 | 코드 | 뜻 |
 |---|---|
 | `path="/products/:id"` | `/products/` 뒤에 무엇이 오든 이 Route가 맞아요. 그 값의 이름은 `id` |
@@ -670,9 +806,15 @@ import ProductDetailPage from './pages/ProductDetailPage.tsx';
 | 꺾쇠를 붙였는데도 `string \| undefined` | React Router 안의 타입 정의가 `readonly [key in Key]: string \| undefined` ("어떤 이름이든 값은 글자 또는 없음")로 되어 있기 때문이에요 |
 
 ### 💡 왜 `undefined` 까지 붙어 있을까?
+
+⏱ 강사 설명 2분
+
 `<Route path="/products/:id">` 는 `App.tsx` 에, `useParams()` 는 `ProductDetailPage.tsx` 에 있어요. 두 파일은 서로 연결되어 있지 않아서, TS 입장에서는 "이 페이지가 `:id` 없는 주소에 쓰일 수도 있다"고 봐요. 그래서 안전하게 `string | undefined` 로 알려 줘요. 우리는 이 값을 쓸 때 **숫자로 바꾸고, 못 찾은 경우를 먼저 처리**하면 돼요(Step 9).
 
 ### ✍️ 따라 치기 — Step 9. 상세 페이지 완성하기
+
+⏱ 훈련생 실습 4분
+
 먼저 `ProductDetailPage.tsx` 맨 위 `import { useParams, Link } ...` 줄 **바로 아래에** 가격 모양 도구를 가져와요. (Day 16의 `ProductCard.tsx` 와 같은 줄이에요.)
 
 ```tsx
@@ -688,6 +830,9 @@ import { formatPrice } from '../utils.ts';
 ```
 
 ### 💥 일부러 틀려 보기 — 문자열 '3' 과 숫자 3
+
+⏱ 훈련생 실습 13분
+
 **① VS Code가 먼저 알려 줘요.** `item.id === id` 아래에 빨간 물결 밑줄이 생겨요. 새 터미널에서 `npx tsc -b` 를 쳐 보면:
 
 ```
@@ -810,6 +955,9 @@ src/pages/ProductDetailPage.tsx:13:43 - error TS2367: This comparison appears to
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 - `/products/3` → 사진, `하의`, `와이드 데님`, `59,000원`, `♡ 좋아요` 버튼, `← 목록으로`
 - `♡ 좋아요` 를 누르면 `♥ 좋아요 취소` 로 바뀌고, `← 목록으로` 로 돌아가면 **와이드 데님 카드에도 ♥** 가 보여요. 상품 데이터가 App 한 곳에 있으니까요.
 - `/products/99` → `상품을 찾을 수 없어요` / `99번 상품은 없어요.`
@@ -817,6 +965,9 @@ src/pages/ProductDetailPage.tsx:13:43 - error TS2367: This comparison appears to
 > 💡 상세 주소 `/products/3` 에서도 사진이 잘 나오는 건, 데이터의 사진 주소가 `/images/denim.jpg` 처럼 **`/` 로 시작**하기 때문이에요. `/` 로 시작하는 주소는 지금 페이지 주소와 상관없이 항상 사이트 맨 위(`public` 폴더)에서 찾아요. 만약 `images/denim.jpg` 처럼 `/` 없이 썼다면 브라우저가 `/products/images/denim.jpg` 를 찾아서 상세 페이지에서만 사진이 깨져요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 4분
+
 | 코드 | 뜻 |
 |---|---|
 | `Number(id)` | 문자열 `'3'` 을 숫자 `3` 으로 바꿔요. `'abc'` 는 `NaN`(숫자 아님)이 되어 어떤 상품과도 같지 않아요. `id` 가 `undefined` 여도 `NaN` 이 되니, 결국 "못 찾음"으로 안전하게 이어져요 |
@@ -826,10 +977,16 @@ src/pages/ProductDetailPage.tsx:13:43 - error TS2367: This comparison appears to
 > 💡 `if (!product) { ... }` 를 통째로 지워 보면, 아래 `product.image`, `product.name` … 마다 빨간 밑줄이 생겨요: `error TS18048: 'product' is possibly 'undefined'.` ("product가 undefined일 수도 있어요") 확인했으면 되돌려 두세요. 못 찾은 경우를 먼저 돌려보내는 이 모양이, 실무에서 `!` 로 "절대 없지 않아!"라고 우기는 것보다 안전한 방법이에요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 2분
+
 - 주소창에서 `/products/3` 의 3을 **1부터 8까지** 바꿔 보세요. 라우트는 하나인데 상품 8개가 모두 열려요.
 - 안내 문구 `{id}번 상품은 없어요.` 를 `"{id}" 라는 상품은 없어요.` 로 바꾸고 `/products/hello` 에서 확인해 보세요.
 
 ### ✍️ 따라 치기 — Step 10. 카드에서 상세 페이지로 연결하기
+
+⏱ 훈련생 실습 9분
+
 `src/components/ProductCard.tsx` 를 고칩니다.
 
 ① 파일 **맨 위**에 추가:
@@ -862,22 +1019,36 @@ import { Link } from 'react-router';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 목록에서 카드 사진이나 이름을 누르면 그 상품의 상세 페이지로 가요. 주소창이 `/products/1`, `/products/5` … 로 바뀝니다. 하트는 눌러도 페이지가 바뀌지 않고 ♥ 만 바뀌어요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 3분
+
 | 코드 | 뜻 |
 |---|---|
 | ``to={`/products/${product.id}`}`` | 템플릿 리터럴(Day 03)로 주소를 만들어요. id가 5면 `/products/5` |
 | `display: block` | `a` 태그는 원래 글자처럼 한 줄로 흘러요. 사진과 글 묶음 전체를 누를 수 있게 상자로 만들어요 |
 
 ### 💡 왜 하트 버튼은 Link 밖에 둘까?
+
+⏱ 강사 설명 2분
+
 링크 안에 버튼을 넣으면 "누르면 이동"과 "누르면 하트"가 겹쳐요. HTML 규칙에서도 `<a>` 안에 `<button>` 을 넣지 않게 되어 있어요. Figma에서도 카드 전체에 Navigate를 걸고 그 안 버튼에 또 다른 인터랙션을 걸면 헷갈리죠.
 
 ---
 
 ## 7. 404 페이지와 마무리
 
+> ⏱ [둘째 날 1~2교시] 강사 설명 총 6분 · 훈련생 실습 총 25분 (합계 31분)
+
 ### ✍️ 따라 치기 — Step 11. 404 페이지 만들기
+
+⏱ 훈련생 실습 9분
+
 **① `src/pages/NotFoundPage.tsx` 를 새로 만들고** 칩니다.
 
 ```tsx
@@ -910,15 +1081,24 @@ import NotFoundPage from './pages/NotFoundPage.tsx';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 `/hello`, `/products/3/abc` 처럼 없는 주소에 가면 헤더 아래에 `404 — 페이지를 찾을 수 없어요` 가 보여요. (`/products/abc` 는 404가 아니라 Step 9의 `상품을 찾을 수 없어요` 가 나와요. `:id` 자리에 `abc` 가 들어간 것으로 보기 때문이에요.)
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 2분
+
 | 코드 | 뜻 |
 |---|---|
 | `path="*"` | "그 밖의 **모든** 주소". 다른 Route와 하나도 안 맞을 때만 쓰여요 |
 | Layout 안에 둔 이유 | 404 화면에도 헤더와 메뉴가 있어야 사용자가 길을 잃지 않아요 |
 
 ### ✍️ 따라 치기 — Step 12. 상세 페이지에도 불러오는 중 표시하기
+
+⏱ 훈련생 실습 9분
+
 **문제 상황**: Day 16에서 목록 화면은 `불러오는 중...` 을 보여 주게 만들었죠(`isLoading`). 그런데 상세 페이지는 아직 그걸 몰라요.
 상세 주소(`/products/3`)에서 **새로고침(F5)** 하면, 데이터를 받아 오기 전 아주 잠깐 `products` 가 빈 배열 `[]` 이라서 `상품을 찾을 수 없어요` 가 **깜빡** 보였다가 상품이 나와요. (너무 빨라서 안 보일 수도 있어요. F12 → **Network** 탭 위쪽의 속도 메뉴(처음엔 `No throttling`)에서 느린 속도를 고르고 새로고침하면 잘 보여요. 확인 후 다시 `No throttling` 으로!)
 
@@ -953,6 +1133,9 @@ function ProductDetailPage({ products, isLoading, error, onToggleLike }: Product
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 저장하고 `App.tsx` 를 열어 보세요. 상세 Route의 `<ProductDetailPage ... />` 에 무슨 일이 생겼을까요?
 
 <details>
@@ -980,22 +1163,39 @@ src/App.tsx:83:21 - error TS2739: Type '{ products: Product[]; onToggleLike: (id
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 1분
+
 느린 속도로 `/products/3` 을 새로고침하면 `상품 정보를 불러오는 중이에요...` → 상품 상세 순서로 보여요. `상품을 찾을 수 없어요` 는 더 이상 깜빡이지 않아요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 2분
+
 - `App.tsx` 의 `fetch('/products.json')` 을 `fetch('/product.json')` (s 하나 빼기)으로 바꾸고 `/products/3` 을 새로고침해 보세요. Day 16에 만든 오류 문구 `상품을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.` 가 상세 페이지에도 나와요. 확인했으면 꼭 `products.json` 으로 돌려 두세요.
 
 ### 💡 왜 `useParams()` 보다 아래에 `if` 를 둘까?
+
+⏱ 강사 설명 2분
+
 `useParams`, `useState` 같은 **훅(use로 시작하는 함수)은 `return` 보다 위에서, 매번 같은 순서로** 불러야 한다는 React의 규칙이 있어요. 그래서 훅을 먼저 다 부르고, 그다음에 `if ... return` 을 둡니다.
 
 ### 💡 참고 — 개발 서버와 실제 배포
+
+⏱ 강사 설명 2분
+
 `npm run dev` 로 띄운 개발 서버는 `/products/3` 처럼 **어떤 주소로 들어와도 `index.html`을 돌려주기** 때문에 새로고침해도 잘 동작해요. 실제 인터넷에 올릴 때는 서버에도 "모든 주소에 index.html을 줘" 설정이 필요할 수 있어요. 배포는 Day 24에서 다시 다룹니다.
 
 ---
 
 ## 8. 여러 페이지가 함께 쓰는 값 — Context
 
+> ⏱ [둘째 날 2~3교시] 강사 설명 총 9분 · 훈련생 실습 총 44분 (합계 53분)
+
 ### 개념 이해
+
+⏱ 강사 설명 2분
+
 페이지를 나누고 나니 새 요구가 생겼어요. **상세 페이지에서 `장바구니 담기`를 누르면, 헤더에 `장바구니 1` 이 보여야** 해요.
 그런데 버튼은 `ProductDetailPage` 에, 숫자는 `Layout` 에 있어요. 둘은 부모-자식 사이가 아니에요. 그래서 먼저 배운 방법(state 끌어올리기 + props)으로 해 보고, 무엇이 불편한지 느껴 본 다음 **Context**(컨텍스트)로 바꿉니다.
 
@@ -1007,6 +1207,9 @@ App  (cartIds state)
 ```
 
 ### ✍️ 따라 치기 — Step 13. 장바구니 개수를 props로 내려 보기
+
+⏱ 훈련생 실습 7분
+
 **① `App.tsx`**: `const [error, setError] = useState('');` **바로 아래에** 장바구니 state 한 줄.
 
 ```tsx
@@ -1038,6 +1241,9 @@ function Layout({ cartCount }: LayoutProps) {
 ```
 
 ### 🔍 결과 확인 — 빨간 밑줄이 정상이에요
+
+⏱ 훈련생 실습 2분
+
 `App.tsx` 의 `<Layout />` 아래에 빨간 물결 밑줄이 생겨요. `npx tsc -b` 로 보면:
 
 ```
@@ -1097,9 +1303,15 @@ function ProductDetailPage({ products, isLoading, error, onToggleLike, onAddToCa
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 1분
+
 `/products/3` 에서 `장바구니 담기` 를 두 번 누르면 헤더가 `장바구니 2` 로 바뀌어요. 다른 페이지로 가도 숫자가 그대로예요.
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 이번엔 **목록 카드**에도 `담기` 버튼을 넣고, 헤더 옆에 **장바구니 미리보기**도 붙인다면 어디어디를 고쳐야 할까요? 먼저 적어 보세요.
 
 <details>
@@ -1109,10 +1321,16 @@ function ProductDetailPage({ products, isLoading, error, onToggleLike, onAddToCa
 </details>
 
 ### 💡 언제 Context를 쓸까?
+
+⏱ 강사 설명 2분
+
 react.dev는 Context를 쓰기 전에 **① props로 넘기기 ② `children` 으로 층 줄이기(Day 15)** 를 먼저 해 보라고 권해요. 그래도 **여러 페이지의 서로 먼 컴포넌트가 같은 값을 쓸 때**(장바구니, 로그인한 사용자, 테마) Context를 써요.
 반대로 **모달 열림, 한 화면 안의 여러 단계 폼** 같은 값은 그 화면의 `useState` 로 충분해요. 전역으로 올리지 않아요.
 
 ### ✍️ 따라 치기 — Step 14. CartContext 만들기
+
+⏱ 훈련생 실습 17분
+
 `src` 안에 `context` 폴더를 만들고 파일 두 개를 만듭니다. (컴포넌트 파일과 훅 파일을 나누는 이유는 뜯어보기에서!)
 
 **① `src/context/CartContext.ts`** (JSX가 없어서 `.ts`):
@@ -1169,6 +1387,9 @@ export default CartProvider;
 ```
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 5분
+
 | 코드 | 뜻 |
 |---|---|
 | `createContext<CartContextValue \| null>(null)` | 값을 나눠 줄 **통로** 만들기. `<...>` 는 "이 통로로 다닐 값의 타입"(제네릭, Day 16의 `useState<Product[]>` 와 같은 꺾쇠). 처음값이 `null` 이라 타입에 `\| null` 을 붙여요 |
@@ -1179,6 +1400,9 @@ export default CartProvider;
 | 파일을 둘로 나눈 이유 | 한 파일에서 컴포넌트와 훅을 같이 내보내면 `npm run lint` 가 `only-export-components` 경고를 내요. 저장할 때 화면만 바로 바뀌는 기능(Fast Refresh)이 컴포넌트만 내보내는 파일에서 잘 동작하기 때문이에요 |
 
 ### 💥 일부러 틀려 보기 — null일 수 있는 값
+
+⏱ 훈련생 실습 2분
+
 `CartContext.ts` 의 `if (!context) { ... }` 세 줄을 잠깐 지우고, 다음 Step까지 한 뒤 `npx tsc -b` 를 쳐 보세요. (지금 해 봐도 되고, Step 15를 마친 뒤 해 봐도 돼요.)
 
 ```
@@ -1187,6 +1411,9 @@ src/components/Layout.tsx:10:11 - error TS2339: Property 'cartIds' does not exis
 "`CartContextValue | null` 에는 `cartIds` 가 없을 수도 있어요(null이면)"라는 뜻이에요. `if (!context) throw` 가 바로 이 `null` 을 걸러 주는 줄이에요. 확인했으면 세 줄을 되돌려 두세요.
 
 ### ✍️ 따라 치기 — Step 15. Provider로 감싸고 props 걷어 내기
+
+⏱ 훈련생 실습 8분
+
 **① `main.tsx`**: import 한 줄을 추가하고, `<App />` 을 `<CartProvider>` 로 감쌉니다.
 
 ```tsx
@@ -1226,15 +1453,24 @@ import { useCart } from '../context/CartContext.ts';
 **④ `App.tsx`**: Step 13에서 넣은 `cartIds` state, `handleAddToCart` 함수, `cartCount={...}`, `onAddToCart={...}` 를 **모두 지웁니다.** `<Route element={<Layout />}>` 로 돌아가요.
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 화면은 Step 13과 **똑같이** 동작해요(`장바구니 담기` → 헤더 숫자 증가). 달라진 것은 코드예요. App은 장바구니를 몰라도 되고, 담기 버튼이 다른 페이지에 더 생겨도 그 컴포넌트에서 `useCart()` 한 줄이면 돼요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 3분
+
 - `main.tsx` 에서 `<CartProvider>` 두 줄을 지우고 저장해 보세요. 화면이 하얗게 되고 Console에 `useCart는 CartProvider 안에서만 쓸 수 있어요.` 가 보여요. 우리가 만든 `throw` 가 "감싸는 걸 잊었어요"를 바로 알려 준 거예요. 확인 후 되돌려 두세요.
 - 새로고침(F5)하면 장바구니가 0으로 돌아가요. state는 브라우저 메모리에만 있기 때문이에요. (저장까지 하려면 서버나 브라우저 저장소가 필요해요. 오늘은 여기까지!)
 
 ---
 
 ## 9. 마무리 검사 — 타입 검사 + 빌드
+
+> ⏱ [둘째 날 3교시] 강사 설명 총 1분 · 훈련생 실습 총 2분 (합계 3분)
+
 따라 치기를 다 했으면, 개발 서버는 그대로 두고 새 터미널에서 칩니다.
 
 ```bash
@@ -1250,7 +1486,12 @@ npm run lint
 
 ## 실습 과제
 
+> ⏱ [둘째 날 3~4교시] 훈련생 실습 65분
+
 ### 기본 과제 — 카테고리 페이지 `/category/:name`
+
+⏱ 훈련생 실습 41분
+
 > 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
 
 상세 페이지의 `하의` 글자를 누르면 `/category/하의` 로 가서 **하의 상품만** 모아 보여 주는 페이지를 만들어요.
@@ -1273,6 +1514,9 @@ npm run lint
 **확인 방법**: `/products/5` → `신발` 클릭 → 주소가 `/category/신발`(주소창에 `%EC%8B...` 처럼 보일 수도 있어요. 한글이 주소용 글자로 바뀐 것이고, `useParams` 는 `신발` 로 돌려줘요) → `신발 상품 2개` 와 카드 2장. `/category/모자` → `그런 카테고리는 없어요`.
 
 ### 도전 과제 — 이전 상품 / 다음 상품
+
+⏱ 훈련생 실습 24분
+
 > 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
 
 `exercises/challenge.md` 를 읽고 직접 설계해 보세요. (힌트만 있어요!)
@@ -1285,6 +1529,8 @@ npm run lint
 ---
 
 ## 자주 나는 오류
+
+> ⏱ [둘째 날 4교시] 강사 설명 8분
 
 | 증상 (실제 메시지) | 원인 | 해결 |
 |---|---|---|
@@ -1309,6 +1555,9 @@ npm run lint
 > 💡 문구가 위와 조금 다를 수 있어요. **파일 이름과 줄 번호**, 그리고 `not defined`, `Failed to resolve` 같은 핵심 단어를 먼저 찾아 읽으세요.
 
 ## 오늘의 체크리스트
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
+
 - [ ] `npm i react-router` 로 설치하고 `main.tsx` 를 `<BrowserRouter>` 로 감쌀 수 있다
 - [ ] `<Routes>` 안에 `<Route path="..." element={<... />} />` 로 페이지를 연결할 수 있다
 - [ ] 앱 안에서는 `<a>` 대신 `<Link>`/`<NavLink>` 를 쓰는 이유를 설명할 수 있다
@@ -1323,6 +1572,9 @@ npm run lint
 ---
 
 ## 오늘 작업 커밋하기
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
+
 `my-shop` 은 Day 16에 GitHub 저장소와 이미 연결했어요. 그래서 오늘은 **커밋하고 올리기만** 하면 돼요. VS Code 터미널에서 `my-shop` 폴더가 열린 상태로 칩니다. (개발 서버가 켜져 있으면 새 터미널에서)
 
 ```bash
@@ -1336,5 +1588,8 @@ git push
 - 과제 폴더(`my-shop-day17-exercise`)는 저장소에 넣지 않아요. 강사가 과제 제출을 따로 안내하면 그 방법을 따르세요.
 
 ## 다음 시간 예고
+
+> ⏱ [둘째 날 4교시] 강사 설명 3분
+
 오늘 `App.css` 에 `.page`, `.detail`, `.toolbar` … 클래스를 계속 추가했죠? 페이지가 많아지면 **클래스 이름이 겹쳐서** 엉뚱한 화면의 모양이 바뀌는 일이 생겨요.
 다음 시간에는 **CSS Modules** 로 "이 CSS는 이 컴포넌트에서만" 쓰이게 만들어, 이름 충돌 걱정 없이 스타일을 정리합니다.

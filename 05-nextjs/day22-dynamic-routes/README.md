@@ -1,8 +1,10 @@
 # Day 22. 동적 라우트 — 폴더 하나로 상세 페이지 여러 개
 
-> 📅 과정 64일차 · [109일 목차](../../README.md)
+> 📅 과정 127~128일차 · [218일 목차](../../README.md)
 
 > 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
+> ⏱ **수업 시간**(예정): 이 회차는 **이틀**이에요(하루 4교시, 교시마다 수업 50분 + 쉬는 시간 10분). 강사 설명 총 107분 · 훈련생 실습 총 293분 = 수업 400분. 어느 날 몇 교시에 하는지는 절 제목 아래 `[첫날 N교시]` 를 보세요. 늦어져도 괜찮아요 — 기본 과제까지가 목표예요
 
 > Figma에서 **컴포넌트 하나**로 인스턴스를 여러 개 만들 듯, Next.js에서는 **`[slug]` 폴더 하나**로 상세 페이지를 프로젝트 개수만큼 만들어요.
 > 오늘은 포트폴리오의 Projects 목록과 상세 페이지를 데이터로 채우고, 사진(`next/image`)·한글 글꼴(`next/font`)·탭 제목(메타데이터)까지 붙입니다.
@@ -13,12 +15,18 @@
 > 📘 처음 보는 타입 표기는 [실무 TypeScript 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요.
 
 ## 오늘의 목표
+
+> ⏱ [첫날 1교시] 강사 설명 3분
+
 - [ ] `app/projects/[slug]/page.tsx`로 상세 페이지를 만들고 `PageProps` 타입과 `await props.params`로 주소 값을 꺼낼 수 있다.
 - [ ] `public/images/`에 넣은 사진을 `next/image`로 보여 주고, `width`·`height`가 왜 필요한지 말할 수 있다.
 - [ ] `next/font`와 `metadata`로 글꼴과 페이지마다 다른 탭 제목을 정할 수 있다.
 - [ ] 필터 값(고른 태그)을 `useState` 대신 **주소(`?tag=`)** 에 담고, 서버 페이지에서 `await props.searchParams` 로 꺼낼 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
+
+> ⏱ [첫날 1교시] 강사 설명 5분
+
 | 용어 | 쉬운 뜻 |
 |---|---|
 | 동적 라우트 (Dynamic Route) | 주소의 한 부분이 **바뀌는 값**인 페이지. `/projects/cafe-app`, `/projects/travel-web` 을 파일 하나가 맡는다 |
@@ -42,6 +50,8 @@
 
 ## 준비하기
 
+> ⏱ [첫날 1교시] 강사 설명 총 1분 · 훈련생 실습 총 3분 (합계 4분)
+
 1. Day 21에서 만든 `next-portfolio` 폴더를 VS Code **File → Open Folder…** 로 엽니다. (Day 21 과제로 만든 Contact 페이지는 그대로 둬도 돼요.)
 2. 터미널(``Ctrl + ` ``)에서 개발 서버를 켭니다.
    ```bash
@@ -55,7 +65,12 @@
 
 ## 1. 데이터로 목록 그리기
 
+> ⏱ [첫날 1교시] 강사 설명 총 8분 · 훈련생 실습 총 26분 (합계 34분)
+
 ### 개념 이해
+
+⏱ 강사 설명 2분
+
 Day 20 포트폴리오에서 쓴 `projects.ts` 데이터와 `Project` 타입을 그대로 씁니다. 프로젝트 하나는 이런 모양이에요.
 ```tsx
 {
@@ -69,6 +84,9 @@ Day 20 포트폴리오에서 쓴 `projects.ts` 데이터와 `Project` 타입을 
 ```
 
 ### ✍️ 따라 치기 — Step 1. 프로젝트 데이터 넣기
+
+⏱ 훈련생 실습 5분
+
 1. 탐색기에서 **프로젝트 맨 위**(`app`, `components`와 같은 높이)에 `data` 폴더를 만듭니다.
 2. 강의 자료의 `docs/shared/types.ts` 파일을 `next-portfolio/types.ts`(프로젝트 맨 위, `app`과 같은 높이)로 **복사**합니다. `Project` 타입이 들어 있어요. (Day 14·20에서 쓴 것과 같은 파일이에요.)
 3. 강의 자료의 `docs/shared/projects.ts` 파일(공통 데이터 기준 파일)을 `next-portfolio/data/projects.ts` 로 **복사**합니다. (데이터는 타이핑 연습 대상이 아니라서 복사해요. Day 20에서 쓴 것과 같은 파일이에요.)
@@ -78,6 +96,9 @@ Day 20 포트폴리오에서 쓴 `projects.ts` 데이터와 `Project` 타입을 
 > 💡 `: Project[]` 는 "이 배열의 칸마다 `Project` 모양이어야 해요"라는 약속이에요. 이 한 줄 덕분에 아래에서 `project.` 까지만 쳐도 `slug`, `title`, `tags` … 가 자동완성돼요.
 
 ### ✍️ 따라 치기 — Step 2. 목록 페이지에 카드 그리기
+
+⏱ 훈련생 실습 19분
+
 `app/projects/page.tsx`를 열어 **전부 지우고** 칩니다. 먼저 맨 위 두 줄.
 ```tsx
 import Link from 'next/link';
@@ -118,9 +139,15 @@ export default function ProjectsPage() {
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 `/projects` 에 흰 카드 3개(`동네 카페 주문 앱`, `여행 일정 웹 서비스`, `운동 기록 대시보드`)가 보여요. 카드를 눌러 보면… `404 This page could not be found.` 아직 상세 페이지가 없으니까요. 주소창은 `/projects/cafe-app` 처럼 바뀌어 있어요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 6분
+
 | 코드 | 뜻 |
 |---|---|
 | `import { projects } from '@/data/projects';` | `data/projects.ts`가 `export const projects`로 내보낸 배열을 이름 그대로(중괄호) 불러오기 (Day 07 모듈) |
@@ -133,7 +160,12 @@ export default function ProjectsPage() {
 
 ## 2. 동적 라우트 — `[slug]` 폴더
 
+> ⏱ [첫날 1~3교시] 강사 설명 총 22분 · 훈련생 실습 총 42분 (합계 64분)
+
 ### 개념 이해
+
+⏱ 강사 설명 6분
+
 상세 페이지가 3개 필요하다고 `app/projects/cafe-app/page.tsx`, `app/projects/travel-web/page.tsx` … 를 하나하나 만들면, 프로젝트가 늘 때마다 파일도 늘어나요. 대신 폴더 이름을 **대괄호**로 감싸면 "이 자리에 무엇이 오든" 이 파일 하나가 맡아요.
 
 | 주소 | 맡는 파일 | `params` |
@@ -157,6 +189,9 @@ const { slug } = await props.params;
 > 💡 **페이지 함수 앞에 왜 `async` 가 붙을까요?** React(Vite)에서 만든 컴포넌트는 모두 **브라우저**에서 실행됐어요. Next.js `app/` 폴더의 `page.tsx` 는 기본으로 **서버**(내 컴퓨터의 `npm run dev`, 배포 후엔 Vercel)에서 먼저 실행돼서 완성된 HTML 을 브라우저로 보내요. 서버에서 도는 컴포넌트는 Day 07 `fetch` 처럼 `async` 로 만들고 안에서 `await` 로 기다릴 수 있어요. 그래서 페이지 함수에 `async` 를 붙이고 `params` 를 `await` 로 꺼내요. 서버·브라우저를 나누는 자세한 규칙은 Day 23에서 배워요.
 
 ### ✍️ 따라 치기 — Step 3. 동적 라우트 폴더 만들기
+
+⏱ 훈련생 실습 7분
+
 1. `app/projects` 폴더를 오른쪽 클릭 → **New Folder** → `[slug]` (대괄호까지 그대로 입력).
 2. `[slug]` 폴더 안에 `page.tsx`를 만들고 칩니다.
 ```tsx
@@ -168,15 +203,24 @@ export default async function ProjectDetailPage(props: PageProps<'/projects/[slu
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 `/projects` 목록에서 **여행 일정 웹 서비스** 카드를 누르면 화면에 무엇이 나올까요? 주소창에 `localhost:3000/projects/hello` 를 치면요?
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 - 여행 카드 → 화면에 `travel-web`
 - `/projects/hello` → 화면에 `hello`
 
 주소의 마지막 부분이 그대로 `slug`에 담겨 왔어요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 6분
+
 | 코드 | 뜻 |
 |---|---|
 | `async function` | 안에서 `await`를 쓰려면 함수 앞에 `async` (Day 07) |
@@ -186,6 +230,9 @@ export default async function ProjectDetailPage(props: PageProps<'/projects/[slu
 | `const { slug } = ...` | 꺼낸 상자 `{ slug: 'travel-web' }` 에서 `slug`만 꺼내기 (구조 분해, Day 04). 폴더 이름이 `[slug]`라서 이름도 `slug` 이고, 타입은 `string` 으로 알아서 정해져요 |
 
 ### 💥 일부러 틀려 보기 — await를 빼면?
+
+⏱ 훈련생 실습 4분
+
 `const { slug } = await props.params;` 에서 `await ` 를 지우고 저장하세요.
 
 **① 먼저 타입 검사가 알려 줘요.** `slug` 에 빨간 밑줄이 생기고, 터미널에서 `npm run build` 를 치면 이렇게 나와요.
@@ -204,9 +251,15 @@ Error: Route "/projects/[slug]" used `params.slug`. `params` is a Promise and mu
 "`params`는 Promise라서 `await`로 풀어서 써야 해요" 라는 뜻이에요. 인터넷의 옛날 예제(Next.js 14 이전)는 `await` 없이 쓰는 경우가 많으니 주의하세요. 타입 덕분에 **실행하기 전에** 알 수 있어요. 확인했으면 `await`를 **다시 붙여** 두세요.
 
 ### 🤔 방금 친 줄 중 하나를 말해 보기
+
+⏱ 훈련생 실습 2분
+
 `props: PageProps<'/projects/[slug]'>` 가 무슨 일을 하는지 한 문장으로 말해 보세요. (예: "이 페이지가 받는 `params` 의 모양을 Next.js가 알려 줘요.")
 
 ### ✍️ 따라 치기 — Step 4. slug로 프로젝트 찾기
+
+⏱ 훈련생 실습 10분
+
 `[slug]/page.tsx`를 고칩니다. 맨 위에 import 한 줄을 추가하고,
 ```tsx
 import { projects } from '@/data/projects';
@@ -225,16 +278,25 @@ import { projects } from '@/data/projects';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 `/projects/cafe-app` → `동네 카페 주문 앱` 제목, 요약, 설명이 보여요. 다른 카드도 눌러 보세요. **파일 하나로 상세 페이지 3개**가 생겼어요.
 
 그런데 VS Code에서 `project.title` 의 `project` 아래에 **빨간 밑줄**이 보여요. 마우스를 올리면 `'project' is possibly 'undefined'.` (`TS18048`) 예요. "`project` 가 없을(`undefined`) 수도 있어요" 라는 뜻이에요. 아래 Step 5에서 고쳐요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 3분
+
 | 코드 | 뜻 |
 |---|---|
 | `projects.find((item) => item.slug === slug)` | 배열에서 slug가 주소와 **같은 것 하나**를 찾기 (Day 04). 없으면 `undefined` 라서 결과 타입은 `Project` 또는 `undefined` 예요 |
 
 ### ✍️ 따라 치기 — Step 5. 없는 slug는 404로
+
+⏱ 훈련생 실습 7분
+
 `/projects/hello` 를 다시 열어 보세요. 빨간 오류 창이 떠요. `project`가 `undefined`라서 `project.title`을 읽을 수 없거든요(`Cannot read properties of undefined (reading 'title')`). Step 4에서 본 빨간 밑줄이 바로 이 일을 미리 알려 준 거예요. 없는 프로젝트면 404 화면을 보여 주도록 고쳐요.
 
 맨 위 import 들 아래에 한 줄 추가.
@@ -249,9 +311,15 @@ import { notFound } from 'next/navigation';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 `/projects/hello` → `404 This page could not be found.` (Day 21 도전 과제로 `not-found.tsx`를 만들었다면 그 화면). `/projects/cafe-app` 은 그대로 잘 보여요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 5분
+
 | 코드 | 뜻 |
 |---|---|
 | `if (!project)` | 프로젝트를 **못 찾았으면**(`undefined`이면) (Day 02 조건문, `!`는 "아니면") |
@@ -259,9 +327,15 @@ import { notFound } from 'next/navigation';
 | (빨간 밑줄이 사라진 이유) | `notFound()` 는 "돌아오지 않는 함수"라서, `if (!project) { notFound(); }` 를 지난 아래에서는 `project` 가 `Project` 라고 TS가 **좁혀서** 알아요. 이 `if` 를 지워 보면 `project` 를 쓰는 줄마다 `error TS18048: 'project' is possibly 'undefined'.` 가 다시 나와요. 실무에서 `project!` 처럼 `!` 로 "절대 없지 않아!"라고 우기는 것보다 이 모양이 안전해요 |
 
 ### 💡 왜 이렇게 쓸까?
+
+⏱ 강사 설명 2분
+
 사용자는 주소창에 무엇이든 칠 수 있어요. "없는 경우"를 처리해 두지 않으면 오류 화면이 그대로 보여요. **빈 상태·오류 상태 설계**는 디자이너에게도 익숙한 일이죠.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 3분
+
 - 주소창에 `/projects/fitness-dashboard` 를 직접 쳐서 들어가 보세요. 목록을 거치지 않아도 잘 나와요.
 - `data/projects.ts`의 첫 번째 프로젝트 `title`을 `'카페 미리 주문 앱'`으로 바꾸고 저장 → 목록과 상세가 **둘 다** 바뀌는지 확인하세요. (데이터 한 곳 → 화면 여러 곳) 확인했으면 원래대로 되돌려 두세요.
 
@@ -269,7 +343,12 @@ import { notFound } from 'next/navigation';
 
 ## 3. next/image — 사진 넣기
 
+> ⏱ [첫날 3~4교시] 강사 설명 총 12분 · 훈련생 실습 총 38분 (합계 50분)
+
 ### 개념 이해
+
+⏱ 강사 설명 6분
+
 `<img>` 대신 Next.js의 `Image`를 쓰면 사진을 **화면 크기에 맞게 줄이고**, **스크롤해서 보일 때 불러오고**, 사진이 늦게 떠서 **글자가 밀려나는 일(레이아웃 흔들림)** 을 막아 줘요.
 
 | | `<img>` | `Image` (`next/image`) |
@@ -282,6 +361,9 @@ import { notFound } from 'next/navigation';
 **`public` 폴더**: 프로젝트 맨 위의 `public` 폴더에 넣은 파일은 주소 `/`부터 바로 열려요. `public/images/cafe.jpg` → 주소는 `/images/cafe.jpg` (`public`은 주소에 쓰지 않아요). `projects.ts`의 `thumbnail: '/images/cafe.jpg'` 가 바로 이 파일을 가리켜요.
 
 ### ✍️ 따라 치기 — Step 6. next/image로 썸네일 넣기
+
+⏱ 훈련생 실습 9분
+
 1. **사진 복사**: 프로젝트 맨 위의 `public` 폴더 안에 `images` 폴더를 만들고, 강의 자료 `docs/shared/images/` 의 `cafe.jpg` `travel.jpg` `fitness.jpg` 세 파일을 **복사**합니다. (사진은 타이핑 대상이 아니라서 복사해요.)
    ```
    next-portfolio/
@@ -309,6 +391,9 @@ import Image from 'next/image';
 ```
 
 ### 🔍 결과 확인 — 일부러 난 오류 읽기
+
+⏱ 훈련생 실습 3분
+
 저장하고 `/projects/cafe-app` 을 열면 **빨간 오류 창**(`Runtime Error`)이 떠요. 이번 오류는 일부러 겪어 보는 거예요.
 ```
 Image with src "/images/cafe.jpg" is missing required "width" property.
@@ -320,6 +405,9 @@ Image with src "/images/cafe.jpg" is missing required "width" property.
 `Image`는 사진을 받기 **전에** 자리를 먼저 잡아 두려고 해요. 그래야 사진이 늦게 와도 글자가 밀려나지 않으니까요. 그런데 `/images/cafe.jpg` 같은 **문자열 주소**만 받으면 사진의 가로·세로 비율을 미리 알 수 없어서, 우리에게 직접 알려 달라고 하는 거예요.
 
 ### ✍️ 따라 치기 — Step 7. 사진 크기 알려 주기
+
+⏱ 훈련생 실습 9분
+
 Step 6에서 넣은 `<Image` 안, `alt={project.title}` **바로 아래**에 두 줄을 추가합니다.
 ```tsx
         width={600}
@@ -337,9 +425,15 @@ Step 6에서 넣은 `<Image` 안, `alt={project.title}` **바로 아래**에 두
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 저장하고 새로고침하면 오류 창이 사라지고 제목 위에 카페 그림이 보여요. `/projects/travel-web`, `/projects/fitness-dashboard` 도 열어 사진이 각각 다른지 확인하세요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 6분
+
 | 코드 | 뜻 |
 |---|---|
 | `src={project.thumbnail}` | `'/images/cafe.jpg'` → `public/images/cafe.jpg` 파일 |
@@ -357,6 +451,9 @@ Step 6에서 넣은 `<Image` 안, `alt={project.title}` **바로 아래**에 두
 > 외부 사이트는 느려지거나 멈추거나 교실 인터넷에서 막힐 수 있어요. 그래서 이 강의는 사진을 모두 `public/images/` 에 넣어 씁니다.
 
 ### ✍️ 따라 치기 — Step 8. 목록 카드에도 이미지 넣기
+
+⏱ 훈련생 실습 9분
+
 `app/projects/page.tsx` 맨 위 import 들 아래에 추가.
 ```tsx
 import Image from 'next/image';
@@ -373,9 +470,15 @@ import Image from 'next/image';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 목록의 카드 3개 위쪽에 사진이 들어가요. `h-40 object-cover`로 높이를 맞추고 넘치는 부분은 잘라요(Figma의 이미지 Fill과 비슷해요).
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 4분
+
 - 카드의 `h-40`을 `h-56`으로 바꿔 보세요. 사진 영역이 어떻게 변할지 예상하고 확인. (확인 후 `h-40`으로)
 - `alt={project.title}` 줄을 지우고 저장한 뒤 브라우저 콘솔(F12 → Console)을 보세요. `Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines.` 가 나와요. 스크린 리더 사용자에게 사진 설명이 되므로 꼭 넣어요. 확인했으면 되돌려 두세요.
 
@@ -383,10 +486,18 @@ import Image from 'next/image';
 
 ## 4. next/font — 한글 글꼴
 
+> ⏱ [첫날 4교시] 강사 설명 총 8분 · 훈련생 실습 총 10분 (합계 18분)
+
 ### 개념 이해
+
+⏱ 강사 설명 3분
+
 지금 글꼴은 컴퓨터 기본 글꼴이에요. `next/font/google`로 구글 글꼴 **Noto Sans KR**을 쓰면, Next.js가 빌드할 때 글꼴 파일을 받아 **내 사이트 파일로 함께 배포**해요. 방문자 브라우저가 구글 서버에 따로 요청하지 않고, 글꼴 때문에 글자가 출렁이는 일도 줄어요.
 
 ### ✍️ 따라 치기 — Step 9. 글꼴 바꾸기
+
+⏱ 훈련생 실습 8분
+
 `app/layout.tsx` 맨 위 import 들 아래에 추가합니다.
 ```tsx
 import { Noto_Sans_KR } from 'next/font/google';
@@ -402,9 +513,15 @@ const notoSansKr = Noto_Sans_KR({
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 글자가 Noto Sans KR로 바뀌어요. 개발자 도구(F12) → **Elements** 탭에서 `<html>`을 보면 `class="noto_sans_kr_..."` 처럼 Next.js가 만든 클래스 이름이 붙어 있어요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 5분
+
 | 코드 | 뜻 |
 |---|---|
 | `Noto_Sans_KR` | 글꼴 이름의 띄어쓰기를 `_`로 바꾼 이름 |
@@ -418,7 +535,12 @@ const notoSansKr = Noto_Sans_KR({
 
 ## 5. 메타데이터 — 페이지마다 다른 탭 제목
 
+> ⏱ [첫날 4교시~둘째 날 1교시] 강사 설명 총 13분 · 훈련생 실습 총 32분 (합계 45분)
+
 ### 개념 이해
+
+⏱ 강사 설명 5분
+
 브라우저 탭을 여러 개 열어 두면 탭 제목으로 페이지를 구분하죠. 검색 결과·카카오톡 링크 미리보기에도 제목과 설명이 쓰여요. Next.js는 `metadata`를 내보내면 `<head>`를 대신 채워 줘요.
 
 | 파일 | 내보내는 것 | 탭 제목 |
@@ -429,6 +551,9 @@ const notoSansKr = Noto_Sans_KR({
 | `app/projects/[slug]/page.tsx` | 데이터의 `title` (Step 11) | `동네 카페 주문 앱 \| 민지의 포트폴리오` |
 
 ### ✍️ 따라 치기 — Step 10. 페이지마다 제목 달기
+
+⏱ 훈련생 실습 13분
+
 `app/layout.tsx`의 `export const metadata = { ... };` 에서 `title: '민지의 포트폴리오',` 한 줄을 아래로 **바꿉니다.**
 ```tsx
   title: {
@@ -455,14 +580,23 @@ export const metadata: Metadata = {
 (`projects/page.tsx` 는 이미 import 줄이 있으니, `import type { Metadata } from 'next';` 는 다른 import 옆에 두세요. `Metadata` 는 Day 21 `layout.tsx` 에서 쓴 그 타입이에요.)
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 `/about` 탭 제목은 무엇일까요? `%s` 자리에 무엇이 들어갈지 생각해 보세요.
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 - `/` → `민지의 포트폴리오` (페이지에 title이 없으니 `default`)
 - `/about` → `About | 민지의 포트폴리오`
 - `/projects` → `Projects | 민지의 포트폴리오`
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 4분
+
 | 코드 | 뜻 |
 |---|---|
 | `default` | 자기 제목이 없는 페이지가 쓸 기본 제목 (`template`을 쓰면 꼭 필요) |
@@ -470,6 +604,9 @@ export const metadata: Metadata = {
 | `template: '%s \| ...'` | 안쪽 페이지 제목이 `%s` 자리에 들어가는 틀 |
 
 ### ✍️ 따라 치기 — Step 11. 상세 페이지 제목 만들기
+
+⏱ 훈련생 실습 13분
+
 상세 페이지는 slug마다 제목이 달라서 고정된 `metadata` 대신 **함수**로 만들어요. `app/projects/[slug]/page.tsx` 맨 위 import 들에 `import type { Metadata } from 'next';` 를 추가하고, import 들 **아래**, `export default async function ProjectDetailPage` **위**에 칩니다. 먼저 프로젝트를 찾는 부분 — 페이지 본문(Step 3~5)과 똑같아요.
 ```tsx
 export async function generateMetadata(
@@ -492,9 +629,15 @@ export async function generateMetadata(
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 `/projects/cafe-app` 탭 제목이 `동네 카페 주문 앱 | 민지의 포트폴리오` 가 돼요. 페이지 본문과 **같은 방법**(await props.params → find → notFound)으로 데이터를 찾았다는 걸 눈여겨보세요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 4분
+
 | 코드 | 뜻 |
 |---|---|
 | `): Promise<Metadata>` | 함수가 **돌려주는 값**의 타입. `await` 를 쓰는 `async` 함수는 항상 Promise 를 돌려줘서 `Promise<Metadata>` ("나중에 도착하는 메타데이터"). Day 16 `Promise<Product[]>` 와 같은 모양이에요 |
@@ -506,10 +649,18 @@ export async function generateMetadata(
 
 ## 6. 빌드 때 미리 만들기
 
+> ⏱ [둘째 날 1교시] 강사 설명 총 9분 · 훈련생 실습 총 11분 (합계 20분)
+
 ### 개념 이해
+
+⏱ 강사 설명 2분
+
 `npm run build`는 배포용 결과물을 만드는 명령이에요. Next.js는 이때 **미리 HTML로 만들어 둘 수 있는 페이지는 만들어 둬요.** 그런데 `[slug]` 페이지는 "어떤 slug가 올지" 모르니 미리 만들 수 없어요. 알려 주면 미리 만들어요.
 
 ### 🤔 예상해 보기 — 먼저 지금 상태로 빌드
+
+⏱ 훈련생 실습 2분
+
 개발 서버를 `Ctrl + C`로 끄고 실행해 보세요.
 ```bash
 npm run build
@@ -529,6 +680,9 @@ Route (app)
 `○`는 미리 만든 페이지, `ƒ`는 누가 들어올 때마다 그때 만드는 페이지예요. (Day 21 과제로 Contact를 만들었다면 `/contact` 줄도 있어요.)
 
 ### ✍️ 따라 치기 — Step 12. 빌드 때 미리 만들기
+
+⏱ 훈련생 실습 7분
+
 `app/projects/[slug]/page.tsx`의 import 들 **아래**, `generateMetadata` **위**에 칩니다.
 ```tsx
 export function generateStaticParams(): { slug: string }[] {
@@ -540,6 +694,9 @@ export function generateStaticParams(): { slug: string }[] {
 다시 `npm run build`.
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 ```
 └   /projects/[slug]
   ├ ● /projects/cafe-app
@@ -551,6 +708,9 @@ export function generateStaticParams(): { slug: string }[] {
 상세 페이지 3개가 **미리 만들어졌어요.** 방문자가 들어오면 이미 만든 HTML을 바로 줘서 빨라요. 확인했으면 `npm run dev`로 개발 서버를 다시 켜 두세요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 5분
+
 | 코드 | 뜻 |
 |---|---|
 | `generateStaticParams` | "이 slug들로 미리 만들어 줘" 목록을 돌려주는 함수 (Next.js가 이 이름을 찾아 불러요) |
@@ -558,13 +718,21 @@ export function generateStaticParams(): { slug: string }[] {
 | `projects.map((project) => ({ slug: project.slug }))` | `[{ slug: 'cafe-app' }, { slug: 'travel-web' }, ...]` 모양 만들기. `({ })` 는 "객체를 바로 돌려준다"는 뜻의 괄호 (Day 03 화살표 함수) |
 
 ### 💡 왜 이렇게 쓸까? — slug는 왜 영어일까?
+
+⏱ 강사 설명 2분
+
 주소에 한글을 쓰면 `/projects/%EC%B9%B4%ED%8E%98` 처럼 **알아보기 힘든 글자로 바뀌어**(인코딩) `params`에도 그 모양 그대로 들어와요. 그래서 주소용 이름(slug)은 영어 소문자와 하이픈으로 따로 둬요.
 
 ---
 
 ## 7. 필터 값은 어디에 둘까? — 주소에 담기
 
+> ⏱ [둘째 날 1~2교시] 강사 설명 총 15분 · 훈련생 실습 총 29분 (합계 44분)
+
 ### 개념 이해
+
+⏱ 강사 설명 5분
+
 Day 14·16에서 카테고리 버튼을 누르면 `useState` 로 "지금 고른 것"을 기억했죠. 그런데 `useState` 값은 **그 화면 안에만** 있어서 새로고침하면 사라지고, 링크로 보내도 친구는 처음 화면을 봐요.
 
 고른 태그를 **주소에 담으면** (`/projects?tag=모바일`) 달라져요.
@@ -581,6 +749,9 @@ Day 14·16에서 카테고리 버튼을 누르면 `useState` 로 "지금 고른 
 > ⚠️ 이 값은 **`page.tsx` 에서만** 받을 수 있어요. `layout.tsx` 가 받는 값은 `children` 과 `params` 뿐이에요. (`LayoutProps` 타입에 `searchParams` 가 없어요.) 그래서 필터는 `projects/page.tsx` 에 만들어요.
 
 ### ✍️ 따라 치기 — Step 13. 고른 태그를 주소(URL)에 담기
+
+⏱ 훈련생 실습 18분
+
 `app/projects/page.tsx` 를 고칩니다. 먼저 `export default function ProjectsPage() {` **위**에 태그 목록을 만들어요.
 ```tsx
 const allTags = [...new Set(projects.flatMap((project) => project.tags))];
@@ -617,9 +788,15 @@ export default async function ProjectsPage(props: PageProps<'/projects'>) {
 카드 목록의 `projects.map(` 을 `visibleProjects.map(` 으로 바꿉니다.
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 `모바일` 버튼을 누르면 주소창은 어떻게 바뀔까요? 카드는 몇 개 남을까요? (데이터의 `tags` 를 보고 세어 보세요.)
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 - `모바일` 버튼 → 주소 `/projects?tag=모바일`, 카드 1개(`동네 카페 주문 앱`). 새로고침해도 그대로예요.
 - `전체` → `/projects`, 카드 3개.
 - 주소창에 `/projects?tag=없는태그` 를 직접 치면 카드가 0개예요.
@@ -631,6 +808,9 @@ export default async function ProjectsPage(props: PageProps<'/projects'>) {
 ```
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 6분
+
 | 코드 | 뜻 |
 |---|---|
 | `[...new Set(projects.flatMap((project) => project.tags))]` | 모든 프로젝트의 `tags` 를 한 줄로 펴고(`flatMap`), 겹치는 것을 한 번씩만 남겨요(`Set`). 결과는 `string[]` 이에요. 데이터가 늘면 버튼도 저절로 늘어요 |
@@ -640,6 +820,9 @@ export default async function ProjectsPage(props: PageProps<'/projects'>) {
 | `href={{ pathname: '/projects', query: { tag: name } }}` | `Link` 의 `href` 에는 글자 대신 이렇게 **객체**도 줄 수 있어요. `/projects?tag=모바일` 로 만들어 줘요 (한글·띄어쓰기도 알아서 바꿔요) |
 
 ### 💥 일부러 틀려 보기 — 좁히지 않고 쓰면?
+
+⏱ 훈련생 실습 4분
+
 `const selectedTag = typeof tag === 'string' ? tag : undefined;` 를 `const selectedTag = tag;` 로 바꾸고 `npm run build` 를 쳐 보세요.
 ```
 app/projects/page.tsx(27,58): error TS2345: Argument of type 'string | string[]' is not assignable to parameter of type 'string'.
@@ -649,9 +832,15 @@ Failed to type check.
 "`includes` 에는 글자(`string`)를 줘야 하는데 글자들의 배열(`string[]`)일 수도 있어요" 라는 뜻이에요. 주소는 사용자가 마음대로 칠 수 있어서, 타입이 "여러 개일 수도 있다"고 미리 알려 주는 거예요. 확인했으면 원래 줄로 **되돌려** 두세요.
 
 ### 🤔 방금 친 줄 중 하나를 말해 보기
+
+⏱ 훈련생 실습 2분
+
 `typeof tag === 'string' ? tag : undefined` 가 왜 필요한지 한 문장으로 말해 보세요. (예: "주소의 `tag` 가 글자 하나라는 걸 확인해야 `includes` 에 쓸 수 있어요.")
 
 ### 💡 왜 이렇게 쓸까?
+
+⏱ 강사 설명 4분
+
 - 검색어·필터·정렬처럼 **링크로 공유되면 좋은 값**은 `useState` 보다 주소가 알맞아요.
 - 반대로 "메뉴가 열렸나?" 같은 값은 공유할 일이 없으니 `useState` 로 충분해요. 어디에 둘지는 Day 23 마지막 표에서 한 번에 정리해요.
 - 클라이언트 컴포넌트(Day 23)에서 `useSearchParams()` 로 주소를 읽는 방법도 있어요. 이 프로젝트에서 직접 실험해 보니, **정적으로 미리 만드는 페이지**(예: `/about`)에서 이걸 쓰는 컴포넌트를 `<Suspense>` 없이 넣으면 `npm run build` 가 `useSearchParams() should be wrapped in a suspense boundary at page "/about"` 오류로 멈췄고, `<Suspense>` 로 감싸니 빌드가 통과했어요. 오늘 쓴 방법(서버 페이지의 `await props.searchParams`)은 이런 걱정이 없어요.
@@ -660,7 +849,12 @@ Failed to type check.
 
 ## 실습 과제
 
+> ⏱ [둘째 날 2~4교시] 훈련생 실습 92분
+
 ### 기본 과제 — 상세 페이지 다듬기 + 홈 대표 작업
+
+⏱ 훈련생 실습 58분
+
 > 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
 
 두 파일 모두 내 프로젝트에 **이미 있는 파일**이에요. 덮어쓰면 그동안 바꾼 이름·소개 글이 사라지니, exercises 파일을 **옆에 열어 두고** TODO 주석이 있는 자리를 찾아 내 파일의 같은 자리에 코드를 **추가**하세요. (exercises 파일은 오늘 따라 치기를 마친 상태 기준이라, TODO 위아래 코드가 내 파일과 같아서 자리를 찾기 쉬워요.)
@@ -681,6 +875,9 @@ Failed to type check.
 확인: 상세 페이지에 `모바일` `UX 리서치` 같은 태그가 보이고, `← 목록으로`를 누르면 `/projects`로, 홈의 대표 작업 카드를 누르면 `/projects/cafe-app`으로 가면 성공.
 
 ### 도전 과제 — 이전 / 다음 프로젝트 링크
+
+⏱ 훈련생 실습 34분
+
 > 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
 
 `exercises/challenge.md`를 읽고 직접 설계해 보세요. (힌트만 있어요!)
@@ -690,6 +887,8 @@ Failed to type check.
 ---
 
 ## 자주 나는 오류
+
+> ⏱ [둘째 날 4교시] 강사 설명 8분
 
 | 증상 (실제 메시지) | 원인 | 해결 |
 |---|---|---|
@@ -703,6 +902,9 @@ Failed to type check.
 | 탭 제목이 `About \| ...` 이 아니라 그냥 `About` | `layout.tsx`의 `title`이 아직 문자열 | Step 10의 `{ default, template }` 모양으로 |
 
 ## 오늘의 체크리스트
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
+
 - [ ] `[slug]` 폴더 하나가 여러 주소를 맡는 이유를 설명할 수 있다
 - [ ] `const { slug } = await props.params;` 에서 `await`가 왜 필요한지, `PageProps<'/projects/[slug]'>` 가 무슨 약속인지 말할 수 있다
 - [ ] 없는 slug에서 `notFound()`로 404를 보여 줄 수 있다
@@ -714,6 +916,9 @@ Failed to type check.
 ---
 
 ## 오늘 작업 커밋하기
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
+
 Day 21에 GitHub 연결(`remote add`, `push -u`)을 끝냈으니, 오늘부터는 세 줄이면 돼요. `next-portfolio` 터미널에서:
 ```bash
 git add .
@@ -729,4 +934,7 @@ git push
 GitHub 저장소에서 `app/projects/[slug]/page.tsx`와 `data/projects.ts`, `types.ts` 가 보이면 끝!
 
 ## 다음 시간 예고
+
+> ⏱ [둘째 날 4교시] 강사 설명 3분
+
 오늘 만든 페이지에는 `useState` 가 하나도 없었죠? 태그 필터도 주소에 담았으니까요. 다음 시간에는 Day 16의 **상품 목록 앱**을 Next.js로 옮기면서, 데이터를 읽는 **서버 컴포넌트**와 좋아요·필터처럼 클릭에 반응하는 **클라이언트 컴포넌트(`'use client'`)** 를 나눠 써 봐요.

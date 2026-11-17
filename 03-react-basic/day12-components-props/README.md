@@ -1,8 +1,10 @@
 # Day 12. 컴포넌트와 props — 화면을 부품으로 나누기
 
-> 📅 과정 50일차 · [109일 목차](../../README.md)
+> 📅 과정 99~100일차 · [218일 목차](../../README.md)
 
 > 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
+> ⏱ **수업 시간**(예정): 이 회차는 **이틀**이에요(하루 4교시, 교시마다 수업 50분 + 쉬는 시간 10분). 강사 설명 총 90분 · 훈련생 실습 총 310분 = 수업 400분. 어느 날 몇 교시에 하는지는 절 제목 아래 `[첫날 N교시]` 를 보세요. 늦어져도 괜찮아요 — 기본 과제까지가 목표예요
 
 > Figma에서 버튼을 **컴포넌트**로 만들어 두고, **인스턴스**를 여러 개 놓은 다음 글자만 바꿔 쓰죠?
 > React도 똑같아요. 화면 조각을 **컴포넌트**로 만들고, 바꿀 내용은 **props** 로 넘겨요.
@@ -14,11 +16,17 @@
 > 📖 처음 보는 TypeScript 표기는 [실무 TS 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요.
 
 ## 오늘의 목표
+
+> ⏱ [첫날 1교시] 강사 설명 3분
+
 - [ ] 화면 조각을 컴포넌트 함수로 만들고, 별도 파일로 나눠 `import`/`export` 할 수 있다.
 - [ ] props로 컴포넌트에 값을 넘기고, `type 이름Props = { ... }` 로 props의 모양(타입)을 적을 수 있다.
 - [ ] `children`으로 컴포넌트 안쪽 내용을 받아 `Card`처럼 감싸는 컴포넌트를 만들 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
+
+> ⏱ [첫날 1교시] 강사 설명 5분
+
 | 용어 | 쉬운 뜻 |
 |---|---|
 | 컴포넌트 (Component) | 화면 조각을 돌려주는 **함수**. 이름은 **대문자**로 시작. Figma의 메인 컴포넌트 |
@@ -43,6 +51,8 @@
 ---
 
 ## 준비하기
+
+> ⏱ [첫날 1교시] 강사 설명 총 5분 · 훈련생 실습 총 9분 (합계 14분)
 
 Day 11의 `react-basic` 폴더에서 오늘 프로젝트를 새로 만듭니다.
 
@@ -84,7 +94,12 @@ react-basic/
 
 ## 1. 컴포넌트 — 화면 부품 만들기
 
+> ⏱ [첫날 1~2교시] 강사 설명 총 12분 · 훈련생 실습 총 29분 (합계 41분)
+
 ### 개념 이해
+
+⏱ 강사 설명 7분
+
 Figma와 React를 나란히 놓고 보면 이렇습니다.
 
 | Figma | React | 예 |
@@ -98,6 +113,9 @@ Figma와 React를 나란히 놓고 보면 이렇습니다.
 Day 11의 `App` 도 사실 컴포넌트였어요. 오늘은 컴포넌트를 **여러 개** 만들어 조립합니다.
 
 ### ✍️ 따라 치기 — Step 1. 첫 컴포넌트 만들기
+
+⏱ 훈련생 실습 17분
+
 `src/App.tsx` 의 내용을 **전부 지우고** 먼저 `Greeting` 컴포넌트를 칩니다.
 
 ```tsx
@@ -124,18 +142,30 @@ export default App;
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 `Day 12 컴포넌트` 제목 아래에 `안녕하세요! 반가워요.` 가 **세 줄** 보여요. 함수는 한 번 만들었는데 화면엔 세 번! 이게 인스턴스예요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 5분
+
 | 코드 | 뜻 |
 |---|---|
 | `function Greeting() { return ...; }` | 컴포넌트 = JSX를 돌려주는 함수 |
 | `<Greeting />` | 컴포넌트 **사용**. 함수 이름을 태그처럼 쓰고, 안쪽 내용이 없으면 `/>` 로 닫아요 |
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 4분
+
 - `Greeting` 함수 안의 `안녕하세요! 반가워요.` 를 `좋은 아침이에요!` 로 바꿔 보세요. 화면의 **세 줄이 한꺼번에** 바뀌죠? 메인 컴포넌트를 고친 것과 같아요.
 
 ### 💥 일부러 틀려 보기
+
+⏱ 훈련생 실습 5분
+
 `App` 안의 `<Greeting />` 하나를 `<greeting />` (소문자)으로 바꾸고 저장한 뒤 **F12 → Console** 을 보세요.
 
 ```
@@ -148,7 +178,12 @@ The tag <greeting> is unrecognized in this browser. If you meant to render a Rea
 
 ## 2. 파일 나누기 — import와 export
 
+> ⏱ [첫날 2교시] 강사 설명 총 9분 · 훈련생 실습 총 19분 (합계 28분)
+
 ### 개념 이해
+
+⏱ 강사 설명 3분
+
 컴포넌트가 많아지면 `App.tsx` 하나가 너무 길어져요. Figma에서 페이지를 나누듯, **컴포넌트 하나 = 파일 하나**로 나눠요. 파일 이름은 컴포넌트 이름과 똑같이(`Greeting.tsx`) 짓습니다. JSX가 들어 있으니 확장자는 Day 11에서 배운 대로 **`.tsx`** 예요.
 
 ```
@@ -157,6 +192,9 @@ src/App.tsx                  <──import Greeting from──    (가져오기)
 ```
 
 ### ✍️ 따라 치기 — Step 2. 컴포넌트를 파일로 나누기
+
+⏱ 훈련생 실습 10분
+
 1. VS Code 탐색기에서 `src` 폴더를 오른쪽 클릭 → **New Folder** → `components`
 2. `components` 폴더를 오른쪽 클릭 → **New File** → `Greeting.tsx`
 3. `src/components/Greeting.tsx` 에 칩니다.
@@ -176,9 +214,15 @@ import Greeting from './components/Greeting.tsx';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 화면은 Step 1과 **똑같아요.** 세 줄이 그대로 보이면 성공. 코드가 어디 있는지만 바뀌었어요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 6분
+
 | 코드 | 뜻 |
 |---|---|
 | `export default Greeting;` | "이 파일의 **대표**는 Greeting 이에요" 하고 내보내기 |
@@ -186,6 +230,9 @@ import Greeting from './components/Greeting.tsx';
 | `'./components/Greeting.tsx'` | `./` = App.tsx 가 있는 `src` 폴더에서 출발 → `components` 폴더 → `Greeting.tsx`. 확장자 `.tsx` 까지 써요 (Vite가 만든 `main.tsx` 도 `'./App.tsx'` 처럼 써요) |
 
 ### 💥 일부러 틀려 보기
+
+⏱ 훈련생 실습 6분
+
 `Greeting.tsx` 의 `export default Greeting;` 줄을 지우고 저장하세요.
 
 1. **저장 직후**: 화면은 **그대로** 보여요. 하지만 콘솔에는 빨간 글씨가 생겨요. 새 파일을 끼워 넣다가 실패해서, 브라우저가 **예전 화면을 그대로 두고 있는** 거예요.
@@ -209,7 +256,12 @@ import Greeting from './components/Greeting.tsx';
 
 ## 3. props — 인스턴스마다 다른 내용 넣기
 
+> ⏱ [첫날 2~3교시] 강사 설명 총 13분 · 훈련생 실습 총 31분 (합계 44분)
+
 ### 개념 이해
+
+⏱ 강사 설명 4분
+
 세 줄이 모두 똑같으면 쓸모가 적죠. Figma 인스턴스에서 **텍스트 속성**만 바꾸듯, 컴포넌트를 쓸 때 **속성(props)** 을 넘겨 내용을 바꿔요.
 
 ```
@@ -223,6 +275,9 @@ App (부모)                                Greeting (자식)
 TypeScript에서는 여기에 하나를 더해요. **"이 컴포넌트는 어떤 props를 받는지"** 를 `type` 으로 적어 두는 거예요. Figma 컴포넌트 속성 패널에 "name 칸은 Text 속성"이라고 정해 두는 것과 같아요. 이 설명서가 있으면 잘못 쓴 곳을 `npm run build` 가 찾아 줘요.
 
 ### ✍️ 따라 치기 — Step 3. props로 내용 바꾸기
+
+⏱ 훈련생 실습 13분
+
 `src/components/Greeting.tsx` 의 함수 부분을 아래처럼 고칩니다. 함수 **위에** props 설명서 `GreetingProps` 를 먼저 쓰고, 함수 괄호 안에서 그 이름을 붙여요. (`export default Greeting;` 은 그대로)
 
 ```tsx
@@ -244,6 +299,9 @@ function Greeting({ name }: GreetingProps) {
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 ```
 안녕하세요, 민지님! 반가워요.
 안녕하세요, 지수님! 반가워요.
@@ -251,6 +309,9 @@ function Greeting({ name }: GreetingProps) {
 ```
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 9분
+
 | 코드 | 뜻 |
 |---|---|
 | `name="민지"` | HTML 속성 쓰듯 props 넘기기. **문자열**은 따옴표 `"..."` |
@@ -264,6 +325,9 @@ function Greeting({ name }: GreetingProps) {
 > 💡 **문자열이 아닌 값**(숫자, 변수, 참/거짓)은 따옴표 대신 **중괄호**로 넘겨요. 예: `price={9900}`, `name={myName}`. `price="9900"` 이라고 쓰면 Day 01에서 본 것처럼 **글자** `'9900'` 이 넘어가요.
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 3분
+
 `App.tsx` 에서 `<Greeting name="현우" />` 아래에 `<Greeting />` (name 없이) 한 줄을 쳐 보세요. 저장하기 전에, 화면에 뭐가 나올지 먼저 적어 보세요.
 
 <details>
@@ -273,6 +337,9 @@ function Greeting({ name }: GreetingProps) {
 </details>
 
 ### 💥 일부러 틀려 보기 — 타입 오류
+
+⏱ 훈련생 실습 8분
+
 위의 `<Greeting />` 줄을 **그대로 둔 채**, 개발 서버 터미널은 두고 **새 터미널**(`+`)을 열어 빌드해 보세요. (새 터미널은 `react-basic` 에서 열리니 먼저 `cd day12-components`)
 
 ```bash
@@ -302,6 +369,9 @@ Day 11에서 배운 순서대로 읽어 봐요.
 화면에서는 그냥 넘어갔던 실수를, 빌드가 **올리기 전에** 잡아 준 거예요. 확인했으면 `<Greeting />` 줄을 지우고 `npm run build` 를 다시 쳐 보세요. 오류 없이 마지막에 `✓ built in ...` 이 나오면 성공이에요. (VS Code 편집기에서도 그 줄에 빨간 밑줄로 보일 수 있어요.)
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 4분
+
 - `<Greeting name="현우" />` 의 `"현우"` 를 여러분 이름으로 바꿔 보세요.
 - `Greeting.tsx` 의 `반가워요.` 를 `오늘도 화이팅!` 으로 바꾸면 몇 줄이 바뀔까요? (세 줄 전부)
 
@@ -309,7 +379,12 @@ Day 11에서 배운 순서대로 읽어 봐요.
 
 ## 4. Button 컴포넌트 — 선택 props와 유니언 타입
 
+> ⏱ [첫날 3~4교시] 강사 설명 총 14분 · 훈련생 실습 총 40분 (합계 54분)
+
 ### 개념 이해
+
+⏱ 강사 설명 7분
+
 F04에서 Figma 버튼 컴포넌트에 **`variant` 속성**(primary / secondary)을 만들었죠. React에서는 `variant` 라는 prop으로 받아 **클래스 이름**을 바꿔요. 아무것도 안 넘기면 `primary` 가 되게 **기본값**도 정해 둡니다.
 
 | Figma (F04) | React 타입 | 넘기는 props | 붙는 클래스 |
@@ -321,6 +396,9 @@ F04에서 Figma 버튼 컴포넌트에 **`variant` 속성**(primary / secondary)
 Figma에서 Variant 드롭다운에 **정해 둔 값만** 고를 수 있듯, `'primary' | 'secondary'` 는 "이 두 글자 중 하나만 받아요"라는 타입이에요. 이걸 **유니언**이라고 불러요.
 
 ### ✍️ 따라 치기 — Step 4. Button 컴포넌트 만들기
+
+⏱ 훈련생 실습 20분
+
 `src/components/Button.tsx` 파일을 새로 만들고 칩니다. 먼저 props 설명서부터.
 
 ```tsx
@@ -361,6 +439,9 @@ import Button from './components/Button.tsx';   // ← 새로 추가
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 3분
+
 저장하기 전에, `<Button label="저장하기" />` 의 `<button>` 에는 클래스가 정확히 무엇이 붙을지 적어 보세요. (힌트: variant 를 안 넘겼어요)
 <details>
 <summary>정답 보기</summary>
@@ -369,9 +450,15 @@ import Button from './components/Button.tsx';   // ← 새로 추가
 </details>
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 인사말 아래에 **검은 바탕 흰 글자 `저장하기`** 버튼과 **흰 바탕 검은 글자 `취소`** 버튼이 나란히 보여요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 7분
+
 | 코드 | 뜻 |
 |---|---|
 | `variant?:` | `?` = **선택 props**. 안 넘겨도 돼요. `label` 에는 `?` 가 없으니 꼭 넘겨야 해요 |
@@ -381,6 +468,9 @@ import Button from './components/Button.tsx';   // ← 새로 추가
 | `type="button"` | HTML 그대로. 폼 안에 있어도 제출 버튼이 되지 않게 (Day 15에서 중요해져요) |
 
 ### 💥 일부러 틀려 보기 — 정해 두지 않은 variant
+
+⏱ 훈련생 실습 9분
+
 `<Button label="취소" variant="secondary" />` **바로 아래에** 한 줄을 추가하고 저장하세요.
 
 ```tsx
@@ -411,6 +501,9 @@ Figma에서 Variant 목록에 없는 값을 고를 수 없는 것과 같아요. 
 확인했으면 App.tsx 의 `삭제` 버튼 줄을 지우고, `| 'danger'` 도 지워 처음 모양으로 돌려 두세요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 5분
+
 - `Button.tsx` 의 `variant = 'primary'` 를 `variant = 'secondary'` 로 바꾸면 `저장하기` 버튼은 어떻게 될까요? 확인했으면 `'primary'` 로 돌려 두세요.
 - `ButtonProps` 의 `variant?:` 에서 `?` 를 지우고 `npm run build` 를 쳐 보세요. 어느 버튼에서 무슨 오류 번호가 나올까요? (variant 를 안 넘긴 `저장하기` 버튼에서 `TS2741` — 이제 꼭 넘겨야 하는 props가 됐거든요.) 확인했으면 `?` 를 다시 붙여 두세요.
 
@@ -418,7 +511,12 @@ Figma에서 Variant 목록에 없는 값을 고를 수 없는 것과 같아요. 
 
 ## 5. children — 안쪽 내용을 받는 컴포넌트
 
+> ⏱ [첫날 4교시~둘째 날 1교시] 강사 설명 총 15분 · 훈련생 실습 총 31분 (합계 46분)
+
 ### 개념 이해
+
+⏱ 강사 설명 3분
+
 카드처럼 **틀은 같고 안쪽 내용이 자유로운** 컴포넌트가 있어요. Figma에서 Auto Layout 프레임 안에 아무 레이어나 넣는 것처럼요. 이럴 때는 `<Card>` 와 `</Card>` **사이**에 내용을 넣고, 컴포넌트는 그걸 **`children`** 이라는 prop으로 받아요.
 
 ```tsx
@@ -428,6 +526,9 @@ Figma에서 Variant 목록에 없는 값을 고를 수 없는 것과 같아요. 
 ```
 
 ### ✍️ 따라 치기 — Step 5. children으로 안쪽 내용 받기
+
+⏱ 훈련생 실습 23분
+
 `src/components/Card.tsx` 파일을 새로 만들고 칩니다. `children` 의 타입 `ReactNode` 는 React가 만들어 둔 타입이라 **맨 위에서 가져와요.**
 
 ```tsx
@@ -473,9 +574,15 @@ import Card from './components/Card.tsx';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 버튼 아래에 흰 카드 하나가 보이고, 굵은 제목 `이번 주 공지` 아래에 회색 글씨 `금요일 오후에 미니 발표가 있어요.` 가 있어요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 9분
+
 | 코드 | 뜻 |
 |---|---|
 | `import type { ReactNode } from 'react';` | react 에서 **타입만** 가져오기. `type` 을 빼먹으면 `npm run build` 에서 `error TS1484: 'ReactNode' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.` 이 나요 ("타입은 import type 으로 가져오세요") |
@@ -486,9 +593,15 @@ import Card from './components/Card.tsx';
 | `<Card ...> ... </Card>` | 안쪽 내용이 있으니 `/>` 가 아니라 여는 태그·닫는 태그로 써요 |
 
 ### 💡 왜 children을 쓸까?
+
+⏱ 강사 설명 3분
+
 카드 안에 글만 넣을지, 사진을 넣을지, 버튼을 넣을지 매번 달라요. 그걸 전부 props로 만들면 끝이 없죠. `children` 을 쓰면 Card는 **틀(테두리·여백·제목)** 만 책임지고, 안쪽은 쓰는 사람이 자유롭게 채워요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 5분
+
 - Step 5에서 친 `<p>금요일 오후에 미니 발표가 있어요.</p>` **아래에** `<p>장소는 3층 세미나실이에요.</p>` 를 한 줄 더 넣어 보세요. Card.tsx 는 하나도 안 고쳤는데 카드 안에 두 줄이 보여요. 사이에 넣은 **전부**가 children 이니까요. 확인했으면 이 줄은 지워 두세요.
 - `<Card title="이번 주 공지">` 의 `title` 을 `"오늘의 공지"` 로 바꿔 보세요. 제목만 바뀌고 안쪽 내용은 그대로예요.
 
@@ -496,7 +609,12 @@ import Card from './components/Card.tsx';
 
 ## 6. 컴포넌트 조립하기
 
+> ⏱ [둘째 날 1~2교시] 강사 설명 총 3분 · 훈련생 실습 총 20분 (합계 23분)
+
 ### ✍️ 따라 치기 — Step 6. Card 안에 Button 넣기
+
+⏱ 훈련생 실습 13분
+
 `src/App.tsx` 에서
 1. Step 4에서 넣은 `<Button label="저장하기" />`, `<Button label="취소" ... />` 두 줄을 **지웁니다.**
 2. `<div className="card-list">` 안을 아래처럼 바꿉니다. 첫 번째 카드에는 Button 을 하나 추가하고, 두 번째 카드를 새로 만들어요.
@@ -519,14 +637,23 @@ import Card from './components/Card.tsx';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 카드 두 장이 나란히 보여요. 첫 번째 카드 아래쪽에 `자세히 보기` 검은 버튼, 두 번째 카드에 `제출하기`(검은), `나중에`(흰) 버튼.
 
 마지막으로 새 터미널에서 `npm run build` 를 쳐 보세요. `tsc -b` 가 모든 파일의 타입을 검사한 뒤 Vite가 결과물을 만들어요. 오류 줄 없이 마지막에 `✓ built in ...` 이 나오면 **오늘 코드가 타입까지 맞다**는 뜻이에요.
 
 ### 💡 왜 이렇게 쓸까?
+
+⏱ 강사 설명 3분
+
 `App.tsx` 만 읽어도 **화면 구성이 한눈에** 보여요. "공지 카드 안에 버튼 하나, 과제 카드 안에 버튼 둘." 세부 모양(테두리, 색)은 각 컴포넌트 파일이 책임지죠. Figma에서 인스턴스를 조립해 화면을 만드는 것과 같아요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 4분
+
 - 세 번째 카드 `<Card title="오늘의 할 일">` 을 직접 만들어 보세요. 안쪽에는 `<p>` 와 `<Button label="완료" variant="secondary" />` 를 넣어요.
 - `Card.tsx` 의 `<h2 className="card-title">` 앞에 `📌 ` 를 붙이면(`📌 {title}`) 몇 개의 카드가 바뀔까요? (모든 카드)
 
@@ -535,7 +662,12 @@ import Card from './components/Card.tsx';
 
 ## 실습 과제
 
+> ⏱ [둘째 날 2~4교시] 훈련생 실습 121분
+
 ### 기본 과제 — 요금제 카드 화면
+
+⏱ 훈련생 실습 76분
+
 > 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
 
 강의 자료 `exercises/` 폴더를 VS Code로 열고, 터미널에서 `npm install` → `npm run dev`.
@@ -553,6 +685,9 @@ import Card from './components/Card.tsx';
 > 다 채웠으면 `npm run build` 로 타입까지 확인하세요. `price="9900"` 처럼 따옴표로 넘겼다면 `error TS2322: Type 'string' is not assignable to type 'number'.` 이 나와요.
 
 ### 도전 과제 — 팀원 소개 카드
+
+⏱ 훈련생 실습 45분
+
 > 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
 
 `exercises/challenge.md` 를 읽고 직접 설계해 보세요. (힌트만 있어요!)
@@ -565,6 +700,8 @@ import Card from './components/Card.tsx';
 ---
 
 ## 자주 나는 오류
+
+> ⏱ [둘째 날 4교시] 강사 설명 8분
 
 | 증상 (실제 메시지) | 원인 | 해결 |
 |---|---|---|
@@ -581,6 +718,9 @@ import Card from './components/Card.tsx';
 | 사진 자리에 `alt` 글자나 깨진 그림 표시만 보임. F12 → **Network** 탭을 열고 새로고침 → 그 사진 이름을 눌러 응답(Response)을 보면 사진 대신 `<!doctype html>` 로 시작하는 글자가 와 있어요. (없는 파일을 물으면 Vite 개발 서버가 `index.html` 을 대신 보내요. 그래서 404 대신 이렇게 보여요) | `public/images/` 에 사진이 없거나 파일 이름이 다름, 또는 `photo` props 값 오타 (`profile1` 등) | `public/images/` 안에 `profile-1.jpg` 처럼 **같은 이름**으로 있는지, 주소가 `/images/profile-1.jpg` 가 되는지 확인 |
 
 ## 오늘의 체크리스트
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
+
 - [ ] 컴포넌트 이름을 대문자로 시작해야 하는 이유를 말할 수 있다
 - [ ] 컴포넌트를 `src/components/이름.tsx` 로 나누고 `export default` / `import` 할 수 있다
 - [ ] 문자열 props는 `"..."`, 숫자·변수 props는 `{...}` 로 넘긴다
@@ -593,6 +733,8 @@ import Card from './components/Card.tsx';
 ---
 
 ## 오늘 작업 커밋하기
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
 
 React 단원에서는 **프로젝트 폴더 하나 = Git 저장소 하나**예요. 오늘 만든 `day12-components` 폴더를 저장소로 만들어 GitHub에 올립니다. (`react-basic` 폴더는 프로젝트를 모아 두는 상자일 뿐이라 **여기서는 `git init` 을 하지 않아요.**)
 
@@ -629,4 +771,7 @@ GitHub 저장소 페이지를 새로고침해서 `src`, `package.json` 등이 �
 > 오늘 이 프로젝트를 더 고쳤다면 `git add .` → `git commit -m "fix: 고친 내용"` → `git push` 세 줄이면 돼요.
 
 ## 다음 시간 예고
+
+> ⏱ [둘째 날 4교시] 강사 설명 3분
+
 오늘 만든 버튼은 눌러도 아무 일도 안 일어나요. 다음 시간에는 버튼을 누르면 숫자가 올라가고, 하트가 채워지고, 화면이 어두워지는 **상호작용**을 만듭니다. 핵심은 **`useState`** — React가 "알아서 다시 그리는" 비밀이에요.

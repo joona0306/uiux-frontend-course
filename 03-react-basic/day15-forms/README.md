@@ -1,8 +1,10 @@
 # Day 15. 폼 다루기 — 제어 컴포넌트와 state 끌어올리기
 
-> 📅 과정 53일차 · [109일 목차](../../README.md)
+> 📅 과정 105~106일차 · [218일 목차](../../README.md)
 
 > 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
+> ⏱ **수업 시간**(예정): 이 회차는 **이틀**이에요(하루 4교시, 교시마다 수업 50분 + 쉬는 시간 10분). 강사 설명 총 87분 · 훈련생 실습 총 313분 = 수업 400분. 어느 날 몇 교시에 하는지는 절 제목 아래 `[첫날 N교시]` 를 보세요. 늦어져도 괜찮아요 — 기본 과제까지가 목표예요
 
 > 입력창에 글자를 치면, 그 글자는 어디에 있을까요? Day 06에서는 필요할 때 `input.value` 를 **꺼내 읽었어요.**
 > React에서는 입력창의 글자를 **처음부터 state에 담아 두고**, 화면은 state를 보여 주기만 해요. 이걸 **제어 컴포넌트**라고 불러요.
@@ -14,11 +16,17 @@
 > 📘 오늘 새로 쓰는 TypeScript 표기는 **이벤트 타입**(`SubmitEvent`, `ChangeEvent`), **객체 모양 타입**(`type Todo`), **함수 props 타입**(`onAdd: (text: string) => void`), **`children: ReactNode`** 로 층 줄이기, 실무에서 자주 보는 **`Partial`·`Omit`** 이에요. 처음 보는 표기는 [실무 TS 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요.
 
 ## 오늘의 목표
+
+> ⏱ [첫날 1교시] 강사 설명 3분
+
 - [ ] `value` + `onChange` 로 입력창을 state와 연결(제어 컴포넌트)할 수 있다.
 - [ ] `onSubmit` 과 `event.preventDefault()` 로 폼 제출을 처리하고(이벤트 함수에 `SubmitEvent<HTMLFormElement>` 타입), `useState<Todo[]>` 배열 state에 항목을 추가·수정·삭제할 수 있다.
 - [ ] 여러 컴포넌트가 함께 쓰는 state를 공통 부모로 끌어올리고, 함수를 props로 내려 주며 그 타입(`(text: string) => void`)을 적을 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
+
+> ⏱ [첫날 1교시] 강사 설명 5분
+
 | 용어 | 쉬운 뜻 |
 |---|---|
 | 폼 (Form) | 입력창과 제출 버튼을 묶은 `<form>` (Day 06) |
@@ -45,6 +53,8 @@
 ---
 
 ## 준비하기
+
+> ⏱ [첫날 1교시] 강사 설명 총 3분 · 훈련생 실습 총 6분 (합계 9분)
 
 1. VS Code로 `react-basic` 폴더를 열고, 어제 개발 서버는 `Ctrl + C` 로 끕니다.
 2. 오늘 프로젝트를 만들고 켭니다. (`Oxlint`, `No`)
@@ -81,7 +91,12 @@ day15-todo/src/
 
 ## 1. 제어 컴포넌트 — 입력값을 state로
 
+> ⏱ [첫날 1~2교시] 강사 설명 총 9분 · 훈련생 실습 총 28분 (합계 37분)
+
 ### 개념 이해
+
+⏱ 강사 설명 4분
+
 | | Day 06 (JS) | React (제어 컴포넌트) |
 |---|---|---|
 | 글자는 어디에? | 입력창 안 (`input.value`) | **state** (`text`) |
@@ -97,6 +112,9 @@ day15-todo/src/
 Figma로 비유하면 텍스트 레이어 내용이 **변수(Variable)에 연결**된 상태예요. 레이어에 직접 글자를 쓰는 게 아니라, 변수 값이 바뀌면 레이어가 따라 바뀌죠.
 
 ### ✍️ 따라 치기 — Step 1. 입력값을 state에 담기
+
+⏱ 훈련생 실습 16분
+
 `src/App.tsx` 의 내용을 **전부 지우고**, 먼저 위쪽을 칩니다.
 
 ```tsx
@@ -136,9 +154,15 @@ export default App;
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 입력창에 `React` 를 쳐 보세요. 칠 때마다 아래 문장이 `입력한 글자: R (1자)` → … → `입력한 글자: React (5자)` 로 **실시간으로** 바뀌어요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 5분
+
 | 코드 | 뜻 |
 |---|---|
 | `useState('')` | 처음엔 빈 글자. react.dev: 제어 입력창의 `value` 는 `undefined`/`null` 이 아니어야 해서 빈 글자 `''` 로 시작해요 |
@@ -148,6 +172,9 @@ export default App;
 > 💡 **`event` 에 타입을 안 적었는데 괜찮을까요?** JSX 안에 **바로** 쓴 화살표 함수는 "input 의 onChange 자리"라는 걸 TS가 알아서, `event` 의 타입을 **추론**해 줘요(Day 11). VS Code에서 `event` 에 마우스를 올려 보면 `ChangeEvent<...>` 로 시작하는 타입이 보여요. 그래서 `event.target.value` 가 글자(string)라는 것도 TS가 알아요. `useState('')` 도 처음값이 `''` 라서 `text` 는 string 으로 추론돼요.
 
 ### 💥 일부러 틀려 보기
+
+⏱ 훈련생 실습 3분
+
 입력창의 `onChange={...}` 줄을 지우고 저장한 뒤, 입력창에 글자를 쳐 보세요. **아무것도 안 쳐져요!** 콘솔에는:
 
 ```
@@ -157,6 +184,9 @@ You provided a `value` prop to a form field without an `onChange` handler. This 
 "`value` 는 줬는데 `onChange` 가 없어서 **읽기 전용** 입력창이 됐어요"라는 뜻이에요. 화면에 보이는 값 = state인데, state를 바꾸는 사람이 없으니 글자가 안 바뀌는 거예요. `onChange` 줄을 다시 써 두세요.
 
 ### ✍️ 따라 치기 — Step 2. 입력값 지우기 버튼
+
+⏱ 훈련생 실습 5분
+
 `src/App.tsx` 의 `<input ... />` **바로 아래에**(`/>` 다음 줄) 버튼을 추가합니다.
 
 ```tsx
@@ -166,13 +196,21 @@ You provided a `value` prop to a form field without an `onChange` handler. This 
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 글자를 치고 `지우기` 를 누르면 입력창과 미리보기가 **함께** 비워져요. 입력창을 직접 건드리지 않고 state만 `''` 로 바꿨는데요! 화면이 state를 따라오기 때문이에요.
 
 ---
 
 ## 2. 폼 제출하기
 
+> ⏱ [첫날 2교시] 강사 설명 총 10분 · 훈련생 실습 총 22분 (합계 32분)
+
 ### 개념 이해
+
+⏱ 강사 설명 4분
+
 Enter 키로도 추가되게 하려면 `<form>` 으로 감싸요. 폼은 제출되면 **페이지를 새로고침**하는 기본 동작이 있어서, Day 06처럼 `preventDefault()` 로 막아요.
 
 | Day 06 (JS) | React |
@@ -181,6 +219,9 @@ Enter 키로도 추가되게 하려면 `<form>` 으로 감싸요. 폼은 제출�
 | `event.preventDefault();` | **똑같이** `event.preventDefault();` |
 
 ### ✍️ 따라 치기 — Step 3. 폼 제출 막고 값 쓰기
+
+⏱ 훈련생 실습 11분
+
 1. `src/App.tsx` 맨 위 `import { useState } from 'react';` **바로 아래에** 타입을 가져오는 줄을 추가합니다.
 
 ```tsx
@@ -214,9 +255,15 @@ import type { SubmitEvent } from 'react';
 > `...(Step 1 그대로)...` 는 원래 있던 입력창 속성 다섯 줄을 그대로 두라는 뜻이에요. 감쌀 때 한 칸씩 들여쓰기만 해 주세요.
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 `React 복습` 을 치고 **Enter**(또는 `추가` 버튼)를 누르면 콘솔에 `추가할 할 일: React 복습` 이 찍히고 입력창이 비워져요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 4분
+
 | 코드 | 뜻 |
 |---|---|
 | `import type { SubmitEvent } from 'react'` | React가 준비해 둔 **타입**만 가져오기 (Day 12의 `import type`) |
@@ -224,6 +271,9 @@ import type { SubmitEvent } from 'react';
 | `<HTMLFormElement>` | 꺾쇠 안 = **어떤 태그**의 이벤트인지. `<form>` 은 `HTMLFormElement`, `<input>` 은 `HTMLInputElement`, `<button>` 은 `HTMLButtonElement` (Day 13) |
 
 ### 💥 일부러 틀려 보기 ① — 타입 오류
+
+⏱ 훈련생 실습 6분
+
 `function handleSubmit(event: SubmitEvent<HTMLFormElement>)` 에서 `: SubmitEvent<HTMLFormElement>` 부분을 지워 `function handleSubmit(event)` 로 만들고 저장하세요. 브라우저 화면은 **아무 문제 없이** 돌아가요. `npm run dev` 는 타입을 검사하지 않거든요. 개발 서버 터미널은 그대로 두고 **새 터미널**(`+`)에서 `cd day15-todo` → `npm run build` 를 쳐 보세요.
 
 ```
@@ -248,16 +298,27 @@ Found 2 errors in the same file, starting at: src/App.tsx:2
 `: SubmitEvent<HTMLFormElement>` 를 다시 써 두고 `npm run build` 가 `✓ built in ...` 으로 끝나는지 확인하세요.
 
 ### 💥 일부러 틀려 보기 ② — 새로고침
+
+⏱ 훈련생 실습 3분
+
 `event.preventDefault();` 줄 앞에 `//` 를 붙여 주석으로 만들고 저장한 뒤, 다시 쳐서 Enter 를 눌러 보세요. 화면이 **깜빡**하며 새로고침되고, (보통은) 콘솔에 찍혔던 글자도 사라져요. (오류 메시지는 없어요.) 브라우저가 폼을 "제출"하고 페이지를 다시 연 거예요. `//` 를 지워 원래대로 돌려 두세요.
 
 ### 💡 type="submit" 과 type="button"
+
+⏱ 강사 설명 2분
+
 폼 **안**의 `<button>` 은 `type` 을 안 쓰면 제출 버튼이 돼요. 그래서 제출용은 `type="submit"`, 그냥 누르는 버튼은 `type="button"` 으로 **꼭 밝혀** 써요. (Day 12 Button 에 `type="button"` 을 붙였던 이유!)
 
 ---
 
 ## 3. 할 일 목록 — 배열 state 다루기
 
+> ⏱ [첫날 2~4교시] 강사 설명 총 22분 · 훈련생 실습 총 57분 (합계 79분)
+
 ### 개념 이해
+
+⏱ 강사 설명 5분
+
 할 일 하나는 객체 `{ id, text, done }`, 여러 개는 배열이에요. 배열 state를 바꿀 때 규칙이 하나 있어요.
 
 > **state 안의 배열·객체는 직접 고치지 않는다. 새로 만들어 set 함수에 넘긴다.**
@@ -271,6 +332,9 @@ Found 2 errors in the same file, starting at: src/App.tsx:2
 React는 "**새 값이 들어왔나?**"를 보고 다시 그려요. 원래 배열을 고쳐서 그대로 넘기면 "같은 배열이네" 하고 **안 그릴 수 있어요.** Day 08 Step 9에서 `products.map(...)` 으로 새 배열을 만든 것도 이 습관을 위해서였어요.
 
 ### ✍️ 따라 치기 — Step 4. 할 일 배열 state 만들기
+
+⏱ 훈련생 실습 13분
+
 먼저 할 일 하나의 **모양(타입)** 을 정해요. Day 14에서 상품 모양 `Product` 를 `src/types.ts` 에 둔 것처럼, `src` 폴더에 **`types.ts`** 파일을 새로 만들고 칩니다. (JSX가 없는 파일이라 `.ts`)
 
 ```ts
@@ -309,9 +373,15 @@ import type { Todo } from './types.ts';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 흰 상자 두 개: `React 복습하기`, 그리고 회색 취소선이 그어진 `Figma 시안 정리하기` (`done: true` 라서 `is-done` 클래스).
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 4분
+
 | 코드 | 뜻 |
 |---|---|
 | `export type Todo = { ... }` | 할 일 하나의 모양에 `Todo` 라는 이름을 붙이고, 다른 파일이 쓰게 **내보내기** |
@@ -321,6 +391,9 @@ import type { Todo } from './types.ts';
 > 💡 지금 `npm run build` 를 치면 `'setTodos' is declared but its value is never read.`(TS6133, "만들어 놓고 안 썼어요") 오류가 나요. `setTodos` 는 Step 5에서 쓰니 **정상**이에요. 그 전까지는 `npm run dev` 화면으로 확인해요.
 
 ### 💥 일부러 틀려 보기 ③ — 모양이 다른 데이터
+
+⏱ 훈련생 실습 6분
+
 처음 할 일의 `id: '1'` 을 따옴표 없이 `id: 1` 로 바꾸고 저장하세요. 화면은 그대로예요. 새 터미널에서 `npm run build`:
 
 ```
@@ -349,6 +422,9 @@ Found 2 errors in the same file, starting at: src/App.tsx:7
 `id: '1'` 로 되돌려 두세요. 데이터 모양을 한 곳(`types.ts`)에 적어 두면, 모양이 다른 데이터를 넣는 실수가 바로 잡혀요.
 
 ### ✍️ 따라 치기 — Step 5. 할 일 추가하기
+
+⏱ 훈련생 실습 9분
+
 `handleSubmit` 함수 안을 아래로 **바꿉니다.** (`console.log` 줄은 없애요.)
 
 ```tsx
@@ -365,12 +441,21 @@ Found 2 errors in the same file, starting at: src/App.tsx:7
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 입력창에 빈칸만 `   ` 세 번 치고 Enter 를 누르면 어떻게 될까요? 먼저 적어 보세요.
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 `포트폴리오 업데이트` 를 치고 Enter → 목록 맨 아래에 추가되고 입력창이 비워져요. 빈칸만 치고 Enter 하면 **아무 일도 안 일어나요.** (`trim()` 하면 `''` 이라 `return` 으로 멈추니까요.)
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 6분
+
 | 코드 | 뜻 |
 |---|---|
 | `text.trim()` | 앞뒤 빈칸 자르기 → `'  안녕 '` 은 `'안녕'` |
@@ -384,6 +469,9 @@ Found 2 errors in the same file, starting at: src/App.tsx:7
 > 💡 `crypto.randomUUID()` 는 `http://localhost` 나 `https://` 주소에서 동작해요. `npm run dev` 로 연 주소(`localhost:5173`)에서는 문제없어요.
 
 ### ✍️ 따라 치기 — Step 6. 완료 체크와 삭제하기
+
+⏱ 훈련생 실습 18분
+
 1. `handleSubmit` 함수 **아래에** 함수 세 개를 추가합니다. `updateTodo` 는 "이 id 의 할 일에서 **이 칸들만** 바꿔 줘"라는 도구 함수예요.
 
 ```tsx
@@ -428,9 +516,15 @@ Found 2 errors in the same file, starting at: src/App.tsx:7
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 체크박스를 누르면 취소선이 생겼다 사라지고, `삭제` 를 누르면 그 줄만 없어져요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 7분
+
 | 코드 | 뜻 |
 |---|---|
 | `changes: Partial<Todo>` | `Partial<Todo>` = `Todo` 의 모든 칸을 **있어도 되고 없어도 되게(`?`)** 바꾼 모양. 그래서 `{ done: true }` 처럼 바꿀 칸만 넘길 수 있어요. 실무에서 "수정"에 아주 자주 써요 |
@@ -443,6 +537,9 @@ Found 2 errors in the same file, starting at: src/App.tsx:7
 | `onClick={() => handleDelete(todo.id)}` | 인자를 넘겨야 해서 화살표 함수로 감싸요. `onClick={handleDelete(todo.id)}` 는 Day 13의 무한 반복 실수! |
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 3분
+
 - Step 4의 처음 할 일 배열에 `{ id: '3', text: '물 마시기', done: false },` 를 추가해 보세요. (id 는 겹치지 않게 `'3'`. 따옴표를 잊으면 Step 4의 TS2322 오류!)
 - `.todo-item.is-done .todo-text` 의 취소선이 싫다면 `src/index.css` 에서 `text-decoration: line-through;` 를 지워 보세요.
 
@@ -450,7 +547,12 @@ Found 2 errors in the same file, starting at: src/App.tsx:7
 
 ## 4. state 끌어올리기 — 컴포넌트로 나눠도 데이터는 하나
 
+> ⏱ [첫날 4교시~둘째 날 1교시] 강사 설명 총 14분 · 훈련생 실습 총 64분 (합계 78분)
+
 ### 개념 이해
+
+⏱ 강사 설명 5분
+
 App.tsx 가 길어졌으니 Day 12처럼 **폼**(TodoForm)과 **할 일 한 줄**(TodoItem)을 컴포넌트로 나눠요. 그런데 `todos` 는 어디에 둬야 할까요?
 
 - TodoForm 은 todos 에 **추가**해야 하고
@@ -479,6 +581,9 @@ App.tsx 가 길어졌으니 Day 12처럼 **폼**(TodoForm)과 **할 일 한 줄*
 Figma로 비유하면, 여러 인스턴스가 함께 보는 값은 **라이브러리 변수**로 한 곳에 두는 것과 같아요.
 
 ### ✍️ 따라 치기 — Step 7. 컴포넌트로 나누고 state 끌어올리기
+
+⏱ 훈련생 실습 43분
+
 **① `src/components/TodoForm.tsx`** 를 새로 만들고 칩니다. 먼저 import 와 **props 타입**(Day 12):
 
 ```tsx
@@ -605,9 +710,15 @@ import TodoItem from './components/TodoItem.tsx';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 화면과 동작은 Step 6과 **완전히 똑같아요.** 추가·체크·삭제가 모두 되면 성공. 코드만 세 파일로 정리됐어요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 7분
+
 | 코드 | 뜻 |
 |---|---|
 | `<TodoForm onAdd={handleAdd} />` | App 의 함수를 `onAdd` 라는 이름으로 **내려 주기** |
@@ -620,6 +731,9 @@ import TodoItem from './components/TodoItem.tsx';
 | `ChangeEvent<HTMLInputElement>` | 입력창 값이 바뀔 때의 이벤트. 함수로 뺐으니 직접 적어요. Step 1처럼 JSX 안에 바로 쓸 때는 TS가 추론해 줬죠 |
 
 ### 💥 일부러 틀려 보기 ④ — 빠뜨린 props
+
+⏱ 훈련생 실습 6분
+
 App.tsx 의 `<TodoForm onAdd={handleAdd} />` 를 `<TodoForm />` 로 바꾸고 저장한 뒤 `npm run build`:
 
 ```
@@ -645,6 +759,9 @@ Found 2 errors in the same file, starting at: src/App.tsx:12
 - JavaScript였다면 화면을 띄우고 `추가` 를 **눌러 봐야** `onAdd is not a function` 오류를 만났을 거예요. TypeScript는 **누르기 전에**, 빌드할 때 알려 줘요. `onAdd={handleAdd}` 를 다시 써 두세요.
 
 ### ✍️ 따라 치기 — Step 8. 남은 할 일 개수 보여 주기
+
+⏱ 훈련생 실습 6분
+
 `src/App.tsx` 의 `const [todos, setTodos] = useState([...]);` **바로 아래에** 계산 한 줄을 추가합니다.
 
 ```tsx
@@ -666,15 +783,27 @@ return 안의 `<h1>할 일 목록</h1>` **바로 아래에** 요약 문장을 �
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 처음 화면에서 `React 복습하기` 를 체크하면 요약 문장은 어떻게 바뀔까요?
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 처음 `남은 할 일 1개 / 전체 2개` → `React 복습하기` 체크 → `남은 할 일 0개 / 전체 2개`. 다 삭제하면 `할 일이 없어요. 하나 추가해 볼까요?`
 
 ### 💡 왜 끌어올려야 했을까?
+
+⏱ 강사 설명 2분
+
 만약 `todos` 를 TodoForm 안에 뒀다면, App 은 개수를 셀 수 없고 TodoItem 은 체크할 수 없었을 거예요. **데이터는 그 데이터를 쓰는 컴포넌트들의 공통 부모에.** 이게 오늘의 핵심이에요. Day 16에서는 상품 목록(`products`)과 좋아요를 이 방식으로 다뤄요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 3분
+
 - Step 8의 요약 문장을 `완료 {todos.length - remainingCount}개 / 남은 할 일 {remainingCount}개` 로 바꿔 보세요. 완료 개수도 **계산**으로 바로 나와요. state를 하나도 안 늘렸죠?
 - Step 8의 빈 목록 문구 `{todos.length === 0 && ...}` 를 `{remainingCount === 0 && <p className="empty">오늘 할 일 끝! 🎉</p>}` 로 바꿔 보세요. 언제 보일까요? (→ 남은 할 일이 0개일 때. 처음 화면에서 `React 복습하기` 를 체크하면 바로 보여요) 확인했으면 원래대로 돌려 두세요.
 
@@ -682,7 +811,12 @@ return 안의 `<h1>할 일 목록</h1>` **바로 아래에** 요약 문장을 �
 
 ## 5. 층이 깊어지면 children으로 넘겨 층 줄이기
 
+> ⏱ [둘째 날 1~2교시] 강사 설명 총 10분 · 훈련생 실습 총 44분 (합계 54분)
+
 ### 개념 이해
+
+⏱ 강사 설명 3분
+
 목록을 흰 카드(패널)로 감싸고 제목 `오늘 할 일` 을 붙이려고 해요. 카드 컴포넌트 `TodoPanel` 을 만들면, 처음엔 이렇게 쓰기 쉬워요.
 
 ```
@@ -696,6 +830,9 @@ App (todos, handleToggle, handleDelete 를 가짐)
 해결법 중 가장 먼저 해 볼 것은 **children** 이에요(Day 12의 Card 처럼). 카드는 "껍데기"만 맡고, 안에 무엇을 넣을지는 데이터를 가진 App 이 직접 정해요. Figma에서 프레임(카드)은 그대로 두고 안에 넣는 레이어만 바꾸는 것과 같아요.
 
 ### ✍️ 따라 치기 — Step 9. 층이 깊어지면 children으로 넘겨 층 줄이기
+
+⏱ 훈련생 실습 32분
+
 **① 먼저 "전달만 하는" 모양으로 만들어 보기** — `src/components/TodoPanel.tsx` 를 새로 만들고 칩니다. (②에서 바꿀 거예요)
 
 ```tsx
@@ -790,12 +927,21 @@ import TodoPanel from './components/TodoPanel.tsx';
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 ②로 바꾼 뒤, 화면은 ①과 달라질까요? 할 일을 추가·체크·삭제하면 어떻게 될까요?
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 화면과 동작은 ①과 **똑같아요.** 흰 카드 안에 `오늘 할 일` 제목, 그 아래 목록이 보이고, 추가·체크·삭제가 그대로 돼요. (빈 목록 안내도 이제 카드 안에 보여요.) 달라진 건 **코드의 길**이에요. `handleToggle` 이 TodoPanel 을 거치지 않고 App → TodoItem 으로 **바로** 가요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 5분
+
 | 코드 | 뜻 |
 |---|---|
 | `children: ReactNode` | "태그 사이에 넣은 내용은 무엇이든(글자·태그·컴포넌트) 받아요" (Day 12의 `ReactNode`) |
@@ -805,6 +951,9 @@ import TodoPanel from './components/TodoPanel.tsx';
 | ①의 `todos: Todo[]; onToggle: ...; onDelete: ...` → ②에서 사라짐 | 전달만 하던 세 칸이 없어져서, TodoItem 에 props 를 하나 더해도 TodoPanel 은 안 고쳐도 돼요 |
 
 ### 💥 일부러 틀려 보기 — 필수 props 빠뜨리기
+
+⏱ 훈련생 실습 5분
+
 `<TodoPanel title="오늘 할 일">` 에서 `title="오늘 할 일"` 을 지워 `<TodoPanel>` 으로 만들고 `npm run build` 를 쳐 보세요.
 
 ```
@@ -825,9 +974,15 @@ Found 1 error in src/App.tsx:43
 - 줄 번호(43)는 여러분 파일의 줄 수에 따라 조금 다를 수 있어요. `title="오늘 할 일"` 을 다시 써 두세요.
 
 ### 💡 왜 이렇게 쓸까?
+
+⏱ 강사 설명 2분
+
 **데이터는 쓰는 곳 가까이, 껍데기는 내용을 몰라도 되게.** 카드·모달·페이지 틀처럼 "모양만 맡는" 컴포넌트는 `children` 으로 만들면 어디서든 다시 쓸 수 있어요. react.dev 도 여러 층에 값을 넘겨야 할 때 **먼저 props, 그다음 children 으로 층 줄이기**를 해 보라고 안내해요. 그래도 여러 **페이지**가 같은 값(예: 헤더의 장바구니 개수)을 써야 할 때는 Day 17에서 **Context** 를 배워요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 3분
+
 - App 에서 `<TodoPanel title="오늘 할 일">` 의 제목을 `title={`오늘 할 일 (${remainingCount})`}` 로 바꿔 보세요. 제목에 남은 개수가 붙죠? TodoPanel 은 하나도 안 고쳤어요.
 - `</TodoPanel>` 바로 위에 `<p className="summary">끝낸 일은 체크하세요</p>` 를 넣어 보세요. 카드 안에 들어가요. 껍데기는 그대로, 안에 넣는 것만 바꾼 거예요. 확인했으면 지워 두세요.
 
@@ -835,7 +990,12 @@ Found 1 error in src/App.tsx:43
 
 ## 실습 과제
 
+> ⏱ [둘째 날 2~4교시] 훈련생 실습 82분
+
 ### 기본 과제 — 방명록
+
+⏱ 훈련생 실습 52분
+
 > 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
 
 강의 자료 `exercises/` 폴더를 VS Code로 열고, 터미널에서 `npm install` → `npm run dev`.
@@ -856,6 +1016,9 @@ Found 1 error in src/App.tsx:43
 다 채웠으면 `npm run build` 로 타입 오류가 없는지(`✓ built in ...`)까지 확인하세요.
 
 ### 도전 과제 — 방명록 업그레이드
+
+⏱ 훈련생 실습 30분
+
 > 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
 
 `exercises/challenge.md` 를 읽고 직접 설계해 보세요. (힌트만 있어요!)
@@ -867,6 +1030,8 @@ Found 1 error in src/App.tsx:43
 ---
 
 ## 자주 나는 오류
+
+> ⏱ [둘째 날 4교시] 강사 설명 8분
 
 | 증상 (실제 메시지) | 원인 | 해결 |
 |---|---|---|
@@ -883,6 +1048,9 @@ Found 1 error in src/App.tsx:43
 | 콘솔: `Each child in a list should have a unique "key" prop.` | `<TodoItem>` 에 key 를 안 붙임 | `<TodoItem key={todo.id} ... />` |
 
 ## 오늘의 체크리스트
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
+
 - [ ] `value` + `onChange` 로 제어 컴포넌트를 만들 수 있다
 - [ ] `<form onSubmit>` 에서 `event.preventDefault()` 를 쓸 수 있다
 - [ ] 배열 state를 추가(`[...]`)·수정(`map`)·삭제(`filter`)로 새 배열을 만들어 바꿀 수 있다
@@ -895,6 +1063,8 @@ Found 1 error in src/App.tsx:43
 ---
 
 ## 오늘 작업 커밋하기
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
 
 React 단원에서는 **프로젝트 폴더 하나 = Git 저장소 하나**예요. 오늘 만든 `day15-todo` 폴더를 저장소로 만들어 GitHub에 올립니다. (`react-basic` 폴더는 프로젝트를 모아 두는 상자일 뿐이라 **여기서는 `git init` 을 하지 않아요.**)
 
@@ -933,5 +1103,8 @@ GitHub 저장소 페이지를 새로고침해서 `src`, `package.json` 등이 �
 > 오늘 이 프로젝트를 더 고쳤다면 `git add .` → `git commit -m "fix: 고친 내용"` → `git push` 세 줄이면 돼요.
 
 ## 다음 시간 예고
+
+> ⏱ [둘째 날 4교시] 강사 설명 3분
+
 다음 시간에는 Day 11~15를 **복습**해요(React 복습 ①). 결과를 맞혀 보는 문제를 풀고, 작은 앱을 처음부터 만들며 props·state·폼을 손에 붙여요.
 그다음은 React 기초의 마지막 회차예요. 지금까지는 데이터를 코드 안에 직접 썼는데, 그 회차에서는 `useEffect` 와 `fetch` 로 `products.json` 을 **불러오고**, 로딩·오류 상태를 다루며, **Day 08 상품 카드 목록 앱을 React로 다시 만들어** 두 코드를 나란히 비교합니다.

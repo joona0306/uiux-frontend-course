@@ -1,8 +1,10 @@
 # JS 인터랙션 ② 슬라이드(캐러셀)·모달
 
-> 📅 과정 38일차 · [109일 목차](../../README.md)
+> 📅 과정 75~76일차 · [218일 목차](../../README.md)
 
 > 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
+> ⏱ **수업 시간**(예정): 이 회차는 **이틀**이에요(하루 4교시, 교시마다 수업 50분 + 쉬는 시간 10분). 강사 설명 총 91분 · 훈련생 실습 총 309분 = 수업 400분. 어느 날 몇 교시에 하는지는 절 제목 아래 `[첫날 N교시]` 를 보세요. 늦어져도 괜찮아요 — 기본 과제까지가 목표예요
 
 > 쇼핑몰 첫 화면의 **넘기는 배너(슬라이드)** 와, 상품을 누르면 뜨는 **상세 창(모달)** 을 만들어요.
 > Figma 프로토타입의 **"After delay → Navigate"(자동 넘김)** 와 **"Open overlay"(모달)** 를 코드로 옮기는 날이에요. 오늘의 열쇠는 두 가지: 슬라이드는 **번호 하나(`currentIndex`)** 로, 모달은 브라우저가 주는 **`<dialog>`** 로.
@@ -11,11 +13,17 @@
 > 막히면 `examples/` 폴더의 완성본과 **한 줄씩** 비교해 보세요.
 
 ## 오늘의 목표
+
+> ⏱ [첫날 1교시] 강사 설명 3분
+
 - [ ] 번호(`currentIndex`) 하나로 슬라이드를 이전·다음·키보드로 넘기고, 끝에서 처음으로 돌아가게 할 수 있다.
 - [ ] 자동 넘김을 `setInterval`로 만들되, 기본은 꺼 두고 **멈춤 버튼**을 함께 둘 수 있다.
 - [ ] `<dialog>`와 `showModal()`/`close()`로 모달을 만들고, Day 06의 클래스 모달과 무엇이 다른지 설명할 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
+
+> ⏱ [첫날 1교시] 강사 설명 5분
+
 | 용어 | 쉬운 뜻 |
 |---|---|
 | 캐러셀 (Carousel) / 슬라이드 | 여러 장의 내용을 **한 장씩 넘겨** 보여 주는 UI. 회전목마(carousel)에서 온 이름 |
@@ -35,6 +43,8 @@
 ---
 
 ## 준비하기
+
+> ⏱ [첫날 1교시] 강사 설명 총 3분 · 훈련생 실습 총 5분 (합계 8분)
 
 1. `js-day06b` 폴더를 만들고 VS Code로 엽니다 (**File → Open Folder…**).
 2. 강의 자료 `day06b-interaction-2/examples/`에서 **`style.css`와 `images` 폴더를 통째로 복사**해 붙여 넣습니다.
@@ -57,7 +67,12 @@ js-day06b/
 
 ## 1. 슬라이드 — 번호 하나로 넘기기
 
+> ⏱ [첫날 1~3교시] 강사 설명 총 28분 · 훈련생 실습 총 99분 (합계 127분)
+
 ### 개념 이해
+
+⏱ 강사 설명 6분
+
 슬라이드는 Day 06 탭, 어제(JS 인터랙션 ①) 탭과 **같은 생각**이에요. "전부 숨기고, 고른 번호 하나만 보이기". 다른 점은 **버튼이 탭마다 있는 게 아니라 ‹ › 두 개뿐**이라는 거예요. 그래서 "지금 몇 번인지"를 변수 하나에 **기억**해 둬요.
 
 ```
@@ -73,6 +88,9 @@ js-day06b/
 | 마지막 프레임에서 첫 프레임으로 연결 | `% slides.length` (어제 탭에서 쓴 나머지) |
 
 ### ✍️ 따라 치기 — Step 1. 페이지 뼈대 만들기
+
+⏱ 훈련생 실습 18분
+
 `index.html`에 칩니다. (`!` + Tab → `lang="ko"`로 고치고 안쪽만 쳐도 돼요. `viewport` 줄은 남겨 두세요.)
 
 ```html
@@ -107,6 +125,9 @@ js-day06b/
 ```
 
 ### ✍️ 따라 치기 — Step 2. 슬라이드 HTML 만들기
+
+⏱ 훈련생 실습 24분
+
 `<main class="container">`와 `</main>` **사이에** 칩니다. 먼저 조작 버튼 줄:
 
 ```html
@@ -149,9 +170,15 @@ js-day06b/
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 Live Server로 열면 흰 상자 위쪽에 `자동 넘김 시작`, `‹`, `1 / 4`, `›`가 있고, 아래에 **셔츠 그림**과 `린넨 셔츠 · 39,000원`이 보여요. 나머지 세 장은 `hidden`이라 숨어 있어요. (사진 자리에 글자만 보이면 `images` 폴더 위치를 확인하세요.)
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 7분
+
 | 코드 | 뜻 |
 |---|---|
 | `aria-roledescription="carousel"` + `aria-label` | "이 영역은 캐러셀이고, 이름은 '이번 주 추천 상품'" (W3C APG Carousel 패턴) |
@@ -163,6 +190,9 @@ Live Server로 열면 흰 상자 위쪽에 `자동 넘김 시작`, `‹`, `1 / 4
 > 💡 `style.css`를 열어 보면 `.slide`에는 `display`를 **주지 않았어요.** Day 06에서 배운 것처럼, CSS로 `display`를 주면 `hidden` 속성보다 CSS가 이겨서 숨겨지지 않거든요.
 
 ### ✍️ 따라 치기 — Step 3. 슬라이드 하나만 보여 주는 함수 만들기
+
+⏱ 훈련생 실습 12분
+
 이제 `main.js`에 칩니다.
 
 ```js
@@ -184,6 +214,9 @@ function showSlide(index) {
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 3분
+
 `main.js` 맨 아래에 `showSlide(2);`를 잠깐 쳐서 저장하면 무엇이 보일까요? 먼저 적어 보세요.
 
 <details>
@@ -193,6 +226,9 @@ function showSlide(index) {
 </details>
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 6분
+
 | 코드 | 뜻 |
 |---|---|
 | `let currentIndex = 0;` | 지금 보이는 번호. 넘길 때마다 **바뀌니까** `let` |
@@ -201,6 +237,9 @@ function showSlide(index) {
 | `currentIndex = index;` | 마지막에 "지금 번호"를 기억해 둬요. 다음에 ›를 누를 때 여기서 출발해요 |
 
 ### ✍️ 따라 치기 — Step 4. 이전·다음 버튼 연결하기
+
+⏱ 훈련생 실습 14분
+
 `main.js` 맨 아래에 이어서 칩니다. 먼저 버튼 찾기와 두 함수:
 
 ```js
@@ -224,9 +263,15 @@ prevButton.addEventListener('click', showPrev);
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 `›`를 누를 때마다 니트 → 데님 → 스니커즈 → **다시 셔츠**(`1 / 4`). `‹`는 반대로, 셔츠에서 누르면 **스니커즈**(`4 / 4`)로 가요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 5분
+
 | 코드 | 뜻 |
 |---|---|
 | `(currentIndex + 1) % slides.length` | 4장이면 0→1→2→3→**0**. 어제 탭의 방향키와 같은 계산 |
@@ -234,6 +279,9 @@ prevButton.addEventListener('click', showPrev);
 | `addEventListener('click', showNext)` | 함수 **이름만** 넘기기 (Day 06 도전 과제). 누를 때 브라우저가 대신 불러 줘요 |
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 3분
+
 `nextButton.addEventListener('click', showNext);`를 `showNext()`처럼 **괄호를 붙여** 쓰면 어떻게 될까요? 바꿔서 저장해 보세요.
 
 <details>
@@ -243,6 +291,9 @@ prevButton.addEventListener('click', showPrev);
 </details>
 
 ### ✍️ 따라 치기 — Step 5. 키보드 ←/→ 로 넘기기
+
+⏱ 훈련생 실습 11분
+
 `main.js` 맨 아래에 이어서 칩니다.
 
 ```js
@@ -258,21 +309,35 @@ carousel.addEventListener('keydown', (event) => {
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 **Tab** 키로 `‹`나 `›` 버튼까지 간 다음 **→ / ←** 를 눌러 보세요. 슬라이드가 넘어가요. 포커스가 슬라이드 **밖**에 있을 때는 방향키가 원래대로(페이지 스크롤) 동작해요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 4분
+
 | 코드 | 뜻 |
 |---|---|
 | `carousel.addEventListener('keydown', ...)` | 버튼마다 달지 않고 **바깥 상자 하나**에 달았어요. 안쪽 버튼에서 일어난 키 입력이 바깥까지 **올라오기** 때문이에요 (Day 06 모달 배경 클릭에서 본 것과 같은 원리) |
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 5분
+
 - `index.html`에 슬라이드를 한 장 더 넣어 보세요. 마지막 `slide` 아래에 `<div class="slide" role="group" aria-roledescription="slide" aria-label="5 / 5" hidden><img src="images/shirt.jpg" alt="린넨 셔츠"><p class="slide-caption">앙코르! 린넨 셔츠</p></div>`. (기존 `aria-label`의 `/ 4`와 상태 글자 `1 / 4`는 그대로라 어긋나지만 연습이니 괜찮아요.) JS는 그대로인데 `›`를 누르면 `5 / 5`까지 갔다가 처음으로 돌아와요. `slides.length`가 알아서 5가 되니까요. 확인했으면 지워 두세요.
 
 ---
 
 ## 2. 자동 넘김 — 켜되, 멈출 수 있게
 
+> ⏱ [첫날 3~4교시] 강사 설명 총 15분 · 훈련생 실습 총 31분 (합계 46분)
+
 ### 개념 이해
+
+⏱ 강사 설명 6분
+
 Figma의 **After delay**처럼 "3초마다 다음 장"을 만들 수 있어요. 그런데 저절로 움직이는 화면은 어떤 사용자에게는 **불편하거나 어지러워요.** 읽는 속도가 느린 사람, 화면 읽기 프로그램을 쓰는 사람, 움직임에 예민한 사람이요. 그래서 W3C APG Carousel 패턴은 이렇게 안내해요.
 
 | APG 안내 | 오늘 코드 |
@@ -284,6 +349,9 @@ Figma의 **After delay**처럼 "3초마다 다음 장"을 만들 수 있어요. 
 이 수업에서는 한 발 더 나가 **기본은 꺼 둬요.** 보고 싶은 사람만 켜면 돼요.
 
 ### ✍️ 따라 치기 — Step 6. 자동 넘김과 멈춤 버튼
+
+⏱ 훈련생 실습 21분
+
 `main.js` 맨 아래에 이어서 칩니다. 먼저 준비와 "켜기" 함수:
 
 ```js
@@ -322,14 +390,23 @@ playButton.addEventListener('click', () => {
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 3분
+
 `자동 넘김 시작`을 누르고 10초를 기다리면 슬라이드는 몇 번 넘어갈까요? 그리고 `자동 넘김 멈춤`을 누른 뒤에는요?
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 - 누르면 버튼 글자가 `자동 넘김 멈춤`으로 바뀌고, **3초마다** 다음 장으로 넘어가요. 10초면 3번(3초, 6초, 9초).
 - `자동 넘김 멈춤`을 누르면 그 자리에 멈추고 글자는 `자동 넘김 시작`으로.
 - F12 → Elements에서 `.slides`의 `aria-live`가 `off` ↔ `polite`로 바뀌는 것도 보세요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 6분
+
 | 코드 | 뜻 |
 |---|---|
 | `let timerId = null;` | "타이머가 없음"을 `null`(Day 05: 없음)로 표시. 켜고 끌 때 바뀌니 `let` |
@@ -339,9 +416,15 @@ playButton.addEventListener('click', () => {
 | `timerId === null` | 타이머가 없으면(꺼져 있으면) 켜고, 있으면 끄기 |
 
 ### 💡 왜 기본을 꺼 둘까?
+
+⏱ 강사 설명 3분
+
 `style.css`에는 슬라이드가 나타날 때 살짝 미끄러지는 애니메이션이 있고, `@media (prefers-reduced-motion: reduce)` 안에서 그 애니메이션을 **꺼 두었어요**. 화면 모양은 CSS로 배려했고, 이제 "저절로 넘어가는 것"은 **사용자가 고르게** 하는 거예요. 디자인 시안에서도 "자동 재생"을 그릴 때 **멈춤 버튼 자리**를 함께 그려 두세요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 4분
+
 - Step 6의 `setInterval(showNext, 3000)`에서 3000을 **1000**으로 고치면? → 1초마다 넘어가요. 너무 빠르죠? 읽을 시간을 생각해서 정해요. 확인했으면 3000으로 돌려 두세요.
 - Step 6의 `setInterval(showNext, 3000)`에서 `showNext`를 `showPrev`로 고치면? → 거꾸로 넘어가요. 확인했으면 돌려 두세요.
 
@@ -349,7 +432,12 @@ playButton.addEventListener('click', () => {
 
 ## 3. 모달 — `<dialog>`로 다시 만들기
 
+> ⏱ [첫날 4교시~둘째 날 2교시] 강사 설명 총 26분 · 훈련생 실습 총 55분 (합계 81분)
+
 ### 개념 이해
+
+⏱ 강사 설명 9분
+
 Day 06에서는 `<div class="modal">`에 `is-open` 클래스를 붙였다 떼며 모달을 만들었어요. 보기에는 잘 됐지만 **빠진 게 많았어요.** HTML에는 모달 전용 태그 **`<dialog>`** 가 있어요. MDN에 따르면 2022년 3월부터 주요 브라우저에서 모두 쓸 수 있는(Baseline Widely available) 기능이에요.
 
 | 할 일 | Day 06 `div` + 클래스 | `<dialog>` + `showModal()` |
@@ -365,6 +453,9 @@ Day 06에서는 `<div class="modal">`에 `is-open` 클래스를 붙였다 떼며
 > 💡 "브라우저가 이미 해 주는 것을 먼저 쓴다" — 어제 `<details>`와 같은 원칙이에요.
 
 ### ✍️ 따라 치기 — Step 7. dialog HTML 만들기
+
+⏱ 훈련생 실습 15분
+
 먼저 여는 버튼. `index.html`에서 `</section>`(슬라이드 끝) **바로 아래**, 아직 `</main>` 안에 칩니다.
 
 ```html
@@ -389,9 +480,15 @@ Day 06에서는 `<div class="modal">`에 `is-open` 클래스를 붙였다 떼며
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 `오늘의 상품` 상자와 `자세히 보기` 버튼이 보여요. 모달은 **안 보여요.** `<dialog>`는 열기 전까지 기본으로 숨어 있어요(CSS를 안 써도요).
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 6분
+
 | 코드 | 뜻 |
 |---|---|
 | `<dialog class="product-dialog">` | 대화 상자. `open` 속성이 없으면 숨어 있어요 |
@@ -400,6 +497,9 @@ Day 06에서는 `<div class="modal">`에 `is-open` 클래스를 붙였다 떼며
 | `</main>` 밖에 둔 이유 | 화면 전체를 덮는 창이라 본문 흐름 밖에 둬요 (Day 06 모달과 같아요) |
 
 ### ✍️ 따라 치기 — Step 8. showModal 과 close 로 열고 닫기
+
+⏱ 훈련생 실습 12분
+
 `main.js` 맨 아래에 이어서 칩니다.
 
 ```js
@@ -421,6 +521,9 @@ closeDialogButton.addEventListener('click', () => {
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 1. `자세히 보기` → 화면이 어두워지고 가운데에 셔츠 창이 떠요. 브라우저가 포커스를 모달 안 **첫 번째 버튼(`닫기`)** 으로 옮겨요. 키보드로 열면(Tab으로 `자세히 보기`까지 가서 Enter) `닫기` 버튼에 주황 포커스 테두리가 보여요.
 2. `닫기` → 창이 닫히고, 포커스는 **`자세히 보기` 버튼으로 돌아와요.**
 3. 다시 열고 **Esc** 키 → 닫혀요. **Esc 코드는 한 줄도 안 썼어요!**
@@ -428,6 +531,9 @@ closeDialogButton.addEventListener('click', () => {
 5. 어두운 배경을 눌러 보세요 → **안 닫혀요.** 다음 Step에서 만들어요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 5분
+
 | 코드 | 뜻 |
 |---|---|
 | `dialog.showModal()` | **모달로** 열기: `::backdrop` 깔기, 뒤 페이지 비활성, Esc로 닫기, 포커스 옮기기 |
@@ -436,6 +542,9 @@ closeDialogButton.addEventListener('click', () => {
 > 📌 `dialog.show()`라는 메서드도 있어요. 이건 **모달이 아닌** 창으로 열어서(뒤 페이지를 계속 쓸 수 있음) 배경 막도, Esc 닫기도 없어요. 오늘처럼 "닫기 전에는 뒤를 못 쓰는" 창은 꼭 `showModal()`을 쓰세요.
 
 ### 💥 일부러 틀려 보기
+
+⏱ 훈련생 실습 5분
+
 Step 8의 `document.querySelector('.product-dialog')`를 `document.querySelector('.dialog-box')`로 바꾸고 저장한 뒤, `자세히 보기`를 눌러 보세요.
 
 ```
@@ -444,6 +553,9 @@ Uncaught TypeError: dialog.showModal is not a function
 `.dialog-box`는 `<dialog>`가 아니라 그 **안의 `<div>`** 예요. `showModal`은 `<dialog>` 요소에만 있는 메서드라서 "showModal이라는 기능이 없어요"라고 해요(Day 01의 `console.lg is not a function`과 같은 종류). **메서드가 없다고 나오면, 점 앞의 요소가 내가 생각한 그 요소가 맞는지** 확인하세요. 다시 `'.product-dialog'`로 고쳐 두세요.
 
 ### ✍️ 따라 치기 — Step 9. 바깥(막) 클릭으로 닫기
+
+⏱ 훈련생 실습 9분
+
 `main.js` 맨 아래에 이어서 칩니다. Day 06 Step 10과 같은 모양이에요.
 
 ```js
@@ -455,10 +567,16 @@ dialog.addEventListener('click', (event) => {
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 - 어두운 막을 누르면 → 닫혀요.
 - 창 안의 사진·글자·여백을 누르면 → 안 닫혀요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 6분
+
 | 코드 | 뜻 |
 |---|---|
 | `event.target === dialog` | 막(`::backdrop`)을 누르면 클릭은 **`<dialog>` 자신**에서 일어난 것으로 와요 |
@@ -467,6 +585,9 @@ dialog.addEventListener('click', (event) => {
 > 📌 **알아 두기 — `closedby="any"`**: `<dialog closedby="any">`라고 쓰면 JS 없이도 바깥 클릭으로 닫혀요. 하지만 MDN에서 이 기능은 아직 **Limited availability**(일부 주요 브라우저에서 안 됨)로 표시돼 있어요(MDN 호환성 표 기준, 2026-11 확인: Chrome·Edge 134, Firefox 141부터 지원하고 Safari는 아직 지원하지 않아요). 그래서 오늘은 모든 브라우저에서 되는 **JS 방법**을 써요. 닫기 버튼도 꼭 따로 둬요. 나중에 Baseline이 되면 그때 바꾸면 돼요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 5분
+
 - `style.css`의 `.product-dialog::backdrop { background: rgb(0 0 0 / 50%); }`에서 `50%`를 `80%`로 고치면? → 막이 더 어두워져요. Figma Overlay의 배경 투명도와 같은 값이에요.
 - Step 7의 `<button class="close-dialog-btn" type="button">닫기</button>`에 `autofocus`를 붙여 `<button class="close-dialog-btn" type="button" autofocus>닫기</button>`로 바꿔도 결과는 같아요(이미 첫 번째 버튼이라서). MDN은 "모달을 열면 **사용자가 가장 먼저 쓸 요소**에 `autofocus`를 두라"고 안내해요. 나중에 입력칸이 있는 모달을 만들면 그 입력칸에 붙이세요.
 
@@ -474,7 +595,12 @@ dialog.addEventListener('click', (event) => {
 
 ## 실습 과제
 
+> ⏱ [둘째 날 2~4교시] 훈련생 실습 114분
+
 ### 기본 과제 — 가을 추천 슬라이드와 사이즈 안내
+
+⏱ 훈련생 실습 72분
+
 > 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
 
 강의 자료 `day06b-interaction-2/exercises/` 폴더를 VS Code로 열고 `exercise.js`의 **TODO**를 순서대로 채우세요. `index.html`을 Live Server로 열어 직접 눌러 보며 확인합니다. (`index.html`, `style.css`, `images` 폴더는 이미 있어요.)
@@ -489,6 +615,9 @@ dialog.addEventListener('click', (event) => {
 6. 바깥 막 클릭으로 닫기
 
 ### 도전 과제 — 더 친절한 슬라이드
+
+⏱ 훈련생 실습 42분
+
 > 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
 
 `exercises/challenge.html`을 Live Server로 열고 `exercises/challenge.js`에 직접 설계해 보세요. (힌트만 있어요!) 먼저 **기본 과제를 끝낸 `exercise.js` 내용을 전부 `challenge.js`에 복사**해서 시작해요.
@@ -503,6 +632,8 @@ dialog.addEventListener('click', (event) => {
 
 ## 자주 나는 오류
 
+> ⏱ [둘째 날 4교시] 강사 설명 8분
+
 | 증상 (콘솔 메시지) | 원인 | 해결 |
 |---|---|---|
 | `Uncaught TypeError: dialog.showModal is not a function` | `<dialog>`가 아닌 요소(안쪽 `div` 등)를 찾음 | 선택자가 `<dialog>` 자체를 가리키는지 확인 |
@@ -516,6 +647,9 @@ dialog.addEventListener('click', (event) => {
 | 바깥(막)을 눌러도 안 닫힘 | 원래 `<dialog>`는 바깥 클릭으로 닫히지 않아요 | Step 9 코드 추가 |
 
 ## 오늘의 체크리스트
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
+
 - [ ] 번호 하나(`currentIndex`)로 슬라이드를 넘기고 `%`로 끝에서 처음으로 돌아갈 수 있다
 - [ ] `setInterval`이 돌려준 번호로 `clearInterval` 해서 멈출 수 있다
 - [ ] 자동 넘김은 기본으로 끄고 멈춤 버튼을 둔다 (이유도 말할 수 있다)
@@ -523,4 +657,7 @@ dialog.addEventListener('click', (event) => {
 - [ ] 바깥 클릭 닫기는 `event.target === dialog`로 직접 만든다
 
 ## 다음 시간 예고
+
+> ⏱ [둘째 날 4교시] 강사 설명 3분
+
 오늘 모달 안에는 글자만 있었죠. 다음 시간에는 회원가입처럼 **입력칸이 있는 폼**을 다뤄요. HTML이 기본으로 해 주는 검사(`required`, `type="email"`)부터 확인하고, JS로 **친절한 오류 문구**를 입력칸 바로 아래에 보여 주는 법을 배워요. Day 06에서 배운 `submit`과 `preventDefault`를 다시 꺼내 씁니다.

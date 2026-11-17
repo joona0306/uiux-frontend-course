@@ -10,7 +10,7 @@
 | [mid-review.md](mid-review.md) | D09 작성, D10 발표 | 팀 전체 | 중간 발표 양식 (진행률·시연·위험·범위 조정·받고 싶은 피드백) |
 | [ga4-plan.md](ga4-plan.md) | D12 설계, D14 관찰, D15 개선안 | GA4 담당 + 팀 | GA4 이벤트 설계 → 데이터 읽기 → 관찰 → 개선안 → 개선 PR → 다시 확인 |
 | [quality-check.md](quality-check.md) | D13 | 페이지 담당별 | 품질 점검표 (HTML 검사, ESLint, 빌드, Lighthouse, 기기별, 접근성) |
-| [portfolio.md](portfolio.md) | D18 오전 | 개인 | 포트폴리오 정리 (프로젝트 1·2) |
+| [portfolio.md](portfolio.md) | D18 첫날 | 개인 | 포트폴리오 정리 (프로젝트 1·2) |
 
 ## 공통 양식 (`08-team-project/templates/`)
 

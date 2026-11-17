@@ -2,17 +2,17 @@
 
 > 🤖 **AI 사용**: 🟢 써도 돼요. 대신 결과는 직접 확인하고(빌드·lint·원래 자료), **한 줄씩 설명할 수 있어야** 해요. 결과물에 넣었으면 [AI 사용 기록](../08-team-project/templates/ai-log.md)에, 코드는 PR "AI 도움" 칸에도 남겨요. 개인정보는 AI에 넣지 않아요 ([왜?](../00-web/w01-start/README.md#ai를-쓰는-규칙))
 
-> R06 팀 리허설(과정 78–79일차), 프로젝트 1 · 상용 서비스 클론(81–91일차), 프로젝트 2 · 반응형 웹사이트(92–109일차)에서 **같이 쓰는 자료**를 모아 둔 곳이에요.
+> R06 팀 리허설(과정 155–158일차), 프로젝트 1 · 상용 서비스 클론(161–182일차), 프로젝트 2 · 반응형 웹사이트(183–218일차)에서 **같이 쓰는 자료**를 모아 둔 곳이에요.
 > 일차별 진행 카드는 여기 없고, 각 회차·프로젝트 폴더에 있어요.
 
 ## 어디서 시작하나요?
 
 | 과정 일차 | 무엇 | 폴더 |
 |---|---|---|
-| 78–79 | R06. 팀 리허설 — 3명이 이슈 → 브랜치 → PR → 리뷰 → 머지 → Vercel 배포 한 바퀴, Notion 회의록 시작 | [09-pro-ready/r06-team-rehearsal](../09-pro-ready/r06-team-rehearsal/README.md) |
-| 80 | R07. 프로젝트 준비 — 진행 방식, 평가 기준, 팀 편성, Notion, 발표 구성법, 저작권 규칙 | [09-pro-ready/r07-project-prep](../09-pro-ready/r07-project-prep/README.md) |
-| 81–91 | 프로젝트 1 · 상용 서비스 클론 (11일) | [10-project-1-clone](../10-project-1-clone/README.md) |
-| 92–109 | 프로젝트 2 · 반응형 웹사이트 (17.5일, 마지막 날 오후 과정 정리) | [11-project-2-web](../11-project-2-web/README.md) |
+| 155–158 | R06. 팀 리허설 — 3명이 이슈 → 브랜치 → PR → 리뷰 → 머지 → Vercel 배포 한 바퀴, Notion 회의록 시작 | [09-pro-ready/r06-team-rehearsal](../09-pro-ready/r06-team-rehearsal/README.md) |
+| 159~160 | R07. 프로젝트 준비 — 진행 방식, 평가 기준, 팀 편성, Notion, 발표 구성법, 저작권 규칙 | [09-pro-ready/r07-project-prep](../09-pro-ready/r07-project-prep/README.md) |
+| 161–182 | 프로젝트 1 · 상용 서비스 클론 (22일) | [10-project-1-clone](../10-project-1-clone/README.md) |
+| 183–218 | 프로젝트 2 · 반응형 웹사이트 (35일 + 마지막 218일차 과정 정리) | [11-project-2-web](../11-project-2-web/README.md) |
 
 - 팀은 **3명**, 두 프로젝트를 같은 팀이 이어서 하는 것이 기본이에요(R07 3절).
 - 두 프로젝트 모두 이 폴더의 [`starter/`](starter/)로 **새 저장소**를 만들어 Next.js + Tailwind로 구현하고 Vercel로 배포해요.
@@ -53,7 +53,7 @@
 - 저장소 만드는 법: [R06 A절](../09-pro-ready/r06-team-rehearsal/README.md). 팀 README·브랜치 규칙·커밋 규칙은 [`starter/README.md`](starter/README.md)에 있어요.
 
 ## 평가 기준 요약
-자세한 기준은 [평가표](templates/rubric.md)를 보세요. **R07(80일차)에 공개**합니다.
+자세한 기준은 [평가표](templates/rubric.md)를 보세요. **R07(159~160일차)에 공개**합니다.
 
 | 구분 | 항목 (프로젝트 1 / 프로젝트 2 배점) |
 |---|---|

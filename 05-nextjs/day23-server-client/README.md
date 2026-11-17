@@ -1,8 +1,10 @@
 # Day 23. 서버 컴포넌트 vs 클라이언트 컴포넌트
 
-> 📅 과정 65일차 · [109일 목차](../../README.md)
+> 📅 과정 129~130일차 · [218일 목차](../../README.md)
 
 > 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
+> ⏱ **수업 시간**(예정): 이 회차는 **이틀**이에요(하루 4교시, 교시마다 수업 50분 + 쉬는 시간 10분). 강사 설명 총 82분 · 훈련생 실습 총 318분 = 수업 400분. 어느 날 몇 교시에 하는지는 절 제목 아래 `[첫날 N교시]` 를 보세요. 늦어져도 괜찮아요 — 기본 과제까지가 목표예요
 
 > 식당으로 치면 **서버 컴포넌트는 주방**(재료 창고에서 꺼내 요리를 완성해 내보냄), **클라이언트 컴포넌트는 손님 테이블 위의 벨·소스통**(손님이 직접 누르고 뿌리는 것)이에요.
 > 오늘은 Day 16의 **상품 카드 목록 앱**을 Next.js로 옮기면서, 데이터는 서버에서 읽고 좋아요·필터는 브라우저에서 동작하게 나눠 봅니다.
@@ -13,6 +15,9 @@
 > 📘 처음 보는 타입 표기는 [실무 TypeScript 읽기 사전](../../docs/shared/ts-reading.md)에서 찾아보세요.
 
 ## 오늘의 목표
+
+> ⏱ [첫날 1교시] 강사 설명 3분
+
 - [ ] 서버 컴포넌트와 클라이언트 컴포넌트가 **어디서 실행되는지** 설명하고, `'use client'`가 필요한 때를 고를 수 있다.
 - [ ] 서버 컴포넌트에서 `async`/`await`로 데이터를 읽어 화면에 그릴 수 있다.
 - [ ] 서버에서 읽은 데이터를 props로 클라이언트 컴포넌트에 넘겨 좋아요·필터를 만들고, 그 props에 타입(`Product[]`, `boolean`)을 붙일 수 있다.
@@ -20,6 +25,9 @@
 - [ ] "이 값은 어디에 둘까?"(서버 / URL / `useState` / Context)를 값마다 골라 말할 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
+
+> ⏱ [첫날 1교시] 강사 설명 5분
+
 | 용어 | 쉬운 뜻 |
 |---|---|
 | 서버 (Server) | 웹사이트 파일을 내주는 컴퓨터. 수업 중에는 `npm run dev`를 켠 **내 컴퓨터**, 배포하면 **Vercel의 컴퓨터** |
@@ -38,6 +46,8 @@
 ---
 
 ## 준비하기
+
+> ⏱ [첫날 1교시] 강사 설명 총 3분 · 훈련생 실습 총 6분 (합계 9분)
 
 오늘은 포트폴리오가 아닌 **새 프로젝트** `next-shop`을 만들어요.
 
@@ -71,7 +81,12 @@ next-shop/
 
 ## 1. 서버 컴포넌트와 클라이언트 컴포넌트
 
+> ⏱ [첫날 1교시] 강사 설명 총 5분 · 훈련생 실습 총 15분 (합계 20분)
+
 ### 개념 이해
+
+⏱ 강사 설명 5분
+
 Vite React(Day 11~20)에서는 **모든 컴포넌트가 브라우저에서** 실행됐어요. 브라우저가 JS를 받아서 화면을 그렸죠. Next.js는 컴포넌트를 둘로 나눠요.
 
 ```
@@ -95,6 +110,9 @@ Vite React(Day 11~20)에서는 **모든 컴포넌트가 브라우저에서** 실
 > 💡 Day 21~22에서 만든 페이지들은 클릭해서 바뀌는 게 없었죠? 그래서 전부 서버 컴포넌트였고, 그래서 `async`/`await`를 그냥 쓸 수 있었어요.
 
 ### ✍️ 따라 치기 — Step 1. 상품 데이터·CSS·사진 넣기
+
+⏱ 훈련생 실습 13분
+
 1. **데이터와 타입**: 프로젝트 맨 위에 `data` 폴더를 만들고, 강의 자료의 `docs/shared/products.json`(공통 데이터 기준 파일)을 `next-shop/data/products.json`으로 **복사**합니다. (Day 08·16과 같은 상품 8개) 그리고 `docs/shared/types.ts` 를 `next-shop/types.ts`(프로젝트 맨 위, `app`과 같은 높이)로 **복사**합니다. `Product`·`Category` 타입이 들어 있어요. (Day 14에서 쓴 것과 같은 파일이에요.)
 2. **CSS**: 강의 자료의 `docs/shared/product-app.css`(Day 08·16과 같은 상품 앱 CSS 기준 파일)를 열어 전체 복사 → 내 `app/globals.css`의 내용을 **전부 지우고** 붙여넣기.
 3. `app/page.module.css` 파일을 **삭제**합니다. (오른쪽 클릭 → Delete)
@@ -119,13 +137,21 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 5. **사진**: 프로젝트 맨 위의 `public` 폴더 안에 `images` 폴더를 만들고, 강의 자료 `docs/shared/images/` 의 상품 사진 8개(`shirt.jpg` `knit.jpg` `denim.jpg` `chino.jpg` `sneakers.jpg` `loafer.jpg` `crossbag.jpg` `tote.jpg`)를 **복사**합니다. `products.json`의 `"image": "/images/shirt.jpg"` 가 바로 `public/images/shirt.jpg` 파일이에요. 내 `public` 폴더의 사진이라서 `next.config.ts`는 **고치지 않아요.** (Day 22 참고 상자처럼 다른 웹사이트 사진을 쓸 때만 설정이 필요해요.)
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 아직 **화면으로 확인할 것은 없어요.** 재료(데이터·CSS·사진)만 넣은 단계예요. 지금 `npm run dev`를 켜면 `app/page.tsx`가 create-next-app이 만든 그대로라 지운 `page.module.css`를 찾다가 `Module not found: Can't resolve './page.module.css'` 오류가 나요. Step 3에서 `page.tsx`를 새로 쓰면 사라지니 걱정 마세요.
 
 ---
 
 ## 2. 서버에서 데이터 불러오기
 
+> ⏱ [첫날 1~3교시] 강사 설명 총 16분 · 훈련생 실습 총 61분 (합계 77분)
+
 ### 개념 이해
+
+⏱ 강사 설명 3분
+
 Day 16 `App.tsx`에서는 브라우저가 데이터를 불러오느라 이런 것들이 필요했죠. (요약이에요. 읽기만 하세요)
 ```tsx
 // Day 16 (브라우저에서): 화면을 먼저 그린 뒤 → useEffect 안에서 불러오고 → state에 넣어 다시 그리기
@@ -146,6 +172,9 @@ useEffect(() => {
 서버 컴포넌트는 **데이터를 다 읽은 다음에** 화면을 완성해서 보내요. 그래서 이 부분에서는 `useState`도 `useEffect`도, `ignore`도, "불러오는 중…" 화면도 필요 없어요. 그냥 **`await`로 기다리면** 끝이에요. (파일을 못 읽는 것 같은 실패 처리는 Next.js의 오류 화면 기능으로 따로 다루는데, 이 수업에서는 넘어가요.)
 
 ### ✍️ 따라 치기 — Step 2. 서버에서 상품 데이터 읽기
+
+⏱ 훈련생 실습 10분
+
 프로젝트 맨 위에 `lib` 폴더를 만들고, 그 안에 `products.ts`를 만들어 칩니다.
 ```tsx
 import { readFile } from 'node:fs/promises';
@@ -166,9 +195,15 @@ export const formatPrice = (price: number) => `${price.toLocaleString('ko-KR')}�
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 아직 **화면 변화는 없어요.** 데이터를 읽는 함수와 가격 도구를 만들어만 둔 단계예요. 다음 Step에서 페이지가 이 함수들을 불러 써요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 8분
+
 | 코드 | 뜻 |
 |---|---|
 | `import { readFile } from 'node:fs/promises';` | Node.js에 들어 있는 **파일 읽기** 기능. `node:`는 "Node.js 기본 도구"라는 표시 |
@@ -185,6 +220,9 @@ export const formatPrice = (price: number) => `${price.toLocaleString('ko-KR')}�
 > 💡 이 코드는 브라우저에서는 **절대 돌 수 없어요.** 브라우저가 내 컴퓨터 파일을 마음대로 읽으면 큰일이겠죠? 서버 컴포넌트라서 가능한 일이에요.
 
 ### ✍️ 따라 치기 — Step 3. 페이지에 상품 목록 그리기
+
+⏱ 훈련생 실습 18분
+
 `app/page.tsx`를 **전부 지우고** 칩니다. 먼저 위쪽.
 ```tsx
 import { getProducts } from '@/lib/products';
@@ -227,14 +265,23 @@ npm run dev
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 `console.log('상품 개수:', products.length);` 는 **어디에** 찍힐까요? 브라우저 콘솔? 터미널? 먼저 적어 보세요.
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 - 화면: `MY SHOP` 헤더 아래 카드 8개(`린넨 셔츠` … `캔버스 토트백`), 가격은 `39,000원` 모양.
 - **VS Code 터미널**: 페이지를 열 때마다 `상품 개수: 8` 이 찍혀요. 서버에서 실행됐다는 증거예요.
 - 브라우저 콘솔(F12 → Console)에도 `Server` 라는 회색 꼬리표가 붙은 `상품 개수: 8` 이 보일 거예요. 개발할 때 보기 편하라고 Next.js가 서버 로그를 **옮겨 보여 주는 것**이에요. 꼬리표가 `Server`라는 걸 꼭 확인하세요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 5분
+
 | 코드 | 뜻 |
 |---|---|
 | `export default async function HomePage()` | **컴포넌트에 `async`!** Vite React에서는 못 하던 일이에요. 서버 컴포넌트라서 가능해요 |
@@ -244,6 +291,9 @@ npm run dev
 | `className="product-card"` | Day 08·16의 클래스 이름 그대로 → 같은 CSS가 그대로 먹어요 |
 
 ### ✍️ 따라 치기 — Step 4. 상품 카드 컴포넌트로 나누기
+
+⏱ 훈련생 실습 20분
+
 프로젝트 맨 위에 `components` 폴더를 만들고 `ProductCard.tsx`를 만들어 칩니다.
 ```tsx
 import Image from 'next/image';
@@ -288,9 +338,15 @@ import ProductCard from '@/components/ProductCard';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 카드에 상품 사진과 오른쪽 위 하트 버튼 `♡`이 생겼어요. (사진 대신 `alt` 글자(상품 이름)만 보이면 `public/images/` 에 사진 8개가 있는지, 파일 이름이 맞는지 확인하세요 — Step 1의 5번) 하트를 눌러 보세요. **아무 일도 안 일어나요.** 아직 클릭 처리가 없으니까요.
 
 ### 💥 일부러 틀려 보기 — 서버 컴포넌트에 useState
+
+⏱ 훈련생 실습 5분
+
 Day 13처럼 `ProductCard.tsx`에서 바로 좋아요를 만들어 볼까요? `ProductCard.tsx` **맨 위**에 한 줄,
 ```tsx
 import { useState } from 'react';
@@ -321,7 +377,12 @@ Import trace:
 
 ## 3. 'use client' — 클릭에 반응하는 부분만 클라이언트로
 
+> ⏱ [첫날 3~4교시] 강사 설명 총 10분 · 훈련생 실습 총 28분 (합계 38분)
+
 ### 개념 이해
+
+⏱ 강사 설명 2분
+
 Figma 프로토타입으로 치면, 화면 전체에 인터랙션을 거는 게 아니라 **하트 아이콘 하나에만** 클릭 인터랙션을 거는 거예요. 브라우저로 보내는 JS가 그만큼 줄어요.
 
 ```
@@ -329,6 +390,9 @@ page.tsx (서버) ─▶ ProductCard (서버) ─▶ LikeButton ('use client' �
 ```
 
 ### ✍️ 따라 치기 — Step 5. 좋아요 버튼을 클라이언트 컴포넌트로
+
+⏱ 훈련생 실습 16분
+
 `components/LikeButton.tsx`를 만들고 칩니다. **첫 줄의 `'use client';`** 를 빼먹지 마세요.
 ```tsx
 'use client';
@@ -367,13 +431,22 @@ import LikeButton from '@/components/LikeButton';
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 하트를 누르면 `좋아요 상태: true` 는 **어디에** 찍힐까요? Step 3의 `상품 개수: 8`과 같은 곳일까요?
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 - 하트를 누르면 `♡` ↔ `♥` 로 바뀌어요.
 - `좋아요 상태: true` 는 **브라우저 콘솔에만** 찍히고 `Server` 꼬리표가 없어요. VS Code 터미널에는 안 나와요. 클릭 처리는 **브라우저에서** 실행되니까요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 5분
+
 | 코드 | 뜻 |
 |---|---|
 | `'use client';` | 파일 **맨 첫 줄**(모든 import보다 위)에. 이 파일은 클라이언트 컴포넌트. (`examples/`처럼 그 위에 `//` 주석만 있는 건 괜찮아요) |
@@ -382,6 +455,9 @@ import LikeButton from '@/components/LikeButton';
 | `ProductCard`는 그대로 서버 | 카드 모양은 서버에서 완성, 하트만 브라우저에서 동작 |
 
 ### 💥 일부러 틀려 보기 — props 타입이 틀리면?
+
+⏱ 훈련생 실습 3분
+
 `components/ProductCard.tsx` 에서 `<LikeButton initialLiked={product.liked} />` 를 `<LikeButton initialLiked="true" />` 로 바꾸고 `npm run build` 를 쳐 보세요.
 ```
 components/ProductCard.tsx(32,12): error TS2322: Type 'string' is not assignable to type 'boolean'.
@@ -390,13 +466,22 @@ Failed to type check.
 "`initialLiked` 는 참/거짓(`boolean`)인데 글자(`string`) `"true"` 를 줬어요" 라는 뜻이에요. 서버 → 클라이언트로 값을 넘길 때도 **타입이 맞는지** TS가 봐 줘요. (줄·칸 숫자는 내 파일에 따라 달라요.) 확인했으면 되돌려 두세요.
 
 ### 🤔 방금 친 줄 중 하나를 말해 보기
+
+⏱ 훈련생 실습 2분
+
 `type LikeButtonProps = { initialLiked: boolean; };` 가 무엇을 막아 주는지 한 문장으로 말해 보세요. (예: "`LikeButton` 에 참/거짓이 아닌 값을 넘기면 빨간 밑줄로 알려 줘요.")
 
 ### 💡 왜 이렇게 쓸까?
+
+⏱ 강사 설명 3분
+
 - `'use client'`는 "이 파일부터 브라우저 쪽" 이라는 **경계선**이에요. 경계 아래로 불러오는 컴포넌트들은 모두 브라우저 쪽에 함께 실려 가요. 그래서 **필요한 가장 작은 부분**에만 붙여요.
 - 서버 컴포넌트가 클라이언트 컴포넌트에 넘길 수 있는 props는 **숫자·문자·참거짓·배열·객체**예요. `onClick` 같은 **함수는 넘길 수 없어요**(서버의 함수를 글자로 바꿔 브라우저로 보낼 수 없으니까요). 그래서 `onClick`은 클라이언트 컴포넌트 **안에서** 만들었어요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 3분
+
 - `data/products.json`에서 `"린넨 셔츠"`의 `"liked": false` 를 `true`로 바꾸고 저장 → 새로고침하면 그 카드만 `♥`로 시작해요. (데이터 → 서버 → props → 클라이언트 처음 값) 확인 후 `false`로 되돌려 두세요.
 - `LikeButton.tsx` 첫 줄 `'use client';` 를 지우고 저장하면 어떤 오류가 날지 예상해 보세요. (힌트: 바로 위 "일부러 틀려 보기"와 같은 종류) 확인 후 되돌려 두세요.
 
@@ -404,7 +489,12 @@ Failed to type check.
 
 ## 4. 서버에서 읽고, 클라이언트에서 거르기
 
+> ⏱ [첫날 4교시~둘째 날 1교시] 강사 설명 총 11분 · 훈련생 실습 총 46분 (합계 57분)
+
 ### 개념 이해
+
+⏱ 강사 설명 3분
+
 카테고리 버튼(전체/상의/하의/신발/가방)은 **어떤 버튼을 눌렀는지 기억**(useState)해야 하니 클라이언트 컴포넌트예요. 그런데 데이터 읽기(`readFile`)는 서버에서만 돼요. 그래서 이렇게 나눠요.
 
 > 💡 Day 22 Step 13에서는 필터를 **주소(`?tag=`)** 에 담았죠. 오늘은 "서버와 클라이언트를 나누는 연습"이 목적이라 일부러 `useState` 로 만들어요. 실제 서비스에서 링크로 공유·북마크해야 하는 필터라면 주소에 담는 쪽이 맞아요(6절 정리표).
@@ -417,6 +507,9 @@ ProductBrowser (클라이언트): 버튼 state, 거르기, 목록 그리기
 ```
 
 ### ✍️ 따라 치기 — Step 6. 카테고리 필터 만들기
+
+⏱ 훈련생 실습 31분
+
 `components/ProductBrowser.tsx`를 만들고 칩니다. state 이름은 Day 08·16과 같은 `selectedCategory`예요. 먼저 위쪽.
 ```tsx
 'use client';
@@ -488,9 +581,15 @@ export default function ProductBrowser({ products }: ProductBrowserProps) {
 (검색창은 모양만 있어요. 동작은 오늘의 **기본 과제**예요.)
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 아직 **화면은 그대로**예요. 컴포넌트를 만들기만 했고, 페이지(`page.tsx`)가 아직 이걸 쓰지 않으니까요. 다음 Step에서 연결해요.
 
 ### ✍️ 따라 치기 — Step 7. 페이지와 필터 연결하기
+
+⏱ 훈련생 실습 8분
+
 `app/page.tsx`를 이렇게 **바꿉니다.** `ProductCard` import 줄을 `ProductBrowser` import로 바꾸고, `return ( ... );` 전체를 한 줄로 바꿔요.
 ```tsx
 import { getProducts } from '@/lib/products';
@@ -505,6 +604,9 @@ export default async function HomePage() {
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 - 맨 위에 버튼 줄 `전체 상의 하의 신발 가방`, 그 아래 `8개 상품`.
 - **신발**을 누르면 버튼이 검게 바뀌고(`is-active`) `2개 상품` — `캔버스 스니커즈`, `레더 로퍼`.
 - 하트도 여전히 잘 눌려요.
@@ -512,6 +614,9 @@ export default async function HomePage() {
 Day 16과 **거의 같은 화면**이에요. 검색은 오늘 **기본 과제**로 남겨 두었고, Day 16 과제에서 더했던 좋아요 개수 표시·정렬 등은 빼서 서버/클라이언트 나누기에 집중했어요. 다른 점은 데이터를 서버에서 미리 읽어 HTML에 담아 보냈다는 것. 브라우저에서 새로고침하면 "불러오는 중"이나 빈 화면 없이 카드가 바로 보여요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 6분
+
 | 코드 | 뜻 |
 |---|---|
 | `<ProductBrowser products={products} />` | 서버에서 읽은 배열을 클라이언트 컴포넌트로. 배열·객체는 넘길 수 있어요. `products` 가 `Product[]` 라서 `ProductBrowserProps` 와 딱 맞아요 |
@@ -521,10 +626,16 @@ Day 16과 **거의 같은 화면**이에요. 검색은 오늘 **기본 과제**�
 | `ProductCard`에 `'use client'`가 없는데? | `ProductBrowser`(클라이언트)가 불러오므로 경계 안쪽 → 브라우저 쪽에 함께 실려 가요. **표시는 한 번, 경계에만** |
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 3분
+
 - `categories` 배열 끝에 `'모자'`를 추가하면? `'모자'` 에 **빨간 밑줄**이 생겨요. `CategoryFilter` 에 없는 값이라서요 (`Type '"모자"' is not assignable to type 'CategoryFilter'.`). 타입이 오타·없는 값을 미리 막아 줘요. 확인한 뒤 지워 두세요.
 - `useState<CategoryFilter>('전체')` 의 `'전체'`를 `'가방'`으로 바꾸면 처음 화면이 어떻게 될까요? 확인 후 되돌려 두세요.
 
 ### 참고 — 다른 서버의 API를 부를 때 (읽기만 하세요)
+
+⏱ 강사 설명 2분
+
 오늘은 프로젝트 안의 파일을 읽었지만, 바깥 API를 부를 때도 서버 컴포넌트에서는 이렇게 **await 두 번**이면 돼요. (이 수업은 인터넷 상태에 흔들리지 않도록 로컬 파일을 써요.)
 ```tsx
 export default async function Page() {
@@ -539,7 +650,12 @@ API 비밀 키가 필요한 경우에도 서버 컴포넌트 안에서만 쓰면
 
 ## 5. 여러 곳이 같이 쓰는 값 — Context로 찜 개수 보여 주기
 
+> ⏱ [둘째 날 1~2교시] 강사 설명 총 12분 · 훈련생 실습 총 70분 (합계 82분)
+
 ### 개념 이해
+
+⏱ 강사 설명 3분
+
 헤더에 **`♥ 찜 3`** 처럼 지금 하트를 누른 상품 개수를 보여 주고 싶어요. 그런데 하트 상태(`liked`)는 지금 **각 `LikeButton` 안에 갇혀** 있어서, 헤더는 알 수가 없어요.
 
 ```
@@ -554,6 +670,9 @@ ProductBrowser ─ 헤더 ─ 찜 개수  ← 알고 싶은 곳
 오늘은 3번을 써요. Next.js에서는 한 가지가 달라요. Context의 **Provider 는 state 를 가지므로 클라이언트 컴포넌트**(`'use client'`)여야 해요. 그래도 layout 전체를 클라이언트로 만들 필요는 없어요. **`{children}` 만 Provider 로 감싸면** layout 은 서버 컴포넌트로 그대로 있어요. (Next.js 공식 문서도 Provider 는 가능한 안쪽에서 `children` 을 감싸라고 안내해요.)
 
 ### ✍️ 따라 치기 — Step 8. WishContext 만들기
+
+⏱ 훈련생 실습 26분
+
 프로젝트 맨 위에 `context` 폴더를 만들고, 그 안에 `WishContext.ts` 를 만들어 칩니다. Day 17 `CartContext.ts` 와 **같은 모양**이에요.
 ```tsx
 import { createContext, useContext } from 'react';
@@ -605,9 +724,15 @@ export default function WishProvider({ children, initialWishIds }: WishProviderP
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 **화면 변화는 아직 없어요.** 값을 나눠 주는 부품만 만든 단계예요. 다음 Step에서 layout에 씌우고 꺼내 써요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 7분
+
 | 코드 | 뜻 |
 |---|---|
 | `createContext<WishContextValue \| null>(null)` | 처음 값이 `null` 이라서 "값이 있거나(`WishContextValue`) 없거나(`null`)"라고 타입을 적어요. Provider 밖에서는 정말 값이 없으니까요 |
@@ -619,6 +744,9 @@ export default function WishProvider({ children, initialWishIds }: WishProviderP
 | `<WishContext value={value}>` | Day 17과 같은 React 19 표기 (`.Provider` 를 붙이지 않아요) |
 
 ### ✍️ 따라 치기 — Step 9. 헤더에 찜 개수 보여 주기
+
+⏱ 훈련생 실습 32분
+
 **① layout 에 씌우기.** `app/layout.tsx` 를 열어 맨 위 import 들에 두 줄을 추가하고,
 ```tsx
 import { getProducts } from '@/lib/products';
@@ -695,14 +823,23 @@ export default function LikeButton({ productId }: LikeButtonProps) {
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 하트를 3개 누르면 헤더의 숫자는 몇이 될까요? 새로고침하면요? (찜 목록을 어디에 저장했는지 생각해 보세요.)
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 - 헤더 오른쪽에 `♥ 찜 0`. 하트를 누르면 `♥ 찜 1`, `♥ 찜 2` …로 **카드 밖의 헤더 숫자가 같이 바뀌어요.** 하트를 한 번 더 누르면 줄어요.
 - **새로고침하면 `찜 0` 으로 돌아가요.** 찜 목록이 브라우저의 메모리(`useState`)에만 있으니까요. 이 앱은 DB가 없어서 저장하지 않아요. (오래 남기려면 `localStorage` 나 DB가 필요해요.)
 - 카테고리 버튼을 눌러 목록이 바뀌어도 찜 개수는 그대로예요. Provider 가 목록 위(layout)에 있어서 목록이 바뀌어도 사라지지 않아요.
 
 ### 💥 일부러 틀려 보기 — Provider 를 빼면?
+
+⏱ 훈련생 실습 4분
+
 `app/layout.tsx` 에서 `<WishProvider initialWishIds={initialWishIds}>{children}</WishProvider>` 를 `{children}` 으로 바꾸고 `npm run build` 를 쳐 보세요. 타입 오류는 없어요. 대신 이렇게 멈춰요.
 ```
 Error occurred prerendering page "/". Read more: https://nextjs.org/docs/messages/prerender-error
@@ -713,14 +850,22 @@ Error: useWish는 WishProvider 안에서만 쓸 수 있어요.
 `useWish` 안에 직접 적어 둔 `throw new Error(...)` 문장이 그대로 나왔어요. "Provider 로 감싸는 걸 잊었어요"를 **바로** 알려 주려고 만든 장치예요. 이게 없으면 `null` 에서 `wishIds` 를 읽다가 알아보기 어려운 오류가 나요. 확인했으면 Provider 를 되돌려 두세요.
 
 ### 🤔 방금 친 줄 중 하나를 말해 보기
+
+⏱ 훈련생 실습 2분
+
 `if (!context) { throw ... }` 가 있어서 `useWish()` 를 쓰는 쪽이 얻는 이점을 한 문장으로 말해 보세요. (예: "`null` 인지 매번 확인하지 않아도 `wishIds` 를 바로 쓸 수 있어요.")
 
 ### 💡 왜 이렇게 쓸까?
+
+⏱ 강사 설명 2분
+
 - layout 이 **서버 컴포넌트로 남아서** `await getProducts()` 로 데이터를 읽을 수 있었어요. Provider 만 클라이언트예요. 서버가 읽은 값(`initialWishIds`)을 클라이언트 Provider 에 props 로 넘기는 모양, 이게 Next.js에서 자주 보는 패턴이에요.
 
 ---
 
 ## 6. 정리 — 이 값은 어디에 둘까?
+
+> ⏱ [둘째 날 2교시] 강사 설명 6분
 
 Day 22(주소), 오늘(서버·`useState`·Context)까지 값을 두는 곳이 네 가지가 됐어요. 새 값을 만날 때마다 위에서부터 물어보세요.
 
@@ -739,7 +884,12 @@ Day 22(주소), 오늘(서버·`useState`·Context)까지 값을 두는 곳이 �
 
 ## 실습 과제
 
+> ⏱ [둘째 날 2~4교시] 훈련생 실습 82분
+
 ### 기본 과제 — 검색창 살리기
+
+⏱ 훈련생 실습 52분
+
 > 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
 
 `exercises/components/ProductBrowser.tsx`를 **옆에 열어 두고**, TODO 주석 자리를 보고 내 `components/ProductBrowser.tsx`의 같은 자리에 코드를 **추가**하세요. (오늘 따라 치기를 마친 상태 기준이라 TODO 위아래 코드가 내 파일과 같아요. 내 파일을 바꾼 게 없다면 덮어써도 돼요.)
@@ -752,6 +902,9 @@ Day 22(주소), 오늘(서버·`useState`·Context)까지 값을 두는 곳이 �
 확인: 검색창에 `캔버스` → `2개 상품`(캔버스 스니커즈, 캔버스 토트백). 그 상태에서 **가방** 버튼 → `1개 상품`(캔버스 토트백). `없는상품` → `조건에 맞는 상품이 없어요.`
 
 ### 도전 과제 — "♥ 좋아요만 보기" 버튼
+
+⏱ 훈련생 실습 30분
+
 > 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
 
 `exercises/challenge.md`를 읽고 직접 설계해 보세요. 찜 목록은 이제 Context(`useWish`)에 있어서, `ProductBrowser` 에서 꺼내 쓰면 돼요. (Context 가 없을 때는 상태를 `ProductBrowser` 로 **끌어올려야**(Day 15) 했을 문제예요.)
@@ -761,6 +914,8 @@ Day 22(주소), 오늘(서버·`useState`·Context)까지 값을 두는 곳이 �
 ---
 
 ## 자주 나는 오류
+
+> ⏱ [둘째 날 4교시] 강사 설명 8분
 
 | 증상 (실제 메시지) | 원인 | 해결 |
 |---|---|---|
@@ -777,6 +932,9 @@ Day 22(주소), 오늘(서버·`useState`·Context)까지 값을 두는 곳이 �
 | `상품 개수: 8`이 브라우저 콘솔에도 보임 | 정상. 개발 중에만 서버 로그를 `Server` 꼬리표와 함께 옮겨 보여 줘요 | — |
 
 ## 오늘의 체크리스트
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
+
 - [ ] `app/` 안 컴포넌트는 기본이 서버 컴포넌트라는 것을 안다
 - [ ] `useState`·`onClick`이 필요하면 `'use client'`를 파일 맨 첫 줄에 쓴다
 - [ ] `'use client'`는 필요한 가장 작은 부분(하트 버튼, 필터)에만 붙인다
@@ -789,6 +947,9 @@ Day 22(주소), 오늘(서버·`useState`·Context)까지 값을 두는 곳이 �
 ---
 
 ## 오늘 작업 커밋하기
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
+
 `next-shop`은 **새 프로젝트 = 새 저장소**예요. Day 21과 같은 순서로 연결합니다. `next-shop` 터미널에서:
 
 **1) 저장소·브랜치 확인** — create-next-app이 만든 첫 커밋이 있는지 보고, 있으면 `git init`은 하지 않아요.
@@ -815,4 +976,7 @@ git push
 ```
 
 ## 다음 시간 예고
+
+> ⏱ [둘째 날 4교시] 강사 설명 3분
+
 드디어 Next.js 단원 마지막 날! 포트폴리오에 **브랜드 색·글꼴을 Tailwind 테마로 정리**하고, Day 20에 React Router로 만든 내 포트폴리오를 Next.js로 옮기는 방법(대응표)을 익힌 뒤, **GitHub → Vercel**로 인터넷에 공개하는 흐름까지 배워요.

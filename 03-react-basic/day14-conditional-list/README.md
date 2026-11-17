@@ -1,8 +1,10 @@
 # Day 14. 조건부 렌더링과 목록 — 상품 카드 목록 그리기
 
-> 📅 과정 52일차 · [109일 목차](../../README.md)
+> 📅 과정 103~104일차 · [218일 목차](../../README.md)
 
 > 🤖 **AI 사용**: 🔴 따라 치기·실습 과제는 **AI 없이** · 🟡 막히면 "정답 코드 말고 **힌트만** 줘"로 묻기 · 🟢 도전 과제는 AI를 써도 돼요. 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 내 것이에요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
+> ⏱ **수업 시간**(예정): 이 회차는 **이틀**이에요(하루 4교시, 교시마다 수업 50분 + 쉬는 시간 10분). 강사 설명 총 98분 · 훈련생 실습 총 302분 = 수업 400분. 어느 날 몇 교시에 하는지는 절 제목 아래 `[첫날 N교시]` 를 보세요. 늦어져도 괜찮아요 — 기본 과제까지가 목표예요
 
 > Figma에서 레이어 👁 를 켜고 끄듯, React에서는 **조건**에 따라 요소를 보이거나 숨겨요.
 > 그리고 상품 8개를 카드 8장으로 만들 때, 카드를 8번 손으로 쓰지 않고 **배열을 `map`으로 돌려** 한 번에 그려요.
@@ -14,12 +16,18 @@
 > 💾 코드를 여러 조각으로 나눠 칠 때, 조각을 다 치기 전에 저장하면 오류 창이 뜰 수 있어요. 마지막 조각까지 치고 저장하면 사라져요.
 
 ## 오늘의 목표
+
+> ⏱ [첫날 1교시] 강사 설명 3분
+
 - [ ] 삼항 연산자 `? :` 와 `&&` 로 조건에 따라 다른 화면을 그릴 수 있다.
 - [ ] 배열을 `map` 으로 JSX 목록으로 바꾸고, 알맞은 `key` 를 붙일 수 있다.
 - [ ] `filter` 로 거른 결과를 목록으로 그리고, 결과가 없을 때 안내 문구를 보여 줄 수 있다.
 - [ ] 공통 타입 `Product`·`Category` 를 `src/types.ts` 에서 가져와 `Product[]`, `useState<CategoryFilter>` 처럼 쓸 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
+
+> ⏱ [첫날 1교시] 강사 설명 5분
+
 | 용어 | 쉬운 뜻 |
 |---|---|
 | 조건부 렌더링 (Conditional rendering) | 조건에 따라 **무엇을 그릴지** 고르는 것. Figma 레이어 👁 켜고 끄기 |
@@ -41,6 +49,8 @@
 ---
 
 ## 준비하기
+
+> ⏱ [첫날 1교시] 강사 설명 총 10분 · 훈련생 실습 총 19분 (합계 29분)
 
 1. VS Code로 `react-basic` 폴더를 엽니다. 어제 개발 서버는 `Ctrl + C` 로 끕니다.
 2. 오늘 프로젝트를 만들고 켭니다. (`Oxlint`, `No`)
@@ -119,7 +129,12 @@ export type Product = {
 
 ## 1. 조건부 렌더링 — 보이기/숨기기
 
+> ⏱ [첫날 1~2교시] 강사 설명 총 9분 · 훈련생 실습 총 35분 (합계 44분)
+
 ### 개념 이해
+
+⏱ 강사 설명 5분
+
 | 하고 싶은 것 | 쓰는 모양 | Figma로 비유 |
 |---|---|---|
 | 둘 중 **하나**를 그리기 | `{조건 ? <A /> : <B />}` | Variant 둘 중 하나 고르기 |
@@ -128,6 +143,9 @@ export type Product = {
 JSX의 `{}` 안에는 `if` 문을 못 쓰지만(Day 11), 이 두 연산자는 **값**이 되는 식이라 쓸 수 있어요. (Step 1~4는 타입을 따로 적지 않아요. TS가 처음값을 보고 **추론**해요.)
 
 ### ✍️ 따라 치기 — Step 1. 삼항 연산자로 둘 중 하나 보여 주기
+
+⏱ 훈련생 실습 14분
+
 `src/App.tsx` 의 내용을 **전부 지우고** 칩니다.
 
 ```tsx
@@ -148,12 +166,21 @@ export default App;
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 흰 머리 영역 왼쪽에 `MY SHOP`, 오른쪽에 `민지님, 반가워요!` 가 보여요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 4분
+
 - `const isLoggedIn = true;` 의 `true` 를 `false` 로 바꾸면? → `로그인해 주세요.` 확인했으면 `true` 로 돌려 두세요.
 
 ### ✍️ 따라 치기 — Step 2. && 로 있을 때만 보여 주기
+
+⏱ 훈련생 실습 7분
+
 `src/App.tsx` 의 `const isLoggedIn = true;` **바로 아래에** 변수를 하나 추가합니다.
 
 ```tsx
@@ -168,18 +195,30 @@ export default App;
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 머리 영역 아래에 회색 글씨 `장바구니에 3개 담겨 있어요.` 가 보여요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 4분
+
 | 코드 | 뜻 |
 |---|---|
 | `cartCount > 0` | 참/거짓을 만드는 비교식 → `true` |
 | `&& <p>...</p>` | 왼쪽이 참이면 `<p>` 를 그리고, 거짓이면 아무것도 안 그려요 |
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 `const cartCount = 3;` 의 `3` 을 `0` 으로 바꾸면 화면이 어떻게 될까요? 먼저 적고 확인하세요. (→ 문구가 사라져요)
 
 ### 💥 일부러 틀려 보기
+
+⏱ 훈련생 실습 4분
+
 `cartCount` 가 `0` 인 채로, `{cartCount > 0 && ...}` 를 `{cartCount && ...}` 로 바꿔 보세요. (`> 0` 을 지우기)
 
 화면에 엉뚱한 **`0`** 이 찍혀요! 오류 메시지도 없어요.
@@ -190,7 +229,12 @@ export default App;
 
 ## 2. 목록 렌더링 — map과 key
 
+> ⏱ [첫날 2~3교시] 강사 설명 총 15분 · 훈련생 실습 총 20분 (합계 35분)
+
 ### 개념 이해
+
+⏱ 강사 설명 3분
+
 Day 08에서는 `visibleProducts.map(...)` 으로 **카드 요소 배열**을 만든 다음 `append(...cards)` 로 붙였죠. React에서는 `map` 으로 **JSX 배열**을 만들어 `{}` 안에 넣기만 하면 돼요.
 
 ```
@@ -204,6 +248,9 @@ Day 08에서는 `visibleProducts.map(...)` 으로 **카드 요소 배열**을 �
 ```
 
 ### ✍️ 따라 치기 — Step 3. map으로 목록 만들기
+
+⏱ 훈련생 실습 10분
+
 `src/App.tsx` 의 `const cartCount = 3;` **바로 아래에** 배열을 만듭니다.
 
 ```tsx
@@ -223,6 +270,9 @@ Day 08에서는 `visibleProducts.map(...)` 으로 **카드 요소 배열**을 �
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 동그란 버튼 4개 `상의` `하의` `신발` `가방` 이 나란히 보여요. 그런데 **F12 → Console** 을 보면 빨간 글씨가 있어요.
 
 ```
@@ -234,6 +284,9 @@ Check the render method of `App`. See https://react.dev/link/warning-keys for mo
 "목록의 항목마다 겹치지 않는 `key` 가 있어야 해요" 라는 뜻이에요. 화면은 나오지만, 고쳐야 할 문제예요. Step 4에서 고쳐요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 6분
+
 | 코드 | 뜻 |
 |---|---|
 | `categories.map((category) => (...))` | 배열 값 하나하나를 `category` 라는 이름으로 받아 JSX로 바꾸기 |
@@ -242,6 +295,9 @@ Check the render method of `App`. See https://react.dev/link/warning-keys for mo
 | `const categories = [...]` (타입 없음) | 타입을 안 적어도 TS가 글자 4개를 보고 **`string[]`(글자 배열)** 로 추론해요. 그래서 `category` 는 저절로 `string` |
 
 ### ✍️ 따라 치기 — Step 4. key 붙이기
+
+⏱ 훈련생 실습 5분
+
 `map` 안의 `<button` 에 `key={category}` 를 추가합니다.
 
 ```tsx
@@ -249,9 +305,15 @@ Check the render method of `App`. See https://react.dev/link/warning-keys for mo
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 화면은 똑같고, 저장 후 **새로고침**(F5)하면 콘솔의 key 경고가 사라져요.
 
 ### 💡 key는 왜 필요할까?
+
+⏱ 강사 설명 6분
+
 Figma 레이어 이름을 `Rectangle 1`, `Rectangle 2` 로만 두면 순서가 바뀔 때 무엇이 무엇인지 헷갈리죠? key는 React가 쓰는 **레이어 이름표**예요. 항목이 추가·삭제·정렬돼도 "아, 이건 아까 그 `신발` 버튼이구나" 하고 알아봐서 필요한 것만 고쳐요.
 
 | key 규칙 (react.dev) | 예 |
@@ -266,7 +328,12 @@ Figma 레이어 이름을 `Rectangle 1`, `Rectangle 2` 로만 두면 순서가 �
 
 ## 3. 상품 카드 목록 만들기
 
+> ⏱ [첫날 3교시~둘째 날 1교시] 강사 설명 총 24분 · 훈련생 실습 총 62분 (합계 86분)
+
 ### 개념 이해 — 데이터에 타입 붙이기
+
+⏱ 강사 설명 3분
+
 Day 08에서는 `products.json` 을 `fetch` 로 불러왔죠. 오늘은 불러오기(Day 16) 대신, 상품 8개를 **TS 파일 안에 바로** 넣어 둡니다. 그리고 "이 배열은 `Product` 들의 배열이야"라고 **`Product[]`** 를 붙여요.
 
 ```
@@ -277,6 +344,9 @@ product 는 저절로 Product    ← 추론! 그래서 product.name 은 string, 
 ```
 
 ### ✍️ 따라 치기 — Step 5. 상품 데이터를 목록으로 그리기
+
+⏱ 훈련생 실습 17분
+
 1. `src/data` 폴더 안에 `products.ts` 파일을 새로 만들고, 먼저 위쪽 세 줄과 넷째 줄 앞부분을 칩니다. (첫 줄 주석도 함께 쳐요.)
 
 ```ts
@@ -316,9 +386,15 @@ import { products } from './data/products.ts';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 흰 상자 8개에 `린넨 셔츠`, `오버핏 니트`, … `캔버스 토트백` 이름이 보여요. 콘솔에 key 경고가 없어요.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 6분
+
 | 코드 | 뜻 |
 |---|---|
 | `import type { Product } from '../types.ts';` | Day 12에서 배운 **타입만 가져오기**. `../` 는 `data` 에서 한 폴더 위(`src`)로 |
@@ -327,6 +403,9 @@ import { products } from './data/products.ts';
 | `products.map((product) => ...)` | `product` 에 타입을 안 적었지만 `products` 가 `Product[]` 라서 TS가 `Product` 로 **추론**해요 |
 
 ### 💡 왜 `products.json` 을 import 하지 않고 `.ts` 로 옮겼을까?
+
+⏱ 강사 설명 4분
+
 Vite에서는 JSON 파일도 `import` 로 바로 가져올 수 있어요. 그런데 JSON을 가져와 `Product[]` 자리에 넣으면 `npm run build` 에서 이런 타입 오류가 나요. (**읽기만 하세요.**)
 
 ```
@@ -339,6 +418,9 @@ error TS2322: Type '{ id: number; name: string; category: string; price: number;
 JSON 안의 `"상의"` 는 TS가 그냥 **아무 글자(`string`)** 로 읽어요. 그런데 `Product` 의 `category` 칸은 `'상의' | '하의' | '신발' | '가방'` 넷 중 하나만 받죠. "아무 글자"를 "넷 중 하나" 자리에 넣을 수 없다는 뜻이에요. 그래서 오늘은 데이터를 `.ts` 파일에 두고 처음부터 `Product[]` 로 검사받게 했어요. (Day 16에서 `fetch` 로 불러올 때는 다른 방법을 써요.)
 
 ### 💥 일부러 틀려 보기 — 타입 오류
+
+⏱ 훈련생 실습 7분
+
 `src/data/products.ts` 의 **첫 번째 상품**(린넨 셔츠)에서 `"category": "상의"` 를 `"category": "모자"` 로 바꾸고 저장해 보세요.
 
 화면은 그대로 잘 나와요. `npm run dev` 는 타입을 **검사하지 않기** 때문이에요(Day 11). 이제 개발 서버 터미널 말고 **새 터미널**(`+`)을 열어 `cd day14-list` 로 들어간 뒤 `npm run build` 를 쳐 보세요.
@@ -365,9 +447,15 @@ Found 1 error in src/data/products.ts:5
 데이터에 오타가 섞여도 TS가 빌드 전에 잡아 줘요. 다시 `"상의"` 로 고치고 `npm run build` 를 한 번 더 쳐서 `✓ built in ...` 이 나오는지 확인하세요.
 
 ### 💡 왜 이렇게 쓸까?
+
+⏱ 강사 설명 3분
+
 상품이 8개든 800개든 코드는 **이 6줄 그대로**예요. 데이터(`products.ts`)만 바뀌면 화면이 따라와요. 그리고 데이터의 **모양**은 `types.ts` 한 곳에 적혀 있어서, 모양이 틀린 데이터는 TS가 막아 줘요.
 
 ### ✍️ 따라 치기 — Step 6. ProductCard 컴포넌트로 나누기
+
+⏱ 훈련생 실습 24분
+
 Day 08의 `createProductCard(product)` 함수를 React **컴포넌트**로 만들어요. 화면 구조와 클래스 이름은 `docs/shared/product-app-markup.html` 과 **똑같이** 씁니다.
 
 1. `src/utils.ts` 파일을 새로 만들고 칩니다. Day 08 `utils.js` 의 가격 도구에 **매개변수 타입**(`price: number`)만 붙였어요.
@@ -434,9 +522,15 @@ import ProductCard from './components/ProductCard.tsx';
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 Day 08 앱과 똑같은 **상품 카드 8장**이 보여요. 사진, 카테고리(작은 회색 글씨), 이름, `39,000원` 같은 가격, 오른쪽 위 하트 `♡`. (하트는 아직 눌러도 안 바뀌어요. Day 16에서!)
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 8분
+
 | 코드 | 뜻 |
 |---|---|
 | `(price: number) =>` | 매개변수 타입. 이걸 빼면 `price` 가 무슨 값인지 몰라 빌드 오류(`TS7006`)가 나요. 돌려주는 값(글자)은 TS가 **추론** |
@@ -449,6 +543,9 @@ Day 08 앱과 똑같은 **상품 카드 8장**이 보여요. 사진, 카테고�
 | `<ProductCard key={product.id} product={product} />` | key 는 이제 map 의 바깥 태그인 **ProductCard** 에 붙여요 |
 
 ### 💥 일부러 틀려 보기 — 추론 확인하기
+
+⏱ 훈련생 실습 5분
+
 `ProductCard.tsx` 의 `{product.name}</h2>` 를 `{product.nmae}</h2>` 로 바꿔(오타) 저장하고, 새 터미널에서 `npm run build` 를 쳐 보세요.
 
 ```
@@ -464,13 +561,21 @@ Found 1 error in src/components/ProductCard.tsx:14
 `TS2339` 는 "**그런 칸(속성)이 없어요**" — 오타를 의심하라는 신호예요. `on type 'Product'` 를 보세요. TS가 `product` 를 `Product` 로 알고 있다는 증거예요. 브라우저에서는 오류 없이 이름 자리만 **빈칸**이 돼서 찾기 어려운 실수인데, 빌드가 정확한 줄을 알려 줘요. 다시 `name` 으로 고쳐 두세요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 4분
+
 - `src/data/products.ts` 에서 `"id": 1` 상품의 `"liked": false` 를 `true` 로 바꾸고 저장해 보세요. 린넨 셔츠의 하트가 `♥` 로 바뀌죠? 확인했으면 `false` 로 돌려 두세요. (공통 데이터라 원래대로!)
 
 ---
 
 ## 4. 거르고, 세고, 없으면 알려 주기
 
+> ⏱ [둘째 날 1~2교시] 강사 설명 총 21분 · 훈련생 실습 총 50분 (합계 71분)
+
 ### 개념 이해
+
+⏱ 강사 설명 3분
+
 Day 08의 순서를 떠올려 보세요: **상태** → `getVisibleProducts()` 로 **거르기** → **그리기**. React에서도 똑같은데, `render()` 를 부르는 대신 state를 바꾸면 돼요.
 
 ```
@@ -481,6 +586,9 @@ selectedCategory (state)  →  products.filter(...)  →  visibleProducts  →  
 카테고리 버튼의 값은 `'전체'` 또는 `Category` 넷 중 하나예요. 이걸 **`CategoryFilter`** 라는 유니언 타입으로 만들고, state 에도 꺾쇠 `<>` 로 알려 줘요.
 
 ### ✍️ 따라 치기 — Step 7. 카테고리 버튼으로 거르기
+
+⏱ 훈련생 실습 18분
+
 1. `src/App.tsx` **맨 위 첫 줄**에 `useState` import 를 추가합니다.
 
 ```tsx
@@ -531,12 +639,21 @@ function App() {
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 2분
+
 `신발` 버튼을 누르면 카드가 몇 장 남을까요? `src/data/products.ts` 를 보고 먼저 세어 보세요.
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 처음엔 `전체` 버튼이 검게 칠해져 있고 카드 8장. `신발` 을 누르면 `신발` 버튼이 검게 바뀌고 **캔버스 스니커즈, 레더 로퍼** 2장만 남아요. `전체` 를 누르면 다시 8장.
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 9분
+
 | 코드 | 뜻 |
 |---|---|
 | `type CategoryFilter = '전체' \| Category;` | 유니언에 유니언을 더하기 → `'전체' \| '상의' \| '하의' \| '신발' \| '가방'` 다섯 중 하나 |
@@ -548,9 +665,15 @@ function App() {
 | `onClick={() => setSelectedCategory(category)}` | 누른 버튼의 카테고리 이름으로 state 바꾸기 |
 
 ### 💡 왜 visibleProducts 는 state가 아닐까?
+
+⏱ 강사 설명 3분
+
 `visibleProducts` 는 `products` 와 `selectedCategory` 만 있으면 **언제든 계산**할 수 있어요. 계산할 수 있는 값을 state로 또 만들면 둘이 어긋날 수 있어요. 그래서 **바뀌는 원인만 state**, 나머지는 그릴 때마다 계산해요. App 이 다시 그려질 때마다 이 줄이 다시 실행되니 항상 최신이에요. (`filter` 결과도 TS가 `Product[]` 로 추론해요.)
 
 ### ✍️ 따라 치기 — Step 8. 결과 개수와 빈 목록 메시지
+
+⏱ 훈련생 실습 15분
+
 1. `src/App.tsx` 의 `const categories ...` 줄 **바로 아래에**(함수 밖) 카테고리마다 이모지를 하나씩 정한 객체를 만듭니다.
 
 ```tsx
@@ -582,9 +705,15 @@ const categoryEmojis: Record<CategoryFilter, string> = {
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 2분
+
 `전체` → `🛍️ 8개 상품`, `가방` → `👜 2개 상품`. 지금 데이터는 모든 카테고리에 상품이 있어서 빈 메시지는 아직 안 보여요. (Day 08 화면과 달라진 곳은 개수 앞 이모지 하나뿐이에요.)
 
 ### 한 줄씩 뜯어보기
+
+⏱ 강사 설명 6분
+
 | 코드 | 뜻 |
 |---|---|
 | `Record<CategoryFilter, string>` | "`CategoryFilter` 다섯 개를 **열쇠(이름)** 로, 글자(`string`)를 값으로 가진 객체". 다섯 중 하나라도 빠지면 오류로 알려 줘요 |
@@ -593,6 +722,9 @@ const categoryEmojis: Record<CategoryFilter, string> = {
 | (참고) `Array<Product>` | 실무 코드에서는 `Product[]` 를 `Array<Product>` 로 쓰기도 해요. **똑같은 뜻**이에요. 도전 과제 정답(`solutions/src/components/CategorySections.tsx`)에 한 번 써 두었어요 |
 
 ### 💥 일부러 틀려 보기 — 하나 빼먹기
+
+⏱ 훈련생 실습 4분
+
 `categoryEmojis` 에서 `가방: '👜',` 줄을 지우고 저장한 뒤, 새 터미널에서 `npm run build` 를 쳐 보세요.
 
 ```
@@ -602,6 +734,9 @@ src/App.tsx:10:7 - error TS2741: Property '가방' is missing in type '{ 전체:
 `TS2741` 은 "**꼭 있어야 하는 칸이 빠졌어요**" — `가방` 버튼을 눌렀을 때 이모지가 없는 실수를 미리 막아 줘요. 다시 `가방: '👜',` 를 넣어 두세요.
 
 ### 🤔 예상해 보기 — 없는 카테고리를 넣으면?
+
+⏱ 훈련생 실습 3분
+
 Step 7에서 만든 `const categories: readonly CategoryFilter[] = [...]` 배열 맨 끝에 `'모자'` 를 추가하면(`['전체', '상의', '하의', '신발', '가방', '모자']`) 어떻게 될까요? 먼저 적고, 바꾼 뒤 저장해서 새 터미널에서 `npm run build` 를 쳐 보세요.
 
 ```
@@ -614,6 +749,9 @@ src/App.tsx:8:78 - error TS2322: Type '"모자"' is not assignable to type 'Cate
 `'모자'` 는 `CategoryFilter` 다섯 개 중에 없어서 **빌드가 막혀요.** 데이터에 없는 버튼을 실수로 만드는 일을 TS가 미리 잡아 준 거예요. (`npm run dev` 화면에는 버튼이 생기지만, 빌드가 안 되니 배포할 수 없어요.) 확인했으면 `'모자'` 를 지워 두세요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 4분
+
 - 빈 메시지를 보려면 거르는 조건을 바꿔 봐요. Step 7의 `filter` 안 조건 줄을 아래처럼 바꾸면(앞부분을 괄호로 감싸고 `&& product.price < 30000` 추가) 어떻게 될까요?
   ```tsx
       (product) => (selectedCategory === '전체' || product.category === selectedCategory) && product.price < 30000
@@ -626,7 +764,12 @@ src/App.tsx:8:78 - error TS2322: Type '"모자"' is not assignable to type 'Cate
 
 ## 실습 과제
 
+> ⏱ [둘째 날 2~4교시] 훈련생 실습 106분
+
 ### 기본 과제 — 상품 카드 목록 꾸미기
+
+⏱ 훈련생 실습 67분
+
 > 🔴 **AI 없이** 해요 · 막히면 🟡 "정답 말고 **힌트만** 줘"
 
 강의 자료 `exercises/` 폴더를 VS Code로 열고, 터미널에서 `npm install` → `npm run dev`.
@@ -648,6 +791,9 @@ src/App.tsx:8:78 - error TS2322: Type '"모자"' is not assignable to type 'Cate
 다 했으면 터미널에서 `npm run build` 와 `npm run lint` 를 쳐서 **오류 0개**인지 확인하세요.
 
 ### 도전 과제 — 카테고리별로 묶어 보기
+
+⏱ 훈련생 실습 39분
+
 > 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
 
 `exercises/challenge.md` 를 읽고 직접 설계해 보세요. (힌트만 있어요!)
@@ -660,6 +806,8 @@ src/App.tsx:8:78 - error TS2322: Type '"모자"' is not assignable to type 'Cate
 ---
 
 ## 자주 나는 오류
+
+> ⏱ [둘째 날 4교시] 강사 설명 8분
 
 | 증상 (실제 메시지) | 원인 | 해결 |
 |---|---|---|
@@ -677,6 +825,9 @@ src/App.tsx:8:78 - error TS2322: Type '"모자"' is not assignable to type 'Cate
 | 카테고리 버튼이 다 같은 모양 | `className` 조건에서 이름 오타 (`selectedCategory` 등) | 철자 확인 |
 
 ## 오늘의 체크리스트
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
+
 - [ ] 둘 중 하나는 `? :`, 있을 때만은 `&&` 로 쓸 수 있다
 - [ ] `&&` 왼쪽에 숫자를 두면 `0` 이 찍힐 수 있다는 걸 안다
 - [ ] `배열.map((item) => <태그 key={...}>...</태그>)` 를 쓸 수 있다
@@ -690,6 +841,8 @@ src/App.tsx:8:78 - error TS2322: Type '"모자"' is not assignable to type 'Cate
 ---
 
 ## 오늘 작업 커밋하기
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
 
 React 단원에서는 **프로젝트 폴더 하나 = Git 저장소 하나**예요. 오늘 만든 `day14-list` 폴더를 저장소로 만들어 GitHub에 올립니다. (`react-basic` 폴더는 프로젝트를 모아 두는 상자일 뿐이라 **여기서는 `git init` 을 하지 않아요.**)
 
@@ -735,4 +888,7 @@ GitHub 저장소 페이지를 새로고침해서 `src`, `package.json` 등이 �
 > 오늘 이 프로젝트를 더 고쳤다면 `git add .` → `git commit -m "fix: 고친 내용"` → `git push` 세 줄이면 돼요.
 
 ## 다음 시간 예고
+
+> ⏱ [둘째 날 4교시] 강사 설명 3분
+
 오늘은 버튼만 눌러 봤어요. 다음 시간에는 사용자가 **글자를 입력**하는 폼을 다뤄요. 입력창의 값을 state로 관리하는 **제어 컴포넌트**, 폼 제출, 그리고 여러 컴포넌트가 같은 데이터를 쓰도록 **state 끌어올리기**를 배워 **할 일 목록 앱**을 만듭니다.

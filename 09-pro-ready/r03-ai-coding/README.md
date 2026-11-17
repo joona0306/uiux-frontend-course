@@ -1,8 +1,10 @@
 # R03. AI 코딩 도구 활용
 
-> 📅 과정 73일차 · [109일 목차](../../README.md)
+> 📅 과정 145~146일차 · [218일 목차](../../README.md)
 
 > 🤖 **AI 사용**: 🟢 오늘은 AI를 직접 써요. 대신 AI가 준 코드는 **빌드·타입 검사로 확인하고, 한 줄씩 설명할 수 있을 때만** 써요. 단, 🔴 기본 과제는 AI 초안을 **판단하는** 연습이라 AI 없이 해요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
+
+> ⏱ **수업 시간**(예정): 이 회차는 **이틀**이에요(하루 4교시, 교시마다 수업 50분 + 쉬는 시간 10분). 강사 설명 총 103분 · 훈련생 실습 총 297분 = 수업 400분. 어느 날 몇 교시에 하는지는 절 제목 아래 `[첫날 N교시]` 를 보세요. 늦어져도 괜찮아요 — 기본 과제까지가 목표예요
 
 > AI는 **일 잘하는 신입 동료**예요. 빠르고 아는 것도 많지만, 우리 프로젝트 사정은 모르고, 가끔 자신 있게 틀려요.
 > 오늘은 AI에게 **잘 묻고**, 받은 코드를 **직접 검증**하고, **무엇을 맡기고 무엇을 확인했는지 기록**하는 습관을 만들어요. F08(AI 디자인 도구)에서 시안 작업에 AI를 쓴 것처럼, 이번엔 코드 작업이에요.
@@ -14,11 +16,17 @@
 > 오늘은 AI가 준 코드를 다루는 날이지만, **AI 코드도 붙여 넣지 말고 읽으면서 쳐요.** 읽으며 치는 동안 이상한 줄이 보여요.
 
 ## 오늘의 목표
+
+> ⏱ [첫날 1교시] 강사 설명 3분
+
 - [ ] 상황·코드·오류 메시지·원하는 결과·지킬 규칙을 담아 AI에게 질문을 쓸 수 있다.
 - [ ] AI가 준 코드를 실행·`npm run lint`·`npm run build`·키보드·공식 문서로 검증하고 고칠 수 있다.
 - [ ] AI 사용 기록(맡긴 일 / 직접 검증한 것 / 고친 것)을 남길 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
+
+> ⏱ [첫날 1교시] 강사 설명 5분
+
 | 용어 | 쉬운 뜻 |
 |---|---|
 | 대화형 AI | 채팅창에 묻고 답을 받는 AI. ChatGPT, Claude, Gemini 등 |
@@ -38,6 +46,9 @@
 ---
 
 ## 준비하기
+
+> ⏱ [첫날 1교시] 강사 설명 총 2분 · 훈련생 실습 총 4분 (합계 6분)
+
 1. R02까지 작업한 `pro-ready` 폴더를 VS Code로 열고 `npm run dev`.
 2. 대화형 AI 하나를 브라우저에서 열어 두세요. 2026-11 기준 ChatGPT(chatgpt.com)와 Claude(claude.ai) 모두 **무료(Free) 플랜**이 있어요. 오늘 실습은 무료 플랜으로 충분해요.
    - 학원·회사에서 정한 도구가 있으면 그걸 써요. **유료 결제는 하지 않아도 돼요.**
@@ -52,7 +63,12 @@
 
 ## 1. AI에게 잘 묻기
 
+> ⏱ [첫날 1교시] 강사 설명 총 8분 · 훈련생 실습 총 21분 (합계 29분)
+
 ### 개념 이해
+
+⏱ 강사 설명 8분
+
 AI는 우리 화면을 못 보고, 우리 폴더도 몰라요. Figma 시안을 개발자에게 넘길 때 **스펙(크기·색·상태)** 을 같이 주듯이, AI에게도 스펙을 줘야 해요.
 
 | 질문에 넣을 것 | 예 |
@@ -65,6 +81,9 @@ AI는 우리 화면을 못 보고, 우리 폴더도 몰라요. Figma 시안을 �
 | ⑥ 답의 모양 | "고친 부분만, 이유를 한 줄씩" |
 
 ### ✍️ 따라 치기 — Step 1. 질문 틀 만들기
+
+⏱ 훈련생 실습 11분
+
 `docs/ai-log.md`의 `## 질문 틀` **아래 일곱 줄(템플릿에 들어 있던 것)을 지우고**, 그 자리에 아래를 직접 쳐요. 치면서 각 줄이 왜 필요한지 위 표와 맞춰 보세요. 앞으로 질문할 때마다 이 틀을 복사해 채워요.
 ```markdown
 - 상황: Next.js 16.4 App Router, TypeScript, Tailwind CSS 4 (팀 스타터 구조)
@@ -77,6 +96,9 @@ AI는 우리 화면을 못 보고, 우리 폴더도 몰라요. Figma 시안을 �
 ```
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 3분
+
 아래 두 질문 중 어느 쪽이 **우리 프로젝트에 바로 쓸 수 있는** 답을 받을까요? 이유도 적어 보세요. (읽기만 하세요)
 ```
 A: 모달 만드는 법 알려줘
@@ -86,16 +108,27 @@ B: Next.js 16.4 App Router + Tailwind 4 프로젝트예요. components/Modal.tsx
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 B예요. A로 물으면 AI는 흔히 **다른 환경**(예: 다른 UI 라이브러리 설치, 예전 Next.js 방식, `<div>`로 만든 모달)의 답을 줘요. 그 답을 우리 프로젝트에 맞추느라 시간이 더 들어요. 직접 A와 B를 각각 새 대화에서 물어보고, 답이 어떻게 다른지 `docs/ai-log.md`에 한 줄 적어 보세요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 4분
+
 Step 1 틀의 `규칙:` 줄에 여러분 팀 규칙 하나를 더 적어 보세요. 예: `- 규칙: 컴포넌트 파일은 PascalCase, components/ 에` (스타터 README의 폴더 규칙). 규칙이 많을수록 고칠 거리가 줄어요.
 
 ---
 
 ## 2. 오류 메시지로 묻기
 
+> ⏱ [첫날 1~2교시] 강사 설명 총 4분 · 훈련생 실습 총 9분 (합계 13분)
+
 ### 💥 일부러 틀려 보기 — Step 2. 오류를 내고 그대로 묻기
+
+⏱ 훈련생 실습 6분
+
 ① `components/VisitGuideButton.tsx` 맨 위의 `'use client';` 줄을 **지우고** 저장 → 브라우저에서 `/items/1`을 열어요. 화면과 터미널에 오류가 나와요. 핵심 줄은 이거예요. (import 줄의 첫 번째 훅 이름이 들어가서, 이 파일은 `useRef`예요)
 ```
 You're importing a module that depends on `useRef` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `"use client"` directive.
@@ -111,9 +144,15 @@ You're importing a module that depends on `useRef` into a React Server Component
 ```
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 대부분의 AI는 "파일 맨 위에 `'use client';`를 추가하라"고 답해요. 그대로 고치고 저장 → 오류가 사라지고 버튼이 다시 동작하면 끝. 이 질문과 결과를 기록 표에 한 줄 남겨요(4장).
 
 ### 💡 왜 오류를 그대로 붙일까?
+
+⏱ 강사 설명 4분
+
 오류 메시지 안에 **답이 이미 들어 있는 경우가 많아요** (`To fix, mark the file ... with the "use client" directive.`). AI도 사람도 원문을 봐야 정확히 고쳐요. "빨간 오류 나요"만 쓰면 AI는 추측으로 답해요.
 
 > 💡 그리고 **AI에게 묻기 전에 오류 마지막 줄을 먼저 읽어 보세요.** JS 디버깅 연습(DevTools·오류 읽기) 시간에 연습한 것처럼, 스스로 고칠 수 있는 오류가 많아요. AI는 그다음이에요.
@@ -122,7 +161,12 @@ You're importing a module that depends on `useRef` into a React Server Component
 
 ## 3. AI가 준 코드 검증하기
 
+> ⏱ [첫날 2~4교시] 강사 설명 총 32분 · 훈련생 실습 총 97분 (합계 129분)
+
 ### 개념 이해
+
+⏱ 강사 설명 9분
+
 AI 코드를 받으면 **바로 붙여 넣지 않고** 아래 순서로 확인해요. Figma에서 플러그인이 만든 레이어를 그대로 넘기지 않고 이름·Auto Layout·토큰을 점검하는 것과 같아요.
 
 | 순서 | 무엇을 | 어떻게 |
@@ -136,6 +180,9 @@ AI 코드를 받으면 **바로 붙여 넣지 않고** 아래 순서로 확인�
 | 7 | **공식 문서** | 처음 보는 함수·옵션은 nextjs.org, react.dev, MDN에서 이름을 찾아 확인 |
 
 ### 오늘의 재료 — AI가 준 "공유 버튼" 초안
+
+⏱ 강사 설명 7분 · 훈련생 실습 14분
+
 누군가 AI에게 "Next.js 상세 페이지에 지금 주소를 복사하는 공유 버튼 컴포넌트를 TypeScript로 만들어 줘"라고 물어서 받은 코드예요. `exercises/ai-draft/ShareButton.tsx`에 있어요. **읽기만 하세요.**
 ```tsx
 import { useState } from 'react';
@@ -169,9 +216,15 @@ export default function ShareButton(props: any) {
 > 💡 AI가 TypeScript로 써 줬는데도 **타입이 약한 줄**이 여러 개예요. AI는 "오류 없이 돌아가는 코드"를 내려고 `any`, `!`, `as`, `@ts-ignore`를 쉽게 써요. 타입 검사를 **끄거나 우겨서** 지나가게 만드는 표기들이에요.
 
 ### 🤔 예상해 보기
+
+⏱ 훈련생 실습 3분
+
 위 표의 1~7 순서로 읽으면서, 문제가 될 줄을 **최소 6개** 적어 보세요. (힌트: 서버/클라이언트, 비밀 값, 키보드, 토큰, 그리고 [읽기 사전](../../docs/shared/ts-reading.md) 3절의 `any`·`!`·`as`·`@ts-ignore`)
 
 ### ✍️ 따라 치기 — Step 3. 초안을 넣고 빌드로 확인하기
+
+⏱ 훈련생 실습 9분
+
 일부러 초안을 **그대로** 넣어서 도구가 무엇을 잡는지 봐요.
 1. `exercises/ai-draft/ShareButton.tsx`를 `pro-ready/components/ShareButton.tsx`로 복사해요. (오늘 유일하게 **복사하는** 파일이에요. 검증 연습 재료라서요.)
 2. `app/items/[id]/page.tsx`에서 `import VisitGuideButton ...` **아래**에 import를 넣고,
@@ -188,6 +241,9 @@ npm run build
 ```
 
 ### 🔍 결과 확인 — 첫 번째 오류
+
+⏱ 훈련생 실습 3분
+
 빌드가 실패해요. Step 2(2장)에서 본 그 오류예요. (이번 파일은 `useState`만 불러와서 훅 이름이 `useState`로 나와요)
 ```
 ./components/ShareButton.tsx:3:10
@@ -196,6 +252,9 @@ Error: You're importing a module that depends on `useState` into a React Server 
 AI는 우리 파일이 **서버 컴포넌트 페이지 안에** 들어간다는 걸 몰랐어요. 질문에 "App Router"를 안 썼으니까요. (이 단계는 TypeScript 검사 **전**이라 타입 오류는 아직 안 보여요.)
 
 ### ✍️ 따라 치기 — Step 4. 'use client'를 넣고 다시 빌드하기
+
+⏱ 훈련생 실습 8분
+
 `components/ShareButton.tsx` **맨 첫 줄**에 추가하고 다시 빌드해요.
 ```tsx
 // ===== Step 4. 'use client'를 넣고 다시 빌드하기 =====
@@ -206,6 +265,9 @@ npm run build
 ```
 
 ### 💥 두 번째 오류 — 타입 오류 읽기
+
+⏱ 강사 설명 4분 · 훈련생 실습 8분
+
 이번엔 컴파일은 통과하고 **TypeScript 검사**(`Running TypeScript ...`)에서 멈춰요. 핵심 줄은 이거예요.
 ```
 components/ShareButton.tsx(15,16): error TS2345: Argument of type '"복사 완료!"' is not assignable to parameter of type 'SetStateAction<null>'.
@@ -231,6 +293,9 @@ Export encountered an error on /items/[id]/page: /items/1, exiting the build.
 > 💡 이 오류는 `npm run dev`에서는 화면을 열어 봐야 보이고, `npm run build`에서는 바로 드러나요. AI 코드는 **빌드까지** 돌려 봐야 하는 이유예요. 그리고 타입 오류를 **가린 줄**(`@ts-ignore`)이나 **우긴 줄**(`!`, `as`)은 빌드가 못 잡아요. 그래서 다음의 린트와 눈으로 읽기가 필요해요.
 
 ### ✍️ 따라 해 보기 — Step 4½. 린트와 눈으로 타입을 약하게 만든 줄 찾기
+
+⏱ 훈련생 실습 13분
+
 초안 상태(`'use client'`와 `useState('')`만 고친 채)에서 `npm run lint`를 돌려요.
 ```
 components/ShareButton.tsx
@@ -255,6 +320,9 @@ AI 초안에서 [읽기 사전](../../docs/shared/ts-reading.md) 3절의 표기�
 | `props.onCopy(url)` | `props`가 `any`라서 `onCopy`가 없어도 TS가 몰라요 | 쓰지 않으니 지우기 |
 
 ### ✍️ 따라 치기 — Step 5. 직접 고치기 — 비밀 값·타입·window·버튼
+
+⏱ 훈련생 실습 29분
+
 `components/ShareButton.tsx`의 `'use client';` **아래를 모두 지우고** 다시 칩니다. 위에서부터 차례로.
 ```tsx
 // ===== Step 5. 직접 고치기 — 비밀 값·window·버튼 =====
@@ -296,6 +364,9 @@ export default function ShareButton() {
 ```
 
 ### 한 줄씩 뜯어보기 — 초안과 비교
+
+⏱ 강사 설명 12분
+
 | 초안 | 고친 코드 | 왜 |
 |---|---|---|
 | `const API_KEY = 'sk-...'` | 지움 | 비밀 값은 코드·GitHub·AI 대화에 두지 않아요. 필요하면 `.env.local` (R04) |
@@ -310,9 +381,15 @@ export default function ShareButton() {
 | `catch {` | (새 문법) | 오류 내용을 쓰지 않을 때는 `catch (error)`의 괄호를 생략할 수 있어요 |
 
 ### 🤔 방금 친 줄이 무슨 일을 하는지 한 문장으로
+
+⏱ 훈련생 실습 3분
+
 `const [message, setMessage] = useState('');` — 이 줄에서 TS는 `message`를 어떤 타입으로 알고 있을까요? 한 문장으로 적어 보세요. (힌트: 처음 값이 `''`)
 
 ### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
 1. `npm run build` → 통과, `npm run lint` → 아무 경고 없이 끝.
 2. `npm run dev` → `/items/1`에서 "링크 복사"를 누르면 옆에 "링크를 복사했어요."가 보여요. 메모장에 `Ctrl + V` → `http://localhost:3000/items/1`이 붙어요.
 3. 키보드로: `Tab`으로 "링크 복사"에 가서 `Enter` → 같은 문장이 보여요.
@@ -320,16 +397,27 @@ export default function ShareButton() {
 > 💡 `navigator.clipboard`는 **보안 연결(https)** 이나 `localhost`에서만 써요(MDN). Vercel 주소는 https라 배포한 뒤에도 돼요.
 
 ### 🔧 바꿔보기
+
+⏱ 훈련생 실습 4분
+
 Step 5의 `setMessage('링크를 복사했어요.');`를 `setMessage('주소를 복사했어요. 친구에게 붙여 넣어 보세요!');`로 바꿔 보세요. 버튼 이름("링크 복사")은 그대로이고 상태 문장만 바뀌어요.
 
 ---
 
 ## 4. AI 사용 기록 남기기
 
+> ⏱ [첫날 4교시] 강사 설명 총 8분 · 훈련생 실습 총 7분 (합계 15분)
+
 ### 개념 이해
+
+⏱ 강사 설명 3분
+
 프로젝트 평가표에는 **AI활용도**가 있어요. "AI를 많이 썼다"가 아니라 **"AI에게 무엇을 맡겼고, 나는 무엇을 확인했는가"** 를 봐요. 기록이 있으면 발표 때 근거가 되고, 같은 실수를 반복하지 않아요.
 
 ### ✍️ 따라 치기 — Step 6. 오늘 한 일 기록하기
+
+⏱ 훈련생 실습 7분
+
 `docs/ai-log.md`의 `## 기록` 표에서 비어 있는 줄(`|  |  | …`)을 지우고, 그 자리에 오늘 두 건을 적어요. (표 머리 줄은 템플릿에 이미 있어요. 아래는 **예시**이니 여러분 말로 쓰세요.)
 ```markdown
 | 11/14 | 대화형 AI | 'use client' 오류 원인 (오류 원문 붙임) | 맨 위에 'use client' 추가하라는 답 | dev 화면, build 통과 | 없음 | components/VisitGuideButton.tsx | 개인정보 없음 ✅ |
@@ -337,6 +425,9 @@ Step 5의 `setMessage('링크를 복사했어요.');`를 `setMessage('주소를 
 ```
 
 ### 💡 기록할 때 기준
+
+⏱ 강사 설명 5분
+
 - **맡긴 일**은 질문 요약 한 줄. 비밀 값·개인정보가 들어간 질문은 애초에 하지 않아요.
 - **확인한 것**은 "봤다"가 아니라 **무엇으로**: `build 통과`, `lint 0`, `키보드 Tab/Enter/Esc`, `nextjs.org Image 문서`.
 - **고친 것**이 "없음"이어도 괜찮아요. 확인했다는 기록이 중요해요.
@@ -347,9 +438,16 @@ Step 5의 `setMessage('링크를 복사했어요.');`를 `setMessage('주소를 
 
 ## 5. 에디터 AI — VS Code의 GitHub Copilot (설명)
 
+> ⏱ [둘째 날 1교시] 강사 설명 총 18분 · 훈련생 실습 총 3분 (합계 21분)
+
+⏱ 바로 아래 본문 — 강사 설명 4분
+
 > 이 장은 **화면 흐름 설명**이에요. 계정이 있고 학원 정책상 허용될 때 따라 해 보세요. 확인한 공식 문서: https://code.visualstudio.com/docs/copilot/setup , https://github.com/features/copilot/plans , https://docs.github.com/en/copilot/concepts/billing/individual-plans (2026-11 확인)
 
 ### 플랜 (2026-11 공식 페이지 기준)
+
+⏱ 강사 설명 6분
+
 | 플랜 | 가격 | 수업에 필요한가 |
 |---|---|---|
 | **Copilot Free** | 0원 | 이걸로 충분해요. 인라인 제안이 **한 달 2,000회**까지, 채팅·에이전트는 "제한적" |
@@ -359,11 +457,17 @@ Step 5의 `setMessage('링크를 복사했어요.');`를 `setMessage('주소를 
 > 가격·횟수는 GitHub가 자주 바꿔요. 쓰기 전에 위 공식 페이지를 다시 확인하세요.
 
 ### 켜는 순서 (VS Code 공식 문서)
+
+⏱ 강사 설명 2분 · 훈련생 실습 3분
+
 1. VS Code 아래쪽 **상태 표시줄(Status Bar)** 의 Copilot 아이콘에 마우스를 올리고 **Use AI Features**를 눌러요.
 2. 로그인 방법으로 GitHub를 고르고 안내를 따라요. Copilot 구독이 없으면 로그인하면서 **Copilot Free**에 들어가요.
 3. 다른 입구: 왼쪽 아래 계정 메뉴의 **Sign in with GitHub to use GitHub Copilot**, 또는 `Ctrl + Shift + P` → **GitHub Copilot: Sign in**.
 
 ### 쓰는 법과 규칙
+
+⏱ 강사 설명 6분
+
 | 상황 | 하는 일 |
 |---|---|
 | 흐린 글자 제안이 나옴 | **읽고**, 맞으면 `Tab`, 아니면 `Esc` 또는 계속 타이핑 |
@@ -375,13 +479,21 @@ Step 5의 `setMessage('링크를 복사했어요.');`를 `setMessage('주소를 
 
 ## 6. AGENTS.md — AI 도구용 안내 파일
 
+> ⏱ [둘째 날 1교시] 강사 설명 총 4분 · 훈련생 실습 총 21분 (합계 25분)
+
 ### 개념 이해
+
+⏱ 강사 설명 4분
+
 Day 21에서 AI 코딩 도구 안에서 `npm run dev`를 켜면 `AGENTS.md`가 생긴다고 했죠. 오늘 그 정체를 알아봐요. Next.js 공식 문서(AI Coding Agents 가이드, `agentRules`)의 설명을 쉽게 옮기면:
 - AI는 **예전 Next.js로 공부한 상태**일 수 있어요. 그래서 이미 없어진 방법을 권하기도 해요.
 - Next.js 16.2부터 설치된 버전과 **똑같은 문서**가 `node_modules/next/dist/docs/` 안에 같이 들어 있어요.
 - `AGENTS.md`에는 "답하기 전에 그 문서를 먼저 읽어라"는 안내가 적혀 있고, Claude Code·Codex·Cursor·GitHub Copilot 같은 **코딩 에이전트**가 작업을 시작할 때 이 파일을 읽어요.
 
 ### ✍️ 따라 치기 — Step 7. AGENTS.md와 내장 문서 열어 보기
+
+⏱ 훈련생 실습 16분
+
 1. VS Code 탐색기에서 `pro-ready/AGENTS.md`가 있으면 열어 보세요. `<!-- BEGIN:nextjs-agent-rules -->`로 시작하는 짧은 안내가 보여요. 파일이 없으면 AI 코딩 도구 안에서 실행한 적이 없는 거예요. 그럴 땐 `node_modules/next/dist/docs/01-app/03-api-reference/05-config/01-next-config-js/agentRules.md` 를 열면 같은 안내 문구를 볼 수 있어요.
    파일이 없어도 괜찮아요. Next.js가 넣어 주는 안내 문구(관리 블록)는 아래와 같아요. (Next.js 16.4에 들어 있는 `agentRules.md`의 원문 그대로예요. **읽기만 하세요.**)
 ```md
@@ -411,6 +523,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ```
 
 ### 🔍 결과 확인 — AI가 예전 방식을 권할 때
+
+⏱ 훈련생 실습 5분
+
 대화형 AI는 `AGENTS.md`를 못 보니, 이런 **예전 방식**을 권하면 공식 문서로 확인하세요.
 | AI가 권할 수 있는 것 | 지금(16.4) | 확인한 공식 문서 |
 |---|---|---|
@@ -425,6 +540,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 7. 하지 말 것 — AI 안전 수칙
 
+> ⏱ [둘째 날 1~2교시] 강사 설명 8분
+
 | 하지 말 것 | 왜 | 대신 |
 |---|---|---|
 | API 키·비밀번호·토큰을 질문에 붙이기 | 대화 내용이 서비스 쪽에 저장될 수 있어요 | `sk-...` 같은 값은 `(비밀 키)`로 바꿔서 묻기 |
@@ -438,7 +555,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 실습 과제
 
+> ⏱ [둘째 날 2~4교시] 훈련생 실습 125분
+
 ### 기본 과제 — "AI 코드 검토" 연습
+
+⏱ 훈련생 실습 79분
+
 > 🔴 이 과제는 **AI 없이** 해요 — AI가 만든 초안을 **내 눈으로 판단하는** 연습이에요. 막히면 🟡 "정답 말고 **힌트만** 줘"
 
 `exercises/ai-draft/ScrollTopButton.tsx`는 AI가 만든 "맨 위로 가기" 버튼 초안이에요.
@@ -455,6 +577,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 5. 타입 검사를 꺼 버린 곳(`any`) — `npm run lint`가 알려 줘요. 쓰지 않는 값은 지우세요
 
 ### 도전 과제 — 질문부터 기록까지 혼자
+
+⏱ 훈련생 실습 46분
+
 > 🟢 **AI 써요** — 질문 원문·고친 곳·검증 결과까지 기록해요
 
 `exercises/challenge.md`를 읽고, **처음부터 AI에게 질문을 써서** "카드 목록 카테고리 필터 버튼"을 만들어 보세요. 질문 원문·받은 답에서 고친 곳·검증 결과를 모두 기록하는 것까지가 과제예요.
@@ -464,6 +589,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ---
 
 ## 자주 나는 오류
+
+> ⏱ [둘째 날 4교시] 강사 설명 8분
 
 | 증상 (실제 메시지) | 원인 | 해결 |
 |---|---|---|
@@ -476,6 +603,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 | AI 답의 클래스가 화면에서 아무 효과 없음 (`bg-brand-500` 등) | 우리 `tokens.css`에 없는 이름을 지어냄(환각) | `app/tokens.css`의 이름만. 질문에 토큰 표를 붙이기 |
 
 ## 오늘의 체크리스트
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
+
 - [ ] 질문 틀(상황·파일·코드·오류·원하는 결과·규칙·답 모양)로 AI에게 물을 수 있다
 - [ ] AI 코드를 검증 순서 1~7로 확인하고, 적어도 `lint`와 `build`는 꼭 돌린다
 - [ ] `window is not defined`가 왜 나는지 설명할 수 있다
@@ -486,6 +616,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ---
 
 ## 오늘 작업 커밋하기
+
+> ⏱ [둘째 날 4교시] 훈련생 실습 5분
+
 ```bash
 git add .
 git commit -m "feat: 링크 복사 버튼 추가 (AI 초안 검증 후 수정)"
@@ -500,4 +633,7 @@ git push
 > Vercel에 연결해 두었다면(R02) push할 때마다 새로 배포돼요. 주소는 그대로이고, 내용이 새 배포로 바뀌어요. 배포 주소에서 "링크 복사"를 눌러 `https://...vercel.app/items/1`이 복사되는지도 확인해 보세요.
 
 ## 다음 시간 예고
+
+> ⏱ [둘째 날 4교시] 강사 설명 3분
+
 사이트를 배포했으면, 사람들이 **실제로 어떻게 쓰는지** 궁금해지죠. 다음 시간(R04)에는 **Google Analytics 4(GA4)** 를 연결해서 페이지를 몇 번 봤는지, "방문 전 확인하기" 버튼을 몇 번 눌렀는지 **숫자로** 보고, 그 숫자로 개선안을 써 봐요.
