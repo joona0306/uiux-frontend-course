@@ -470,17 +470,16 @@ Step 5의 `setMessage('링크를 복사했어요.');`를 `setMessage('주소를 
 | `.mcp.json` | 팀이 같이 쓰는 MCP 서버(Figma 등). 키는 `${변수}` 로 | 올림 |
 | `.env.local` | 비밀 키 | **절대 안 올림** |
 
-### ✍️ 따라 해 보기 — 팀 설정 ① CLAUDE.md 와 AGENTS.md 잇기
+### ✍️ 따라 해 보기 — 팀 설정 ① CLAUDE.md 에 팀 규칙 쓰기
 
 ⏱ 훈련생 실습 10분
 
-1. 오늘 프로젝트 폴더에서 Claude Code를 열고 `/init` 을 실행해요. 이미 CLAUDE.md 가 있으면 고칠 점을 제안해요.
-2. Claude Code는 **CLAUDE.md 가 있으면 AGENTS.md 를 읽지 않아요**(공식 문서). 다음 6장에서 볼 Next.js AGENTS.md 를 함께 쓰려면 CLAUDE.md 맨 위에 아래 줄을 **직접** 넣어 불러와요.
+1. VS Code 터미널에서 오늘 프로젝트 폴더로 이동해 `claude` 를 실행하고 `/init` 만 입력해요. 이미 CLAUDE.md 가 있으면 고칠 점을 제안해요.
+2. Claude Code는 **CLAUDE.md 가 있으면 AGENTS.md 를 읽지 않아요**(공식 문서). 그리고 우리 팀 스타터는 다음 6장에서 볼 `AGENTS.md` 를 git에 올리지 않아요. 그래서 AGENTS.md 를 불러오는 대신, 같은 안내(Next.js 내장 문서 기준)를 CLAUDE.md 에 **직접 한 줄로** 적어요. 끝나면 CLAUDE.md 에 아래를 쳐요.
 
 ```markdown
-@AGENTS.md
-
 # 팀 규칙
+- Next.js 코드는 node_modules/next/dist/docs 의 문서를 기준으로 쓴다.
 - TypeScript, 함수 컴포넌트, Tailwind 토큰 클래스만 쓴다.
 - 파일을 바꾸기 전에 계획을 보여 준다.
 - 끝나면 npm run lint, npm run build 로 확인한다.

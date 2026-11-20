@@ -707,14 +707,14 @@ Module not found: Can't resolve '@/components/header'
 
 ⏱ 훈련생 실습 20분
 
-> 🟢 **AI 써요** — 기본 과제를 **AI 없이** 끝낸 뒤에 해요. 순서는 [AI 실무 7단계](../../docs/AI-실무-설계.md#ai-실무-7단계) 그대로예요. 이번 단계: **4단계 · 에이전트 코딩(Claude Code)**
+> 🟢 **AI 써요** — 이 회차의 🔴 과제(따라 치기·기본 과제)를 **AI 없이** 끝낸 뒤에 해요. 일하는 순서는 [AI 실무 7단계](../../docs/AI-실무-설계.md#ai-실무-7단계) 그대로예요. [로드맵](../../docs/AI-실무-설계.md#2-여섯-단계-로드맵)에서는 **4단계 · 에이전트 코딩(Claude Code)** 이에요.
 
 | 도구 | AI 역할 | 오늘 익히는 실무 기술 |
 |---|---|---|
-| Claude Code (VS Code 확장 또는 터미널) | 에이전트 | **최신 공식 문서**를 맥락으로 묶기 |
+| Claude Code (VS Code 터미널에서 `claude`) | 에이전트 | **최신 공식 문서**를 맥락으로 묶기 |
 
-1. **맥락 주기**: Next.js 프로젝트의 AGENTS.md(R03 참고)와 CLAUDE.md 를 함께 둬요. Claude Code는 CLAUDE.md 가 있으면 그 파일을 읽어요.
-2. **요청(사양)**: 아래를 붙여 넣고 `[ ]` 를 채워요.
+1. **맥락 주기**: 먼저 터미널에서 `npm ls next` 로 Next.js 버전(16.4)을 확인하고, `node_modules/next/dist/docs` 폴더가 있는지 봐요. 이 문서를 AI가 기준으로 쓰게 해요.
+2. **요청(사양)**: 아래를 그대로 입력해요.
 
 ```text
 CLAUDE.md 에 한 줄 추가: "Next.js 코드는 node_modules/next/dist/docs 의 문서 기준으로 쓴다."

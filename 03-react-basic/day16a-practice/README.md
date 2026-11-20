@@ -690,7 +690,7 @@ Found 1 error in src/App.tsx:109
 
 ⏱ 훈련생 실습 20분
 
-> 🟢 **AI 써요** — 기본 과제를 **AI 없이** 끝낸 뒤에 해요. 순서는 [AI 실무 7단계](../../docs/AI-실무-설계.md#ai-실무-7단계) 그대로예요. 이번 단계: **4단계 · 에이전트 코딩(Claude Code)**
+> 🟢 **AI 써요** — 이 회차의 🔴 과제(따라 치기·기본 과제)를 **AI 없이** 끝낸 뒤에 해요. 일하는 순서는 [AI 실무 7단계](../../docs/AI-실무-설계.md#ai-실무-7단계) 그대로예요. [로드맵](../../docs/AI-실무-설계.md#2-여섯-단계-로드맵)에서는 **4단계 · 에이전트 코딩(Claude Code)** 이에요.
 
 > 💡 **스킬(Skill)이란?** 반복하는 작업 지침을 `SKILL.md` 한 장(폴더 하나)으로 묶은 거예요. 맨 위 `description`(언제 쓰는지)이 요청과 맞으면 AI가 **스스로 꺼내 쓰고**, `/이름` 으로 직접 부를 수도 있어요. 저장소의 `.claude/skills/` 에 두고 커밋하면 팀 모두가 같은 기준으로 써요. (예전의 사용자 명령 `.claude/commands` 는 스킬로 합쳐졌어요.)
 >
@@ -698,12 +698,38 @@ Found 1 error in src/App.tsx:109
 
 | 도구 | AI 역할 | 오늘 익히는 실무 기술 |
 |---|---|---|
-| Claude Code (VS Code 확장 또는 터미널) — 스킬 | 스킬 작성자 | **스킬(SKILL.md)** 로 반복 작업을 표준화 |
+| Claude Code (VS Code 터미널에서 `claude`) — 스킬 | 스킬 작성자 | **스킬(SKILL.md)** 로 반복 작업을 표준화 |
 
-1. **맥락 주기**: 프로젝트에 `.claude/skills/review-checklist/SKILL.md` 를 만들어요(설명 + 체크리스트).
+1. **맥락 주기**: (새 프로젝트 폴더라면 지난 회차 프로젝트의 `CLAUDE.md` 와 `.claude/` 폴더를 먼저 복사해 와요. Claude Code는 VS Code 터미널에서 **프로젝트 폴더로 이동한 뒤** `claude` 로 실행해요.) 프로젝트에 `.claude/skills/review-checklist/SKILL.md` 를 만들어요(설명 + 체크리스트).
 2. **사양(파일 내용)**: 아래 내용을 그 파일에 **직접 쳐요**(AI에게 붙여 넣는 글이 아니에요).
 
 ```text
+---
+name: review-checklist
+description: 수업 React 코드를 체크리스트로 점검할 때 쓴다
+---
+1. props 와 state 타입이 있는가
+2. key 가 index 가 아닌가
+3. 사용자 입력이 innerHTML 로 들어가지 않는가
+4. npm run build 통과
+결과는 표(항목 · 통과/실패 · 파일:줄)로.
+```
+
+3. **검증**: `/review-checklist` 로 불러 보고, 결과를 **직접** 확인해요. 스킬은 팀 저장소에 커밋하면 모두 같은 기준으로 써요.
+4. **기록**: AI 사용 기록 3칸(맡긴 것 / 내가 고친 것 / 한 줄씩 설명할 수 있나?)을 채워요.
+---
+name: review-checklist
+description: 수업 React 코드를 체크리스트로 점검할 때 쓴다
+---
+1. props 와 state 타입이 있는가
+2. key 가 index 가 아닌가
+3. 사용자 입력이 innerHTML 로 들어가지 않는가
+4. npm run build 통과
+결과는 표(항목 · 통과/실패 · 파일:줄)로.
+```
+
+3. **검증**: `/review-checklist` 로 불러 보고, 결과를 **직접** 확인해요. 스킬은 팀 저장소에 커밋하면 모두 같은 기준으로 써요.
+4. **기록**: AI 사용 기록 3칸(맡긴 것 / 내가 고친 것 / 한 줄씩 설명할 수 있나?)을 채워요.
 ---
 name: review-checklist
 description: 수업 React 코드를 체크리스트로 점검할 때 쓴다

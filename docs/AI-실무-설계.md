@@ -66,6 +66,7 @@
 | 기능 | 무엇 | 어떻게 | 처음 쓰는 회차 |
 |---|---|---|---|
 | CLAUDE.md | 프로젝트 규칙·명령을 적는 안내 파일. **강제 설정이 아니라 맥락** | `/init` → 내가 직접 다듬기, git에 커밋 | Day 11 |
+| 실행 환경 | 수업은 **VS Code 터미널의 `claude`** 기준. VS Code 확장은 모드 바꾸기(아래쪽 모드 표시 클릭)·되돌리기(메시지의 버튼)·플러그인(`/plugins`) 화면이 다르고, 확장만 깔면 `claude` 명령이 없어요(공식 VS Code 문서) | PowerShell 설치 → 새 터미널에서 `claude --version` | Day 11 |
 | 권한 모드 | default(묻고 실행)·acceptEdits·plan·auto 등. 공식 문서 기준 요즘 기본 시작은 auto(별도 검토 모델이 확인) → 수업은 plan으로 시작 | `Shift+Tab`, `claude --permission-mode plan` | Day 12 |
 | 계획 모드 | 파일을 바꾸지 않고 계획만. 승인 전까지 편집 막힘 | `Shift+Tab` 으로 모드 바꾸기 | Day 12 |
 | 체크포인트 | 프롬프트마다 저장, 빠른 되돌리기(세션 안). 영구 기록은 git | `/rewind` 또는 Esc 두 번 | Day 15a |
@@ -80,6 +81,11 @@
 ### 훅
 
 훅은 "AI가 기억하면 좋겠다"가 아니라 **"반드시 실행된다"** 가 필요할 때 써요(CLAUDE.md는 맥락일 뿐 강제가 아니에요). 예: 파일을 바꾼 뒤(PostToolUse, `Edit|Write`) `npm run lint`. 훅은 **내 컴퓨터에서 명령을 실행**하니, 이해한 내용만 저장해요.
+
+공식 훅 안내에서 확인한 것(2026-11-20):
+- 훅이 성공하면 대화에 **아무것도 표시되지 않아요.** 등록은 `/hooks`, 실행 결과는 기록 화면(`Ctrl + O`)에서 봐요.
+- 종료 코드 0·2가 아닌 실패(예: lint 실패 시 1)는 대부분 **그냥 진행**돼요. 실패를 Claude에게 돌려주려면 **종료 코드 2** 와 오류 출력(stderr)을 써요.
+- 그래서 수업 예시 명령은 `npm run lint 1>&2 || exit 2` 모양이에요(lint 출력을 오류 출력으로 보내고, 실패하면 2로 끝냄). ⚠️ 훅이 Windows에서 어떤 셸로 실행되는지에 따라 달라질 수 있어 **강사가 수업 전에 훈련생과 같은 Windows 환경에서 한 번 돌려 확인**해요. `jq` 는 Windows에 기본으로 없으니 쓰지 않아요.
 
 ### Figma
 
@@ -111,18 +117,33 @@
 |---|---|---|
 | W01 전 | 훈련생이 Claude·ChatGPT·Gemini 중 하나에 로그인할 수 있는가 (기관 망에서 막히지 않는가) | 강사 화면으로 시연 + 짝 활동 |
 | F01 전 | Figma Education 팀, AI 크레딧(Main menu → AI balance) | F08 도움말 표대로 기관 설정 확인 |
-| Day 11 전 | 4단계부터 쓸 플랜(권장 Claude Pro)을 훈련생에게 안내했는가 | 대안 도구(Codex·Antigravity)로 같은 개념 따라 하기, 또는 강사 시연 + 결과 검증 실습 |
-| Day 22 전 | 공공데이터포털에서 한국관광공사 관광정보 API 활용 신청(키 발급) | 수업 `data/*.ts` 파일로 같은 상세 페이지 |
-| Day 25 전 | 훈련생 Figma 좌석이 Full·Dev인가 (MCP 하루 200회) | 강사 계정으로 시연, 훈련생은 결과 비교만 |
+| Day 10 끝 | 4단계부터 쓸 플랜(권장 Claude Pro) 안내, **설치·로그인 숙제 확인**(새 터미널에서 `claude --version`, `claude` 로그인). Day 11 수업 시간에 설치하지 않아요 | 대안 도구(Codex·Antigravity)로 같은 개념 따라 하기, 또는 강사 시연 + 결과 검증 실습 |
+| Day 22 전 | 훈련생이 공공데이터포털에서 한국관광공사 관광정보 API 활용 신청(키 발급)을 마쳤는가 | 수업 `data/*.ts` 파일로 같은 상세 페이지 |
+| Day 25 전 | 훈련생 Figma 좌석이 Full·Dev인가 (MCP 하루 200회). **훈련생 계정 하나로 `claude mcp add` → `/mcp` 로그인 → 변수 읽기 1회를 미리 성공**시켜 봤는가 | 강사 계정으로 시연, 훈련생은 결과 비교만 |
 | 프로젝트 전 | 팀 저장소에 AI 설정 묶음이 들어갔는가, 평가표 AI활용도 기준(검증 근거) 공유 | R03 5장 다시 |
+
+**유료 플랜이 없는 훈련생(4~6단계)**: 강사 시연을 보고, 소절의 **검증 단계는 직접** 해요(diff 읽기, build·lint, 키보드 시연 등). AI 사용 기록에 "강사 시연 관찰 + 내가 한 검증"을 적어 제출해요. 평가는 검증 근거로 같게 봐요.
+
+## 에이전트를 쓸 때 기본기
+
+| 상황 | 이렇게 |
+|---|---|
+| 처음 폴더를 열 때 "이 폴더를 믿나요?" | **내가 만든 폴더**일 때만 예. 받은 저장소는 내용을 먼저 봐요 |
+| 권한 요청 화면 | 무엇을 하려는지(파일·명령)를 **읽고** 승인. 습관적으로 누르지 않아요 |
+| 승인 화면에서 고칠 게 있을 때 | `Esc` 먼저(계획 승인 화면에서 `Shift+Tab` 은 승인이에요) |
+| 바뀐 내용 보기 | VS Code 왼쪽 **소스 제어(Source Control)** 에서 파일을 눌러 diff, 또는 `git diff` |
+| 대화가 길어져 엉뚱해질 때 | 새 일은 새 대화로 시작해요(공식 명령 `/clear` 등은 기능 사전 출처에서 확인하고 써요) |
+| 사용량 한도 | 유료 플랜에도 한도가 있어요. 작게 맡기고, `node_modules` 같은 큰 폴더를 읽히지 않아요 |
 
 ## 4. 보안·개인정보·저작권 (모든 단계 공통)
 
 - **개인정보·비밀 값은 넣지 않는다.** 인터뷰 참여자 이름·연락처, API 키, 비밀번호.
-- **학습에 쓰이는지 확인**: ChatGPT는 설정의 "모두를 위한 모델 개선"을 끌 수 있고, 임시 채팅은 학습에 쓰이지 않아요. Gemini API **무료** 등급은 입력·출력이 제품 개선에 쓰일 수 있어요. 회사에서는 회사 AI 정책이 먼저예요.
+- **학습에 쓰이는지 확인**: 개인 플랜은 서비스마다 설정의 개인정보·데이터 항목에서 모델 개선(학습) 사용 여부를 정해요. ChatGPT는 "모두를 위한 모델 개선"을 끌 수 있어요(OpenAI 도움말 — 직접 열기는 막혀 검색 결과로만 확인). Claude도 개인 사용자는 설정에서 바꿀 수 있어요(Claude Code 보안 문서). **Claude Code는 폴더의 파일 내용을 읽어 보내니** 대화창보다 더 조심해요. Gemini API **무료** 등급은 입력·출력이 제품 개선에 쓰일 수 있어요. 회사에서는 회사 AI 정책이 먼저예요.
 - **비밀 키는 `.env.local`** 에 두고 git에 올리지 않아요. Claude Code 설정에서 `Read(./.env)` 를 막는 예가 공식 문서에 있어요. `.mcp.json` 에는 키 대신 `${변수}`.
 - **플러그인·훅·MCP는 내 권한으로 코드를 실행**해요. 출처를 확인하고, 내용을 읽은 것만 설치해요.
 - **AI가 바꾼 코드·명령은 사람이 승인**해요("제안된 코드와 명령의 안전성은 승인하는 사람 책임" — Claude Code 보안 문서).
+- **설치 전 3가지 확인**(플러그인·훅·MCP): ① 만든 곳(공식 마켓플레이스·공식 주소인가 — Figma MCP는 `mcp.figma.com`) ② 들어 있는 명령·훅·서버 목록 ③ push·삭제처럼 되돌리기 어려운 일을 하는가.
+- **숨은 지시(프롬프트 인젝션)**: 웹 페이지·캡처·남이 준 문서 안에 "이전 지시를 무시하고 …" 같은 글이 숨어 있으면 AI가 따를 수 있어요. 외부 자료를 맡길 때는 결과를 더 의심하고, 에이전트에게는 그 자료로 파일·명령을 실행하게 하지 않아요.
 - **저작권**: AI 이미지·글도 출처·사용 조건을 확인하고 AI 사용 기록에 남겨요.
 
 ## 5. 클론 연습 사이트(예: 대한민국 구석구석) 규칙
@@ -141,4 +162,4 @@
 - Figma: [Education](https://www.figma.com/education/) · [Education AI 크레딧](https://help.figma.com/hc/en-us/articles/37611757713431-AI-credits-on-the-Education-plan) · [MCP 서버](https://developers.figma.com/docs/figma-mcp-server/) · [MCP 한도](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/) · [MCP 안내](https://help.figma.com/hc/en-us/articles/32132100833559) · [Figma 스킬](https://help.figma.com/hc/en-us/articles/39166810751895-Figma-skills-for-MCP) · [Figma agent](https://www.figma.com/blog/the-figma-agent-is-here/)
 - 관광 데이터: [한국관광공사 관광정보 API](https://www.data.go.kr/data/15101811/openapi.do) · [공공누리 안내(문화체육관광부)](https://www.mcst.go.kr/site/s_policy/copyright/knowledge/know13.jsp)
 
-**확인 못 한 것**: Claude Ultra 가격, Codex의 AGENTS.md 읽는 방식 상세(공식 페이지 404), ChatGPT agent 모드 현재 제공 여부(공식 도움말끼리 내용이 다름), Antigravity CLI 설치 명령, Figma MCP의 Gemini·Antigravity 지원, Code Connect의 Education 적용, NotebookLM 무료 범위, 구석구석 이용약관.
+**확인 못 한 것**: OpenAI 도움말 원문(직접 열기 403 — 검색 결과로만 확인), 훅이 Windows에서 실행되는 셸(수업 전 강사 실행 확인 필요), 공공누리 3유형과 이미지 최적화의 관계, Claude Ultra 가격, Codex의 AGENTS.md 읽는 방식 상세(공식 페이지 404), ChatGPT agent 모드 현재 제공 여부(공식 도움말끼리 내용이 다름), Antigravity CLI 설치 명령, Figma MCP의 Gemini·Antigravity 지원, Code Connect의 Education 적용, NotebookLM 무료 범위, 구석구석 이용약관.
