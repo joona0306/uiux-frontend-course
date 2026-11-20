@@ -29,6 +29,7 @@
 - **Figma 파일 한 개**: F01에서 Education 팀 안에 만든 `my-shop-design` 을 F 단원 내내 키우고, Day 25·26에서 다시 열어 코드로 옮긴다.
 - **브레이크포인트**: 640 · 768 · 1024 (목록 1 → 2 → 3열, 머리글은 768에서 한 줄) — CSS·Figma·Tailwind 모두 같다.
 - **언어**: JavaScript 기초(59–96일)는 Vanilla JS, React부터는 TypeScript. 실무·Figma Make·AI가 주는 코드를 읽을 수 있게, 실무에서 자주 보는 TS 표기(`interface`·제네릭·`Record`·`Omit`·`satisfies`·`PageProps` 등)를 **회차마다 만드는 프로젝트 코드 안에서 직접 쓴다**(`docs/TS-도입-설계.md`). 처음 보는 표기는 `docs/shared/ts-reading.md` 사전에서 찾아본다.
+- **AI 실무 트랙**: 회차마다 도전 과제 뒤 "🤖 AI 실무" 소절. 대화형 AI를 리뷰어·튜터로(W·F) → 짝 디버깅(JS) → 협업 문서(Git) → Claude Code 에이전트(CLAUDE.md·계획 모드·스킬·플러그인·서브에이전트·훅, React·Next) → Figma MCP(Day 25·26) → 팀 AI 설정 묶음(R03·프로젝트). 따라 치기·기본 과제는 AI 없이. 도구·플랜 추천·출처는 `docs/AI-실무-설계.md`.
 - **포트폴리오**: Day 20(React) → Day 24(Next.js, Vercel) → 프로젝트 1·2 결과물.
 
 ## 3. 프로젝트 운영 원칙

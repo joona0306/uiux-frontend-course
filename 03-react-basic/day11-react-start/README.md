@@ -950,7 +950,7 @@ dist/assets/index-○○○○.js       220.68 kB │ gzip: 69.14 kB
 
 ### 도전 과제 — 포트폴리오 표지 카드
 
-⏱ 훈련생 실습 37분
+⏱ 훈련생 실습 17분
 
 > 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
 
@@ -961,6 +961,38 @@ dist/assets/index-○○○○.js       220.68 kB │ gzip: 69.14 kB
 다 했으면 `exercises/` 터미널에서 **`npm run build`** 로 마무리 검사를 하세요. `✓ built in` 이 나오면 통과예요. (TODO 1만 하고 아직 변수를 안 쓴 상태라면 `'myName' is declared but its value is never read.` 오류가 나요. 아래 오류 표 참고)
 
 정답은 `solutions/` 폴더에 있어요(`npm install` → `npm run dev` 로 바로 실행). **먼저 스스로 끝까지 해 본 다음** 비교하세요.
+
+### 🤖 AI 실무 — Claude Code 시작 — CLAUDE.md 만들기
+
+⏱ 훈련생 실습 20분
+
+> 🟢 **AI 써요** — 기본 과제를 **AI 없이** 끝낸 뒤에 해요. 순서는 [AI 실무 7단계](../../docs/AI-실무-설계.md#ai-실무-7단계) 그대로예요. 이번 단계: **4단계 · 에이전트 코딩(Claude Code)**
+
+> 💡 **Claude Code란?** 프로젝트 폴더를 **직접 읽고, 파일을 고치고, 명령(빌드 등)을 실행**하는 AI 에이전트예요. 대화형 AI와 달리 붙여 넣지 않아도 되는 대신, 사람이 **계획 승인·diff 읽기·검증**을 맡아요.
+>
+> - **설치**: VS Code 왼쪽 Extensions에서 `Claude Code` 를 검색해 설치(유료 Claude 플랜 필요), 또는 PowerShell에서 `irm https://claude.ai/install.ps1 | iex` (Mac: `curl -fsSL https://claude.ai/install.sh | bash`). **무료 플랜에는 Claude Code가 없어요** → [플랜 추천](../../docs/AI-실무-설계.md#플랜-추천)
+>
+> - **CLAUDE.md란?** 프로젝트 규칙·자주 쓰는 명령을 적어 두는 안내 파일이에요. Claude Code가 세션마다 읽어요. 단, **강제 설정이 아니라 "맥락"** 이라 꼭 지켜야 하는 규칙은 나중에 권한 설정·훅으로 막아요(Day 24, R03).
+>
+> - 자세한 표: [기능 사전](../../docs/AI-실무-설계.md#claude-code-기능-사전-수업에서-쓰는-것만)
+
+| 도구 | AI 역할 | 오늘 익히는 실무 기술 |
+|---|---|---|
+| Claude Code (VS Code 확장 또는 터미널) | 에이전트 | **/init 으로 CLAUDE.md** 만들고 직접 다듬기 |
+
+1. **맥락 주기**: 오늘 만든 Vite 프로젝트 폴더에서 Claude Code를 열어요(설치·플랜은 [AI 실무 설계](../../docs/AI-실무-설계.md#플랜-추천) 참고).
+2. **요청(사양)**: 아래를 붙여 넣고 `[ ]` 를 채워요.
+
+```text
+/init
+(만들어진 CLAUDE.md 에 아래를 내가 직접 추가)
+- 이 프로젝트는 수업용. TypeScript, 함수 컴포넌트만.
+- 바꾸기 전에 계획을 먼저 보여 줘.
+- 끝나면 npm run build 로 확인.
+```
+
+3. **검증**: CLAUDE.md 를 **한 줄씩 읽고** 틀린 설명(없는 명령 등)을 고쳐요. 이 파일은 git에 커밋해 팀과 나눌 수 있어요.
+4. **기록**: AI 사용 기록 + 커밋 메시지에 "CLAUDE.md 추가"를 적어요.
 
 ---
 

@@ -1075,7 +1075,7 @@ src/App.tsx:12:22 - error TS2322: Type '{ price: number; }' is not assignable to
 
 ### 도전 과제 — 다크 모드 토큰
 
-⏱ 훈련생 실습 29분
+⏱ 훈련생 실습 14분
 
 > 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
 
@@ -1085,6 +1085,30 @@ src/App.tsx:12:22 - error TS2322: Type '{ price: number; }' is not assignable to
 - `App.tsx` 에서 `useState`(Day 13)로 `'light'` / `'dark'` 를 기억하고, 버튼으로 바꾸고, `<main>` 을 감싼 바깥 `<div>` 에 `data-theme={theme}` 를 붙이세요.
 
 정답은 `solutions/` 폴더에 있어요(기본 + 도전이 함께 들어 있어요). **먼저 스스로 끝까지 해 본 다음** 비교하세요.
+
+### 🤖 AI 실무 — Figma MCP 연결 — 토큰 읽기
+
+⏱ 훈련생 실습 15분
+
+> 🟢 **AI 써요** — 기본 과제를 **AI 없이** 끝낸 뒤에 해요. 순서는 [AI 실무 7단계](../../docs/AI-실무-설계.md#ai-실무-7단계) 그대로예요. 이번 단계: **5단계 · 디자인 ↔ 코드 연결(MCP)**
+
+> 💡 **MCP란?** AI가 외부 도구·데이터(Figma, Notion 등)에 접속하는 **표준 연결 방법**이에요. Figma MCP를 연결하면 Claude Code가 Figma 파일의 변수·컴포넌트를 **직접 읽어요**(붙여 넣기·캡처가 필요 없어요). Figma Education은 Full·Dev 좌석 기준 **하루 200회·분당 10회**까지예요. View 좌석은 훨씬 적으니 강사에게 좌석을 확인해요.
+>
+> 자세한 설명: [Figma](../../docs/AI-실무-설계.md#figma)
+
+| 도구 | AI 역할 | 오늘 익히는 실무 기술 |
+|---|---|---|
+| Claude Code (VS Code 확장 또는 터미널) + Figma MCP (원격 서버) | 디자인 연결자 | **MCP** 로 Figma 데이터를 직접 읽기 |
+
+1. **맥락 주기**: Figma MCP 원격 서버를 Claude Code에 연결해요: `claude mcp add --transport http figma https://mcp.figma.com/mcp` → 세션 안에서 `/mcp` 로 Figma 로그인. (Figma 공식 플러그인을 설치하면 MCP 연결과 Figma 스킬이 함께 들어와요 — [AI 실무 설계](../../docs/AI-실무-설계.md#figma) 참고)
+2. **요청(사양)**: 아래를 붙여 넣고 `[ ]` 를 채워요.
+
+```text
+Figma 파일 [링크]의 Variables 를 읽어 우리 tokens.css 와 이름·값이 다른 것만 표로 보여 줘. 파일은 바꾸지 마.
+```
+
+3. **검증**: 표의 차이를 Figma Variables 패널에서 **직접** 확인해요. (Education 플랜 Full·Dev 좌석 하루 200회 한도 — 한 번에 묶어서 요청해요.)
+4. **기록**: AI 사용 기록 3칸(맡긴 것 / 내가 고친 것 / 한 줄씩 설명할 수 있나?)을 채워요.
 
 ---
 

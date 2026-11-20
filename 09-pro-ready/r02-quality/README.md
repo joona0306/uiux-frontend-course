@@ -542,13 +542,40 @@ Info: Trailing slash on void elements has no effect and interacts badly with unq
 
 ### 도전 과제 — 내 R01 결과물 점검표 완성
 
-⏱ 훈련생 실습 53분
+⏱ 훈련생 실습 28분
 
 > 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
 
 R01 기본·도전 과제(사진 크게 보기, 탭)까지 넣은 `pro-ready`의 **모든 페이지**를 오늘 순서로 점검하고, 배포 주소 기준으로 점검표를 끝까지 채우세요. 특히 탭과 모달을 넣은 상세 페이지를 W3C 검사기로 검사해 보세요. 모달이 두 개인데 `id`가 겹치지 않는지(R01 `useId`)도 확인 포인트예요.
 
 정답: `solutions/quality-lab/`(고친 사이트, 고친 곳마다 "고침 ①~⑪" 주석)과 `solutions/quality-checklist-example.md`(채운 점검표 예시). `examples/`는 오늘 Step 1~9를 마친 `pro-ready`예요.
+
+### 🤖 AI 실무 — 품질 점검을 스킬로 묶기
+
+⏱ 훈련생 실습 25분
+
+> 🟢 **AI 써요** — 기본 과제를 **AI 없이** 끝낸 뒤에 해요. 순서는 [AI 실무 7단계](../../docs/AI-실무-설계.md#ai-실무-7단계) 그대로예요. 이번 단계: **6단계 · 팀 AI 운영**
+
+| 도구 | AI 역할 | 오늘 익히는 실무 기술 |
+|---|---|---|
+| Claude Code (VS Code 확장 또는 터미널) — 스킬 | 자동화 설정자 | 반복 점검을 **스킬 하나로** 표준화 |
+
+1. **맥락 주기**: `.claude/skills/quality-check/SKILL.md` 를 만들어요.
+2. **사양(파일 내용)**: 아래 내용을 그 파일에 **직접 쳐요**(AI에게 붙여 넣는 글이 아니에요).
+
+```text
+---
+name: quality-check
+description: 배포 전 품질 점검을 할 때 쓴다
+---
+1. npm run build
+2. npm run lint
+3. 결과의 오류·경고를 표로 정리
+고치지 말고 보고만.
+```
+
+3. **검증**: `/quality-check` 결과를 내가 직접 돌린 결과와 비교하고, Lighthouse·기기 모드는 **사람이** 확인해요.
+4. **기록**: AI 사용 기록 3칸(맡긴 것 / 내가 고친 것 / 한 줄씩 설명할 수 있나?)을 채워요.
 
 ---
 

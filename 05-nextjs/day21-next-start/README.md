@@ -695,13 +695,34 @@ Module not found: Can't resolve '@/components/header'
 
 ### 도전 과제 — 나만의 404 페이지
 
-⏱ 훈련생 실습 41분
+⏱ 훈련생 실습 21분
 
 > 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
 
 `exercises/challenge.md`를 읽고 직접 설계해 보세요. (힌트만 있어요!) 없는 주소로 갔을 때 내 사이트 분위기의 404 화면이 나오게 만드는 과제예요.
 
 정답은 `solutions/` 폴더(그대로 `npm install` → `npm run dev` 로 실행되는 프로젝트)에 있어요. **먼저 스스로 끝까지 해 본 다음** 비교하세요.
+
+### 🤖 AI 실무 — Next.js 내장 문서를 맥락으로 쓰기
+
+⏱ 훈련생 실습 20분
+
+> 🟢 **AI 써요** — 기본 과제를 **AI 없이** 끝낸 뒤에 해요. 순서는 [AI 실무 7단계](../../docs/AI-실무-설계.md#ai-실무-7단계) 그대로예요. 이번 단계: **4단계 · 에이전트 코딩(Claude Code)**
+
+| 도구 | AI 역할 | 오늘 익히는 실무 기술 |
+|---|---|---|
+| Claude Code (VS Code 확장 또는 터미널) | 에이전트 | **최신 공식 문서**를 맥락으로 묶기 |
+
+1. **맥락 주기**: Next.js 프로젝트의 AGENTS.md(R03 참고)와 CLAUDE.md 를 함께 둬요. Claude Code는 CLAUDE.md 가 있으면 그 파일을 읽어요.
+2. **요청(사양)**: 아래를 붙여 넣고 `[ ]` 를 채워요.
+
+```text
+CLAUDE.md 에 한 줄 추가: "Next.js 코드는 node_modules/next/dist/docs 의 문서 기준으로 쓴다."
+그다음: app/about/page.tsx 를 만들어 줘.
+```
+
+3. **검증**: 만든 코드가 App Router 방식인지(pages 폴더 X) 확인하고 `npm run build` 를 통과시켜요.
+4. **기록**: AI 사용 기록 3칸(맡긴 것 / 내가 고친 것 / 한 줄씩 설명할 수 있나?)을 채워요.
 
 ---
 

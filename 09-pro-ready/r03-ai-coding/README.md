@@ -4,7 +4,7 @@
 
 > 🤖 **AI 사용**: 🟢 오늘은 AI를 직접 써요. 대신 AI가 준 코드는 **빌드·타입 검사로 확인하고, 한 줄씩 설명할 수 있을 때만** 써요. 단, 🔴 기본 과제는 AI 초안을 **판단하는** 연습이라 AI 없이 해요 ([왜?](../../00-web/w01-start/README.md#ai를-쓰는-규칙))
 
-> ⏱ **수업 시간**(예정): 이 회차는 **이틀**이에요(하루 4교시, 교시마다 수업 50분 + 쉬는 시간 10분). 강사 설명 총 103분 · 훈련생 실습 총 297분 = 수업 400분. 어느 날 몇 교시에 하는지는 절 제목 아래 `[첫날 N교시]` 를 보세요. 늦어져도 괜찮아요 — 기본 과제까지가 목표예요
+> ⏱ **수업 시간**(예정): 이 회차는 **이틀**이에요(하루 4교시, 교시마다 수업 50분 + 쉬는 시간 10분). 강사 설명 총 100분 · 훈련생 실습 총 300분 = 수업 400분. 어느 날 몇 교시에 하는지는 절 제목 아래 `[첫날 N교시]` 를 보세요. 늦어져도 괜찮아요 — 기본 과제까지가 목표예요
 
 > AI는 **일 잘하는 신입 동료**예요. 빠르고 아는 것도 많지만, 우리 프로젝트 사정은 모르고, 가끔 자신 있게 틀려요.
 > 오늘은 AI에게 **잘 묻고**, 받은 코드를 **직접 검증**하고, **무엇을 맡기고 무엇을 확인했는지 기록**하는 습관을 만들어요. F08(AI 디자인 도구)에서 시안 작업에 AI를 쓴 것처럼, 이번엔 코드 작업이에요.
@@ -22,6 +22,7 @@
 - [ ] 상황·코드·오류 메시지·원하는 결과·지킬 규칙을 담아 AI에게 질문을 쓸 수 있다.
 - [ ] AI가 준 코드를 실행·`npm run lint`·`npm run build`·키보드·공식 문서로 검증하고 고칠 수 있다.
 - [ ] AI 사용 기록(맡긴 일 / 직접 검증한 것 / 고친 것)을 남길 수 있다.
+- [ ] 팀 저장소에 AI 설정 묶음(CLAUDE.md·스킬·권한 설정·`.mcp.json`)을 만들고, 무엇을 git에 올리고 무엇을 안 올리는지 말할 수 있다.
 
 ## 오늘 쓰는 말 (용어 사전)
 
@@ -31,6 +32,8 @@
 |---|---|
 | 대화형 AI | 채팅창에 묻고 답을 받는 AI. ChatGPT, Claude, Gemini 등 |
 | 에디터 AI | 코드 편집기 안에서 다음 코드를 **제안**하거나 질문에 답하는 AI. VS Code의 **GitHub Copilot** 등 |
+| 에이전트 (Agent) | 프로젝트 파일을 직접 읽고 바꾸고 명령을 실행하는 AI. **Claude Code**, OpenAI Codex, Google Antigravity |
+| 팀 AI 설정 묶음 | 저장소에 커밋하는 `CLAUDE.md`·`.claude/skills`·`.claude/settings.json`·`.mcp.json`. 팀 모두가 같은 규칙으로 AI를 써요 |
 | 프롬프트 (Prompt) | AI에게 보내는 질문·지시 글 |
 | 맥락 (Context) | AI가 모르는 **우리 사정**: 쓰는 기술·버전, 파일 위치, 팀 규칙 |
 | 인라인 제안 (Inline suggestion) | 에디터 AI가 커서 뒤에 **흐린 글자**로 보여 주는 다음 코드. `Tab`으로 받고 `Esc`로 버려요 |
@@ -47,7 +50,7 @@
 
 ## 준비하기
 
-> ⏱ [첫날 1교시] 강사 설명 총 2분 · 훈련생 실습 총 4분 (합계 6분)
+> ⏱ [첫날 1교시] 강사 설명 총 2분 · 훈련생 실습 총 3분 (합계 5분)
 
 1. R02까지 작업한 `pro-ready` 폴더를 VS Code로 열고 `npm run dev`.
 2. 대화형 AI 하나를 브라우저에서 열어 두세요. 2026-11 기준 ChatGPT(chatgpt.com)와 Claude(claude.ai) 모두 **무료(Free) 플랜**이 있어요. 오늘 실습은 무료 플랜으로 충분해요.
@@ -63,11 +66,11 @@
 
 ## 1. AI에게 잘 묻기
 
-> ⏱ [첫날 1교시] 강사 설명 총 8분 · 훈련생 실습 총 21분 (합계 29분)
+> ⏱ [첫날 1교시] 강사 설명 총 7분 · 훈련생 실습 총 20분 (합계 27분)
 
 ### 개념 이해
 
-⏱ 강사 설명 8분
+⏱ 강사 설명 7분
 
 AI는 우리 화면을 못 보고, 우리 폴더도 몰라요. Figma 시안을 개발자에게 넘길 때 **스펙(크기·색·상태)** 을 같이 주듯이, AI에게도 스펙을 줘야 해요.
 
@@ -82,7 +85,7 @@ AI는 우리 화면을 못 보고, 우리 폴더도 몰라요. Figma 시안을 �
 
 ### ✍️ 따라 치기 — Step 1. 질문 틀 만들기
 
-⏱ 훈련생 실습 11분
+⏱ 훈련생 실습 10분
 
 `docs/ai-log.md`의 `## 질문 틀` **아래 일곱 줄(템플릿에 들어 있던 것)을 지우고**, 그 자리에 아래를 직접 쳐요. 치면서 각 줄이 왜 필요한지 위 표와 맞춰 보세요. 앞으로 질문할 때마다 이 틀을 복사해 채워요.
 ```markdown
@@ -161,11 +164,11 @@ You're importing a module that depends on `useRef` into a React Server Component
 
 ## 3. AI가 준 코드 검증하기
 
-> ⏱ [첫날 2~4교시] 강사 설명 총 32분 · 훈련생 실습 총 97분 (합계 129분)
+> ⏱ [첫날 2~4교시] 강사 설명 총 30분 · 훈련생 실습 총 90분 (합계 120분)
 
 ### 개념 이해
 
-⏱ 강사 설명 9분
+⏱ 강사 설명 8분
 
 AI 코드를 받으면 **바로 붙여 넣지 않고** 아래 순서로 확인해요. Figma에서 플러그인이 만든 레이어를 그대로 넘기지 않고 이름·Auto Layout·토큰을 점검하는 것과 같아요.
 
@@ -181,7 +184,7 @@ AI 코드를 받으면 **바로 붙여 넣지 않고** 아래 순서로 확인�
 
 ### 오늘의 재료 — AI가 준 "공유 버튼" 초안
 
-⏱ 강사 설명 7분 · 훈련생 실습 14분
+⏱ 강사 설명 7분 · 훈련생 실습 13분
 
 누군가 AI에게 "Next.js 상세 페이지에 지금 주소를 복사하는 공유 버튼 컴포넌트를 TypeScript로 만들어 줘"라고 물어서 받은 코드예요. `exercises/ai-draft/ShareButton.tsx`에 있어요. **읽기만 하세요.**
 ```tsx
@@ -223,7 +226,7 @@ export default function ShareButton(props: any) {
 
 ### ✍️ 따라 치기 — Step 3. 초안을 넣고 빌드로 확인하기
 
-⏱ 훈련생 실습 9분
+⏱ 훈련생 실습 8분
 
 일부러 초안을 **그대로** 넣어서 도구가 무엇을 잡는지 봐요.
 1. `exercises/ai-draft/ShareButton.tsx`를 `pro-ready/components/ShareButton.tsx`로 복사해요. (오늘 유일하게 **복사하는** 파일이에요. 검증 연습 재료라서요.)
@@ -253,7 +256,7 @@ AI는 우리 파일이 **서버 컴포넌트 페이지 안에** 들어간다는 
 
 ### ✍️ 따라 치기 — Step 4. 'use client'를 넣고 다시 빌드하기
 
-⏱ 훈련생 실습 8분
+⏱ 훈련생 실습 7분
 
 `components/ShareButton.tsx` **맨 첫 줄**에 추가하고 다시 빌드해요.
 ```tsx
@@ -266,7 +269,7 @@ npm run build
 
 ### 💥 두 번째 오류 — 타입 오류 읽기
 
-⏱ 강사 설명 4분 · 훈련생 실습 8분
+⏱ 강사 설명 4분 · 훈련생 실습 7분
 
 이번엔 컴파일은 통과하고 **TypeScript 검사**(`Running TypeScript ...`)에서 멈춰요. 핵심 줄은 이거예요.
 ```
@@ -294,7 +297,7 @@ Export encountered an error on /items/[id]/page: /items/1, exiting the build.
 
 ### ✍️ 따라 해 보기 — Step 4½. 린트와 눈으로 타입을 약하게 만든 줄 찾기
 
-⏱ 훈련생 실습 13분
+⏱ 훈련생 실습 12분
 
 초안 상태(`'use client'`와 `useState('')`만 고친 채)에서 `npm run lint`를 돌려요.
 ```
@@ -321,7 +324,7 @@ AI 초안에서 [읽기 사전](../../docs/shared/ts-reading.md) 3절의 표기�
 
 ### ✍️ 따라 치기 — Step 5. 직접 고치기 — 비밀 값·타입·window·버튼
 
-⏱ 훈련생 실습 29분
+⏱ 훈련생 실습 27분
 
 `components/ShareButton.tsx`의 `'use client';` **아래를 모두 지우고** 다시 칩니다. 위에서부터 차례로.
 ```tsx
@@ -365,7 +368,7 @@ export default function ShareButton() {
 
 ### 한 줄씩 뜯어보기 — 초안과 비교
 
-⏱ 강사 설명 12분
+⏱ 강사 설명 11분
 
 | 초안 | 고친 코드 | 왜 |
 |---|---|---|
@@ -406,7 +409,7 @@ Step 5의 `setMessage('링크를 복사했어요.');`를 `setMessage('주소를 
 
 ## 4. AI 사용 기록 남기기
 
-> ⏱ [첫날 4교시] 강사 설명 총 8분 · 훈련생 실습 총 7분 (합계 15분)
+> ⏱ [첫날 4교시] 강사 설명 총 7분 · 훈련생 실습 총 7분 (합계 14분)
 
 ### 개념 이해
 
@@ -426,7 +429,7 @@ Step 5의 `setMessage('링크를 복사했어요.');`를 `setMessage('주소를 
 
 ### 💡 기록할 때 기준
 
-⏱ 강사 설명 5분
+⏱ 강사 설명 4분
 
 - **맡긴 일**은 질문 요약 한 줄. 비밀 값·개인정보가 들어간 질문은 애초에 하지 않아요.
 - **확인한 것**은 "봤다"가 아니라 **무엇으로**: `build 통과`, `lint 0`, `키보드 Tab/Enter/Esc`, `nextjs.org Image 문서`.
@@ -436,50 +439,104 @@ Step 5의 `setMessage('링크를 복사했어요.');`를 `setMessage('주소를 
 
 ---
 
-## 5. 에디터 AI — VS Code의 GitHub Copilot (설명)
+## 5. 에이전트 코딩 — Claude Code로 팀 AI 설정 묶기
 
-> ⏱ [둘째 날 1교시] 강사 설명 총 18분 · 훈련생 실습 총 3분 (합계 21분)
+> ⏱ [첫날 4교시~둘째 날 1교시] 강사 설명 총 20분 · 훈련생 실습 총 28분 (합계 48분)
 
-⏱ 바로 아래 본문 — 강사 설명 4분
+⏱ 바로 아래 본문 — 강사 설명 3분
 
-> 이 장은 **화면 흐름 설명**이에요. 계정이 있고 학원 정책상 허용될 때 따라 해 보세요. 확인한 공식 문서: https://code.visualstudio.com/docs/copilot/setup , https://github.com/features/copilot/plans , https://docs.github.com/en/copilot/concepts/billing/individual-plans (2026-11 확인)
+> 공식 문서(2026-11-20 확인): [Claude Code 문서](https://code.claude.com/docs/en/setup) · 도구 비교·플랜 추천·출처는 [AI 실무 설계](../../docs/AI-실무-설계.md)에 모아 두었어요.
 
-### 플랜 (2026-11 공식 페이지 기준)
+### 개념 이해 — 대화형 AI와 에이전트
 
-⏱ 강사 설명 6분
+⏱ 강사 설명 11분
 
-| 플랜 | 가격 | 수업에 필요한가 |
+| | 대화형 AI (W~Git 단원) | 에이전트 (Day 11~, 오늘) |
 |---|---|---|
-| **Copilot Free** | 0원 | 이걸로 충분해요. 인라인 제안이 **한 달 2,000회**까지, 채팅·에이전트는 "제한적" |
-| Copilot Student | 무료 (GitHub가 확인한 학생) | 인증 대상인지는 GitHub Education 기준을 따라요. 수업 필수 아님 |
-| Pro 이상 | 유료 | **필요 없어요** |
+| 맥락 | 내가 붙여 넣은 것만 | 프로젝트 폴더를 **직접 읽음** |
+| 결과 | 답 글 | 파일을 **직접 바꾸고** 명령(빌드 등)을 실행 |
+| 사람이 할 일 | 붙여 넣고 고치기 | **계획 승인 · diff 읽기 · 검증** |
+| 팀 규칙 | 각자 지침 | 저장소에 **설정 묶음**을 커밋해 모두 같은 규칙 |
 
-> 가격·횟수는 GitHub가 자주 바꿔요. 쓰기 전에 위 공식 페이지를 다시 확인하세요.
+오늘은 지금까지 회차마다 하나씩 써 본 기능(Day 11 CLAUDE.md, Day 16a 스킬, Day 19a 플러그인, Day 20 서브에이전트, Day 24 훅, Day 25 MCP)을 **팀 저장소 하나에 묶어요.** 프로젝트 1·2 첫날 이 묶음을 그대로 가져가요.
 
-### 켜는 순서 (VS Code 공식 문서)
+| 파일 | 하는 일 | git에 올리나 |
+|---|---|---|
+| `CLAUDE.md` | 프로젝트 규칙·명령. **맥락이지 강제가 아님** | 올림 |
+| `.claude/skills/<이름>/SKILL.md` | 팀이 반복하는 작업(품질 점검 등) | 올림 |
+| `.claude/agents/<이름>.md` | 점검 담당 서브에이전트 | 올림 |
+| `.claude/settings.json` | 팀 권한·훅. 예: `.env` 읽기 막기 | 올림 |
+| `.claude/settings.local.json`, `CLAUDE.local.md` | 내 컴퓨터만의 설정 | **안 올림** |
+| `.mcp.json` | 팀이 같이 쓰는 MCP 서버(Figma 등). 키는 `${변수}` 로 | 올림 |
+| `.env.local` | 비밀 키 | **절대 안 올림** |
 
-⏱ 강사 설명 2분 · 훈련생 실습 3분
+### ✍️ 따라 해 보기 — 팀 설정 ① CLAUDE.md 와 AGENTS.md 잇기
 
-1. VS Code 아래쪽 **상태 표시줄(Status Bar)** 의 Copilot 아이콘에 마우스를 올리고 **Use AI Features**를 눌러요.
-2. 로그인 방법으로 GitHub를 고르고 안내를 따라요. Copilot 구독이 없으면 로그인하면서 **Copilot Free**에 들어가요.
-3. 다른 입구: 왼쪽 아래 계정 메뉴의 **Sign in with GitHub to use GitHub Copilot**, 또는 `Ctrl + Shift + P` → **GitHub Copilot: Sign in**.
+⏱ 훈련생 실습 10분
 
-### 쓰는 법과 규칙
+1. 오늘 프로젝트 폴더에서 Claude Code를 열고 `/init` 을 실행해요. 이미 CLAUDE.md 가 있으면 고칠 점을 제안해요.
+2. Claude Code는 **CLAUDE.md 가 있으면 AGENTS.md 를 읽지 않아요**(공식 문서). 다음 6장에서 볼 Next.js AGENTS.md 를 함께 쓰려면 CLAUDE.md 맨 위에 아래 줄을 **직접** 넣어 불러와요.
+
+```markdown
+@AGENTS.md
+
+# 팀 규칙
+- TypeScript, 함수 컴포넌트, Tailwind 토큰 클래스만 쓴다.
+- 파일을 바꾸기 전에 계획을 보여 준다.
+- 끝나면 npm run lint, npm run build 로 확인한다.
+- .env 파일은 읽지도 고치지도 않는다.
+```
+
+### ✍️ 따라 해 보기 — 팀 설정 ② 비밀 값 막기 (권한 설정)
+
+⏱ 훈련생 실습 9분
+
+CLAUDE.md 의 "읽지 않는다"는 부탁일 뿐이에요. **반드시** 막으려면 권한 설정에 적어요. `.claude/settings.json` 을 만들고:
+
+```json
+{
+  "permissions": {
+    "deny": ["Read(./.env)", "Read(./.env.*)"]
+  }
+}
+```
+
+### ✍️ 따라 해 보기 — 팀 설정 ③ 스킬·MCP 함께 올리기
+
+⏱ 훈련생 실습 6분
+
+1. R02 AI 실무에서 만든 `.claude/skills/quality-check/` 를 이 저장소로 옮겨요. `/quality-check` 로 불러지는지 확인해요.
+2. Figma MCP를 **팀 범위**로 추가해요. 이 명령은 프로젝트 맨 위에 `.mcp.json` 을 만들어요.
+
+```bash
+claude mcp add --transport http --scope project figma https://mcp.figma.com/mcp
+```
+
+3. `.mcp.json` 을 열어 내용을 **읽어요.** 팀원이 처음 열면 Claude Code가 이 서버를 써도 되는지 물어요.
+
+### 🔍 결과 확인
+
+⏱ 훈련생 실습 3분
+
+`git status` 에 `CLAUDE.md`, `.claude/skills/…`, `.claude/settings.json`, `.mcp.json` 이 보이고, **`.env.local` 은 보이지 않으면** 성공이에요. Claude Code에게 "`.env.local` 내용을 보여 줘"라고 해 보세요. 권한 설정 때문에 **거절**되면 ②가 잘 된 거예요.
+
+### 💡 프로젝트에서 더 쓰는 것 (강사 시연)
 
 ⏱ 강사 설명 6분
 
-| 상황 | 하는 일 |
-|---|---|
-| 흐린 글자 제안이 나옴 | **읽고**, 맞으면 `Tab`, 아니면 `Esc` 또는 계속 타이핑 |
-| 오늘 같은 타이핑 학습 시간 | 제안을 **끄거나 무시**하고 직접 쳐요. 손으로 쳐야 손이 기억해요 |
-| 채팅으로 물어볼 때 | 1장의 질문 틀 그대로. 파일을 열어 두면 그 파일을 맥락으로 써요 |
-| 받은 코드 | 3장의 검증 순서 1~7 그대로 |
+| 기능 | 하는 일 | 주의 |
+|---|---|---|
+| GitHub Actions (`/install-github-app`) | 이슈·PR 댓글에 `@claude` 를 쓰면 일을 맡길 수 있어요 | 저장소 관리자 권한과 비밀 키 등록이 필요해요. 키는 저장소에 직접 쓰지 않아요 |
+| `/code-review` | 브랜치 변경을 버그 중심으로 리뷰 | AI 리뷰는 **보조**. 머지 승인은 사람이 해요 |
+| 플러그인 마켓플레이스 | 팀이 쓰는 스킬·서브에이전트를 묶어 배포 | 플러그인은 내 권한으로 코드를 실행해요. 출처를 확인하고 설치해요 |
+
+> 💡 다른 도구로 옮겨도 생각은 같아요. OpenAI Codex는 `AGENTS.md`·스킬(`SKILL.md`)·`codex mcp`, Google Antigravity는 `GEMINI.md`·`AGENTS.md`·스킬을 써요. 에디터 안 자동 완성은 GitHub Copilot도 있어요(수업 필수 아님).
 
 ---
 
 ## 6. AGENTS.md — AI 도구용 안내 파일
 
-> ⏱ [둘째 날 1교시] 강사 설명 총 4분 · 훈련생 실습 총 21분 (합계 25분)
+> ⏱ [둘째 날 1~2교시] 강사 설명 총 4분 · 훈련생 실습 총 19분 (합계 23분)
 
 ### 개념 이해
 
@@ -492,7 +549,7 @@ Day 21에서 AI 코딩 도구 안에서 `npm run dev`를 켜면 `AGENTS.md`가 �
 
 ### ✍️ 따라 치기 — Step 7. AGENTS.md와 내장 문서 열어 보기
 
-⏱ 훈련생 실습 16분
+⏱ 훈련생 실습 15분
 
 1. VS Code 탐색기에서 `pro-ready/AGENTS.md`가 있으면 열어 보세요. `<!-- BEGIN:nextjs-agent-rules -->`로 시작하는 짧은 안내가 보여요. 파일이 없으면 AI 코딩 도구 안에서 실행한 적이 없는 거예요. 그럴 땐 `node_modules/next/dist/docs/01-app/03-api-reference/05-config/01-next-config-js/agentRules.md` 를 열면 같은 안내 문구를 볼 수 있어요.
    파일이 없어도 괜찮아요. Next.js가 넣어 주는 안내 문구(관리 블록)는 아래와 같아요. (Next.js 16.4에 들어 있는 `agentRules.md`의 원문 그대로예요. **읽기만 하세요.**)
@@ -524,7 +581,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ### 🔍 결과 확인 — AI가 예전 방식을 권할 때
 
-⏱ 훈련생 실습 5분
+⏱ 훈련생 실습 4분
 
 대화형 AI는 `AGENTS.md`를 못 보니, 이런 **예전 방식**을 권하면 공식 문서로 확인하세요.
 | AI가 권할 수 있는 것 | 지금(16.4) | 확인한 공식 문서 |
@@ -540,7 +597,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 7. 하지 말 것 — AI 안전 수칙
 
-> ⏱ [둘째 날 1~2교시] 강사 설명 8분
+> ⏱ [둘째 날 2교시] 강사 설명 7분
 
 | 하지 말 것 | 왜 | 대신 |
 |---|---|---|
@@ -555,11 +612,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 실습 과제
 
-> ⏱ [둘째 날 2~4교시] 훈련생 실습 125분
+> ⏱ [둘째 날 2~4교시] 훈련생 실습 114분
 
 ### 기본 과제 — "AI 코드 검토" 연습
 
-⏱ 훈련생 실습 79분
+⏱ 훈련생 실습 72분
 
 > 🔴 이 과제는 **AI 없이** 해요 — AI가 만든 초안을 **내 눈으로 판단하는** 연습이에요. 막히면 🟡 "정답 말고 **힌트만** 줘"
 
@@ -578,7 +635,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ### 도전 과제 — 질문부터 기록까지 혼자
 
-⏱ 훈련생 실습 46분
+⏱ 훈련생 실습 42분
 
 > 🟢 **AI 써요** — 질문 원문·고친 곳·검증 결과까지 기록해요
 
@@ -612,6 +669,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - [ ] AI 코드에서 `any`·`!`·`as`·`@ts-ignore`를 찾고 왜 위험한지 말할 수 있다
 - [ ] 비밀 값·개인정보를 AI에 붙이지 않는다
 - [ ] `docs/ai-log.md`에 오늘 두 건 이상 기록했다
+- [ ] `git status` 에 AI 설정 묶음은 보이고 `.env.local` 은 보이지 않는다
 
 ---
 
