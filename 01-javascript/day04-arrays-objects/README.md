@@ -965,7 +965,7 @@ products.map((product) => ({ ...product, liked: false }));
 |---|---|---|
 | Claude · ChatGPT · Gemini 중 하나 (무료 플랜 가능) | 데이터 생성기 | **스키마를 주고** 데이터 만들기 + 코드로 검증 |
 
-1. **맥락 주기**: `products-js.json` 의 상품 하나를 예시로 줘요.
+1. **맥락 주기**: 강의 자료 `docs/shared/products-js.json` 의 상품 하나를 예시로 줘요.
 2. **요청(사양)**: 아래를 붙여 넣고 `[ ]` 를 내 내용으로 채워요.
 
 ```text

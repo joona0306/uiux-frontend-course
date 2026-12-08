@@ -558,7 +558,7 @@ Step 6의 `grid-template-columns: 160px 1fr;` 에서 `160px` 를 `240px` 로 바
 
 > 🟢 **AI 써도 돼요** — 대신 쓴 코드를 **한 줄씩 설명할 수 있어야** 해요
 
-`exercises/challenge.html` 을 Live Server로 열고, `challenge.css` 에 직접 설계해 보세요. (힌트만 있어요!)
+`exercises/challenge.html` 을 Live Server로 열고, `challenge.css` 에 직접 설계해 보세요. (`challenge-base.css` 는 고치지 않아요.) (힌트만 있어요!)
 - 사진이 왼쪽에서 여러 줄을 차지하고, 오른쪽에 제목·가격·버튼이 위에서 아래로 놓이고, 맨 아래에 설명이 두 칸 모두 차지하는 배치예요. `challenge.css` 맨 위 그림을 보세요.
 - 같은 이름을 여러 줄에 연달아 쓰면 그 영역이 세로로 길어져요.
 - 빈칸은 `.` (점)으로 표시해요.

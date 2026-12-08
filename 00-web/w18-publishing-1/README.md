@@ -431,7 +431,7 @@ Figma에서 `color/primary` 변수를 만들어 두면, 그 변수를 쓴 레이
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="index.html">MY SHOP</a>
-      <!-- 모바일에서만 보이는 메뉴 버튼. 누르는 동작은 JS 마무리 실습(44일차)에서 붙여요 -->
+      <!-- 모바일에서만 보이는 메뉴 버튼. 누르는 동작은 JS 마무리 실습(87~88일차)에서 붙여요 -->
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">메뉴</button>
 ```
 
@@ -722,7 +722,7 @@ Figma에서 `color/primary` 변수를 만들어 두면, 그 변수를 쓴 레이
 이어서 `</footer>` 아래, `</body>` 바로 위에 칩니다.
 
 ```html
-  <!-- dialog는 처음엔 화면에 안 보여요. 여는 동작은 JS 마무리 실습(44일차)에서 붙여요. -->
+  <!-- dialog는 처음엔 화면에 안 보여요. 여는 동작은 JS 마무리 실습(87~88일차)에서 붙여요. -->
   <dialog class="modal" aria-labelledby="coupon-title">
     <div class="modal-box">
       <h2 class="modal-title" id="coupon-title">가을 기획전 쿠폰</h2>

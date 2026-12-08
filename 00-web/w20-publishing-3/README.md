@@ -482,7 +482,7 @@ F12 → Elements에서 설명 글자(`.hero-desc`)를 고르고, Styles의 `colo
 - [ ] 폴더를 마우스 오른쪽 버튼 → **압축**(zip)해서 제출 (Windows 11은 "ZIP 파일로 압축", 메뉴 이름은 버전에 따라 다를 수 있어요)
 
 ```
-my-shop-season/        ← 이 폴더가 44일차 JS 마무리 실습의 시작점이에요
+my-shop-season/        ← 이 폴더가 87~88일차 JS 마무리 실습의 시작점이에요
 ├─ index.html
 ├─ css/
 │  ├─ tokens.css
