@@ -158,5 +158,5 @@ React 19.3 · Vite 8.3 · React Router 8.5 · Tailwind CSS 4.3 · Next.js 16.4 �
 | 무엇 | 라이선스 | 할 수 있는 것 |
 |---|---|---|
 | 코드 (`.html` `.css` `.js` `.ts` `.tsx` `.json` 등, `examples/` `exercises/` `solutions/` `starter/` 안의 코드) | [MIT](LICENSE) | 내 프로젝트·포트폴리오에 복사·수정·배포할 수 있어요. 강의 코드를 상당 부분 가져다 쓴 저장소에는 [LICENSE](LICENSE)의 저작권 고지를 함께 두세요 |
-| 수업 글 (`.md` 문서)·직접 만든 그림 (Figma 화면 캡처 등) | [CC BY-NC-SA 4.0](LICENSE-CONTENT.md) | 출처를 밝히면 비영리로 공유·수정할 수 있어요. 팔거나 유료 강의 자료로 쓸 수는 없어요 |
+| 수업 글 (`.md` 문서)·이 강의를 위해 만든 그림 (Figma 화면 캡처 등) | [CC BY-NC-SA 4.0](LICENSE-CONTENT.md) | 출처를 밝히면 비영리로 공유·수정할 수 있어요. 팔거나 유료 강의 자료로 쓸 수는 없어요 |
 | 사진 (Unsplash) | [Unsplash License](https://unsplash.com/license) | 상업·비상업 모두 무료로 쓰고 고칠 수 있어요. 작가·원본은 [docs/shared/images/CREDITS.md](docs/shared/images/CREDITS.md) |

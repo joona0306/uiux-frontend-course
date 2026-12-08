@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 joona0306
 
-이 저장소의 **수업 글**(`.md` 문서)과 직접 만든 그림(Figma 화면 캡처 등)은
+이 저장소의 **수업 글**(`.md` 문서)과 이 강의를 위해 만든 그림(Figma 화면 캡처 등)은
 [크리에이티브 커먼즈 저작자표시-비영리-동일조건변경허락 4.0 국제 라이선스(CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ko)를 따릅니다.
 법적 전문: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.ko
 
