@@ -482,6 +482,13 @@ console.log(category, liked);
 | `const { ... } = shirt;` | `=` 왼쪽의 중괄호는 "객체를 만든다"가 아니라 "**객체에서 꺼낸다**" |
 | `{ category, liked }` | 꺼낼 **속성 이름**. 객체의 키 이름과 **똑같이** 써야 해요 (순서는 상관없음) |
 
+> 💡 **없는 속성은 `undefined` — 기본값을 줄 수 있어요.** `shirt` 에는 `stock`(재고) 속성이 없어요. 없는 속성을 꺼내면 `undefined` 가 들어가요. 이름 뒤에 `= 값` 을 붙이면, 속성이 **없을 때만** 그 값을 써요(이것을 **기본값**이라고 해요). (읽기만 하세요. 직접 쳐 보는 건 아래 🔧 바꿔보기에서 해요.)
+> ```js
+> const { name, stock = 10 } = shirt;
+> console.log(name, stock); // 린넨 셔츠 10
+> ```
+> `shirt` 에 `stock: 3` 이 있었다면 `3` 이 나와요. 기본값은 "없을 때 대신 쓸 값"이에요.
+
 ### ✍️ 따라 치기 — Step 8. 배열 구조 분해
 
 ⏱ 훈련생 실습 6분
@@ -546,6 +553,13 @@ console.log(makeCardText(products[5]));
   console.log(makeShortText(products[1]));
   ```
   → `오버핏 니트: 49000`
+- 기본값을 매개변수 자리에서 써 보세요. 결과를 **먼저 예상하고** 쳐 보세요(상품 객체에는 `stock` 이 없어요).
+  ```js
+  const makeStockText = ({ name, stock = 0 }) => `${name} 재고 ${stock}개`;
+  console.log(makeStockText(products[2]));
+  console.log(makeStockText({ name: '테스트 상품', stock: 5 }));
+  ```
+  → `와이드 데님 재고 0개` / `테스트 상품 재고 5개` — 속성이 없으면 기본값 `0`, 있으면 그 값이에요. `= 0` 을 지우면 첫 줄은 `와이드 데님 재고 undefined개` 가 돼요.
 
 ---
 

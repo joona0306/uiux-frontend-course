@@ -383,7 +383,7 @@ import formatPrice from './utils.js';
 | 함수와 `return` | 4 | Day 03 Step 3·4·8, JS 복습 ① Step 4 | Day 03 기본 과제 |
 | 배열 메서드 (`map`/`filter`/`find`) | 5, 6, 실습 1 | Day 04 7절, JS 복습 ① 4·5절 | JS 복습 ① 기본·도전 과제 |
 | 복사본과 원본 (`...`) | 7, 실습 1 TODO 5 | Day 04 6·8절, JS 복습 ① Step 7 | Day 04 도전 과제 |
-| 구조 분해 (기본값·매개변수) | 13 | Day 04 5절 Step 7·9(구조 분해·매개변수). 기본값(`stock = 10`)은 강의에 설명이 없어요 — [MDN 구조 분해 기본값](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment#기본값) | Day 04 5절 따라 치기·바꿔보기 다시 |
+| 구조 분해 (기본값·매개변수) | 13 | Day 04 5절 Step 7·9, 기본값은 Step 7 아래 💡 "없는 속성은 `undefined`"와 🔧 바꿔보기 `makeStockText` | Day 04 5절 따라 치기·바꿔보기 다시 |
 | DOM 찾기·`null` 오류 | 8 | Day 05 2·9절, JS 디버깅 연습 Step 6 | JS 디버깅 연습 기본 과제 ⑤ |
 | 이벤트 실행 시점 | 9 | Day 06 1절, JS 종합 복습 Step 2 | Day 06 기본 과제 |
 | 모듈 (`export default`·이름 있는 `export`) | 14 | Day 07 1절 Step 2~4 | Day 07 기본 과제 |
