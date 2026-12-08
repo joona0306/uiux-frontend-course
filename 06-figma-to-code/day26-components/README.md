@@ -371,7 +371,7 @@ function Button({ variant = 'primary', children }: ButtonProps) {  // ← varian
 | 코드 | 뜻 |
 |---|---|
 | `type ButtonVariant = 'primary' \| 'secondary'` | Figma Variant 값 목록을 **유니언 타입**으로. `\|` 는 "또는" — 이 두 글자 말고는 못 넣어요 |
-| `Record<ButtonVariant, string>` | "키는 `ButtonVariant` 의 값들, 값은 글자"인 객체의 타입 (Day 04 객체 + 타입). `primary`·`secondary` 중 하나라도 빠지거나 `tertiary` 를 더하면 TS가 알려 줘요 |
+| `Record<ButtonVariant, string>` | "키는 `ButtonVariant` 의 값들, 값은 글자"인 객체의 타입 (Day 04 객체 + Day 14 `Record`). `primary`·`secondary` 중 하나라도 빠지거나 `tertiary` 를 더하면 TS가 알려 줘요 |
 | `variant?: ButtonVariant` | `?` = 안 넘겨도 되는 prop. 안 넘기면 아래 기본값 `'primary'` |
 | `variant = 'primary'` | 기본값. `<Button>` 처럼 `variant` 를 안 쓰면 primary — Figma에서 인스턴스를 처음 놓았을 때의 값 |
 | `` className={`…`} `` | 백틱 문자열(Day 03 템플릿 리터럴)로 클래스를 이어 붙여요 |

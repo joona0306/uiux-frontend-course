@@ -526,7 +526,7 @@ const filterVariantClasses: Record<FilterVariant, string> = {
 | `border` + `border-gray-900` | `border` = 두께 1px 테두리, `border-색` = 테두리 색. 둘이 한 쌍 |
 | `type FilterVariant = 'selected' \| 'default'` | 버튼 상태 이름 두 개 (Day 12 문자열 유니언, Figma Variant 값과 같은 생각) |
 | `Record<FilterVariant, string>` | "`selected`·`default` 두 열쇠가 **모두** 있고, 값은 글자인 객체". 하나라도 빠지거나 오타가 나면 TS가 알려 줘요 |
-| `filterVariantClasses[조건 ? 'selected' : 'default']` | 상태 이름으로 class 묶음을 꺼내요. 대괄호 `[ ]` 는 Day 05의 "객체에서 이름으로 꺼내기" |
+| `filterVariantClasses[조건 ? 'selected' : 'default']` | 상태 이름으로 class 묶음을 꺼내요. 대괄호 `[ ]` 는 Day 14의 "객체에서 `[열쇠]` 로 값 꺼내기"(`categoryEmojis[selectedCategory]`) |
 
 ### 💥 일부러 틀려 보기 — 빠진 Variant
 

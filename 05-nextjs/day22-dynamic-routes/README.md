@@ -715,7 +715,7 @@ export function generateStaticParams(): { slug: string }[] {
 |---|---|
 | `generateStaticParams` | "이 slug들로 미리 만들어 줘" 목록을 돌려주는 함수 (Next.js가 이 이름을 찾아 불러요) |
 | `(): { slug: string }[]` | 돌려주는 값의 타입: "`slug` 글자가 든 객체의 **배열**". 폴더 이름이 `[slug]` 라서 `slug` 예요. `string[]` 은 글자들의 배열이고, `{ slug: string }[]` 은 **객체들의** 배열이에요 |
-| `projects.map((project) => ({ slug: project.slug }))` | `[{ slug: 'cafe-app' }, { slug: 'travel-web' }, ...]` 모양 만들기. `({ })` 는 "객체를 바로 돌려준다"는 뜻의 괄호 (Day 03 화살표 함수) |
+| `projects.map((project) => ({ slug: project.slug }))` | `[{ slug: 'cafe-app' }, { slug: 'travel-web' }, ...]` 모양 만들기. `({ })` 는 "객체를 바로 돌려준다"는 뜻의 괄호 (Day 04 8절 "모아서 쓰기 — 좋아요 토글") |
 
 ### 💡 왜 이렇게 쓸까? — slug는 왜 영어일까?
 

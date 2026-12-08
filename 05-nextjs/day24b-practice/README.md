@@ -592,7 +592,7 @@ export default function Loading() {
 |---|---|
 | `loading.tsx` 위치 | `app/search/` 안 → `/search` 페이지에만 적용. 루트에 두면 모든 페이지에 적용돼요 |
 | props 없음 | nextjs.org: loading 컴포넌트는 어떤 값도 받지 않아요 |
-| `new Promise((resolve) => setTimeout(resolve, 1500))` | "1.5초 뒤에 끝나는 약속"을 `await` 로 기다리기 (Day 07 `setTimeout` + Promise). 연습용 |
+| `new Promise((resolve) => setTimeout(resolve, 1500))` | "1.5초 뒤에 끝나는 약속"을 `await` 로 기다리기. `setTimeout(함수, 1500)` 은 1.5초 뒤에 함수를 불러 주는 기능으로, 이 강의에서는 여기서 처음 나와요([MDN setTimeout](https://developer.mozilla.org/ko/docs/Web/API/Window/setTimeout)). 연습용 |
 
 ### ✍️ 빌드로 확인하기
 

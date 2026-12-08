@@ -858,7 +858,7 @@ import type { KeyboardEvent } from 'react';
 
 | 코드 | 뜻 |
 |---|---|
-| `href="#main"` | 같은 페이지의 `id="main"` 위치로 이동 (W03 링크) |
+| `href="#main"` | 같은 페이지의 `id="main"` 위치로 이동 (W04 같은 페이지 `#id` 링크) |
 | `sr-only` | 평소엔 화면에서 숨김(낭독기는 읽음) |
 | `focus:not-sr-only` | 포커스를 받으면 다시 보이게 |
 | `focus:absolute focus:left-md focus:top-md` | 보일 때 왼쪽 위에 떠 있게 |
